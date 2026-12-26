@@ -59,8 +59,12 @@ current catalog and produces a deterministic dependency-first plan. It
 rejects missing recipes, cycles, undeclared architectures and duplicate
 command ownership in the requested graph. A dependency's version and exact
 source pin are the current catalog's entries, not a version solver. Each
-plan row includes the immediate recipe and build-script SHA-256. The plan
-checksum identifies this metadata only; it is not a full build key or a
+version-2 plan row includes the immediate recipe and build-script SHA-256,
+plus the sorted file paths, executable flags and SHA-256 of every ordinary
+recipe file (including patches, fixtures and receipts). Non-regular inputs
+are refused. `--verify-plan path.json` recomputes the requested graph from
+the current catalog and requires exact equality. The plan checksum identifies
+this metadata only; it is not a full build key or a
 publisher signature. It never fetches a source, executes a script, installs
 anything, or uses a native acceptance receipt to infer full compatibility.
 

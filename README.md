@@ -22,3 +22,15 @@ Run `python3 tools/check_recipes.py .` to validate current recipes and
 
 Preview a target dependency plan without downloading or installing anything:
 `python3 tools/resolve_graph.py --target x86_64 git curl libpng`.
+
+Save a deterministic version-2 metadata plan (hashes all ordinary recipe files,
+including patches and test inputs), then verify the exact plan against the
+current source recipe graph:
+
+```sh
+python3 tools/resolve_graph.py --target x86_64 ffmpeg flac libvorbis > plan.json
+python3 tools/resolve_graph.py --verify-plan plan.json
+```
+
+This remains an offline plan, not a package install, signature, artifact
+verification or publisher trust check.
