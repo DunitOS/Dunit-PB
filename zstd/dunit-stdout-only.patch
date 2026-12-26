@@ -1,0 +1,52 @@
+--- a/programs/zstdcli.c
++++ b/programs/zstdcli.c
+@@ -1492,6 +1492,15 @@
+         goto _end;
+     }
+ 
++#ifdef DUNIT_STDOUT_ONLY
++    /* Dunit does not provide complete POSIX ownership/mode/identity
++     * preservation or safe named-output dictionary creation. Fail before
++     * training creates anything. The static ZDICT library remains available. */
++    if (operation==zom_train) {
++        DISPLAYLEVEL(1, "zstd: native Dunit supports stdout-only CLI output; dictionary training output is unavailable\n");
++        CLEAN_RETURN(1);
++    }
++#endif
+     /* Check if dictionary builder is selected */
+     if (operation==zom_train) {
+ #ifndef ZSTD_NODICT
+@@ -1543,6 +1552,16 @@
+ 
+     if (filenames->tableSize == 1 && !strcmp(filenames->fileNames[0], stdinmark) && !outFileName)
+         outFileName = stdoutmark;  /* when input is stdin, default output is stdout */
++#ifdef DUNIT_STDOUT_ONLY
++    /* Existing Dunit files lack the complete POSIX metadata and source
++     * retirement contract. Do not enter a named-output path or silently
++     * implement --rm. Ordinary tests and explicitly owned stdout remain. */
++    if (outDirName || outMirroredDirName || removeSrcFile ||
++        (operation != zom_test && (!outFileName || strcmp(outFileName, stdoutmark)))) {
++        DISPLAYLEVEL(1, "zstd: native Dunit supports stdout-only CLI output; named output and source removal unavailable\n");
++        CLEAN_RETURN(1);
++    }
++#endif
+ 
+     /* Check if input/output defined as console; trigger an error in this case */
+     if (!forceStdin
+--- a/programs/fileio.c
++++ b/programs/fileio.c
+@@ -904,6 +904,14 @@
+     if (prefs->testMode) return NULL;  /* do not open file in test mode */
+ 
+     assert(dstFileName != NULL);
++#ifdef DUNIT_STDOUT_ONLY
++    /* Defense-in-depth: no native named output reaches mutation or metadata
++     * handling even if another internal caller is added later. */
++    if (strcmp(dstFileName, stdoutmark)) {
++        DISPLAYLEVEL(1, "zstd: native Dunit supports stdout-only CLI output\n");
++        return NULL;
++    }
++#endif
+     if (!strcmp (dstFileName, stdoutmark)) {
+         DISPLAYLEVEL(4,"Using stdout for output \n");
+         SET_BINARY_MODE(stdout);

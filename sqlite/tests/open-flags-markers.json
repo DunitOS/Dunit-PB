@@ -1,0 +1,10 @@
+{
+  "description": "Native ordinary open flags on an exact self-created regular file",
+  "run": {
+    "ready_marker": "[TERM-007] Starting main loop",
+    "cmd": ["exec /app/sqlite-open-flags"],
+    "command_actions": {"exec /app/sqlite-open-flags": [{"wait_marker": "[EXEC] /app/sqlite-open-flags returned code=0","timeout":50}]}
+  },
+  "required": ["[SQLITE-OPEN] plain","[SQLITE-OPEN] cloexec","[SQLITE-OPEN] nofollow","[SQLITE-OPEN] largefile","[SQLITE-OPEN] sqlite-default","[SQLITE-OPEN] exact ordinary flag probe complete, private file removed"],
+  "forbidden": ["[PANIC]","[USER-FAULT]","[SQLITE-OPEN] FAIL"]
+}

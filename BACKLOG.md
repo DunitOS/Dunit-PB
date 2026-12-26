@@ -30,7 +30,12 @@ liblzma qualifies single-thread stdout compression, decompression and validation
 named-output operations explicitly refuse rather than guess file ownership.
 `pcre2` qualifies interpreter 8-bit/Unicode/POSIX matching without JIT. `expat`
 qualifies benign generated XML with explicitly acquired trusted random seed;
-upstream security warnings remain, no production untrusted XML claim. Other entries are
+upstream security warnings remain, no production untrusted XML claim. `zstd`
+qualifies stream CLI and library with safe named-output refusals; `sqlite`
+qualifies in-memory CLI/database transactions only (file VFS explicitly
+refuses). `libjpeg-turbo` qualifies native generated RGB encode/decode. `ffmpeg`
+is a minimal local `ffprobe` WAV PCM profile only, not the ffmpeg command or
+multimedia playback. Other entries are
 planned or under investigation; a library build without native acceptance is
 not a qualified port. GUI applications require an actual
 native backend, not a Linux binary copied into the package. x86_64 and AArch64

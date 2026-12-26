@@ -1,0 +1,20 @@
+format = 1
+name = "libjpeg-turbo"
+version = "3.2.2"
+description = "Native static JPEG encoding and decoding library for DunitOS"
+license = "IJG AND BSD-3-Clause"
+package_type = "library"
+commands = []
+artifacts = ["system/lib/libjpeg.a", "system/include/jconfig.h", "system/include/jerror.h", "system/include/jmorecfg.h", "system/include/jpeglib.h", "system/share/licenses/libjpeg-turbo/LICENSE.md", "system/share/licenses/libjpeg-turbo/README.ijg"]
+
+[source]
+kind = "archive"
+url = "https://github.com/libjpeg-turbo/libjpeg-turbo/releases/download/3.2.2/libjpeg-turbo-3.2.2.tar.gz"
+sha256 = "6d47c2b56790451c118a7a5d6a905c7a0f0ca51ba7adeaf5321f576d95ed385a"
+
+[build]
+mode = "musl-static"
+script = "build.sh"
+host_dependencies = ["curl", "tar", "cmake", "make", "gcc", "binutils", "coreutils"]
+target_dependencies = []
+targets = ["x86_64"]

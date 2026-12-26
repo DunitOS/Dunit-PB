@@ -1,0 +1,19 @@
+format = 1
+name = "zstd"
+version = "1.6.0"
+description = "Upstream Zstandard command and static libzstd for DunitOS"
+license = "BSD-3-Clause"
+commands = ["zstd", "unzstd", "zstdcat"]
+
+[source]
+kind = "archive"
+url = "https://github.com/meta/zstd/releases/download/v1.6.0/zstd-1.6.0.tar.gz"
+sha256 = "2ba599ae2a257976278e7e71e998433a387bfd18aa7b78678229fd5d84f5e9b8"
+release = "https://github.com/meta/zstd/releases/tag/v1.6.0"
+
+[build]
+mode = "musl-static"
+script = "build.sh"
+host_dependencies = ["curl", "make", "gcc", "binutils", "coreutils", "tar", "patch"]
+target_dependencies = []
+targets = ["x86_64"]

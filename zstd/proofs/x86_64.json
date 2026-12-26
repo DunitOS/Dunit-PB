@@ -1,0 +1,105 @@
+{
+  "format": 1,
+  "package": "zstd",
+  "version": "1.6.0",
+  "source": "https://github.com/meta/zstd/releases/tag/v1.6.0",
+  "target": "x86_64",
+  "mode": "musl-static single-thread portable C",
+  "musl_revision": "7492af8fcdc070c546769403091930f7b55add76",
+  "native": "BIOS QEMU TCG q35 CPU max, offline ordinary terminal",
+  "artifacts": {
+    "zstd_elf": {
+      "sha256": "24ce35daca9049505339b061fcc5c94d98365e972dd7ca438ec6b6b5ea9dcad7",
+      "bytes": 725072
+    },
+    "unzstd_elf": {
+      "sha256": "24ce35daca9049505339b061fcc5c94d98365e972dd7ca438ec6b6b5ea9dcad7",
+      "bytes": 725072
+    },
+    "zstdcat_elf": {
+      "sha256": "24ce35daca9049505339b061fcc5c94d98365e972dd7ca438ec6b6b5ea9dcad7",
+      "bytes": 725072
+    },
+    "libzstd": {
+      "sha256": "4e5c46004f5bd6fee52d42d05fef35056442d5905cf0ff8089135b0d1bf71a5f",
+      "bytes": 870932
+    },
+    "cli_probe": {
+      "sha256": "70303ed962583119959fd362ff1a67451119e227428c3d3402fb800b588fab06",
+      "bytes": 39312
+    },
+    "lib_probe": {
+      "sha256": "9fdb52c2708bc3eb18fb5a6e38025c1dd069ed8314cdcd7db5d67e53a144bfc4",
+      "bytes": 594176
+    },
+    "iso": {
+      "sha256": "6495dbf2259180f7c67c79122f8aad260fb654c0a2a9359139ecdfb7e3a88a12",
+      "bytes": 13152256
+    },
+    "kernel": {
+      "sha256": "7fc5591e82517759f46aa880c9f95fac855e78fece2c341803afe5f0044048ed",
+      "bytes": 4916672
+    },
+    "upstream_tar": {
+      "sha256": "2ba599ae2a257976278e7e71e998433a387bfd18aa7b78678229fd5d84f5e9b8",
+      "bytes": 2564432
+    },
+    "ordinary_input": {
+      "sha256": "87718760ec5c4ae3436b8d900dd3a3c5ea14fc636b16acdabb3bd12c1633c76d",
+      "bytes": 1048613
+    },
+    "host_reference": {
+      "sha256": "2397f76554f59e5b55434d37f0750acef018901b347ec9fe6d0de6f2f326cd3b",
+      "bytes": 524495
+    },
+    "host_reference_text": {
+      "sha256": "9b3cbcffb222331ab1d308733a8fbef6c114a779d9b65ff9bd341dc1dc53c969",
+      "bytes": 54
+    },
+    "serial": {
+      "sha256": "5296cf0f52fd1e1aaf75447a6d705dcefdb9b68a7f68e5d854ff690a766778c2",
+      "bytes": 7316
+    }
+  },
+  "host_fixture": {
+    "host_reference_version": "*** Zstandard CLI (64-bit) v1.5.7, by Yann Collet ***",
+    "files": {
+      "host-reference.zst": {
+        "bytes": 524495,
+        "sha256": "2397f76554f59e5b55434d37f0750acef018901b347ec9fe6d0de6f2f326cd3b"
+      },
+      "input.bin": {
+        "bytes": 1048613,
+        "sha256": "87718760ec5c4ae3436b8d900dd3a3c5ea14fc636b16acdabb3bd12c1633c76d"
+      },
+      "ref-text.txt": {
+        "bytes": 41,
+        "sha256": "963f4f0b599530e80d07f9d09c6cb679f6b0f7fa401fccafddebade680029d2d"
+      },
+      "ref-text.zst": {
+        "bytes": 54,
+        "sha256": "9b3cbcffb222331ab1d308733a8fbef6c114a779d9b65ff9bd341dc1dc53c969"
+      }
+    }
+  },
+  "cases": {
+    "outer_commands": 3,
+    "outer_exit0": 3,
+    "vfs_handles_clean": 3,
+    "child_cli_exit0": 5,
+    "named-output/removal_refusals_exit1": 4,
+    "exact_data_bytes": 1048613,
+    "native_frame_bytes": 524411,
+    "host_frame_bytes": 524495,
+    "byte_exact_checks": 5,
+    "single_thread_workers_1_rejected": true,
+    "unsupported_metadata_syscalls": 0,
+    "brk_enosys_allocator_fallback": 22
+  },
+  "limits": [
+    "Named output, CLI dictionary training output, source removal are fail-closed. Actual owner stdout through SpawnArgs Dup, not metadata implementation.",
+    "No ARM runtime, hardware throughput or whole upstream suite qualification.",
+    "No network or kernel/public ABI/security policy change.",
+    "Optional legacy/gzip/lzma/lz4 encodings and explicit multithreading disabled."
+  ]
+}

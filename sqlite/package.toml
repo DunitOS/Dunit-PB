@@ -1,0 +1,19 @@
+format = 1
+name = "sqlite"
+version = "3.55.0"
+description = "Native SQLite command line and static embedded SQL library for DunitOS"
+license = "blessing"
+commands = ["sqlite3"]
+artifacts = ["app/sqlite3", "system/lib/libsqlite3.a", "system/include/sqlite3.h", "system/include/sqlite3ext.h", "system/share/licenses/sqlite/README.txt", "system/share/licenses/sqlite/LICENSE"]
+
+[source]
+kind = "archive"
+url = "https://sqlite.org/2026/sqlite-autoconf-3550000.tar.gz"
+sha256 = "1d9c4569215c99f8e8e1c4a8aa405a89105de45bb1ce010a6bfba9dfa74049e8"
+
+[build]
+mode = "musl-static"
+script = "build.sh"
+host_dependencies = ["curl", "tar", "gcc", "binutils", "coreutils", "python3", "sed"]
+target_dependencies = []
+targets = ["x86_64"]

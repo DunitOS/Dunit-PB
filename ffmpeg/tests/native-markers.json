@@ -1,0 +1,40 @@
+{
+  "description": "Native ffprobe WAV PCM stereo 8 kHz 1s, exact generated file",
+  "run": {
+    "ready_marker": "[TERM-007] Starting main loop",
+    "cmd": [
+      "exec /app/ffprobe -v error -show_entries stream=codec_name,sample_rate,channels:format=duration -of default=noprint_wrappers=1 /data/test.wav",
+      "exec /app/native_decode"
+    ],
+    "command_actions": {
+      "exec /app/ffprobe -v error -show_entries stream=codec_name,sample_rate,channels:format=duration -of default=noprint_wrappers=1 /data/test.wav": [
+        {
+          "wait_marker": "[EXEC] /app/ffprobe returned code=0",
+          "timeout": 120
+        }
+      ],
+      "exec /app/native_decode": [
+        {
+          "wait_marker": "[EXEC] /app/native_decode returned code=0",
+          "timeout": 120
+        }
+      ]
+    }
+  },
+  "required": [
+    "codec_name=pcm_s16le",
+    "sample_rate=8000",
+    "channels=2",
+    "duration=1.000000",
+    "[EXEC] /app/ffprobe returned code=0",
+    "[FFPROBE-DECODE] exact 8000",
+    " frames 32000 bytes",
+    "[EXEC] /app/native_decode returned code=0",
+    "[PROCESS-RUN] VFS handles clean"
+  ],
+  "forbidden": [
+    "[PANIC]",
+    "[USER-FAULT]",
+    "[FFPROBE-DECODE] FAIL"
+  ]
+}

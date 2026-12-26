@@ -1,0 +1,6 @@
+{
+  "description": "Benign generated 8-bit RGB classic libjpeg API 4:4:4 Q95/Q75 encode/decode and actual guest file equivalence.",
+  "run": {"ready_marker": "[TERM-007] Starting main loop", "cmd": ["exec /app/libjpeg-witness"], "command_actions": {"exec /app/libjpeg-witness": [{"wait_marker": "[EXEC] /app/libjpeg-witness returned code=0", "timeout": 100}]}},
+  "required": ["[JPEG-WITNESS] libjpeg-turbo 3.2.2 ABI=62", "[JPEG-WITNESS] RGB 47x35 Q95 JPEG=", "[JPEG-WITNESS] RGB 47x35 Q75 JPEG=", "file encoding and decoded rows match memory", "[JPEG-WITNESS] native RGB Q95/Q75 memory/file encode/decode complete", "[EXEC] /app/libjpeg-witness returned code=0", "[PROCESS-RUN] VFS handles clean"],
+  "forbidden": ["[PANIC]", "[USER-FAULT]", "[JPEG-WITNESS] FAIL"]
+}

@@ -1,0 +1,61 @@
+{
+  "description": "Actual SQLite native memory/CLI exact, ordinary file fail-closed classification",
+  "run": {
+    "ready_marker": "[TERM-007] Starting main loop",
+    "cmd": [
+      "exec /app/sqlite3 --version",
+      "exec /app/sqlite-witness memory",
+      "exec /app/sqlite-witness cli-memory",
+      "exec /app/sqlite-witness disk",
+      "exec /app/sqlite-witness cli-disk"
+    ],
+    "command_actions": {
+      "exec /app/sqlite3 --version": [
+        {
+          "wait_marker": "[EXEC] /app/sqlite3 returned code=0",
+          "timeout": 100
+        }
+      ],
+      "exec /app/sqlite-witness memory": [
+        {
+          "wait_marker": "[EXEC] /app/sqlite-witness returned code=0",
+          "timeout": 100
+        }
+      ],
+      "exec /app/sqlite-witness cli-memory": [
+        {
+          "wait_marker": "[EXEC] /app/sqlite-witness returned code=0",
+          "timeout": 100
+        }
+      ],
+      "exec /app/sqlite-witness disk": [
+        {
+          "wait_marker": "[EXEC] /app/sqlite-witness returned code=0",
+          "timeout": 100
+        }
+      ],
+      "exec /app/sqlite-witness cli-disk": [
+        {
+          "wait_marker": "[EXEC] /app/sqlite-witness returned code=0",
+          "timeout": 100
+        }
+      ]
+    }
+  },
+  "required": [
+    "3.55.0",
+    "[SQLITE-WITNESS] libsqlite3 3.55.0",
+    "[SQLITE-WITNESS] actual sqlite3 CLI memory SQL exit0",
+    "[SQLITE-WITNESS] POSIX probe",
+    "[EXEC] /app/sqlite-witness returned code=",
+    "[SQLITE-WITNESS] ordinary file open rc=14",
+    "[SQLITE-WITNESS] ordinary file transaction refused rc=14 primary=14 extended=14 syserr=95",
+    "[SQLITE-WITNESS] file database NOT QUALIFIED",
+    "[SQLITE-WITNESS] CLI file NOT QUALIFIED actual rc=1 output_bytes=0"
+  ],
+  "forbidden": [
+    "[PANIC]",
+    "[USER-FAULT]",
+    "[SQLITE-WITNESS] FAIL"
+  ]
+}

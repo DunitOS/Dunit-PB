@@ -1,0 +1,242 @@
+{
+  "format": 1,
+  "package": "sqlite",
+  "source_revision": "3.55.0",
+  "source_id": "2026-12-07 14:18:39 c63252be05c68d554991a6c822b67595ea358916c16f2c27d1c611000e56a985",
+  "source_url": "https://sqlite.org/2026/sqlite-autoconf-3550000.tar.gz",
+  "source_sha256": "1d9c4569215c99f8e8e1c4a8aa405a89105de45bb1ce010a6bfba9dfa74049e8",
+  "source_sha3_256": "21ba795069fe2197759d1622c281c299e1953c6640c327bc5604e2b0a8367a27",
+  "sqlite3_c_sha3_256": "0ec0baba5c3f7d2a1b50193495f90d4336bf218d7d10ee29af0c7dedf16d3156",
+  "source_verification": "Both upstream SHA3-256 values match official download and release pages; no signature claim",
+  "target": "x86_64",
+  "mode": "musl-static",
+  "musl_revision": "7492af8fcdc070c546769403091930f7b55add76",
+  "musl_libc_sha256": "5d7b25547537849f735c0bea1eca5dd7876480eb5d9e253a0ac08ad9f4e417e9",
+  "kernel_sha256": "7fc5591e82517759f46aa880c9f95fac855e78fece2c341803afe5f0044048ed",
+  "iso_sha256": "941ccf840f63c6d0e5ea2050d96607dfef255202b614a36c07acefa8c5dc6b74",
+  "archive_sha256": "0010119ded1a9611097510c7dd5108f7569931e2177d0055f87c7fb6086971e3",
+  "serial_sha256": "4d3bd0cfcf11e1968ee9e1219500f5b67ed2bc61a87c9f8cc36eca613a1a376e",
+  "native_qemu": {
+    "version": "10.0.13",
+    "machine": "q35",
+    "firmware": "BIOS",
+    "accel": "tcg",
+    "vcpus": 1,
+    "mem_mib": 512,
+    "nic": "none"
+  },
+  "artifacts": [
+    {
+      "path": "/app/sqlite3",
+      "sha256": "bc5244e4c1f195dc519e352b96afffbb3380934198bda624d6cfc1e4415ac465",
+      "size": 1493656,
+      "format": "ELF64 ET_EXEC static x86_64"
+    },
+    {
+      "path": "/system/include/sqlite3.h",
+      "sha256": "40f64c4288bb9ec835d5f8926bfcbb610e715af625d4041a4d82beaaa3945ed6",
+      "size": 699967,
+      "format": "upstream header/license/readme"
+    },
+    {
+      "path": "/system/include/sqlite3ext.h",
+      "sha256": "48963abfefb41ac329ef9d706acb5eadba952a99a748285c9ded6b5e0942721b",
+      "size": 39547,
+      "format": "upstream header/license/readme"
+    },
+    {
+      "path": "/system/lib/libsqlite3.a",
+      "sha256": "12f48dd58e6c5097bfea49a0710cdaad50a5e18f1183d1c104da5e988364d1ac",
+      "size": 1856990,
+      "format": "static x86_64 archive"
+    },
+    {
+      "path": "/system/share/licenses/sqlite/LICENSE",
+      "sha256": "6e8ef07d41500027908f8c75237e87683f3845f4004319c2ece1f227949a4cb2",
+      "size": 288,
+      "format": "upstream header/license/readme"
+    },
+    {
+      "path": "/system/share/licenses/sqlite/README.txt",
+      "sha256": "6c2c52310aebc296b779d1d4f2094566394f7c184bd7e53f1d7346492528ffb7",
+      "size": 3563,
+      "format": "upstream header/license/readme"
+    }
+  ],
+  "combined_artifact_file_bytes": 4094011,
+  "fixtures": [
+    {
+      "path": "/app/sqlite-witness",
+      "sha256": "5686beed2e0d39236aff878017c073f33b89cfbe71170b4f90ab2966380479b4",
+      "size": 1090576
+    },
+    {
+      "path": "/app/sqlite-open-flags",
+      "sha256": "7ee4040e5f6ff9233916978b8d755e120959799c8b8497543048e1532e1eab43",
+      "size": 46024,
+      "iso_sha256": "1e58b19f66c53ae3e448da9839cc21d55051a88b4eb6c4a892895ffe73d72a8b",
+      "archive_sha256": "77e6725b63d1265b907db6f78b426d57641e34a81b99723563bf30c9a1ecbf03",
+      "serial_sha256": "30d382f21c70432c3d19df5911be67742713a367b27c5c9f1d07fb92805c8b2f"
+    }
+  ],
+  "cases": [
+    {
+      "name": "upstream-cli-version",
+      "exit": 0,
+      "passed": true
+    },
+    {
+      "name": "native-lib-memory",
+      "exit": 0,
+      "passed": true,
+      "prepared_insert": true,
+      "commit_rollback": true,
+      "exact_binary_values": true,
+      "ordered_select": true,
+      "integrity_check": "ok",
+      "closed": true,
+      "default_vfs": "unix"
+    },
+    {
+      "name": "actual-cli-memory",
+      "exit": 0,
+      "passed": true,
+      "child_exit": 0,
+      "ordered_rows": 2,
+      "exact_stdout": "1|alpha|007FFF41\n2|beta|42008021FE\nok\n",
+      "stderr_bytes": 0
+    },
+    {
+      "name": "ordinary-lib-file-refusal",
+      "exit": 0,
+      "passed": true,
+      "file_database_qualified": false,
+      "sqlite_rc": 14,
+      "system_errno": 95,
+      "path_canonicalization_rc": 0,
+      "database_file_created": false,
+      "diagnosis": "Upstream default Unix VFS open failed with EOPNOTSUPP"
+    },
+    {
+      "name": "actual-cli-file-refusal",
+      "passed": true,
+      "file_database_qualified": false,
+      "child_exit": 1,
+      "stdout_bytes": 0,
+      "stderr_bytes": 88,
+      "database_file_created": false
+    },
+    {
+      "name": "ordinary-native-open-flag-diagnosis",
+      "exit": 0,
+      "passed": true,
+      "flags": {
+        "plain": {
+          "octal": "02",
+          "result": 0,
+          "errno": 0,
+          "fdflags": 0
+        },
+        "cloexec": {
+          "octal": "02000002",
+          "result": 0,
+          "errno": 0,
+          "fdflags": 1
+        },
+        "nofollow": {
+          "octal": "0400002",
+          "result": -1,
+          "errno": 95,
+          "fdflags": -1
+        },
+        "largefile": {
+          "octal": "0100002",
+          "result": 0,
+          "errno": 0,
+          "fdflags": 0
+        },
+        "sqlite-default": {
+          "octal": "02500102",
+          "result": -1,
+          "errno": 95,
+          "fdflags": -1
+        }
+      }
+    }
+  ],
+  "ordinary_posix_probe": {
+    "fsync": {
+      "result": 0,
+      "errno": 0,
+      "storage": "volatile MemFS"
+    },
+    "fdatasync": {
+      "result": -1,
+      "errno": 38
+    },
+    "F_GETLK": {
+      "result": -1,
+      "errno": 95
+    },
+    "F_SETLK": {
+      "result": -1,
+      "errno": 95
+    },
+    "pread": {
+      "result": -1,
+      "errno": 38
+    },
+    "pwrite": {
+      "result": -1,
+      "errno": 38
+    },
+    "lstat_regular": {
+      "result": 0,
+      "errno": 0
+    },
+    "lstat_directory": {
+      "result": 0,
+      "errno": 0
+    }
+  },
+  "rebuild": "all staged artifacts byte-identical on independent fresh source build",
+  "unsupported_diagnostics": [
+    {
+      "syscall": "brk",
+      "number": 1145307140,
+      "count": 14
+    },
+    {
+      "syscall": "pread64",
+      "number": 1145307145,
+      "count": 1
+    },
+    {
+      "syscall": "pwrite64",
+      "number": 1145307146,
+      "count": 1
+    },
+    {
+      "syscall": "fdatasync",
+      "number": 1145307197,
+      "count": 1
+    },
+    {
+      "syscall": "getuid",
+      "number": 1145307217,
+      "count": 2
+    },
+    {
+      "syscall": "pwritev2",
+      "number": 1145307441,
+      "count": 1
+    }
+  ],
+  "limits": [
+    "Only ordinary single-process in-memory SQLite CLI and library qualified. File database creation/commit/reopen are not qualified; no safety flags, advisory locks or synchronization bypassed.",
+    "O_NOFOLLOW is the immediate independently reproduced open blocker; advisory locks, positional I/O and fdatasync also unsupported.",
+    "WAL, mmap, loadable extensions and shell system execution integration omitted. Native CLI --version emits a home-directory warning due to unsupported getuid; memory fixture uses explicit -init /dev/null.",
+    "MemFS fsync success is not a storage durability guarantee; no real disks, ARM, concurrent SQLite clients, arbitrary SQL scripts or whole upstream suite claim.",
+    "Exploratory fixture initially exceeded native argv limit; split valid SQL into separate <=128 byte arguments. Upstream CLI and library unchanged."
+  ]
+}

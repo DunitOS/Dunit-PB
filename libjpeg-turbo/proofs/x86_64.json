@@ -1,0 +1,132 @@
+{
+  "format": 1,
+  "package": "libjpeg-turbo",
+  "source_revision": "3.2.2",
+  "source_url": "https://github.com/libjpeg-turbo/libjpeg-turbo/releases/download/3.2.2/libjpeg-turbo-3.2.2.tar.gz",
+  "source_sha256": "6d47c2b56790451c118a7a5d6a905c7a0f0ca51ba7adeaf5321f576d95ed385a",
+  "source_verification": "Matches SHA256 digest of official GitHub release asset (not signature claim); upstream release API receipt archived.",
+  "target": "x86_64",
+  "mode": "musl-static",
+  "host_tools": "GCC 14.2.0 and CMake 3.31.6",
+  "musl_revision": "7492af8fcdc070c546769403091930f7b55add76",
+  "musl_libc_sha256": "5d7b25547537849f735c0bea1eca5dd7876480eb5d9e253a0ac08ad9f4e417e9",
+  "target_dependencies": [],
+  "kernel_sha256": "7fc5591e82517759f46aa880c9f95fac855e78fece2c341803afe5f0044048ed",
+  "iso_sha256": "6f09392de5628b369802b530baca213b9ce74f4403e65aa6bf4f99f9d7f735d4",
+  "archive_sha256": "bd26fda345a94d6facfc116d0452a835d41e777a287c1a60ffb372eb846a96f5",
+  "serial_sha256": "9e956c78a324d970653fe3291220077744344b4bc903a2e3133ac3c569d02b46",
+  "native_qemu": {
+    "machine": "q35",
+    "firmware": "BIOS",
+    "accel": "tcg",
+    "vcpus": 1,
+    "mem_mib": 512,
+    "nic": "none"
+  },
+  "artifacts": [
+    {
+      "path": "/system/include/jconfig.h",
+      "sha256": "91658ea578bb98d80e4a5289ef003b772a5ce4fe7c5ed0d7297848e21f8f0bcf",
+      "size": 2068
+    },
+    {
+      "path": "/system/include/jerror.h",
+      "sha256": "b4e8697b3d2e06071f23a3f32c50f62f782cdee03f7b82e4595eed5e33d67288",
+      "size": 16163
+    },
+    {
+      "path": "/system/include/jmorecfg.h",
+      "sha256": "b86b4abf452d39b737cb45503591e04e9ca38c5fd0e90d429387d0464005a28b",
+      "size": 14622
+    },
+    {
+      "path": "/system/include/jpeglib.h",
+      "sha256": "dc3e8220f34b7e9f9e48620f5cb8dc070834feb3214bb12bbad78478ebb29e60",
+      "size": 55794
+    },
+    {
+      "path": "/system/lib/libjpeg.a",
+      "sha256": "3c6500057bc0f6532a1667235f81e721b136ecb2bdebcbae57ac833ce9f898ae",
+      "size": 792734
+    },
+    {
+      "path": "/system/share/licenses/libjpeg-turbo/LICENSE.md",
+      "sha256": "ba6bceebcba0fdd35488477c2cca8c4632ce82c74dbfbc87d886ce6fc4433579",
+      "size": 6077
+    },
+    {
+      "path": "/system/share/licenses/libjpeg-turbo/README.ijg",
+      "sha256": "357a81da5557c265bee5306722ca22836ce79b1e0a6486c58023873fa6ce7233",
+      "size": 12806
+    }
+  ],
+  "combined_artifact_file_bytes": 900264,
+  "archive_x86_64_relocatable_members": 101,
+  "fixture": {
+    "path": "/app/libjpeg-witness",
+    "sha256": "55911fc7cae1a457448f3d8890ec300269ba6c428ef1fdb5bf6a4f263db0b0da",
+    "size": 547928
+  },
+  "cases": [
+    {
+      "name": "benign-generated-rgb-memory-and-file",
+      "exit": 0,
+      "passed": true,
+      "source_header_version": "3.2.2",
+      "libjpeg_api_abi": 62,
+      "input_fnv1a32": "d0b63bd8",
+      "images": [
+        {
+          "quality": 95,
+          "dimensions": [
+            47,
+            35
+          ],
+          "channels": 3,
+          "pixel_bytes": 4935,
+          "sampling": "4:4:4",
+          "bit_depth": 8,
+          "jpeg_bytes": 1184,
+          "max_abs_error": 3,
+          "sum_abs_error": 2756,
+          "mean_abs_error": 0.5584599797365755,
+          "max_abs_limit": 12,
+          "mean_abs_limit": 2,
+          "decoded_fnv1a32": "1fd13216",
+          "actual_guest_file_encode_equals_memory_stream": true,
+          "reopened_file_decoded_equals_memory_bytes": true
+        },
+        {
+          "quality": 75,
+          "dimensions": [
+            47,
+            35
+          ],
+          "channels": 3,
+          "pixel_bytes": 4935,
+          "sampling": "4:4:4",
+          "bit_depth": 8,
+          "jpeg_bytes": 906,
+          "max_abs_error": 8,
+          "sum_abs_error": 5686,
+          "mean_abs_error": 1.152178318135765,
+          "max_abs_limit": 24,
+          "mean_abs_limit": 5,
+          "decoded_fnv1a32": "52ce4e9a",
+          "actual_guest_file_encode_equals_memory_stream": true,
+          "reopened_file_decoded_equals_memory_bytes": true
+        }
+      ],
+      "guest_vfs_handles_clean": true
+    }
+  ],
+  "rebuild": "all staged library/public headers/licenses and independent witness executable byte-identical from fresh source",
+  "unsupported_diagnostics": {
+    "brk_enosys_allocator_fallback_count": 2
+  },
+  "limits": [
+    "Classic libjpeg API only. Separate TurboJPEG API, image tools, Java, shared libraries and optional SIMD disabled.",
+    "Only actual generated RGB 8-bit Q95/Q75 4:4:4 memory and file readback qualified on x86_64 native QEMU; no external images or malformed hostile corpus. JPEG is lossy; measured fixture tolerance is not a universal quality guarantee.",
+    "No ARM runtime/general installed package launcher/full JPEG spec compliance/hardware acceleration claim."
+  ]
+}
