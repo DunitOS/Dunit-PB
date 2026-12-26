@@ -1,0 +1,21 @@
+# Dunit-PB — Dunit Package Base
+
+A source-recipe repository for native DunitOS software. Each top-level
+program/package directory contains the reproducible instructions to obtain
+pinned source, apply reviewed patches, build with the Dunit SDK or musl
+toolchain, stage the declared commands and run normal acceptance tests.
+Compiled packages are separate artifacts, not checked into this repository.
+
+Git and cURL are the initial network/development priorities, alongside a
+small basic CLI set. FFmpeg and GUI applications are planned by dependency
+families. A successful build alone is not a verified DunitOS port.
+
+- `package.toml`: machine-readable recipe ([format](FORMAT.md)).
+- `build.sh`: reviewed build/staging instructions for an isolated builder.
+- `patches/`, `tests/`: optional source patches and native test fixtures.
+- `proofs/<architecture>.json`: optional generated qualification receipts.
+  Receipts reference exact artifact/guest evidence; they never contain binaries.
+
+Directories with only a README are planned, not installable recipes.
+Run `python3 tools/check_recipes.py .` to validate current recipes and
+`python3 -m unittest discover -s tests` for the format tests.
