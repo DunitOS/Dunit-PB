@@ -1,0 +1,127 @@
+{
+  "format": 1,
+  "package": "cmark",
+  "source_revision": "eec0eeba6d31189fd828314576494566d539b1e3",
+  "source_archive_sha256": "18bc083777a63e93fc38ff050501577a1d194a65355ed8f4c30de6b903e32a94",
+  "target": "x86_64",
+  "mode": "musl-static",
+  "musl_revision": "7492af8fcdc070c546769403091930f7b55add76",
+  "kernel_sha256": "7fc5591e82517759f46aa880c9f95fac855e78fece2c341803afe5f0044048ed",
+  "iso_sha256": "3bac7e581b2fb046a94068e6beac9f4cb2692e5f35a49500ec26fb3605c122fc",
+  "native_qemu": {
+    "machine": "q35",
+    "firmware": "BIOS",
+    "accel": "tcg",
+    "vcpus": 1,
+    "mem_mib": 512
+  },
+  "artifacts": [
+    {
+      "path": "/app/cmark",
+      "sha256": "3cbd66a0450e24e4a0604f8a6a817285e14a77eddb332bc32240fdb4075502ea",
+      "size": 208192
+    },
+    {
+      "path": "/system/lib/libcmark.a",
+      "sha256": "6e71de04d57ee38560ac86a6eca68838da3a6dba39f1010202e6932dd761b5bd",
+      "size": 273164
+    },
+    {
+      "path": "/system/include/cmark.h",
+      "sha256": "9fb5823207fa7dfd66953dd5c3b82e73ef47df697f706abe0c482ef255f9581f",
+      "size": 20924
+    },
+    {
+      "path": "/system/include/cmark_export.h",
+      "sha256": "8131422aea09d8dac85afc539ffaaa1b1acced13d2be8ea36955c581bbb9e999",
+      "size": 98
+    },
+    {
+      "path": "/system/include/cmark_version.h",
+      "sha256": "e61254bdfbd4ebbda43eacab891f242f7b327267251594211a51a061c0c20bd3",
+      "size": 146
+    }
+  ],
+  "fixtures": [
+    {
+      "path": "build/cmark-probe",
+      "sha256": "1d9b2020af0141915de99295b73d0b3ca50b8686a928c9d6cb57000cc78aa7ab",
+      "size": 196720
+    },
+    {
+      "path": "build/cmark-fixture.md",
+      "sha256": "b19f9d7824bdfe523c52e1b224000f02a2fc80bbfaf4840d568131163c2838b8",
+      "size": 86
+    }
+  ],
+  "cases": [
+    {
+      "command": "cmark",
+      "argv": [
+        "--version"
+      ],
+      "exit": 0,
+      "stdout": "cmark 0.31.2\n - CommonMark converter\n(C) 2014-2016 John MacFarlane",
+      "stderr_contains": null,
+      "vfs_handles_clean": true,
+      "brk_enosys_fallback_count": 2,
+      "passed": true
+    },
+    {
+      "command": "cmark-probe",
+      "argv": [],
+      "exit": 0,
+      "stdout": "CMARK_NATIVE version=0.31.2 exact-html heading/emphasis/list/code/escaping PASS\n\nCMARK_NATIVE streaming parse and CommonMark roundtrip exact-html PASS\nCMARK_NATIVE ordinary UTF-8 six letters preserved byte-exact PASS",
+      "stderr_contains": null,
+      "vfs_handles_clean": true,
+      "brk_enosys_fallback_count": 2,
+      "passed": true
+    },
+    {
+      "command": "cmark",
+      "argv": [
+        "-t",
+        "html",
+        "/data/cmark.md"
+      ],
+      "exit": 0,
+      "stdout": "<h1>Dunit Notes</h1>\n<p>Hello <strong>world</strong> &amp; <code>x &lt; y</code>.</p>\n<ul>\n<li>First</li>\n<li>Second</li>\n</ul>\n<pre><code class=\"language-txt\">sample &amp; text\n</code></pre>",
+      "stderr_contains": null,
+      "vfs_handles_clean": true,
+      "brk_enosys_fallback_count": 2,
+      "passed": true
+    },
+    {
+      "command": "cmark",
+      "argv": [
+        "-t",
+        "commonmark",
+        "/data/cmark.md"
+      ],
+      "exit": 0,
+      "stdout": "# Dunit Notes\n\nHello **world** & `x < y`.\n\n  - First\n  - Second\n\n``` txt\nsample & text\n```",
+      "stderr_contains": null,
+      "vfs_handles_clean": true,
+      "brk_enosys_fallback_count": 2,
+      "passed": true
+    },
+    {
+      "command": "cmark",
+      "argv": [
+        "/data/missing.md"
+      ],
+      "exit": 1,
+      "stdout": "",
+      "stderr_contains": "Error opening file /data/missing.md: No such file or directory",
+      "vfs_handles_clean": true,
+      "brk_enosys_fallback_count": 2,
+      "passed": true
+    }
+  ],
+  "rebuild": "CLI ELF, static archive and public headers byte-identical across fresh pinned builds",
+  "limits": [
+    "Benign generated Markdown/text only, exact tested library/CLI modes.",
+    "No full conformance suite, hostile/external content, arbitrary HTML sanitization/browser security or ARM runtime claim.",
+    "Actual upstream source revision pinned; no signed-release claim."
+  ]
+}

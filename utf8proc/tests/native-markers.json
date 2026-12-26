@@ -1,0 +1,6 @@
+{
+  "description": "Native utf8proc normal generated valid UTF-8 witness; no hostile-input or security claims",
+  "run": {"cmd":["exec /app/utf8proc_native_unicode"],"command_actions":{"exec /app/utf8proc_native_unicode":[{"wait_marker":"[EXEC] /app/utf8proc_native_unicode returned code=0"}]}},
+  "required": ["trusted=ready source=", "[UTF8PROC-NATIVE] version=2.12.0 unicode=18.0.0", "[UTF8PROC-NATIVE] NFC Latin/Hangul and NFD Latin exact PASS", "[UTF8PROC-NATIVE] NFKC fullwidth compatibility exact PASS", "[UTF8PROC-NATIVE] casefold exact PASS; native allocation/free", "[UTF8PROC-NATIVE] 8 codepoints decoded, encoding exact, 4 stateful graphemes PASS", "[UTF8PROC-NATIVE] codepoint widths 1/0/2/2 exact PASS", "[UTF8PROC-NATIVE] ordinary generated Unicode witness PASS", "[EXEC] /app/utf8proc_native_unicode returned code=0", "[PROCESS-RUN] VFS handles clean"],
+  "forbidden": ["[PANIC]", "[USER-FAULT]", "[UTF8PROC-NATIVE] FAIL", "AT_RANDOM compatibility-only"]
+}

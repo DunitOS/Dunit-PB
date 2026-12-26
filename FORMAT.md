@@ -51,3 +51,22 @@ separately. A native acceptance receipt identifies source, toolchain,
 artifact hashes/sizes, ELF target and actual guest exit/output/test evidence.
 A build-only or private ARM fixture result is not ordinary GUI/desktop
 compatibility. Never copy a Linux host binary into the package as a port.
+
+## Target recipe plans (not package installation)
+
+`python3 tools/resolve_graph.py --target x86_64 git curl libpng` reads the
+current catalog and produces a deterministic dependency-first plan. It
+rejects missing recipes, cycles, undeclared architectures and duplicate
+command ownership in the requested graph. A dependency's version and exact
+source pin are the current catalog's entries, not a version solver. Each
+plan row includes the immediate recipe and build-script SHA-256. The plan
+checksum identifies this metadata only; it is not a full build key or a
+publisher signature. It never fetches a source, executes a script, installs
+anything, or uses a native acceptance receipt to infer full compatibility.
+
+Future package transactions must independently verify prepared source,
+ordered patches, SDK/sysroot/ABI, dependencies and every staged output's
+actual path ownership and digest. An install manifest may not be inferred
+from declared directory prefixes. A qualified atomic generation/rollback is
+necessary before advertising persistent installation; the present resolver
+changes no system or filesystem semantics.

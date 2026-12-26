@@ -19,3 +19,6 @@ families. A successful build alone is not a verified DunitOS port.
 Directories with only a README are planned, not installable recipes.
 Run `python3 tools/check_recipes.py .` to validate current recipes and
 `python3 -m unittest discover -s tests` for the format tests.
+
+Preview a target dependency plan without downloading or installing anything:
+`python3 tools/resolve_graph.py --target x86_64 git curl libpng`.

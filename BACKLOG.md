@@ -35,7 +35,9 @@ qualifies stream CLI and library with safe named-output refusals; `sqlite`
 qualifies in-memory CLI/database transactions only (file VFS explicitly
 refuses). `libjpeg-turbo` qualifies native generated RGB encode/decode. `ffmpeg`
 is a minimal local `ffprobe` WAV PCM profile only, not the ffmpeg command or
-multimedia playback. Other entries are
+multimedia playback. `cmark` qualifies local native Markdown rendering and
+UTF-8; `utf8proc` qualifies generated Unicode normalization, casefold and
+grapheme/width examples. Other entries are
 planned or under investigation; a library build without native acceptance is
 not a qualified port. GUI applications require an actual
 native backend, not a Linux binary copied into the package. x86_64 and AArch64

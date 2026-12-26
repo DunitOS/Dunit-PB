@@ -1,0 +1,20 @@
+format = 1
+name = "utf8proc"
+version = "2.12.0"
+description = "Native static Unicode 18 UTF-8 normalization and text processing library"
+license = "MIT AND Unicode-TOU"
+package_type = "library"
+commands = []
+artifacts = ["system/lib/libutf8proc.a", "system/include/utf8proc.h", "system/lib/pkgconfig/libutf8proc.pc", "system/lib/cmake/utf8proc", "system/share/licenses/utf8proc"]
+
+[source]
+kind = "git"
+url = "https://github.com/JuliaStrings/utf8proc.git"
+commit = "79cdd5ab40c79afa559f689ffc13b76812dee1ac"
+
+[build]
+mode = "musl-static"
+script = "build.sh"
+host_dependencies = ["git", "cmake", "make", "gcc", "binutils", "coreutils", "tar"]
+target_dependencies = []
+targets = ["x86_64"]

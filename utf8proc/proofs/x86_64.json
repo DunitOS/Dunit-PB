@@ -1,0 +1,182 @@
+{
+  "format": 1,
+  "package": "utf8proc",
+  "version": "2.12.0",
+  "unicode_version": "18.0.0",
+  "license": "MIT AND Unicode-TOU",
+  "source_commit": "79cdd5ab40c79afa559f689ffc13b76812dee1ac",
+  "source_signature": {
+    "commit": "79cdd5ab40c79afa559f689ffc13b76812dee1ac",
+    "tag": "v2.12.0",
+    "commit_verified": true,
+    "reason": "valid",
+    "method": "Official GitHub API verification; release tag resolved locally"
+  },
+  "bundled_unicode_data_sha256": "b4911d4162d216afa612317a9b981851e15d672f4d93b25f3a1eb986f8c0aedb",
+  "target": "x86_64",
+  "mode": "musl-static",
+  "musl_revision": "7492af8fcdc070c546769403091930f7b55add76",
+  "musl_libc_a_sha256": "5d7b25547537849f735c0bea1eca5dd7876480eb5d9e253a0ac08ad9f4e417e9",
+  "compiler": "native musl wrapper, GCC 14.2.0 baseline x86_64",
+  "cmake": "3.31.6",
+  "archive_format": "ELF64 REL x86_64; one native member including unmodified Unicode data",
+  "reproducibility": "two independent builds entire staged install byte-identical",
+  "target_artifacts": [
+    {
+      "path": "system/include/utf8proc.h",
+      "sha256": "08da85e820efaa3613500946c26b2dc427a07f76001ed7c16bc90f298b814c35",
+      "bytes": 34834
+    },
+    {
+      "path": "system/lib/cmake/utf8proc/utf8proc-config-version.cmake",
+      "sha256": "ed95c2654b3d54646e2fc175685754d46f3fb86439165b26c31d9130ecc10e3f",
+      "bytes": 2765
+    },
+    {
+      "path": "system/lib/cmake/utf8proc/utf8proc-config.cmake",
+      "sha256": "a6fedadca3702ebba6dad98edf96af2ced6df8b232d409990a61747545ca6e21",
+      "bytes": 904
+    },
+    {
+      "path": "system/lib/cmake/utf8proc/utf8proc-targets-release.cmake",
+      "sha256": "3812e17df2c39b3faef57df4d9696ee9e5941cecbad9cff760dfb6436cc54101",
+      "bytes": 865
+    },
+    {
+      "path": "system/lib/cmake/utf8proc/utf8proc-targets.cmake",
+      "sha256": "4ba3756d29e0aaa8798d304728737994cce925f28f334b279f722fe1d4da635a",
+      "bytes": 4185
+    },
+    {
+      "path": "system/lib/libutf8proc.a",
+      "sha256": "ee4f78f2043359709a422a3d72e2be3c15c6e288a5ba00be0ba1b143d4211d1a",
+      "bytes": 363436
+    },
+    {
+      "path": "system/lib/pkgconfig/libutf8proc.pc",
+      "sha256": "1f30939084d813de980a378785785c7eb71d57c8f90ad468426a868541ee0035",
+      "bytes": 221
+    },
+    {
+      "path": "system/share/licenses/utf8proc/LICENSE.md",
+      "sha256": "3b510150d34f248a221bb88e1d811238d6c6c18b51231822c42974c39bb07256",
+      "bytes": 5125
+    }
+  ],
+  "witness_elf": {
+    "path": "/app/utf8proc_native_unicode",
+    "sha256": "48fc327289ea4e76f034497257eba35f008c0095d3f6db095e2593475dca7d87",
+    "bytes": 400720
+  },
+  "witness_source": {
+    "path": "recipe/utf8proc/tests/native_unicode.c",
+    "sha256": "0c34f80152622935ae03ae2e0467311d0607101ce7792d4a55328d21d49effa1",
+    "bytes": 3571
+  },
+  "kernel_sha256": "95501c5028b36172f815c5e9fb5c0316cb8eb1b5816bac84c4f56da686580a3e",
+  "root_archive_sha256": "2b076ac5195fb8b3860041e799d5ceca11625cac69861fde808616d6a30b1196",
+  "iso_sha256": "2adfed25671b81f3ecf4f362fd226787c6a43293e0b3aa9b74fed46865c5f87a",
+  "expected_generated_cases": {
+    "NFC": [
+      {
+        "input": "Café",
+        "output": "Café"
+      },
+      {
+        "input": "한",
+        "output": "한"
+      }
+    ],
+    "NFD": {
+      "input": "Ångström",
+      "output": "Ångström"
+    },
+    "NFKC": {
+      "input": "ＡＢＣ１２３",
+      "output": "ABC123"
+    },
+    "casefold": {
+      "input": "Straße İ",
+      "output": "strasse i̇"
+    },
+    "graphemes": {
+      "codepoints": [
+        "0041",
+        "0301",
+        "1F469",
+        "200D",
+        "1F4BB",
+        "1F1EB",
+        "1F1EE",
+        "005A"
+      ],
+      "boundaries": [
+        0,
+        1,
+        0,
+        0,
+        1,
+        0,
+        1
+      ],
+      "count": 4
+    },
+    "widths": {
+      "0041": 1,
+      "0301": 0,
+      "754C": 2,
+      "1F4BB": 2
+    }
+  },
+  "native_qemu": {
+    "machine": "q35",
+    "firmware": "BIOS",
+    "accel": "tcg",
+    "vcpus": 4,
+    "mem_mib": 512,
+    "lanes": [
+      {
+        "lane": "cpu",
+        "actual_boot_entropy_source": "rdseed=1 rdrand=1 trusted=ready source=cpu",
+        "report": {
+          "path": "proof/native-cpu.json",
+          "sha256": "78fd02867e6c8728f08077ed1dc5807989209efde3106c26966caa331aaeed4c",
+          "bytes": 6106
+        },
+        "serial": {
+          "path": "build/qemu-cpu/qemu-serial.full.log",
+          "sha256": "96b2184bad3dc29c39d11081417abb6c7056a44c709be021d594c2fc61ffbdf0",
+          "bytes": 5304
+        },
+        "ordinary_cases": "exact NFC/NFD/NFKC, casefold, valid UTF8 iterate/encode, ordered graphemes and width, allocation/free",
+        "exit": 0,
+        "vfs_handles_clean": true,
+        "passed": true
+      },
+      {
+        "lane": "virtio-modern",
+        "actual_boot_entropy_source": "rdseed=0 rdrand=0 trusted=ready source=virtio",
+        "report": {
+          "path": "proof/native-virtio-modern.json",
+          "sha256": "fbc3d72abdd0feced3f5ddcd17305688f2d2d5853d8cea5a562cbb4248216acc",
+          "bytes": 6245
+        },
+        "serial": {
+          "path": "build/qemu-virtio-modern/qemu-serial.full.log",
+          "sha256": "d756630611c60bdc1ec85a33c584b7e3da3b18d787b00759c5b15029695af239",
+          "bytes": 5432
+        },
+        "ordinary_cases": "exact NFC/NFD/NFKC, casefold, valid UTF8 iterate/encode, ordered graphemes and width, allocation/free",
+        "exit": 0,
+        "vfs_handles_clean": true,
+        "passed": true
+      }
+    ]
+  },
+  "limits": [
+    "Ordinary generated valid UTF-8 only; no hostile corpus, fuzz, full Unicode conformance or security audit claim.",
+    "Codepoint widths are not terminal grapheme width/font shaping.",
+    "QEMU trusted-source boot qualifies actual native functionality only; no physical hardware or ARM runtime claim.",
+    "Expected musl brk ENOSYS diagnostics precede successful mmap-backed allocation."
+  ]
+}
