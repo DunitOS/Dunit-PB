@@ -1,0 +1,141 @@
+{
+  "format": 1,
+  "package": "libiconv",
+  "version": "1.19.1",
+  "source": "https://ftp.gnu.org/pub/gnu/libiconv/libiconv-1.19.1.tar.gz",
+  "signature_signer_fingerprint": "E0FFBD975397F77A32AB76ECB6301D9E1BBEAC08",
+  "signature_status": "VALIDSIG with GNU distribution keyring; no independent Web-of-Trust assertion",
+  "target": "x86_64",
+  "mode": "musl-static, original upstream library target",
+  "musl_revision": "7492af8fcdc070c546769403091930f7b55add76",
+  "native": "BIOS QEMU TCG q35 CPU max, offline ordinary terminal, eleventh pre-strict entropy kernel",
+  "artifacts": {
+    "installed/system/include/iconv.h": {
+      "sha256": "6cc86f6331d7f87c832dee56885e0098ced022b8cdc11936fe44afecb77ea273",
+      "bytes": 9663
+    },
+    "installed/system/lib/libiconv.a": {
+      "sha256": "db507b8a003e5564f38249175b9137eed95939af501faf656068018f9c4219b9",
+      "bytes": 1137666
+    },
+    "installed/system/share/licenses/libiconv/AUTHORS": {
+      "sha256": "ed10ef2a01effb12849006d43262ffde5cf72a7d5423bbc8aa66fc6959774c0c",
+      "bytes": 31
+    },
+    "installed/system/share/licenses/libiconv/AUTHORS.libcharset": {
+      "sha256": "ed10ef2a01effb12849006d43262ffde5cf72a7d5423bbc8aa66fc6959774c0c",
+      "bytes": 31
+    },
+    "installed/system/share/licenses/libiconv/COPYING.LIB": {
+      "sha256": "20e50fe7aae3e56378ebf0417d9de904f55a0e61e4df315333e632a4d3555d95",
+      "bytes": 26419
+    },
+    "installed/system/share/licenses/libiconv/COPYING.LIB.libcharset": {
+      "sha256": "20e50fe7aae3e56378ebf0417d9de904f55a0e61e4df315333e632a4d3555d95",
+      "bytes": 26419
+    },
+    "native_consumer": {
+      "sha256": "3f2f0c52d028c83f31d888315c431e04c1bf820df22b7b939982affaa51a4c5d",
+      "bytes": 1026672
+    },
+    "native_symbol_table": {
+      "sha256": "846d2a9c15cb3896c8790e28b0e7b041fb44ec9e4fbdd78be23f85810003830e",
+      "bytes": 132
+    },
+    "iso": {
+      "sha256": "c96004f6b00b866c85ecf248b9f041edf685f8069bcafb5cb6caece64d577cd2",
+      "bytes": 10465280
+    },
+    "kernel": {
+      "sha256": "7fc5591e82517759f46aa880c9f95fac855e78fece2c341803afe5f0044048ed",
+      "bytes": 4916672
+    },
+    "upstream_archive": {
+      "sha256": "9a06844846d664d7122161700c10a64480d7c7bcead3091925a785b38c91edab",
+      "bytes": 5895620
+    },
+    "signature": {
+      "sha256": "f6759c9bd059138beb8e8a0934ce70c9ce483234ce185b93b4d4d2f54a2c1db7",
+      "bytes": 228
+    },
+    "gnu_distribution_keyring": {
+      "sha256": "4ca09b53f83528ed6b73d2e212f03f659fedc7e16da6369f0ae7b6da5c0acf82",
+      "bytes": 3894664
+    },
+    "signature_log": {
+      "sha256": "3ade1975d58f024685e4d424221cf65085cba3c2147ce5b81cf9c43dac93b5e5",
+      "bytes": 953
+    },
+    "serial": {
+      "sha256": "29d7e34e2186c242fca30c781feda82a9c019ba05d61010c5e9ab1e7c6d0db4d",
+      "bytes": 4723
+    },
+    "host_reference": {
+      "sha256": "b576308c52425fe5ada5bc9359434f286061258bc3592540d9fbedd674e7934e",
+      "bytes": 1488
+    }
+  },
+  "reference": {
+    "codec": "Python standard codecs, UTF-8/UTF-16-LE/BE/ISO-8859-1",
+    "text": "DunitOS café — 日本語 — Привет — 😀 — Ελληνικά\n",
+    "latin_text": "DunitOS café, piñata, déjà vu, Straße, Æsir, naïve.\n",
+    "large_repetitions": 4096,
+    "payloads": {
+      "unicode.utf8": {
+        "bytes": 75,
+        "sha256": "414850b5b7ab0bc11bc56bce91ba630094f678258d5944de5093e59da107ea62"
+      },
+      "unicode.utf16le": {
+        "bytes": 88,
+        "sha256": "c22586e3f1a2590db75defe46e202f4c1f04782cbe3fff2fda5c078169f80e06"
+      },
+      "unicode.utf16be": {
+        "bytes": 88,
+        "sha256": "a15204abe37c1e39fc383084c88f1244f658e85d08dff3418da5abcddc02ab85"
+      },
+      "unicode.bom16le": {
+        "bytes": 90,
+        "sha256": "bb90fa0502a7742372bfe63458960a3c0114b54e30fd63e4416dc8147d8701aa"
+      },
+      "unicode.bom16be": {
+        "bytes": 90,
+        "sha256": "da5a800ea2d3cb2ae08bbb767ed6e51c7662afc5e1baa09d7ffcc26c64cdd209"
+      },
+      "latin.iso88591": {
+        "bytes": 52,
+        "sha256": "90ebfc91e356ad7eafa4f6be6e082e8982b8ef28cd7cd518edb98d93305a5cbf"
+      },
+      "latin.utf8": {
+        "bytes": 59,
+        "sha256": "76394eab81c325923a5d594bd9fbd0e0e18e080b9f401e02aed39029d927c17b"
+      },
+      "large.utf8": {
+        "bytes": 307200,
+        "sha256": "67d1f36fbbd7b3d7f976b1a1931d49d601f2982a41147c4346c557a164bbc6c6"
+      },
+      "large.utf16le": {
+        "bytes": 360448,
+        "sha256": "c7fc640bd5d4b57a8d42b44590f13eb9e53ea87f460dec62e0f4933da1d3ac88"
+      }
+    }
+  },
+  "cases": {
+    "native_processes": 1,
+    "exit0": 1,
+    "vfs_handles_clean": 1,
+    "exact_conversions": 10,
+    "exact_output_bytes": 668235,
+    "ordinary_capacity_e2big_resume": true,
+    "unsupported_encoding_einval": true,
+    "native_gnu_symbols_verified": true,
+    "reproducible_archive_and_header_two_clean_builds": true,
+    "identical_notice_files_from_pinned_source": true,
+    "unsupported_metadata_syscalls": 0,
+    "brk_enosys_allocator_fallback": 2
+  },
+  "limits": [
+    "Library only, no iconv CLI, shared runtime, default SDK libc replacement, implicit locale conversion qualification, host hardware or ARM runtime.",
+    "Only the specified ordinary multibyte and Latin-1 text conversions plus normal capacity/unsupported encoding handling; not a hostile corpus or whole upstream suite/security claim.",
+    "No network or kernel/public ABI/security-policy change."
+  ]
+}

@@ -1,0 +1,535 @@
+{
+  "format": 1,
+  "package": "freetype",
+  "source_revision": "2.15.0",
+  "source_url": "https://download.savannah.gnu.org/releases/freetype/freetype-2.15.0.tar.xz",
+  "source_sha256": "93cd47eb719c325107f2d3cf087d06299e944c3b48a40b55537302304dea1dd5",
+  "source_verification": "Re-downloaded official Savannah release matches previously observed identical Savannah/SourceForge archive SHA256 before cloud reset; signature not verified.",
+  "target": "x86_64",
+  "mode": "musl-static",
+  "musl_revision": "7492af8fcdc070c546769403091930f7b55add76",
+  "musl_libc_sha256": "5d7b25547537849f735c0bea1eca5dd7876480eb5d9e253a0ac08ad9f4e417e9",
+  "target_dependency": {
+    "name": "zlib",
+    "version": "1.4",
+    "source_revision": "99623ef7097352da7993ba614161fd6a311e046e",
+    "qualified_native_proof_sha256": "12f986544cdd1eaaadd2cda4152de1bee8697feeccdb6c7375ee1ec7433c34d7",
+    "exact_artifacts": [
+      {
+        "path": "/system/lib/libz.a",
+        "sha256": "16eb40b0363fbf80da187a3a8b937e664e88a0ec345ec73c38612c8689828209",
+        "size": 143430
+      },
+      {
+        "path": "/system/include/zlib.h",
+        "sha256": "2c404dcaa08709c2a129aea18f3dad4fb5acc5cb52ef12b6223bf8e78c195801",
+        "size": 104881
+      },
+      {
+        "path": "/system/include/zconf.h",
+        "sha256": "7e5944546a1bdd0b1a447e7fea51c9b808b6db8de9aaa22787de8c09f40e8f2d",
+        "size": 17270
+      }
+    ]
+  },
+  "kernel_sha256": "7fc5591e82517759f46aa880c9f95fac855e78fece2c341803afe5f0044048ed",
+  "iso_sha256": "e2e142d17c2362a8c8a1af6c49ae63c666142909db57debe0d352fa83fc09047",
+  "archive_sha256": "378137f6d0d367739987e6f95048822091aee0e71fd3ce3067bf664e7909c4f4",
+  "native_qemu": {
+    "machine": "q35",
+    "firmware": "BIOS",
+    "accel": "tcg",
+    "vcpus": 1,
+    "mem_mib": 512,
+    "nic": "none"
+  },
+  "artifacts": [
+    {
+      "path": "/system/include/freetype2/freetype/config/ftconfig.h",
+      "sha256": "46ba0ecc71c4c50f7cc4a6a61d7f5acc2cc1588383835f5793fcd8b02384ebae",
+      "size": 1666
+    },
+    {
+      "path": "/system/include/freetype2/freetype/config/ftheader.h",
+      "sha256": "0b099b85a787ef6a20774dad096bb74e6cbb89e244f198baad8b135709123d0b",
+      "size": 23919
+    },
+    {
+      "path": "/system/include/freetype2/freetype/config/ftmodule.h",
+      "sha256": "3d1bfdedcd59568a637946299932ac020bb905527396acc3b56da983b8304556",
+      "size": 1160
+    },
+    {
+      "path": "/system/include/freetype2/freetype/config/ftoption.h",
+      "sha256": "a12ecc802d77c2346dca4ad50b776e600ff43853ebe7b13dcb0c2cdd39859eac",
+      "size": 43032
+    },
+    {
+      "path": "/system/include/freetype2/freetype/config/ftstdlib.h",
+      "sha256": "de81744697b6f9f7fe3a49ca320f2a7ea8f2ae905bb96ff161b5b2d1eed25fe2",
+      "size": 4576
+    },
+    {
+      "path": "/system/include/freetype2/freetype/config/integer-types.h",
+      "sha256": "0aeaf74f638d1584ccae37f580076a7ac24ef89049749839c3c90dcdda148d5b",
+      "size": 7450
+    },
+    {
+      "path": "/system/include/freetype2/freetype/config/mac-support.h",
+      "sha256": "be37d3886a1a1ab1bcf894259d6a50d90b5fc71e3284b12e818c57710a9c945d",
+      "size": 1645
+    },
+    {
+      "path": "/system/include/freetype2/freetype/config/public-macros.h",
+      "sha256": "7557630cb407f98fbc003300c507ae444b0f7449cab99d80c13f5c343710d06e",
+      "size": 4240
+    },
+    {
+      "path": "/system/include/freetype2/freetype/freetype.h",
+      "sha256": "7a343a0240598631b53adea94284d376979f42cf215e6ad7cfe932d96762497b",
+      "size": 177194
+    },
+    {
+      "path": "/system/include/freetype2/freetype/ftadvanc.h",
+      "sha256": "6f0c22af9c16eb0459736db8c60e27269db6b774addd196a845e417c851d3813",
+      "size": 5470
+    },
+    {
+      "path": "/system/include/freetype2/freetype/ftbbox.h",
+      "sha256": "4389ec87328ba568415fe4919b9399ff38fa766956b0940e494fbccd1427a6da",
+      "size": 2638
+    },
+    {
+      "path": "/system/include/freetype2/freetype/ftbdf.h",
+      "sha256": "d394c0d427d75efbb04ee06d55e2793bfab969d6ca94dba9f743707b109adbcd",
+      "size": 5654
+    },
+    {
+      "path": "/system/include/freetype2/freetype/ftbitmap.h",
+      "sha256": "92b63e93b151d96fd985cfaba4ec60e47204bbc922f3bee82412ae2fc426fb03",
+      "size": 9051
+    },
+    {
+      "path": "/system/include/freetype2/freetype/ftbzip2.h",
+      "sha256": "be324bc70ad4b355d7a2ae78a540019db17146a140cdcc59676079afc174ca38",
+      "size": 2786
+    },
+    {
+      "path": "/system/include/freetype2/freetype/ftcache.h",
+      "sha256": "ba20c0391cc39373474ce3d57adb65559e3954d413d98c2100d77d40bf82bf07",
+      "size": 34179
+    },
+    {
+      "path": "/system/include/freetype2/freetype/ftchapters.h",
+      "sha256": "c7d1c2ca13903fb6d0b3b37850344d805280856fb87c7597087ce2352573f752",
+      "size": 2933
+    },
+    {
+      "path": "/system/include/freetype2/freetype/ftcid.h",
+      "sha256": "e71180811abd5f87bb9c5eb058904b32c037ed29f8666e8a9b3561936b5b6ecc",
+      "size": 4022
+    },
+    {
+      "path": "/system/include/freetype2/freetype/ftcolor.h",
+      "sha256": "217af290dc25ceba7b77ed62bf7710e17d6396d6a20438072ab3a0685f4b2137",
+      "size": 50791
+    },
+    {
+      "path": "/system/include/freetype2/freetype/ftdriver.h",
+      "sha256": "459e4688340c8fc66545768e360b7fa126a4939c8de33d729181ca23572cf695",
+      "size": 50570
+    },
+    {
+      "path": "/system/include/freetype2/freetype/fterrdef.h",
+      "sha256": "376e05cbda2fe270031ef19722c6f9d76b9c4c444ff9e0e9c97cf9e3a016111f",
+      "size": 12559
+    },
+    {
+      "path": "/system/include/freetype2/freetype/fterrors.h",
+      "sha256": "a7547172143ce6309f89492b47ab0e6e69c7fb7f7caa8c81635811fd42673050",
+      "size": 9301
+    },
+    {
+      "path": "/system/include/freetype2/freetype/ftfntfmt.h",
+      "sha256": "54f23d9c103f0c485e837ea1a9db5f0736372b7d781d1adafb8cff6aa950d4d1",
+      "size": 2213
+    },
+    {
+      "path": "/system/include/freetype2/freetype/ftgasp.h",
+      "sha256": "a1453a8faeba8845c7b35bcdbbfc43afcc51bfaea89470f813e344a5c9fb06af",
+      "size": 4138
+    },
+    {
+      "path": "/system/include/freetype2/freetype/ftglyph.h",
+      "sha256": "79a94788388fee750f7cb1deac0c2dfe23d6a6232f29eb9bc056ca4d5a74f137",
+      "size": 20912
+    },
+    {
+      "path": "/system/include/freetype2/freetype/ftgxval.h",
+      "sha256": "06bb3bd9450ac2534f738849df72de6e618313a61d4b4866bc0bdf44ecefdbcf",
+      "size": 10625
+    },
+    {
+      "path": "/system/include/freetype2/freetype/ftgzip.h",
+      "sha256": "75f54dfef82233d9a9a1f9d4b4560a258b052784aff9859137cc232f468805df",
+      "size": 4211
+    },
+    {
+      "path": "/system/include/freetype2/freetype/ftimage.h",
+      "sha256": "779afe61188e7b91dca89a3b9665b8db2d70e57b7bf1c2ec322c5a5fcc1c6816",
+      "size": 42366
+    },
+    {
+      "path": "/system/include/freetype2/freetype/ftincrem.h",
+      "sha256": "073a9dd3b7585989ee68540b3688a1e11bbd3498dd8210809b0869529861df05",
+      "size": 10696
+    },
+    {
+      "path": "/system/include/freetype2/freetype/ftlcdfil.h",
+      "sha256": "462073b97096be0c7e485d802fee6e6046f1aa36050c14f7771c31b99bab30fa",
+      "size": 11257
+    },
+    {
+      "path": "/system/include/freetype2/freetype/ftlist.h",
+      "sha256": "fea6f521193148308630725ae5de0ec736c135910704239967c541c8ab3e0cd1",
+      "size": 7100
+    },
+    {
+      "path": "/system/include/freetype2/freetype/ftlogging.h",
+      "sha256": "3c353c71c09de36f847cdc209f6e7d92dd92304b1d11c1d8d7300d439a24ef88",
+      "size": 4130
+    },
+    {
+      "path": "/system/include/freetype2/freetype/ftlzw.h",
+      "sha256": "fd8b72704427c0d8d4c6f2efdd30fdbfc55a7d1246a3c627dcb82661b324aae3",
+      "size": 2768
+    },
+    {
+      "path": "/system/include/freetype2/freetype/ftmac.h",
+      "sha256": "4203c770c57d3f09ea16e1dd6535da3a1bda62673cb9bedaacab90ac4b736bad",
+      "size": 7771
+    },
+    {
+      "path": "/system/include/freetype2/freetype/ftmm.h",
+      "sha256": "5d134d486b89d9a3dbaa54e581168be3868d04951c1ec3260542d852a14dddb1",
+      "size": 27783
+    },
+    {
+      "path": "/system/include/freetype2/freetype/ftmodapi.h",
+      "sha256": "1e526ff1f741cce96bf8d5e935bd9f1ba8db4afdd5c76f387ac54964b25d3fde",
+      "size": 22544
+    },
+    {
+      "path": "/system/include/freetype2/freetype/ftmoderr.h",
+      "sha256": "27a2a1aabbc9f2a99d77c65292272151f12626d10a37ad29571e1847984c4ad6",
+      "size": 6724
+    },
+    {
+      "path": "/system/include/freetype2/freetype/ftotval.h",
+      "sha256": "da5bfb9e509556bfc16ce899a161ea26555cc3ff019cdcc67e6b3af3723f6361",
+      "size": 5346
+    },
+    {
+      "path": "/system/include/freetype2/freetype/ftoutln.h",
+      "sha256": "db0585ea338debdb9b721adc5f6d138ec7f88df30ff44cf6fb3cac79a70982f8",
+      "size": 17403
+    },
+    {
+      "path": "/system/include/freetype2/freetype/ftparams.h",
+      "sha256": "4db8f53c9b62aa5adfd2f89877a96c522198e9a780402be7aafba9fdace5f485",
+      "size": 5847
+    },
+    {
+      "path": "/system/include/freetype2/freetype/ftpfr.h",
+      "sha256": "dd40f7a041f345c8ae12664f52d2def53ec5dd2a49e65aba2b95bdef5b63a1d0",
+      "size": 4908
+    },
+    {
+      "path": "/system/include/freetype2/freetype/ftrender.h",
+      "sha256": "9579d3d9ff09e98ee09a49c8588d97a910c8fe698fe465a3f33965921fea77ec",
+      "size": 6625
+    },
+    {
+      "path": "/system/include/freetype2/freetype/ftsizes.h",
+      "sha256": "2afecd7a4dabbf89e9f76d373829b4e8e70a5c593ecccb7646e190c47a2b398e",
+      "size": 4288
+    },
+    {
+      "path": "/system/include/freetype2/freetype/ftsnames.h",
+      "sha256": "621faad855dfd4cc5e9a90b5a4554b706767653c5c2d41acd1b03d2e118b52dd",
+      "size": 7730
+    },
+    {
+      "path": "/system/include/freetype2/freetype/ftstroke.h",
+      "sha256": "ba4ed8f81ac66e9e6a2cdf772b69da02a0085fc5576cd233e4da661c6fb1967c",
+      "size": 21773
+    },
+    {
+      "path": "/system/include/freetype2/freetype/ftsynth.h",
+      "sha256": "f75aa75f8cb754c37db6ac16e1c9648997e06d280d8b28490d502838e6c649ca",
+      "size": 4483
+    },
+    {
+      "path": "/system/include/freetype2/freetype/ftsystem.h",
+      "sha256": "9a41ef1877a9f5f7e5debbf0d701bd393e53e2ae36fb6c34faebf26b8cbc43f2",
+      "size": 8502
+    },
+    {
+      "path": "/system/include/freetype2/freetype/fttrigon.h",
+      "sha256": "924526c9b662973f64eb5b4f5034ae897684cb08b9cca7262aba097e49471ade",
+      "size": 7411
+    },
+    {
+      "path": "/system/include/freetype2/freetype/fttypes.h",
+      "sha256": "dcaa79e39c7495d8f622555bd64b2ea87d6ddcfb8c9bbe9f8c33befcdda4eb9b",
+      "size": 14714
+    },
+    {
+      "path": "/system/include/freetype2/freetype/ftwinfnt.h",
+      "sha256": "a2d77ef372f2c874d61179687b71a2d034e1d51430266c46ec0854593d02b779",
+      "size": 7949
+    },
+    {
+      "path": "/system/include/freetype2/freetype/otsvg.h",
+      "sha256": "3f7b2484cf4980c5dfb568e8f57b687d3add3b7cc499054f46164ca6d2690e53",
+      "size": 10457
+    },
+    {
+      "path": "/system/include/freetype2/freetype/t1tables.h",
+      "sha256": "3bf63affe3fd88daa017ee7fcd894e37e961be9abdcd168b39a328ad3e6db3ba",
+      "size": 21529
+    },
+    {
+      "path": "/system/include/freetype2/freetype/ttnameid.h",
+      "sha256": "c7f9f5b9d7f90bb77f0b5e5fb643039f47ded753130b9c4521d6070fe7dcd7ce",
+      "size": 58844
+    },
+    {
+      "path": "/system/include/freetype2/freetype/tttables.h",
+      "sha256": "7fd1ce25de661e802dbff67ad5e9927bcdef1730527a5d453120586f13698280",
+      "size": 25422
+    },
+    {
+      "path": "/system/include/freetype2/freetype/tttags.h",
+      "sha256": "7b177ab5c05aa1ed60e23649745242886e2587f8c1a34f31dae5ea00ef4835e8",
+      "size": 5781
+    },
+    {
+      "path": "/system/include/freetype2/ft2build.h",
+      "sha256": "1e8028d455a85db4dd19b2019a721d56409f802c2223e78ab5199c22f8b33397",
+      "size": 990
+    },
+    {
+      "path": "/system/lib/libfreetype.a",
+      "sha256": "918d74e5c65a700df492628c8b9c7c2a535b6b3166801ca62b232a3292383806",
+      "size": 1239748
+    },
+    {
+      "path": "/system/share/licenses/freetype/BDF-README",
+      "sha256": "7984455e7e5a9faba3797c8bf095fbe10cc846316b7320aff8c58402e22b82fe",
+      "size": 5972
+    },
+    {
+      "path": "/system/share/licenses/freetype/FTL.TXT",
+      "sha256": "5a5ee54c5001bbad1cdc1a57cc3dd4c42199b2da09d39c7ee41fab002d02967f",
+      "size": 6743
+    },
+    {
+      "path": "/system/share/licenses/freetype/GPLv2.TXT",
+      "sha256": "c4120c6752c910c299e3bd9cb3a46ff262c268303ca2069b61f92f10a5656c18",
+      "size": 17994
+    },
+    {
+      "path": "/system/share/licenses/freetype/HARFBUZZ-NOTICES.TXT",
+      "sha256": "47b19ee345bc63820931fdae78b3db82afeb67d8ff7f3330db394279289b48b4",
+      "size": 4773
+    },
+    {
+      "path": "/system/share/licenses/freetype/LICENSE.TXT",
+      "sha256": "bd36c8b474855fa294c2ec5c184544478ef3720aad37d65a6296a4f264fd2d3b",
+      "size": 2149
+    },
+    {
+      "path": "/system/share/licenses/freetype/PCF-README",
+      "sha256": "18d9782898d9eac04476e2f744678137b2a889689ed3e923e052fc396a86f86b",
+      "size": 3311
+    }
+  ],
+  "combined_artifact_file_bytes": 2160766,
+  "archive_x86_64_relocatable_members": 44,
+  "fixture": {
+    "path": "/app/freetype-witness",
+    "sha256": "a167566a37fabc2079a4919cde20e2b955da9a5617fe16812bb1d2f645dba213",
+    "size": 779968,
+    "font": {
+      "path": "/testdata/dunit-grid.ttf",
+      "size": 1280,
+      "sha256": "4e76431ef90f9f94287ea4480d1048227ce6b16a1f66eed228484a7e1a64697b",
+      "fnv1a32": "260dad98",
+      "origin": "Original CC0 geometric TrueType generated by source with fontTools 4.61.1 twice, no external font"
+    }
+  },
+  "cases": [
+    {
+      "name": "original-regular-truetype-exact-glyph-raster",
+      "linked_freetype": "2.15.0",
+      "linked_zlib": "1.4",
+      "actual_freetype_gzip_api_restored_exact_font": true,
+      "compressed_font_bytes": 663,
+      "repeat_native_boots": [
+        {
+          "lane": 1,
+          "exit": 0,
+          "passed": true,
+          "serial_sha256": "d7657c56303a5c8491f468eb74e26e0f83315efadf9d07c6e150bd89e6cf3972",
+          "glyphs": [
+            {
+              "glyph": "O",
+              "ppem": 16,
+              "width": 12,
+              "rows": 12,
+              "bitmap_left": 2,
+              "bitmap_top": 14,
+              "advance_px": 16,
+              "coverage_fnv1a32": "018f4e85",
+              "coverage_sum": 32640,
+              "partial_pixels": 0,
+              "opaque_pixels": 128,
+              "file_memory_bitmap_exact": true,
+              "analytic_orthogonal_all_pixels_exact": true,
+              "analytic_diagonal_area_tolerance_pass": null
+            },
+            {
+              "glyph": "A",
+              "ppem": 16,
+              "width": 12,
+              "rows": 12,
+              "bitmap_left": 2,
+              "bitmap_top": 14,
+              "advance_px": 16,
+              "coverage_fnv1a32": "956731a5",
+              "coverage_sum": 16320,
+              "partial_pixels": 32,
+              "opaque_pixels": 48,
+              "file_memory_bitmap_exact": true,
+              "analytic_orthogonal_all_pixels_exact": null,
+              "analytic_diagonal_area_tolerance_pass": true
+            },
+            {
+              "glyph": "O",
+              "ppem": 32,
+              "width": 24,
+              "rows": 24,
+              "bitmap_left": 4,
+              "bitmap_top": 28,
+              "advance_px": 32,
+              "coverage_fnv1a32": "91ffcac5",
+              "coverage_sum": 130560,
+              "partial_pixels": 0,
+              "opaque_pixels": 512,
+              "file_memory_bitmap_exact": true,
+              "analytic_orthogonal_all_pixels_exact": true,
+              "analytic_diagonal_area_tolerance_pass": null
+            },
+            {
+              "glyph": "A",
+              "ppem": 32,
+              "width": 24,
+              "rows": 24,
+              "bitmap_left": 4,
+              "bitmap_top": 28,
+              "advance_px": 32,
+              "coverage_fnv1a32": "70ec09c5",
+              "coverage_sum": 65280,
+              "partial_pixels": 64,
+              "opaque_pixels": 224,
+              "file_memory_bitmap_exact": true,
+              "analytic_orthogonal_all_pixels_exact": null,
+              "analytic_diagonal_area_tolerance_pass": true
+            }
+          ],
+          "brk_enosys_allocator_fallback_count": 2
+        },
+        {
+          "lane": 2,
+          "exit": 0,
+          "passed": true,
+          "serial_sha256": "d7657c56303a5c8491f468eb74e26e0f83315efadf9d07c6e150bd89e6cf3972",
+          "glyphs": [
+            {
+              "glyph": "O",
+              "ppem": 16,
+              "width": 12,
+              "rows": 12,
+              "bitmap_left": 2,
+              "bitmap_top": 14,
+              "advance_px": 16,
+              "coverage_fnv1a32": "018f4e85",
+              "coverage_sum": 32640,
+              "partial_pixels": 0,
+              "opaque_pixels": 128,
+              "file_memory_bitmap_exact": true,
+              "analytic_orthogonal_all_pixels_exact": true,
+              "analytic_diagonal_area_tolerance_pass": null
+            },
+            {
+              "glyph": "A",
+              "ppem": 16,
+              "width": 12,
+              "rows": 12,
+              "bitmap_left": 2,
+              "bitmap_top": 14,
+              "advance_px": 16,
+              "coverage_fnv1a32": "956731a5",
+              "coverage_sum": 16320,
+              "partial_pixels": 32,
+              "opaque_pixels": 48,
+              "file_memory_bitmap_exact": true,
+              "analytic_orthogonal_all_pixels_exact": null,
+              "analytic_diagonal_area_tolerance_pass": true
+            },
+            {
+              "glyph": "O",
+              "ppem": 32,
+              "width": 24,
+              "rows": 24,
+              "bitmap_left": 4,
+              "bitmap_top": 28,
+              "advance_px": 32,
+              "coverage_fnv1a32": "91ffcac5",
+              "coverage_sum": 130560,
+              "partial_pixels": 0,
+              "opaque_pixels": 512,
+              "file_memory_bitmap_exact": true,
+              "analytic_orthogonal_all_pixels_exact": true,
+              "analytic_diagonal_area_tolerance_pass": null
+            },
+            {
+              "glyph": "A",
+              "ppem": 32,
+              "width": 24,
+              "rows": 24,
+              "bitmap_left": 4,
+              "bitmap_top": 28,
+              "advance_px": 32,
+              "coverage_fnv1a32": "70ec09c5",
+              "coverage_sum": 65280,
+              "partial_pixels": 64,
+              "opaque_pixels": 224,
+              "file_memory_bitmap_exact": true,
+              "analytic_orthogonal_all_pixels_exact": null,
+              "analytic_diagonal_area_tolerance_pass": true
+            }
+          ],
+          "brk_enosys_allocator_fallback_count": 2
+        }
+      ],
+      "guest_vfs_handles_clean": true
+    }
+  ],
+  "rebuild": "all staged library/public headers/licenses, independent witness executable and original generated font byte-identical; library, fixture and font hashes match previous actual runs before reset",
+  "limits": [
+    "Only original benign generated unhinted TrueType geometric O/A at 16/32 ppem, file and memory loading, Unicode lookup, advance/bitmap metrics and exact compressed restore qualified in two ordinary x86_64 QEMU boots. No external fonts or malformed corpus.",
+    "Upstream external exact zlib, other optional shaping/PNG/Brotli/bzip2 off, no file mmap. Not full font format, shaping, hinting, multithreading, GUI/ARM or hardware qualification."
+  ]
+}

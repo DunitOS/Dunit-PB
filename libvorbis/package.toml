@@ -1,0 +1,20 @@
+format = 1
+name = "libvorbis"
+version = "1.3.7"
+description = "Native static Vorbis audio codec and Vorbisfile API"
+license = "BSD-3-Clause"
+package_type = "library"
+commands = []
+artifacts = ["system/lib/libvorbis.a", "system/lib/libvorbisenc.a", "system/lib/libvorbisfile.a", "system/include/vorbis/codec.h", "system/include/vorbis/vorbisenc.h", "system/include/vorbis/vorbisfile.h", "system/lib/pkgconfig/vorbis.pc", "system/lib/pkgconfig/vorbisenc.pc", "system/lib/pkgconfig/vorbisfile.pc", "system/share/licenses/libvorbis/COPYING"]
+
+[source]
+kind = "archive"
+url = "https://downloads.xiph.org/releases/vorbis/libvorbis-1.3.7.tar.xz"
+sha256 = "b33cc4934322bcbf6efcbacf49e3ca01aadbea4114ec9589d1b1e9d20f72954b"
+
+[build]
+mode = "musl-static"
+script = "build.sh"
+host_dependencies = ["curl", "git", "make", "gcc", "binutils", "coreutils", "tar", "xz", "sed", "pkg-config"]
+target_dependencies = ["libogg"]
+targets = ["x86_64"]

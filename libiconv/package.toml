@@ -1,0 +1,21 @@
+format = 1
+name = "libiconv"
+version = "1.19.1"
+description = "GNU libiconv static character-set conversion library for DunitOS"
+license = "LGPL-2.1-or-later AND LGPL-2.0-or-later"
+package_type = "library"
+commands = []
+artifacts = ["system/lib/libiconv.a", "system/include/iconv.h", "system/share/licenses/libiconv/COPYING.LIB", "system/share/licenses/libiconv/AUTHORS", "system/share/licenses/libiconv/COPYING.LIB.libcharset", "system/share/licenses/libiconv/AUTHORS.libcharset"]
+
+[source]
+kind = "archive"
+url = "https://ftp.gnu.org/pub/gnu/libiconv/libiconv-1.19.1.tar.gz"
+sha256 = "9a06844846d664d7122161700c10a64480d7c7bcead3091925a785b38c91edab"
+release = "https://ftp.gnu.org/pub/gnu/libiconv/"
+
+[build]
+mode = "musl-static"
+script = "build.sh"
+host_dependencies = ["curl", "make", "gcc", "binutils", "coreutils", "tar"]
+target_dependencies = []
+targets = ["x86_64"]

@@ -1,0 +1,138 @@
+{
+  "format": 1,
+  "package": "libvorbis",
+  "version": "1.3.7",
+  "source_sha256": "b33cc4934322bcbf6efcbacf49e3ca01aadbea4114ec9589d1b1e9d20f72954b",
+  "source_tag_commit": "0657aee69dec8508a0011f47f3b69d7538e9d262",
+  "upstream_release_checksum_verified": true,
+  "target": "x86_64",
+  "mode": "musl-static",
+  "musl_revision": "7492af8fcdc070c546769403091930f7b55add76",
+  "kernel_sha256": "7fc5591e82517759f46aa880c9f95fac855e78fece2c341803afe5f0044048ed",
+  "stock_archive_sha256": "e521d109e000e9642795a9dc9df2e40b6e5891153586894ebdc450334e4f157f",
+  "iso_sha256": "a2cd6c9f5904c66915e691474c22800f5479d335e79e9a426f7f1595ad20b0c6",
+  "dependency": {
+    "libogg_version": "1.3.6",
+    "source_sha256": "83e6704730683d004d20e21b8f7f55dcb3383cdf84c0daedf30bde175f774638",
+    "archive": {
+      "path": "/system/lib/libogg.a",
+      "sha256": "ab34f011c921fd3664133c0f2f37fe2763918d62141d4cc858945923da501bf0",
+      "size": 36002
+    }
+  },
+  "native_qemu": {
+    "version": "10.0.13",
+    "machine": "q35",
+    "firmware": "BIOS",
+    "accel": "tcg",
+    "vcpus": 1,
+    "mem_mib": 512
+  },
+  "artifacts": [
+    {
+      "path": "/system/include/vorbis/codec.h",
+      "sha256": "1d031e3cbae7defe966426e33802450a56388a1323eec1ec629e6d4095c676c5",
+      "size": 8387
+    },
+    {
+      "path": "/system/include/vorbis/vorbisenc.h",
+      "sha256": "d2aba0527252dc265ffc40bc9b1955d5ac0dc8d5e16d9376fa366c05fa27dc7f",
+      "size": 16990
+    },
+    {
+      "path": "/system/include/vorbis/vorbisfile.h",
+      "sha256": "7d98264e57b0190ef0a2701a0bea5f982e82fc1bedd93cd9408a2fff7790f803",
+      "size": 7990
+    },
+    {
+      "path": "/system/lib/libvorbis.a",
+      "sha256": "e09b10952f9050c7ade9e260afaa60ba9fa62d209250facfd85562ae87f1a550",
+      "size": 283692
+    },
+    {
+      "path": "/system/lib/libvorbisenc.a",
+      "sha256": "07dda7d22ab6495be4a21be41e44573af3c9305fc956264abdd70e2f52f69101",
+      "size": 1152708
+    },
+    {
+      "path": "/system/lib/libvorbisfile.a",
+      "sha256": "3dae8b721a6f03c0bc0e1b1d10314c529f76ff98eed1d4b3d7da82a69f35fb56",
+      "size": 76818
+    },
+    {
+      "path": "/system/lib/pkgconfig/vorbis.pc",
+      "sha256": "054cd48b3cec999ceaa2d047f1e0d9d8033caaa701c2b1eb7294f77fe6a0aaeb",
+      "size": 314
+    },
+    {
+      "path": "/system/lib/pkgconfig/vorbisenc.pc",
+      "sha256": "5c8cb221a63ab33c4b9c63192ad5ae3a8e426a5edcfb29c0ff77e93d8d8c89db",
+      "size": 375
+    },
+    {
+      "path": "/system/lib/pkgconfig/vorbisfile.pc",
+      "sha256": "f1f0b2bcd5e2a4f877d09954d1f19befe2a414b5b51af64093f3fe737f2111a5",
+      "size": 401
+    },
+    {
+      "path": "/system/share/licenses/libvorbis/COPYING",
+      "sha256": "ec1815db59fcd302846df949d7424876cb2e2dc5ed1606c5fb0b36787b1cf43a",
+      "size": 1470
+    }
+  ],
+  "fixture": {
+    "path": "/app/vorbis-probe",
+    "sha256": "c722902dad7dd6616eeaa9186710a75d472368cc0c8a496ee001f14790950438",
+    "size": 969168
+  },
+  "configuration": {
+    "quality_vbr": 0.5,
+    "sample_rate": 48000,
+    "channels": 1,
+    "float_to_int": "upstream portable fallback; -U__SSE2_MATH__",
+    "source_patch": "config.sub Dunit target triplet only",
+    "audio_origin": "generated non-musical sine test tone (1 kHz) and silence"
+  },
+  "cases": [
+    {
+      "name": "native ordinary synthetic signal encode/decode + metadata + PCM seek",
+      "exit": 0,
+      "passed": true,
+      "markers": [
+        "LIBVORBIS_NATIVE Xiph.Org libVorbis 1.3.7",
+        "LIBVORBIS_NATIVE encoded frames=48000 rate=48000 channels=1 packets=64 pages=3 bytes=6040 EOS=yes",
+        "LIBVORBIS_NATIVE decoded frames=48000 EOF=yes active=28000 silence=4000 relative_error_ppm=8422 rms_error_ppm=1488 silence_rms_ppm=0 peak_ppm=262063",
+        "LIBVORBIS_NATIVE seek frame=24000 read=128 relative_error_ppm=10511 exact_position=yes comment=yes"
+      ],
+      "encoded_frames": 48000,
+      "decoded_frames": 48000,
+      "ogg_packets": 64,
+      "ogg_pages": 3,
+      "container_bytes": 6040,
+      "active_samples": 28000,
+      "measured_silence_samples": 4000,
+      "active_relative_rms_error_ppm": 8422,
+      "active_relative_rms_error_limit_ppm": 120000,
+      "active_absolute_rms_error_ppm": 1488,
+      "silence_rms_ppm": 0,
+      "silence_rms_limit_ppm": 10000,
+      "peak_ppm": 262063,
+      "seek_frame": 24000,
+      "seek_read_frames": 128,
+      "seek_relative_rms_error_ppm": 10511,
+      "eof": true,
+      "vfs_handles_clean": true,
+      "brk_enosys_fallback_count": 2
+    }
+  ],
+  "initial_build": {
+    "passed": false,
+    "reason": "upstream SSE2 float-to-int branch requested unavailable GCC intrinsic header emmintrin.h from host; selected existing portable branch by undefining only its preprocessor selector. No codec sources altered."
+  },
+  "rebuild": "All installed archives, headers, pkg-config metadata, license and rebuilt fixture byte-identical across fresh pinned builds.",
+  "limits": [
+    "Generated non-musical sine/silence only, one 48 kHz mono stream and ordinary seek; no external media, music or audio playback qualification.",
+    "No malformed/adversarial workload, performance benchmark, full upstream test suite, or ARM runtime claim.",
+    "Source checksum matches upstream published release checksum; no independent cryptographic release signature claim."
+  ]
+}

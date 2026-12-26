@@ -1,0 +1,83 @@
+format = 1
+name = "freetype"
+version = "2.15.0"
+description = "Native static FreeType font rasterization library for DunitOS"
+license = "FTL OR GPL-2.0-or-later"
+package_type = "library"
+commands = []
+artifacts = [
+    "system/lib/libfreetype.a",
+    "system/include/freetype2/ft2build.h",
+    "system/include/freetype2/freetype/freetype.h",
+    "system/include/freetype2/freetype/ftadvanc.h",
+    "system/include/freetype2/freetype/ftbbox.h",
+    "system/include/freetype2/freetype/ftbdf.h",
+    "system/include/freetype2/freetype/ftbitmap.h",
+    "system/include/freetype2/freetype/ftbzip2.h",
+    "system/include/freetype2/freetype/ftcache.h",
+    "system/include/freetype2/freetype/ftchapters.h",
+    "system/include/freetype2/freetype/ftcid.h",
+    "system/include/freetype2/freetype/ftcolor.h",
+    "system/include/freetype2/freetype/ftdriver.h",
+    "system/include/freetype2/freetype/fterrdef.h",
+    "system/include/freetype2/freetype/fterrors.h",
+    "system/include/freetype2/freetype/ftfntfmt.h",
+    "system/include/freetype2/freetype/ftgasp.h",
+    "system/include/freetype2/freetype/ftglyph.h",
+    "system/include/freetype2/freetype/ftgxval.h",
+    "system/include/freetype2/freetype/ftgzip.h",
+    "system/include/freetype2/freetype/ftimage.h",
+    "system/include/freetype2/freetype/ftincrem.h",
+    "system/include/freetype2/freetype/ftlcdfil.h",
+    "system/include/freetype2/freetype/ftlist.h",
+    "system/include/freetype2/freetype/ftlogging.h",
+    "system/include/freetype2/freetype/ftlzw.h",
+    "system/include/freetype2/freetype/ftmac.h",
+    "system/include/freetype2/freetype/ftmm.h",
+    "system/include/freetype2/freetype/ftmodapi.h",
+    "system/include/freetype2/freetype/ftmoderr.h",
+    "system/include/freetype2/freetype/ftotval.h",
+    "system/include/freetype2/freetype/ftoutln.h",
+    "system/include/freetype2/freetype/ftparams.h",
+    "system/include/freetype2/freetype/ftpfr.h",
+    "system/include/freetype2/freetype/ftrender.h",
+    "system/include/freetype2/freetype/ftsizes.h",
+    "system/include/freetype2/freetype/ftsnames.h",
+    "system/include/freetype2/freetype/ftstroke.h",
+    "system/include/freetype2/freetype/ftsynth.h",
+    "system/include/freetype2/freetype/ftsystem.h",
+    "system/include/freetype2/freetype/fttrigon.h",
+    "system/include/freetype2/freetype/fttypes.h",
+    "system/include/freetype2/freetype/ftwinfnt.h",
+    "system/include/freetype2/freetype/otsvg.h",
+    "system/include/freetype2/freetype/t1tables.h",
+    "system/include/freetype2/freetype/ttnameid.h",
+    "system/include/freetype2/freetype/tttables.h",
+    "system/include/freetype2/freetype/tttags.h",
+    "system/include/freetype2/freetype/config/ftconfig.h",
+    "system/include/freetype2/freetype/config/ftheader.h",
+    "system/include/freetype2/freetype/config/ftmodule.h",
+    "system/include/freetype2/freetype/config/ftoption.h",
+    "system/include/freetype2/freetype/config/ftstdlib.h",
+    "system/include/freetype2/freetype/config/integer-types.h",
+    "system/include/freetype2/freetype/config/mac-support.h",
+    "system/include/freetype2/freetype/config/public-macros.h",
+    "system/share/licenses/freetype/LICENSE.TXT",
+    "system/share/licenses/freetype/FTL.TXT",
+    "system/share/licenses/freetype/GPLv2.TXT",
+    "system/share/licenses/freetype/BDF-README",
+    "system/share/licenses/freetype/PCF-README",
+    "system/share/licenses/freetype/HARFBUZZ-NOTICES.TXT",
+]
+
+[source]
+kind = "archive"
+url = "https://download.savannah.gnu.org/releases/freetype/freetype-2.15.0.tar.xz"
+sha256 = "93cd47eb719c325107f2d3cf087d06299e944c3b48a40b55537302304dea1dd5"
+
+[build]
+mode = "musl-static"
+script = "build.sh"
+host_dependencies = ["curl", "tar", "xz", "make", "gcc", "binutils", "coreutils", "awk"]
+target_dependencies = ["zlib"]
+targets = ["x86_64"]

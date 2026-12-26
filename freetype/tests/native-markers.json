@@ -1,0 +1,32 @@
+{
+  "description": "Original generated TrueType font: exact compressed restore, actual file/memory face glyph raster, 16/32ppem with analytic O coverage and grayscale A.",
+  "run": {
+    "ready_marker": "[TERM-007] Starting main loop",
+    "cmd": [
+      "exec /app/freetype-witness"
+    ],
+    "command_actions": {
+      "exec /app/freetype-witness": [
+        {
+          "wait_marker": "[EXEC] /app/freetype-witness returned code=0",
+          "timeout": 100
+        }
+      ]
+    }
+  },
+  "required": [
+    "[FT-WITNESS] FreeType 2.15.0 zlib 1.4 original 1280 font bytes",
+    "[FT-WITNESS] O 16ppem 12x12",
+    "[FT-WITNESS] A 16ppem 12x12",
+    "[FT-WITNESS] O 32ppem 24x24",
+    "[FT-WITNESS] A 32ppem 24x24",
+    "[FT-WITNESS] native exact glyph raster receipt complete",
+    "[EXEC] /app/freetype-witness returned code=0",
+    "[PROCESS-RUN] VFS handles clean"
+  ],
+  "forbidden": [
+    "[PANIC]",
+    "[USER-FAULT]",
+    "[FT-WITNESS] FAIL"
+  ]
+}
