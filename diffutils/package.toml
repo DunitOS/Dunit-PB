@@ -1,0 +1,18 @@
+format = 1
+name = "diffutils"
+version = "3.12"
+description = "GNU native file comparison tools (diff and cmp)"
+license = "GPL-3.0-or-later"
+commands = ["diff", "cmp"]
+
+[source]
+kind = "archive"
+url = "https://ftp.gnu.org/gnu/diffutils/diffutils-3.12.tar.xz"
+sha256 = "7c8b7f9fc8609141fdea9cece85249d308624391ff61dedaf528fcb337727dfd"
+
+[build]
+mode = "musl-static"
+script = "build.sh"
+host_dependencies = ["curl", "git", "make", "gcc", "binutils", "coreutils", "tar", "xz", "sed", "awk"]
+target_dependencies = []
+targets = ["x86_64"]

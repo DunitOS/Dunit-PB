@@ -1,0 +1,42 @@
+--- a/src/system.c
++++ b/src/system.c
+@@ -25,6 +25,13 @@
+ bool
+ same_file (struct stat const *s, struct stat const *t)
+ {
++#ifdef DUNIT_NATIVE_PORT
++  /* The current native stat ABI has no device/inode identity.  Equal
++     placeholder values do not prove that the contents are identical.
++     Fall back to the real comparison, never to assumed equality.  */
++  if ((!s->st_dev && !s->st_ino) || (!t->st_dev && !t->st_ino))
++    return false;
++#endif
+   if (! SAME_INODE (*s, *t))
+     {
+ # if HAVE_STRUCT_STAT_ST_RDEV
+--- a/src/diff.c
++++ b/src/diff.c
+@@ -43,6 +43,23 @@
+ #include <version-etc.h>
+ #include <xalloc.h>
+ #include <xstdopen.h>
++
++#ifdef DUNIT_NATIVE_PORT
++/* Dunit currently supports actual path-based read opens, but not a
++   dirfd-relative openat operation.  The AT_FDCWD and absolute-path
++   forms have identical resolution; pass all flags through unchanged.
++   Never substitute cwd for an actual directory descriptor. */
++static int
++dunit_diff_openat (int fd, char const *path, int flags)
++{
++  if (fd == AT_FDCWD || path[0] == '/')
++    return open (path, flags);
++  errno = ENOSYS;
++  return -1;
++}
++# undef openat
++# define openat dunit_diff_openat
++#endif
+ 
+ #ifdef MAJOR_IN_MKDEV
+ # include <sys/mkdev.h>

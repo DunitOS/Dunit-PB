@@ -1,0 +1,321 @@
+{
+  "format": 1,
+  "package": "diffutils",
+  "source_sha256": "7c8b7f9fc8609141fdea9cece85249d308624391ff61dedaf528fcb337727dfd",
+  "source_signature": {
+    "checked_against": "GNU official keyring",
+    "valid_fingerprint": "155D3FC500C834486D1EEA677FD9FCCB000BEEEE"
+  },
+  "target": "x86_64",
+  "mode": "musl-static",
+  "musl_revision": "7492af8fcdc070c546769403091930f7b55add76",
+  "kernel_sha256": "7fc5591e82517759f46aa880c9f95fac855e78fece2c341803afe5f0044048ed",
+  "iso_sha256": "9422019e5626f7373e1c43b3cb6edd4afbe59e88e99b627a893a6fa8a22d72ad",
+  "baseline_iso_sha256": "0b0b8326c0a308d817c3276451f54522ee54dd5a2d3d4a18bfc0410bc5b6ca95",
+  "native_qemu": {
+    "machine": "q35",
+    "firmware": "BIOS",
+    "accel": "tcg",
+    "vcpus": 1,
+    "mem_mib": 512
+  },
+  "artifacts": [
+    {
+      "path": "/app/diff",
+      "sha256": "8500835efacd03d954406460f978f35d9c189f9d4a8dfd82ba9eefdd19ff45cb",
+      "size": 337608
+    },
+    {
+      "path": "/app/cmp",
+      "sha256": "aa1bb706bcb794576155545cef36a53dd323f55f94b0741e7771ccf0206f4dbf",
+      "size": 99560
+    }
+  ],
+  "patches": [
+    {
+      "path": "recipe/diffutils/patches/0001-config-sub-dunit.patch",
+      "sha256": "10689b3d4fb00dcc63f2f8b55ba3910cbb6d14db8d9e26c1c3acb5fe958c3fca",
+      "size": 174
+    },
+    {
+      "path": "recipe/diffutils/patches/0002-native-file-identity-read-open.patch",
+      "sha256": "8bcbead6c0b46f071c23b14e40f8acb117c9001264476bd01a97d98694f507c5",
+      "size": 1235
+    }
+  ],
+  "cases": [
+    {
+      "command": "diff",
+      "argv": [
+        "/data/a",
+        "/data/b"
+      ],
+      "exit": 1,
+      "stdout": "2c2\n< beta\n---\n> zeta",
+      "stderr_contains": null,
+      "vfs_handles_clean": true,
+      "invalid_syscalls": [
+        "1145307140",
+        "1145307140"
+      ],
+      "passed": true
+    },
+    {
+      "command": "diff",
+      "argv": [
+        "/data/a",
+        "/data/c"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr_contains": null,
+      "vfs_handles_clean": true,
+      "invalid_syscalls": [
+        "1145307140",
+        "1145307140"
+      ],
+      "passed": true
+    },
+    {
+      "command": "diff",
+      "argv": [
+        "/data/a",
+        "/data/a"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr_contains": null,
+      "vfs_handles_clean": true,
+      "invalid_syscalls": [
+        "1145307140",
+        "1145307140"
+      ],
+      "passed": true
+    },
+    {
+      "command": "diff",
+      "argv": [
+        "/data/a",
+        "/data/d"
+      ],
+      "exit": 1,
+      "stdout": "2a3\n> gamma",
+      "stderr_contains": null,
+      "vfs_handles_clean": true,
+      "invalid_syscalls": [
+        "1145307140",
+        "1145307140"
+      ],
+      "passed": true
+    },
+    {
+      "command": "diff",
+      "argv": [
+        "-u",
+        "--label",
+        "old",
+        "--label",
+        "new",
+        "/data/a",
+        "/data/b"
+      ],
+      "exit": 1,
+      "stdout": "--- old\n+++ new\n@@ -1,2 +1,2 @@\n alpha\n-beta\n+zeta",
+      "stderr_contains": null,
+      "vfs_handles_clean": true,
+      "invalid_syscalls": [
+        "1145307140",
+        "1145307140"
+      ],
+      "passed": true
+    },
+    {
+      "command": "cmp",
+      "argv": [
+        "/data/a",
+        "/data/b"
+      ],
+      "exit": 1,
+      "stdout": "/data/a /data/b differ: char 7, line 2",
+      "stderr_contains": null,
+      "vfs_handles_clean": true,
+      "invalid_syscalls": [
+        "1145307140",
+        "1145307140"
+      ],
+      "passed": true
+    },
+    {
+      "command": "cmp",
+      "argv": [
+        "-s",
+        "/data/a",
+        "/data/b"
+      ],
+      "exit": 1,
+      "stdout": "",
+      "stderr_contains": null,
+      "vfs_handles_clean": true,
+      "invalid_syscalls": [
+        "1145307140",
+        "1145307140"
+      ],
+      "passed": true
+    },
+    {
+      "command": "cmp",
+      "argv": [
+        "/data/a",
+        "/data/c"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr_contains": null,
+      "vfs_handles_clean": true,
+      "invalid_syscalls": [
+        "1145307140",
+        "1145307140"
+      ],
+      "passed": true
+    },
+    {
+      "command": "cmp",
+      "argv": [
+        "/data/e",
+        "/data/f"
+      ],
+      "exit": 1,
+      "stdout": "/data/e /data/f differ: char 2, line 1",
+      "stderr_contains": null,
+      "vfs_handles_clean": true,
+      "invalid_syscalls": [
+        "1145307140",
+        "1145307140"
+      ],
+      "passed": true
+    },
+    {
+      "command": "diff",
+      "argv": [
+        "/data/e",
+        "/data/f"
+      ],
+      "exit": 1,
+      "stdout": "Binary files /data/e and /data/f\n differ",
+      "stderr_contains": null,
+      "vfs_handles_clean": true,
+      "invalid_syscalls": [
+        "1145307140",
+        "1145307140"
+      ],
+      "passed": true
+    },
+    {
+      "command": "diff",
+      "argv": [
+        "-i",
+        "/data/g",
+        "/data/h"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr_contains": null,
+      "vfs_handles_clean": true,
+      "invalid_syscalls": [
+        "1145307140",
+        "1145307140"
+      ],
+      "passed": true
+    },
+    {
+      "command": "diff",
+      "argv": [
+        "/data/a",
+        "/data/missing"
+      ],
+      "exit": 2,
+      "stdout": "",
+      "stderr_contains": [
+        "/data/missing",
+        "No such file or directory"
+      ],
+      "vfs_handles_clean": true,
+      "invalid_syscalls": [
+        "1145307140",
+        "1145307140"
+      ],
+      "passed": true
+    },
+    {
+      "command": "cmp",
+      "argv": [
+        "/data/a",
+        "/data/missing"
+      ],
+      "exit": 2,
+      "stdout": "",
+      "stderr_contains": [
+        "/data/missing",
+        "No such file or directory"
+      ],
+      "vfs_handles_clean": true,
+      "invalid_syscalls": [],
+      "passed": true
+    }
+  ],
+  "unsupported_modes": [
+    {
+      "command": "diff",
+      "argv": [
+        "--no-dereference",
+        "/data/a",
+        "/data/b"
+      ],
+      "exit": 2,
+      "stdout": "",
+      "stderr": "[ELF-TEST] userspace app started\n[SYSCALL] invalid syscall number: 1145307140\n[SYSCALL] invalid syscall number: 1145307140\n[STDERR] diff: \n[STDERR] /data/a\n[STDERR] : Not supported\n[STDERR] \n[STDERR] diff: \n[STDERR] /data/b\n[STDERR] : Not supported\n[STDERR] \n",
+      "vfs_handles_clean": true,
+      "qualified_as_unsupported": true
+    },
+    {
+      "command": "diff",
+      "argv": [
+        "-r",
+        "/data/p1",
+        "/data/p2"
+      ],
+      "exit": 2,
+      "stdout": "",
+      "stderr": "[ELF-TEST] userspace app started\n[SYSCALL] invalid syscall number: 1145307140\n[SYSCALL] invalid syscall number: 1145307140\n[SYSCALL] invalid syscall number: 1145307370\n[STDERR] diff: \n[STDERR] /data/p1\n[STDERR] : Function not implemented\n[STDERR] \n[SYSCALL] invalid syscall number: 1145307370\n[STDERR] diff: \n[STDERR] /data/p2\n[STDERR] : Function not implemented\n[STDERR] \n",
+      "vfs_handles_clean": true,
+      "qualified_as_unsupported": true
+    }
+  ],
+  "baseline": {
+    "actual_cases": 4,
+    "distinct_same_size_diff_false_equal_exit": 0,
+    "distinct_same_size_cmp_false_equal_exit": 0,
+    "different_size_diff_openat_enosys_exit": 2,
+    "different_size_cmp_control_exit": 1,
+    "all_vfs_handles_clean": true,
+    "artifacts": [
+      {
+        "path": "build/diffutils-baseline-stage/app/diff",
+        "sha256": "926ee6f0fc287909e75281b4385618b798633c3acbed36ec4cd1aa787e177eb9",
+        "size": 343696
+      },
+      {
+        "path": "build/diffutils-baseline-stage/app/cmp",
+        "sha256": "e13f4a4456bc7ac9eb9fe247f05b690e0ccdf2d241138931dc0cf7b2458fe24b",
+        "size": 106224
+      }
+    ]
+  },
+  "rebuild": "Both native executables byte-identical across two fresh pinned source builds after recovery",
+  "limits": [
+    "x86_64 regular-file behavior only; not full GNU Diffutils suite",
+    "No recursive directory, symbolic link, external pagination, privilege or ARM runtime qualification",
+    "Unknown inode/device/permission/timestamp identity does not become fabricated metadata. Explicit labels in unified diff make output deterministic.",
+    "Dunit native musl brk-ENOSYS sentinel 0x44440004 allocator fallback remains, no Linux mincore or openat diagnostics in normal cases."
+  ]
+}
