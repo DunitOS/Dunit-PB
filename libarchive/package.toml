@@ -1,0 +1,20 @@
+format = 1
+name = "libarchive"
+version = "3.8.12"
+description = "Native static archive library with the qualified zlib dependency for DunitOS"
+license = "BSD-2-Clause AND BSD-3-Clause AND CC0-1.0"
+package_type = "library"
+commands = []
+artifacts = ["system/lib/libarchive.a", "system/include/archive.h", "system/include/archive_entry.h", "system/share/licenses/libarchive/COPYING", "system/share/licenses/libarchive/NOTICES.txt"]
+
+[source]
+kind = "archive"
+url = "https://github.com/libarchive/libarchive/releases/download/v3.8.12/libarchive-3.8.12.tar.xz"
+sha256 = "eee4c0cd98fd69ca77fa1d8aaca8fc5ecbb93551f3f577ab4fa81cee86faa950"
+
+[build]
+mode = "musl-static"
+script = "build.sh"
+host_dependencies = ["curl", "tar", "xz", "patch", "make", "gcc", "binutils", "coreutils", "grep", "python3"]
+target_dependencies = ["zlib"]
+targets = ["x86_64"]

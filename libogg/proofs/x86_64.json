@@ -1,0 +1,93 @@
+{
+  "format": 1,
+  "package": "libogg",
+  "source_sha256": "83e6704730683d004d20e21b8f7f55dcb3383cdf84c0daedf30bde175f774638",
+  "source_tag_commit": "be05b13e98b048f0b5a0f5fa8ce514d56db5f822",
+  "upstream_release_checksum_verified": true,
+  "target": "x86_64",
+  "mode": "musl-static",
+  "musl_revision": "7492af8fcdc070c546769403091930f7b55add76",
+  "kernel_sha256": "7fc5591e82517759f46aa880c9f95fac855e78fece2c341803afe5f0044048ed",
+  "iso_sha256": "309868c9167805d315222d38c0b597d5a77dd6878ed14bf2caf7e1667edb2acf",
+  "native_qemu": {
+    "machine": "q35",
+    "firmware": "BIOS",
+    "accel": "tcg",
+    "vcpus": 1,
+    "mem_mib": 512
+  },
+  "artifacts": [
+    {
+      "path": "/system/lib/libogg.a",
+      "sha256": "ab34f011c921fd3664133c0f2f37fe2763918d62141d4cc858945923da501bf0",
+      "size": 36002
+    },
+    {
+      "path": "/system/include/ogg/ogg.h",
+      "sha256": "aad86109c1fdb377738675a63e0b19859e06ada25ae5c59c290ca7263d1dc4ca",
+      "size": 8373
+    },
+    {
+      "path": "/system/include/ogg/os_types.h",
+      "sha256": "3bbab6a5d31e3c25c6080252b042afb87028e3ffff100e3e0285648b250b70f4",
+      "size": 4781
+    },
+    {
+      "path": "/system/include/ogg/config_types.h",
+      "sha256": "bd424c5670e21bf37fcd039d4e39a9f8f19aa5af7ee720810a07092da6557e60",
+      "size": 538
+    }
+  ],
+  "fixture": {
+    "path": "/app/libogg-probe",
+    "sha256": "0b093e9ed745ebc91573f3e982a9481003d194c128aa71384578466f07a174a3",
+    "size": 79928
+  },
+  "configuration": {
+    "crc_enabled": true,
+    "codec_or_media_content": false
+  },
+  "cases": [
+    {
+      "name": "ordinary synthetic packet/page/bitpack file roundtrip",
+      "exit": 0,
+      "passed": true,
+      "markers": [
+        "LIBOGG_NATIVE bitpack 13-bit values=5,166,2 exact",
+        "LIBOGG_NATIVE wrote pages=3 packets=3 bytes=4209 BOS=1 EOS=1",
+        "LIBOGG_NATIVE read pages=3 packets=3 payload=4109 bytes=4209 granules=0,1024,4096 exact EOF=yes"
+      ],
+      "packet_lengths": [
+        13,
+        1024,
+        3072
+      ],
+      "payload_bytes": 4109,
+      "container_bytes": 4209,
+      "granules": [
+        0,
+        1024,
+        4096
+      ],
+      "vfs_handles_clean": true,
+      "brk_enosys_fallback_count": 2
+    }
+  ],
+  "initial_fixture": {
+    "exit": 29,
+    "actual_marker": "libogg native fixture failed 29",
+    "reason": "Fixture incorrectly expected nonzero BOS header granule; upstream src/framing.c always sets initial header page granule_pos=0. Only fixture input/expectation corrected; static library unchanged.",
+    "artifact": {
+      "path": "build/libogg-probe-initial",
+      "sha256": "a3aea41de9e47fc634539ec1d482c4afa4141ae92f7a9e4861b4a55d33da1ee8",
+      "size": 79928
+    },
+    "vfs_handles_clean": true
+  },
+  "rebuild": "Both native static archive and public headers byte-identical across fresh pinned builds",
+  "limits": [
+    "Benign generated non-media byte packets only; no external media, music, codec or playback qualification.",
+    "No malformed/adversarial workload, full upstream test suite, or ARM runtime claim.",
+    "Checksum verified against the upstream published release; no independent cryptographic release signature claim."
+  ]
+}

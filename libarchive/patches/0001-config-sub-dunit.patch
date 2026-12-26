@@ -1,0 +1,10 @@
+--- a/build/autoconf/config.sub
++++ b/build/autoconf/config.sub
+@@ -2093,6 +2093,7 @@
+ 	| pw32* \
+ 	| qnx* \
+ 	| rdos* \
++	| dunit* \
+ 	| redox* \
+ 	| rhapsody* \
+ 	| riscix* \

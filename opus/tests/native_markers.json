@@ -1,0 +1,6 @@
+{
+  "description": "Native Opus positive generated non-musical signal codec witness",
+  "run": {"cmd":["exec /app/opus_native_codec"],"command_actions":{"exec /app/opus_native_codec":[{"wait_marker":"[EXEC] /app/opus_native_codec returned code=0"}]}},
+  "required": ["trusted=ready source=", "[OPUS-NATIVE] version=libopus 1.6.1", "[OPUS-NATIVE] mono tone 25 packets 4000 bytes 24000 samples/channel", "[OPUS-NATIVE] stereo tone 25 packets 8000 bytes 24000 samples/channel", "[OPUS-NATIVE] integer silence 6 packets 5760 samples", "[OPUS-NATIVE] ordinary generated tone/silence roundtrip PASS", "[EXEC] /app/opus_native_codec returned code=0", "[PROCESS-RUN] VFS handles clean"],
+  "forbidden": ["[PANIC]", "[USER-FAULT]", "[OPUS-NATIVE] FAIL", "AT_RANDOM compatibility-only"]
+}

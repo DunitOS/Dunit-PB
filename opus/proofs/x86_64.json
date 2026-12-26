@@ -1,0 +1,198 @@
+{
+  "format": 1,
+  "package": "opus",
+  "version": "1.6.1",
+  "license": "BSD-3-Clause; upstream patent notices preserved",
+  "source": {
+    "url": "https://downloads.xiph.org/releases/opus/opus-1.6.1.tar.gz",
+    "published_checksum": "https://opus-codec.org/release/stable/2026/01/14/libopus-1_6_1.html",
+    "sha256": "6ffcb593207be92584df15b32466ed64bbec99109f007c82205f0194572411a1",
+    "bytes": 10472813
+  },
+  "target": "x86_64",
+  "mode": "musl-static",
+  "musl_revision": "7492af8fcdc070c546769403091930f7b55add76",
+  "musl_libc_a_sha256": "5d7b25547537849f735c0bea1eca5dd7876480eb5d9e253a0ac08ad9f4e417e9",
+  "compiler": "native musl wrapper, GCC 14.2.0 baseline x86_64",
+  "cmake": "3.31.6",
+  "archive_format": "137 native ELF64 REL x86_64 object members",
+  "build_options": "float API, upstream hardening, stack protector/fortify detected enabled; no optional intrinsics/DRED/OSCE/custom modes; -U__SSE__ selects upstream C99 lrintf path, target link checked and archive references lrintf",
+  "reproducibility": "two independent builds entire staged install byte-identical",
+  "target_artifacts": [
+    {
+      "path": "system/include/opus/opus.h",
+      "sha256": "036f6a6e83a20e943505743e113e90d6278cbe8240f7d5bb90b3f86261e783e3",
+      "bytes": 59505
+    },
+    {
+      "path": "system/include/opus/opus_defines.h",
+      "sha256": "bbd4d4e3ba99f6982b1c8d8f5541814ad77d8e8babf3cc788cf23d517b2ca9d6",
+      "bytes": 38558
+    },
+    {
+      "path": "system/include/opus/opus_multistream.h",
+      "sha256": "fd99c4594b4b57e406e9cab45a777895dd1b4c8de067088aa54ed7ae100b13f0",
+      "bytes": 38267
+    },
+    {
+      "path": "system/include/opus/opus_projection.h",
+      "sha256": "11b3427e9ca342308a93adc9a081e2479685e5b7811a3a53540609f1bbc488ad",
+      "bytes": 32998
+    },
+    {
+      "path": "system/include/opus/opus_types.h",
+      "sha256": "19cb301ea1eedbcbdbb5049363de061893bf11c20e505a657b69ce6ffa5b11fa",
+      "bytes": 5157
+    },
+    {
+      "path": "system/lib/cmake/Opus/OpusConfig.cmake",
+      "sha256": "8c83f38b25b61a9f7d9c186e9cd8e0f80e5a920f7059fc70a3d5507d78fb4211",
+      "bytes": 1400
+    },
+    {
+      "path": "system/lib/cmake/Opus/OpusConfigVersion.cmake",
+      "sha256": "5b4520368d6dcc757dd998a767e5b6399f20ce5286373f08de54498e4928e0c6",
+      "bytes": 2762
+    },
+    {
+      "path": "system/lib/cmake/Opus/OpusTargets-release.cmake",
+      "sha256": "4d40b711e05c58e6ef84fd84f721621875154fc697aa190d2c0aa16b70ce80f1",
+      "bytes": 817
+    },
+    {
+      "path": "system/lib/cmake/Opus/OpusTargets.cmake",
+      "sha256": "1ace3aec1f742bf7d5f2e5efc2dd13e37f7e3aed2706dd1e83ac1a2dc204ed16",
+      "bytes": 4178
+    },
+    {
+      "path": "system/lib/libopus.a",
+      "sha256": "b7a6e20ea163d19ea5791500b7323f29737e8b5b24c69e9fe532b0bc91533449",
+      "bytes": 953622
+    },
+    {
+      "path": "system/lib/pkgconfig/opus.pc",
+      "sha256": "8dbbb359d3e2197f3f84c1e5d539d62253139a7d139e4cec0b0379def125b3fc",
+      "bytes": 333
+    },
+    {
+      "path": "system/share/licenses/opus/COPYING",
+      "sha256": "01e1167d54a096d123cf6dfbbeb19587278845c6481d2d66d545669846079551",
+      "bytes": 1945
+    }
+  ],
+  "witness_elf": {
+    "path": "build/overlay/app/opus_native_codec",
+    "sha256": "37a06f5061536764307773996970a43034e570f9628d5363563cd979e3d5da9b",
+    "bytes": 570480
+  },
+  "witness_source": {
+    "path": "recipe/opus/tests/native_codec.c",
+    "sha256": "8b6d7e84385f9de480dcb0aef807f4ccc78bf8d882eed7f9feb0e4322ea3a896",
+    "bytes": 4955
+  },
+  "kernel_sha256": "95501c5028b36172f815c5e9fb5c0316cb8eb1b5816bac84c4f56da686580a3e",
+  "root_archive_sha256": "5318bc48cd1490c33b88c0f0e6ca411035db244f46fd30fd38fd262148032e38",
+  "iso_sha256": "463f03920b4576398abced8a40a20b331d13869030996d6377225ef8a66cd52e",
+  "generated_cases": {
+    "sample_rate": 48000,
+    "frame_samples": 960,
+    "normal_frames": 24,
+    "tail_zero_frames": 1,
+    "mono_hz": 997,
+    "stereo_hz": [
+      997,
+      1999
+    ],
+    "bitrate_per_channel": 64000,
+    "alignment": "exact OPUS_GET_LOOKAHEAD; no best-fit adjustment",
+    "rms_threshold_ppm": 250000,
+    "silence_peak_threshold_lsb": 2
+  },
+  "native_qemu": {
+    "machine": "q35",
+    "firmware": "BIOS",
+    "accel": "tcg",
+    "vcpus": 4,
+    "mem_mib": 512,
+    "lanes": [
+      {
+        "lane": "cpu",
+        "actual_boot_entropy_source": "rdseed=1 rdrand=1 trusted=ready source=cpu",
+        "report": {
+          "path": "proof/native-cpu.json",
+          "sha256": "a3dcb1063358b0d3c983a569746d9968ec2dcd73bdedd499514171c2fa5c8d56",
+          "bytes": 6026
+        },
+        "serial": {
+          "path": "build/qemu-cpu/qemu-serial.full.log",
+          "sha256": "5fe208786c4ab46d94efceaeb3b79c3bcb90ba4022a6918ffa0d0ad832424f48",
+          "bytes": 5244
+        },
+        "mono": {
+          "packets": 25,
+          "bytes": 4000,
+          "samples_per_channel": 24000,
+          "delay": 312,
+          "relative_rms_ppm": 5569
+        },
+        "stereo": {
+          "packets": 25,
+          "bytes": 8000,
+          "samples_per_channel": 24000,
+          "delay": 312,
+          "worst_channel_relative_rms_ppm": 7493
+        },
+        "integer_silence": {
+          "packets": 6,
+          "samples": 5760,
+          "peak_lsb": 0
+        },
+        "exit": 0,
+        "vfs_handles_clean": true,
+        "passed": true
+      },
+      {
+        "lane": "virtio-modern",
+        "actual_boot_entropy_source": "rdseed=0 rdrand=0 trusted=ready source=virtio",
+        "report": {
+          "path": "proof/native-virtio-modern.json",
+          "sha256": "66c84c85006c9f47c225efa22a48d1c8040fe920948472aaf5ee69271dd13592",
+          "bytes": 6166
+        },
+        "serial": {
+          "path": "build/qemu-virtio-modern/qemu-serial.full.log",
+          "sha256": "f9810377a90cacb41bfffea2aaf4d8f61b8ee4a41afb67e082b60d10033105d9",
+          "bytes": 5372
+        },
+        "mono": {
+          "packets": 25,
+          "bytes": 4000,
+          "samples_per_channel": 24000,
+          "delay": 312,
+          "relative_rms_ppm": 5569
+        },
+        "stereo": {
+          "packets": 25,
+          "bytes": 8000,
+          "samples_per_channel": 24000,
+          "delay": 312,
+          "worst_channel_relative_rms_ppm": 7493
+        },
+        "integer_silence": {
+          "packets": 6,
+          "samples": 5760,
+          "peak_lsb": 0
+        },
+        "exit": 0,
+        "vfs_handles_clean": true,
+        "passed": true
+      }
+    ]
+  },
+  "limits": [
+    "Retained upstream GCC -Wstringop-overflow warning in silk/decode_indices.c (see target-build.log); no analysis or remediation claim.",
+    "Ordinary generated non-musical tones/silence only; no external media, malformed stream, hostile corpus, full codec conformance or software security claim.",
+    "Not Ogg Opus file playback, real audio device, network transport, realtime performance, ARM or physical hardware claim.",
+    "Expected musl brk ENOSYS diagnostics precede successful mmap-backed allocation."
+  ]
+}

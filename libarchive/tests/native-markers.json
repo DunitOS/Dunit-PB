@@ -1,0 +1,33 @@
+{
+  "description": "Actual native bounded benign libarchive ustar/gzip memory exact regular files, independent tar and zlib byte oracle",
+  "run": {
+    "ready_marker": "[TERM-007] Starting main loop",
+    "cmd": [
+      "exec /app/archive-witness"
+    ],
+    "command_actions": {
+      "exec /app/archive-witness": [
+        {
+          "wait_marker": "[EXEC] /app/archive-witness returned code=0",
+          "timeout": 120
+        }
+      ]
+    }
+  },
+  "required": [
+    "[ARCHIVE-WITNESS] libarchive 3.8.12 with native zlib=1.4",
+    "; other external codecs absent",
+    "[ARCHIVE-WITNESS] memory ustar exact 3 regular entries",
+    "[ARCHIVE-WITNESS] memory gzip+ustar exact 3 entries",
+    "[ARCHIVE-WITNESS] complete: no archive extracted or filesystem metadata applied",
+    "[EXEC] /app/archive-witness returned code=0",
+    "bytes=131093 archive=134656 blob-fnv=df7fd055 tar-fnv=67862fc9",
+    "packed=71553 gzip-fnv=a4c59897",
+    "independent native zlib exact raw tar and EOF OK"
+  ],
+  "forbidden": [
+    "[PANIC]",
+    "[USER-FAULT]",
+    "[ARCHIVE-WITNESS] FAIL"
+  ]
+}

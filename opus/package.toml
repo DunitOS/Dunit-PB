@@ -1,0 +1,20 @@
+format = 1
+name = "opus"
+version = "1.6.1"
+description = "Native static Opus audio packet encoder and decoder library"
+license = "BSD-3-Clause"
+package_type = "library"
+commands = []
+artifacts = ["system/lib/libopus.a", "system/include/opus", "system/lib/pkgconfig/opus.pc", "system/lib/cmake/Opus", "system/share/licenses/opus"]
+
+[source]
+kind = "archive"
+url = "https://downloads.xiph.org/releases/opus/opus-1.6.1.tar.gz"
+sha256 = "6ffcb593207be92584df15b32466ed64bbec99109f007c82205f0194572411a1"
+
+[build]
+mode = "musl-static"
+script = "build.sh"
+host_dependencies = ["cmake", "make", "gcc", "binutils", "coreutils", "tar", "gzip"]
+target_dependencies = []
+targets = ["x86_64"]

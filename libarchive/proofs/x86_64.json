@@ -1,0 +1,136 @@
+{
+  "format": 1,
+  "package": "libarchive",
+  "source_revision": "v3.8.12",
+  "source_url": "https://github.com/libarchive/libarchive/releases/download/v3.8.12/libarchive-3.8.12.tar.xz",
+  "source_sha256": "eee4c0cd98fd69ca77fa1d8aaca8fc5ecbb93551f3f577ab4fa81cee86faa950",
+  "source_verification": "Exact published upstream GitHub release asset SHA-256 matched; no separate signature verification claim",
+  "target": "x86_64",
+  "mode": "musl-static",
+  "musl_revision": "7492af8fcdc070c546769403091930f7b55add76",
+  "musl_libc_sha256": "5d7b25547537849f735c0bea1eca5dd7876480eb5d9e253a0ac08ad9f4e417e9",
+  "dependency": {
+    "package": "zlib",
+    "version": "1.4",
+    "source_revision": "99623ef7097352da7993ba614161fd6a311e046e",
+    "artifacts": {
+      "/system/lib/libz.a": {
+        "sha256": "16eb40b0363fbf80da187a3a8b937e664e88a0ec345ec73c38612c8689828209",
+        "size": 143430
+      },
+      "/system/include/zlib.h": {
+        "sha256": "2c404dcaa08709c2a129aea18f3dad4fb5acc5cb52ef12b6223bf8e78c195801",
+        "size": 104881
+      },
+      "/system/include/zconf.h": {
+        "sha256": "7e5944546a1bdd0b1a447e7fea51c9b808b6db8de9aaa22787de8c09f40e8f2d",
+        "size": 17270
+      },
+      "/system/share/licenses/zlib/LICENSE": {
+        "sha256": "e32ff4e00d9d94930537635291da39e7e612703334bf6fde8c7f1686fe8a45a2",
+        "size": 1002,
+        "note": "retained dependency license"
+      }
+    },
+    "qualified_artifacts_match": true,
+    "configure_lib_defines": [
+      "#define HAVE_LIBZ 1"
+    ]
+  },
+  "kernel_sha256": "7fc5591e82517759f46aa880c9f95fac855e78fece2c341803afe5f0044048ed",
+  "iso_sha256": "38e96c15ed590673800c56ea16cbc261b23ff5124d644c2fdeda4704e0473bd0",
+  "archive_sha256": "3c36990e764197f660860c169992f6aeec4728651ccdde654750bedb8ec51ec7",
+  "serial_sha256": "609e513556077fd0b07bdc57fd26b71aa7b1ff69a60b9af80d62042641f0e60c",
+  "native_qemu": {
+    "version": "10.0.13",
+    "machine": "q35",
+    "firmware": "BIOS",
+    "accel": "tcg",
+    "vcpus": 1,
+    "mem_mib": 512,
+    "nic": "none"
+  },
+  "artifacts": [
+    {
+      "path": "/system/include/archive.h",
+      "sha256": "bfef71d292ec3538339c570456ae009a2d9504d146a046e866aaf9486e9beb73",
+      "size": 56278,
+      "format": "upstream header/license notice"
+    },
+    {
+      "path": "/system/include/archive_entry.h",
+      "sha256": "9cb87774e7f4712a91439c3a0fdd60884b9b7fff8625bc5ba5eeb9b5358f50b8",
+      "size": 35427,
+      "format": "upstream header/license notice"
+    },
+    {
+      "path": "/system/lib/libarchive.a",
+      "sha256": "8c6144f457ba3dbb47f6b7228379230d66ac6a564a04ee0c7f6993b3f9db08bf",
+      "size": 1592806,
+      "format": "static x86_64 archive, 125 native relocatable objects"
+    },
+    {
+      "path": "/system/share/licenses/libarchive/COPYING",
+      "sha256": "30e556b3959e3985d66efefec5eaac51d4995053caa1d3cffe6eb916f146f229",
+      "size": 3089,
+      "format": "upstream header/license notice"
+    },
+    {
+      "path": "/system/share/licenses/libarchive/NOTICES.txt",
+      "sha256": "ec40cb2bad4f7e60aa04fe1947112031b4ac55889732fe2a00178d7ba0d76cb0",
+      "size": 244027,
+      "format": "upstream header/license notice"
+    }
+  ],
+  "combined_artifact_file_bytes": 1931627,
+  "fixture": {
+    "path": "/app/archive-witness",
+    "sha256": "ea8b7b04c7af54a1338232f12c15a09debab8aba5e82f9ce3acc9d252a9561f4",
+    "size": 242408
+  },
+  "cases": [
+    {
+      "name": "native-memory-ustar",
+      "passed": true,
+      "regular_entries": 3,
+      "data_bytes": 131093,
+      "entry_sizes": [
+        0,
+        20,
+        131073
+      ],
+      "raw_tar_bytes": 134656,
+      "binary_payload_fnv1a32": "df7fd055",
+      "raw_tar_fnv1a32": "67862fc9",
+      "independent_header_metadata_checksum_padding_and_eof": true,
+      "exact_libarchive_read_bytes_and_eof": true
+    },
+    {
+      "name": "native-memory-gzip-ustar",
+      "passed": true,
+      "regular_entries": 3,
+      "gzip_bytes": 71553,
+      "gzip_fnv1a32": "a4c59897",
+      "independent_qualified_zlib_exact_raw_tar": true,
+      "exact_libarchive_read_metadata_bytes_and_eof": true,
+      "outer_header_timestamp_zero": true
+    },
+    {
+      "name": "native-witness-exit",
+      "passed": true,
+      "exit": 0,
+      "vfs_handles_clean": true,
+      "archive_extracted": false
+    }
+  ],
+  "rebuild": "Four original staged binary/header/COPYING artifacts identical across independent clean source builds; additional 175-notice artifact independently generated twice from verified release bytes and identical; final complete content equality checked.",
+  "unsupported_diagnostics": {
+    "brk_enosys_allocator_fallback_count": 2
+  },
+  "limits": [
+    "Finite self-generated ordinary in-memory ustar/gzip archive only, three regular entries; no file extraction or filesystem metadata applied.",
+    "No persistent storage, CLI tools, other formats/filters, hostile-input security, ARM or whole upstream suite claim.",
+    "Optional external codecs/crypto/XML/iconv and ACL/xattr integration disabled in this build. Explicit none/gzip fixture uses no external program fallback.",
+    "Initial actual guest witness passed but harness split one version marker into two STDOUT records; corrected marker, added exact byte counts/digests, reran identical ISO; final license-notice package reran same guest witness with exact same results."
+  ]
+}

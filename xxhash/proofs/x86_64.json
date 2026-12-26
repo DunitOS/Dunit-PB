@@ -1,0 +1,148 @@
+{
+  "format": 1,
+  "package": "xxhash",
+  "version": "0.8.4",
+  "source": "https://github.com/Cyan4973/xxHash/releases/tag/v0.8.4",
+  "commit": "c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0",
+  "target": "x86_64",
+  "mode": "musl-static, upstream scalar C, no vector dispatch",
+  "musl_revision": "7492af8fcdc070c546769403091930f7b55add76",
+  "native": "BIOS QEMU TCG q35 CPU max, offline ordinary terminal, strict entropy V2 candidate; CPU source ready",
+  "artifacts": {
+    "installed/app/xxh128sum": {
+      "sha256": "996b074192a7c34dd22bc4a415fbe903283ea4f9c9ee7acd9bd6d7684efe5484",
+      "bytes": 116240
+    },
+    "installed/app/xxh32sum": {
+      "sha256": "996b074192a7c34dd22bc4a415fbe903283ea4f9c9ee7acd9bd6d7684efe5484",
+      "bytes": 116240
+    },
+    "installed/app/xxh3sum": {
+      "sha256": "996b074192a7c34dd22bc4a415fbe903283ea4f9c9ee7acd9bd6d7684efe5484",
+      "bytes": 116240
+    },
+    "installed/app/xxh64sum": {
+      "sha256": "996b074192a7c34dd22bc4a415fbe903283ea4f9c9ee7acd9bd6d7684efe5484",
+      "bytes": 116240
+    },
+    "installed/app/xxhsum": {
+      "sha256": "996b074192a7c34dd22bc4a415fbe903283ea4f9c9ee7acd9bd6d7684efe5484",
+      "bytes": 116240
+    },
+    "installed/system/include/xxhash.h": {
+      "sha256": "3dc8d161e867a62d3417f7885b55fdaded8b7b497e2f165d05c94f4fe24f2ca4",
+      "bytes": 280387
+    },
+    "installed/system/lib/libxxhash.a": {
+      "sha256": "b583ddb118162c42b98d73cb7d575d2b72c18a527618e40ca297f58ccb3e78ca",
+      "bytes": 41872
+    },
+    "installed/system/lib/pkgconfig/libxxhash.pc": {
+      "sha256": "8ba8e83659f2fb835a7ed433d0a04468864fb1b8816d019ebb906d954f426a82",
+      "bytes": 434
+    },
+    "installed/system/share/licenses/xxhash/COPYING.GPL-2.0": {
+      "sha256": "8177f97513213526df2cf6184d8ff986c675afb514d4e68a404010521b880643",
+      "bytes": 18092
+    },
+    "installed/system/share/licenses/xxhash/LICENSE.BSD-2-Clause": {
+      "sha256": "6ffedbc0f7878612d2b23589f1ff2ab15633e1df7963a5d9fc750ec5500c7e7a",
+      "bytes": 1389
+    },
+    "installed/system/share/man/man1/xxhsum.1": {
+      "sha256": "6a6fbe8638916d645477aeb5884487239e6870d8733b613e492202703a7e057f",
+      "bytes": 6904
+    },
+    "library_probe": {
+      "sha256": "9c4d72f999cd153f64fec43740edd3542b263022a5139b0e4e8d5019e8ee19cb",
+      "bytes": 83088
+    },
+    "upstream_sanity": {
+      "sha256": "31a3773d1446459ddafd4d67f3d3019ba78876bcfe2b2c370d717a72ee936000",
+      "bytes": 1222992
+    },
+    "iso": {
+      "sha256": "d70a7c61be02244bc84924a23ed26cbe4c2f7d1984fa467b6cf597be2d0aabc0",
+      "bytes": 11739136
+    },
+    "kernel": {
+      "sha256": "95501c5028b36172f815c5e9fb5c0316cb8eb1b5816bac84c4f56da686580a3e",
+      "bytes": 4948976
+    },
+    "upstream_archive": {
+      "sha256": "ed9fa05b338a5b308eca0c25e93fe4ba8e3adfaa6f94bedf1f39b0a0d1010751",
+      "bytes": 1167704
+    },
+    "upstream_tag_archive": {
+      "sha256": "5738270935e7c3d38a79b3adf7c9692566ce7895a25f67de43ad52ab504acd32",
+      "bytes": 1167538
+    },
+    "serial": {
+      "sha256": "1405dd9ee74902d3b39393f8cae472af01a6d4d880efaff5ded53ea9d1dd42d5",
+      "bytes": 7827
+    },
+    "host_receipt": {
+      "sha256": "0398dbc7d23eaa123731b86e60aed5923c68c09fe5ce0827175b2a8ec283ec41",
+      "bytes": 937
+    },
+    "host_sanity_log": {
+      "sha256": "d0c3adaec20cde4ab94a19dd2ffbdc9ebe6d65071e6baca754b955027bb49a9b",
+      "bytes": 26
+    },
+    "host_reference_library": {
+      "sha256": "7dd49b353facbee50c371d0559ce29db5afee5ac33249ca5c7068420fb642762",
+      "bytes": 71592
+    }
+  },
+  "reference": {
+    "reference_library": "libxxhash.so.0",
+    "version_number": 803,
+    "vectors": 44,
+    "payloads": {
+      "empty.bin": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "xxh32": "02cc5d05",
+        "xxh64": "ef46db3751d8e999",
+        "xxh3": "2d06800538d394c2",
+        "xxh128": "99aa06d3014798d86001c324468d497f"
+      },
+      "small.bin": {
+        "bytes": 3,
+        "sha256": "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad",
+        "xxh32": "32d153ff",
+        "xxh64": "44bc2cf5ad770999",
+        "xxh3": "78af5f94892f3950",
+        "xxh128": "06b05ab6733a618578af5f94892f3950"
+      },
+      "large.bin": {
+        "bytes": 1048613,
+        "sha256": "4908836609efdd1451ac32c24cc5cf281d11e7c9182ffb173662c9abb9bf1671",
+        "xxh32": "f039f3b1",
+        "xxh64": "274a03a556b53c1a",
+        "xxh3": "9f3df3fe9cd3c3db",
+        "xxh128": "ab0dff4e2f7edd3a9f3df3fe9cd3c3db"
+      }
+    }
+  },
+  "cases": {
+    "native_processes": 9,
+    "expected_exit0": 8,
+    "checksum_mismatch_exit1": 1,
+    "vfs_handles_clean": 9,
+    "cli_exact_sums": 12,
+    "verified_checksum_files": 3,
+    "upstream_sanity_vectors": 49948,
+    "upstream_original_source": true,
+    "independent_seeded_vectors": 44,
+    "library_exact_checks": 484,
+    "reproducible_all_stage_bytes": true,
+    "unsupported_metadata_syscalls": 0,
+    "brk_enosys_allocator_fallback": 18
+  },
+  "limits": [
+    "Non-cryptographic checksum algorithm, not a cryptographic integrity/authentication primitive.",
+    "Native evidence covers ordinary named read-only input checksum generation and verification, not every CLI feature, stdin mode, benchmarks, SIMD performance or all upstream test suites.",
+    "No ARM runtime or hardware qualification, network or ABI/security-policy change."
+  ]
+}
