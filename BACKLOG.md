@@ -1,0 +1,21 @@
+# Porting queue
+
+These are **64 candidate packages**, not 64 ported applications. Only a
+directory with a real pinned recipe is a package base entry; only a target
+with actual artifact/guest receipts is qualified. Coordinate dependency
+work so independent builds can proceed without duplicating libraries.
+
+| Stage | Candidate package directories | Acceptance before advancing |
+| --- | --- | --- |
+| P0 development/network | zlib, zstd, bzip2, xz, expat, libiconv, pcre2, openssl, **curl**, **git** | Native dependency builds and representative behavior; Git local repository first; cURL local HTTP then normally verified TLS. |
+| P1 small CLI | sbase, ubase, xxhash, cmark, jq, yq, sqlite, ripgrep, fd, tree, entr, patch | Actual command/exit/output on DunitOS, separately scoped file/process/std/watch support. |
+| P1 data libraries | libarchive, gzip, tar, unzip, zip, libpng, libjpeg-turbo, libwebp, libtiff, giflib, freetype, harfbuzz, utf8proc, oniguruma | Native library/sample fixture with known bytes or pixels; explicit dependency and staging output. |
+| P2 terminal/development | ncurses, libedit, readline, dash, bash, less, nano, vim, lua, make, gawk, diffutils | Native process, TTY/PTY, terminal rendering or deterministic file/text behavior; don't assume general Linux semantics. |
+| P2 networking | ca-certificates, libpsl, libidn2, c-ares, nghttp2, mbedtls, wget, openssh | Documented capabilities, native controlled network behavior, time/entropy and verified trust. |
+| P3 media/UI | opus, libvorbis, flac, wavpack, ffmpeg, sdl3, gstreamer, wpewebkit | Native codec/sample/frame and file fixtures first; display/input/audio/device integration separately. |
+
+Current evidence: `sbase` has six independently tested native x86_64 commands.
+Other entries above are planned or under investigation; a library build without
+native acceptance is not a qualified port. GUI applications require an actual
+native backend, not a Linux binary copied into the package. x86_64 and AArch64
+receipts are independent.
