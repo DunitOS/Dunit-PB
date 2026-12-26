@@ -1,0 +1,20 @@
+format = 1
+name = "zlib"
+version = "1.4"
+description = "Native static zlib compression library for DunitOS package builds"
+license = "Zlib"
+package_type = "library"
+commands = []
+artifacts = ["system/lib/libz.a", "system/include/zlib.h", "system/include/zconf.h", "system/share/licenses/zlib/LICENSE"]
+
+[source]
+kind = "git"
+url = "https://github.com/madler/zlib.git"
+commit = "99623ef7097352da7993ba614161fd6a311e046e"
+
+[build]
+mode = "musl-static"
+script = "build.sh"
+host_dependencies = ["git", "make", "gcc", "binutils", "coreutils", "tar"]
+target_dependencies = []
+targets = ["x86_64"]

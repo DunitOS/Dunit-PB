@@ -15,7 +15,12 @@ work so independent builds can proceed without duplicating libraries.
 | P3 media/UI | opus, libvorbis, flac, wavpack, ffmpeg, sdl3, gstreamer, wpewebkit | Native codec/sample/frame and file fixtures first; display/input/audio/device integration separately. |
 
 Current evidence: `sbase` has six independently tested native x86_64 commands.
-Other entries above are planned or under investigation; a library build without
-native acceptance is not a qualified port. GUI applications require an actual
+`zlib` and `mbedtls` have native x86_64 static library receipts and reproducible
+builds. Mbed TLS has standalone crypto and local certificate verification tests,
+not an end-to-end HTTPS or deployment entropy guarantee. `git` is experimental:
+seven native read-only cases pass; repository writes and networking remain
+blocked. Other entries are
+planned or under investigation; a library build without native acceptance is
+not a qualified port. GUI applications require an actual
 native backend, not a Linux binary copied into the package. x86_64 and AArch64
 receipts are independent.

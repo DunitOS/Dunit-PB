@@ -1,0 +1,22 @@
+{
+  "description": "Native Mbed TLS unmodified upstream selftest and positive PSA/X509 witness",
+  "run": {
+    "cmd": ["exec /app/mbedtls_selftest", "exec /app/mbedtls_native_platform"],
+    "command_actions": {
+      "exec /app/mbedtls_selftest": [{"wait_marker": "[EXEC] /app/mbedtls_selftest returned code=0"}],
+      "exec /app/mbedtls_native_platform": [{"wait_marker": "[EXEC] /app/mbedtls_native_platform returned code=0"}]
+    }
+  },
+  "required": [
+    {"marker": "[ All tests PASS ]"},
+    {"marker": "[MBEDTLS-NATIVE] PSA SHA256 known-answer PASS"},
+    {"marker": "[MBEDTLS-NATIVE] PSA RNG initialized and two deliveries succeeded"},
+    {"marker": "[MBEDTLS-NATIVE] X509 verification result=0 flags=0x00000000"},
+    {"marker": "[MBEDTLS-NATIVE] verified local X509 chain, hostname, dates; verification-required TLS context PASS"},
+    {"marker": "[EXEC] /app/mbedtls_selftest returned code=0"},
+    {"marker": "[EXEC] /app/mbedtls_native_platform returned code=0"}
+  ],
+  "forbidden": [
+    {"marker": "[PANIC]"}, {"marker": "[USER-FAULT]"}, {"marker": "[MBEDTLS-NATIVE] FAIL"}
+  ]
+}

@@ -1,0 +1,41 @@
+--- a/wrapper.c
++++ b/wrapper.c
+@@ -748,9 +748,28 @@
+ 		((flag & ACCESS_EACCES_OK) && err == EACCES));
+ }
+ 
++/*
++ * Dunit's native filesystem exposes actual file-open capability but does
++ * not yet provide a POSIX R_OK permission query. For callers about to read
++ * a config/exclude file, probe the real read-open operation and close it.
++ * Do not change any W_OK/X_OK, ownership or execution checks.
++ */
++static int config_read_access(const char *path, int mode)
++{
++#ifdef DUNIT_NATIVE_PORT
++	if (mode == R_OK) {
++		int fd = open(path, O_RDONLY | O_CLOEXEC | O_NONBLOCK);
++		if (fd < 0)
++			return -1;
++		return close(fd);
++	}
++#endif
++	return access(path, mode);
++}
++
+ int access_or_warn(const char *path, int mode, unsigned flag)
+ {
+-	int ret = access(path, mode);
++	int ret = config_read_access(path, mode);
+ 	if (ret && !access_error_is_ok(errno, flag))
+ 		warn_on_inaccessible(path);
+ 	return ret;
+@@ -758,7 +777,7 @@
+ 
+ int access_or_die(const char *path, int mode, unsigned flag)
+ {
+-	int ret = access(path, mode);
++	int ret = config_read_access(path, mode);
+ 	if (ret && !access_error_is_ok(errno, flag))
+ 		die_errno(_("unable to access '%s'"), path);
+ 	return ret;

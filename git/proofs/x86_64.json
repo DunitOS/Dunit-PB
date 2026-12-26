@@ -1,0 +1,177 @@
+{
+  "format": 1,
+  "package": "git",
+  "source_revision": "dec13ab65fd1479d0d70a320aeac692fd289dcf2",
+  "target": "x86_64",
+  "mode": "musl-static",
+  "qualification": "partial-read-only; repository operations blocked",
+  "musl_revision": "7492af8fcdc070c546769403091930f7b55add76",
+  "zlib_revision": "99623ef7097352da7993ba614161fd6a311e046e",
+  "zlib_sha256": "16eb40b0363fbf80da187a3a8b937e664e88a0ec345ec73c38612c8689828209",
+  "kernel_sha256": "f2480d7feee0580cc94098e505e269b9a7da1180740c6e646d89f7a8f053fd94",
+  "iso_sha256": "674004c36cf65d7e8a12139a43d320722ea5d894e28fb3bb63d12bb7aae41c56",
+  "blocked_iso_sha256": "1dcf0be31a767ce013307d28f5f1cbc62004bb310ec75c1f288cbce9386fd77a",
+  "native_qemu": {
+    "machine": "q35",
+    "firmware": "BIOS",
+    "accel": "tcg",
+    "vcpus": 1,
+    "mem_mib": 512
+  },
+  "artifacts": [
+    {
+      "path": "/app/git",
+      "sha256": "0f4f72c3b776870942619d0f597493d06770c2fb9752c3dccac7e432148977ec",
+      "size": 4129352
+    }
+  ],
+  "patch": {
+    "path": "recipe/git/patches/0001-native-read-open-config.patch",
+    "sha256": "c07639dc193cb47417611a6bad3fd9917ddcab2ed3715dd79cb70ef99b0f8e7b",
+    "size": 1181
+  },
+  "cases": [
+    {
+      "argv": [
+        "--version"
+      ],
+      "exit": 0,
+      "stdout": "git version 2.98.0",
+      "stderr_contains": null,
+      "vfs_handles_clean": true,
+      "brk_enosys_fallback_count": 2,
+      "passed": true
+    },
+    {
+      "argv": [
+        "hash-object",
+        "/data/pb-git-text.txt"
+      ],
+      "exit": 0,
+      "stdout": "2cc84c01bbebd8305fb4196e9f99d8aa7b9d659b",
+      "stderr_contains": null,
+      "vfs_handles_clean": true,
+      "brk_enosys_fallback_count": 2,
+      "passed": true
+    },
+    {
+      "argv": [
+        "hash-object",
+        "/data/pb-git-empty.bin"
+      ],
+      "exit": 0,
+      "stdout": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "stderr_contains": null,
+      "vfs_handles_clean": true,
+      "brk_enosys_fallback_count": 2,
+      "passed": true
+    },
+    {
+      "argv": [
+        "hash-object",
+        "/data/pb-git-binary.bin"
+      ],
+      "exit": 0,
+      "stdout": "3799e46c1327d113eea49cdbad3094b7129a7fcf",
+      "stderr_contains": null,
+      "vfs_handles_clean": true,
+      "brk_enosys_fallback_count": 2,
+      "passed": true
+    },
+    {
+      "argv": [
+        "hash-object",
+        "/data/not-present.bin"
+      ],
+      "exit": 128,
+      "stdout": null,
+      "stderr_contains": "could not open '/data/not-present.bin' for reading: No such file or directory",
+      "vfs_handles_clean": true,
+      "brk_enosys_fallback_count": 2,
+      "passed": true
+    },
+    {
+      "argv": [
+        "config",
+        "--file",
+        "/data/pb-git.cfg",
+        "--get",
+        "dunit.value"
+      ],
+      "exit": 0,
+      "stdout": "native",
+      "stderr_contains": null,
+      "vfs_handles_clean": true,
+      "brk_enosys_fallback_count": 2,
+      "passed": true
+    },
+    {
+      "argv": [
+        "config",
+        "--file",
+        "/data/pb-git.cfg",
+        "--get",
+        "dunit.missing"
+      ],
+      "exit": 1,
+      "stdout": null,
+      "stderr_contains": null,
+      "vfs_handles_clean": true,
+      "brk_enosys_fallback_count": 2,
+      "passed": true
+    }
+  ],
+  "blocked_operations": [
+    {
+      "argv": [
+        "init",
+        "--initial-branch=main",
+        "/tmp/pb-git-work"
+      ],
+      "exit": 128,
+      "stderr_contains": "Cannot access work tree '/tmp/pb-git-work': Not supported",
+      "reason": "X_OK query intentionally unsupported",
+      "vfs_handles_clean": true
+    },
+    {
+      "argv": [
+        "init",
+        "--bare",
+        "--initial-branch=main",
+        "/tmp/pb-git-bare"
+      ],
+      "exit": 128,
+      "stderr_contains": "file /tmp/pb-git-bare/config unwritable: Not supported",
+      "reason": "W_OK query intentionally unsupported, read-only replacement protection retained",
+      "vfs_handles_clean": true
+    },
+    {
+      "argv": [
+        "-C",
+        "/tmp/pb-git-work",
+        "status",
+        "--short"
+      ],
+      "exit": 128,
+      "stderr_contains": "not a git repository",
+      "reason": "repository init failed",
+      "vfs_handles_clean": true
+    }
+  ],
+  "unpatched_baseline": {
+    "artifact": {
+      "path": "build/git-unpatched",
+      "sha256": "bcc18d17a4e43ecc878d0b077ef4d2382dcabedd681a65b07b210a245e0af3bc",
+      "size": 4129352
+    },
+    "actual_records": 8,
+    "all_exit": 128,
+    "stderr_contains": "unable to access '/system/etc/gitconfig': Not supported"
+  },
+  "rebuild": "native executable byte-identical across fresh pinned source builds",
+  "limits": [
+    "Actual native version/hash-object and standalone config read only; missing file/key negatives qualify error behavior.",
+    "No repository init/add/commit/log, persistent repository, network/remote helpers, executable hooks or ARM runtime qualification.",
+    "Dunit retains fail-closed access(R_OK/W_OK/X_OK) permission adapter; narrow patch substitutes actual read-open for config/excludes only. No write, executable, ownership or kernel checks altered."
+  ]
+}

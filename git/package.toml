@@ -1,0 +1,18 @@
+format = 1
+name = "git"
+version = "2.98.0"
+description = "Experimental native Git client; version, detached hashing and config reads qualify, repository mutation not yet supported"
+license = "GPL-2.0-only"
+commands = ["git"]
+
+[source]
+kind = "git"
+url = "https://github.com/git/git.git"
+commit = "dec13ab65fd1479d0d70a320aeac692fd289dcf2"
+
+[build]
+mode = "musl-static"
+script = "build.sh"
+host_dependencies = ["git", "make", "gcc", "binutils", "coreutils", "tar", "sed", "awk"]
+target_dependencies = ["zlib"]
+targets = ["x86_64"]

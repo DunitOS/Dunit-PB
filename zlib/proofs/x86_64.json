@@ -1,0 +1,76 @@
+{
+  "format": 1,
+  "package": "zlib",
+  "source_revision": "99623ef7097352da7993ba614161fd6a311e046e",
+  "target": "x86_64",
+  "mode": "musl-static",
+  "musl_revision": "7492af8fcdc070c546769403091930f7b55add76",
+  "kernel_sha256": "f2480d7feee0580cc94098e505e269b9a7da1180740c6e646d89f7a8f053fd94",
+  "iso_sha256": "fca267a58ea2c554bf95ebd2796702d6decde7fc0f2365ed270e319094d7a991",
+  "artifacts": [
+    {
+      "path": "/system/lib/libz.a",
+      "sha256": "16eb40b0363fbf80da187a3a8b937e664e88a0ec345ec73c38612c8689828209",
+      "size": 143430
+    },
+    {
+      "path": "/system/include/zlib.h",
+      "sha256": "2c404dcaa08709c2a129aea18f3dad4fb5acc5cb52ef12b6223bf8e78c195801",
+      "size": 104881
+    },
+    {
+      "path": "/system/include/zconf.h",
+      "sha256": "7e5944546a1bdd0b1a447e7fea51c9b808b6db8de9aaa22787de8c09f40e8f2d",
+      "size": 17270
+    }
+  ],
+  "fixture": {
+    "path": "/app/zlib-example",
+    "sha256": "5ce8475daf3c5a1f7276cad732fd9dc6a1ff02a441c9b8f6d75efd6631def753",
+    "size": 130888
+  },
+  "native_qemu": {
+    "machine": "q35",
+    "firmware": "BIOS",
+    "accel": "tcg",
+    "vcpus": 1,
+    "mem_mib": 512
+  },
+  "cases": [
+    {
+      "name": "upstream-test-example",
+      "argv": [
+        "/tmp/zlib-proof.gz"
+      ],
+      "exit": 0,
+      "passed": true,
+      "markers": [
+        "zlib version 1.4 = 0x1400",
+        "uncompress(): hello, hello!",
+        "gzread(): hello, hello!",
+        "gzgets() after gzseek:  hello!",
+        "inflate(): hello, hello!",
+        "large_inflate(): OK",
+        "after inflateSync(): hello, hello!",
+        "inflate with dictionary: hello, hello!"
+      ],
+      "vfs_handles_clean": true,
+      "brk_enosys_fallback_count": 2
+    },
+    {
+      "name": "unavailable-path-negative",
+      "argv": [
+        "/data/zlib-proof.gz"
+      ],
+      "exit": 1,
+      "passed": true,
+      "expected_error": "gzopen error",
+      "vfs_handles_clean": true
+    }
+  ],
+  "rebuild": "static archive and installed headers byte-identical from fresh source",
+  "limits": [
+    "x86_64 qualification only, no ARM runtime claim",
+    "Native upstream example, not entire upstream suite. The negative unavailable-path check is not a successful gzip execution."
+  ]
+}

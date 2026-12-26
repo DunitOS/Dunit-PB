@@ -1,0 +1,182 @@
+{
+  "format": 1,
+  "package": "mbedtls",
+  "version": "4.1.2",
+  "bundled_tf_psa_crypto": "1.1.2",
+  "target": "x86_64",
+  "mode": "musl-static",
+  "license": "Apache-2.0",
+  "source_sha256": "392215e5e4846df04e2f4c4516079303bd73edde837d8f3e68fb4d4d7ddf0126",
+  "musl_revision": "7492af8fcdc070c546769403091930f7b55add76",
+  "musl_libc_a_sha256": "5d7b25547537849f735c0bea1eca5dd7876480eb5d9e253a0ac08ad9f4e417e9",
+  "compiler": "GCC 14.2.0 with OS-native x86-64 baseline wrapper",
+  "cmake": "3.31.6",
+  "kernel_sha256": "f2480d7feee0580cc94098e505e269b9a7da1180740c6e646d89f7a8f053fd94",
+  "root_archive_sha256": "941e3139357710a9cdefe342abf1a80f9988e5dc80d2b7c56715a02bb7b5a0b5",
+  "iso_sha256": "b9d3fa9544996e2b6b0d9aca065b96f5ebe679b97252215b7d4ddccc38da842d",
+  "target_artifacts": [
+    {
+      "path": "system/lib/libmbedtls.a",
+      "sha256": "8fbf91a4110bd011ae47f2229f3f94984d11422cb5a21b996a4b3c3fadcd281a",
+      "bytes": 554924,
+      "elf": "ELF64 REL x86_64",
+      "members": 21
+    },
+    {
+      "path": "system/lib/libmbedx509.a",
+      "sha256": "2f5cb99e55e6728b18294edf7626ff764281ddb78a7983f6600c26c9350e0a4a",
+      "bytes": 157950,
+      "elf": "ELF64 REL x86_64",
+      "members": 12
+    },
+    {
+      "path": "system/lib/libtfpsacrypto.a",
+      "sha256": "2776501f387445b984171b58d93b059a1e0f3e1614024c9761556087e2f1a910",
+      "bytes": 1006306,
+      "elf": "ELF64 REL x86_64",
+      "members": 81
+    },
+    {
+      "path": "system/lib/libmbedcrypto.a",
+      "sha256": "2776501f387445b984171b58d93b059a1e0f3e1614024c9761556087e2f1a910",
+      "bytes": 1006306,
+      "elf": "ELF64 REL x86_64",
+      "members": 81
+    }
+  ],
+  "archive_reproducibility": "two independent clean archive sets byte-identical",
+  "witness_artifacts": [
+    {
+      "path": "/app/mbedtls_native_platform",
+      "sha256": "b0a81cb16c61eff026cf7e1a552ac076e3dea91c06b199faa02cc30924e1cb36",
+      "bytes": 287512
+    },
+    {
+      "path": "/app/mbedtls_selftest",
+      "sha256": "110c550943bf26070d46310872307fa0c9c53474e9b9c8b9f02340e9618bf047",
+      "bytes": 321648
+    }
+  ],
+  "native_qemu": {
+    "machine": "q35",
+    "firmware": "BIOS",
+    "accel": "tcg",
+    "vcpus": 4,
+    "mem_mib": 512,
+    "lanes": [
+      {
+        "cpu_marker": "[ENTROPY] csprng=chacha20 rdseed=0 rdrand=0",
+        "harness_receipt_sha256": "9c3f5e7702095e629c5a565d6f30f5c6f8a109fa2fe0754a54faa561aff5ad28",
+        "commands": [
+          {
+            "name": "mbedtls_selftest",
+            "exit": 0,
+            "duration_s": 4.07,
+            "vfs_handles_clean": true
+          },
+          {
+            "name": "mbedtls_native_platform",
+            "exit": 0,
+            "duration_s": 2.77,
+            "vfs_handles_clean": true
+          }
+        ],
+        "passed": true
+      },
+      {
+        "cpu_marker": "[ENTROPY] csprng=chacha20 rdseed=1 rdrand=1",
+        "harness_receipt_sha256": "5483b79c3b9604839c04c0d00006f51ed7db2f762b391ecf37c83bf34e4f88f2",
+        "commands": [
+          {
+            "name": "mbedtls_selftest",
+            "exit": 0,
+            "duration_s": 4.11,
+            "vfs_handles_clean": true
+          },
+          {
+            "name": "mbedtls_native_platform",
+            "exit": 0,
+            "duration_s": 2.75,
+            "vfs_handles_clean": true
+          }
+        ],
+        "passed": true
+      }
+    ],
+    "upstream_selftest_suites_each": 27
+  },
+  "superseded_initial_source_path_variant": {
+    "archives": [
+      {
+        "path": "system/lib/libmbedtls.a",
+        "sha256": "2f3c7e65b11671bd4c1f6bc16d895ab8e59a1b19123ee13543337841ba7f0e57",
+        "bytes": 554932
+      },
+      {
+        "path": "system/lib/libmbedx509.a",
+        "sha256": "2f5cb99e55e6728b18294edf7626ff764281ddb78a7983f6600c26c9350e0a4a",
+        "bytes": 157950
+      },
+      {
+        "path": "system/lib/libtfpsacrypto.a",
+        "sha256": "2776501f387445b984171b58d93b059a1e0f3e1614024c9761556087e2f1a910",
+        "bytes": 1006306
+      },
+      {
+        "path": "system/lib/libmbedcrypto.a",
+        "sha256": "2776501f387445b984171b58d93b059a1e0f3e1614024c9761556087e2f1a910",
+        "bytes": 1006306
+      }
+    ],
+    "native_lanes": [
+      {
+        "cpu_marker": "[ENTROPY] csprng=chacha20 rdseed=0 rdrand=0",
+        "harness_receipt_sha256": "f3ef393e5c17ce0b05c451ecaa71cc345b794c0131f63791365a980689fb7d68",
+        "commands": [
+          {
+            "name": "mbedtls_selftest",
+            "exit": 0,
+            "duration_s": 4.84,
+            "vfs_handles_clean": true
+          },
+          {
+            "name": "mbedtls_native_platform",
+            "exit": 0,
+            "duration_s": 2.76,
+            "vfs_handles_clean": true
+          }
+        ],
+        "passed": true
+      },
+      {
+        "cpu_marker": "[ENTROPY] csprng=chacha20 rdseed=1 rdrand=1",
+        "harness_receipt_sha256": "4406597f46a630c339e389edb40e0b360ed9a78a7c80827125f8eba5fcb7cd1f",
+        "commands": [
+          {
+            "name": "mbedtls_selftest",
+            "exit": 0,
+            "duration_s": 4.67,
+            "vfs_handles_clean": true
+          },
+          {
+            "name": "mbedtls_native_platform",
+            "exit": 0,
+            "duration_s": 2.71,
+            "vfs_handles_clean": true
+          }
+        ],
+        "passed": true
+      }
+    ],
+    "difference": "Only libmbedtls.a bytes differ due to compiler source path normalization; original preserved for early cURL integration qualification."
+  },
+  "limits": [
+    "Actual x86_64 DunitOS guest; no ARM or physical hardware claim.",
+    "Positive upstream self-test and local X.509/required TLS context only; socket transport proven separately by curl package.",
+    "Default emulated CPU lacks RDSEED/RDRAND, so kernel may use timing/jitter fallback. Successful RNG API calls are not evidence of entropy strength or production-safe TLS on that configuration.",
+    "CPU max emulates RDSEED/RDRAND availability; this is not physical hardware assurance.",
+    "Unmodified default Mbed TLS config, including certificate validity checks and native entropy path; no TLS downgrade or certificate bypass.",
+    "No security audit or complete upstream test-suite claim. Deployment requires strong entropy readiness and trust-store policy.",
+    "Two expected musl brk ENOSYS diagnostics per application may precede successful mmap-backed allocation."
+  ]
+}

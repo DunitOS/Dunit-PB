@@ -1,0 +1,20 @@
+format = 1
+name = "mbedtls"
+version = "4.1.2"
+description = "Mbed TLS LTS static TLS, X.509 and PSA Crypto libraries for DunitOS"
+license = "Apache-2.0"
+package_type = "library"
+commands = []
+artifacts = ["system/lib/libmbedtls.a", "system/lib/libmbedx509.a", "system/lib/libtfpsacrypto.a", "system/lib/libmbedcrypto.a", "system/include", "system/lib/pkgconfig", "system/lib/cmake", "system/share/licenses/mbedtls"]
+
+[source]
+kind = "archive"
+url = "https://github.com/Mbed-TLS/mbedtls/releases/download/mbedtls-4.1.2/mbedtls-4.1.2.tar.bz2"
+sha256 = "392215e5e4846df04e2f4c4516079303bd73edde837d8f3e68fb4d4d7ddf0126"
+
+[build]
+mode = "musl-static"
+script = "build.sh"
+host_dependencies = ["cmake", "make", "gcc", "binutils", "coreutils", "tar", "bzip2", "python3"]
+target_dependencies = []
+targets = ["x86_64"]
