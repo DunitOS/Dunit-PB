@@ -1,0 +1,177 @@
+{
+  "format": 1,
+  "package": "gawk",
+  "version": "5.4.2",
+  "source_sha256": "b95e4909533b5f988c6b5e5539b3b3ddf76e7d7df02ca2e5b5b7d6f62db78e6a",
+  "source_signature_sha256": "9030992e721a3a053b731de17576bc475bcc81ad1e7129f4fe6cbec49b1f4b88",
+  "source_signature": {
+    "validsig": true,
+    "fingerprint": "D1967C63788713177D861ED7DF597815937EC0D2",
+    "keyring": "https://ftp.gnu.org/gnu/gnu-keyring.gpg",
+    "keyring_sha256": "4ca09b53f83528ed6b73d2e212f03f659fedc7e16da6369f0ae7b6da5c0acf82",
+    "trust_scope": "Signature cryptographically verified using official GNU project keyring; no independent personal trust certification asserted."
+  },
+  "target": "x86_64",
+  "mode": "musl-static",
+  "musl_revision": "7492af8fcdc070c546769403091930f7b55add76",
+  "kernel_sha256": "7fc5591e82517759f46aa880c9f95fac855e78fece2c341803afe5f0044048ed",
+  "stock_archive_sha256": "e521d109e000e9642795a9dc9df2e40b6e5891153586894ebdc450334e4f157f",
+  "iso_sha256": "0ee69b403a2f72d6c92a9d6fed6d9e95b73df010915852f278c0b2ee0cb53a8e",
+  "native_qemu": {
+    "version": "10.0.13",
+    "machine": "q35",
+    "firmware": "BIOS",
+    "accel": "tcg",
+    "vcpus": 1,
+    "mem_mib": 512
+  },
+  "artifacts": [
+    {
+      "path": "/app/gawk",
+      "sha256": "804d8088f463b7479a6eb45b8eba65b40f2e6a36d340207aac2beb87816c270a",
+      "size": 1233936
+    },
+    {
+      "path": "/system/share/licenses/gawk/COPYING",
+      "sha256": "8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903",
+      "size": 35147
+    }
+  ],
+  "fixture": {
+    "path": "/app/gawk-cli-probe",
+    "sha256": "84a831e032cafcff939749741aa39a2c3aff8e9dbe4c82b268ef3874e0f1466c",
+    "size": 42328
+  },
+  "configuration": {
+    "upstream_sandbox_enabled": true,
+    "dynamic_extensions": false,
+    "persistent_malloc": false,
+    "mpfr": false,
+    "socket_profile": false,
+    "file_input": "regular file verified by actual open+fstat or inherited stdin; script-level redirection refused. Explicit -f trusted local program.",
+    "identity_metadata": "unsupported PROCINFO pid/ppid/pgrpid/uid/euid/gid/egid/group fields not inserted.",
+    "unknown_inode_identity": "never inferred equal from zero inode; recursive includes refused."
+  },
+  "cases": [
+    {
+      "name": "named regular-file field/record split",
+      "exit": 0,
+      "passed": true,
+      "child_pid": 3,
+      "expected_stdout": "1:apple:red:2\n2:banana:yellow:7\n3:apple:green:5\n4:pear:green:3\n5:banana:yellow:1\nrecords=5 fields=3\n",
+      "byte_exact": true
+    },
+    {
+      "name": "trusted local map and sum through -f",
+      "exit": 0,
+      "passed": true,
+      "child_pid": 4,
+      "expected_stdout": "apple=7/2\nbanana=8/2\npear=3/1\nsum=18\n",
+      "byte_exact": true
+    },
+    {
+      "name": "ordinary anchored regex filter",
+      "exit": 0,
+      "passed": true,
+      "child_pid": 5,
+      "expected_stdout": "apple:5\npear:3\nmatched=2\n",
+      "byte_exact": true
+    },
+    {
+      "name": "inherited stdin with -v numeric filter",
+      "exit": 0,
+      "passed": true,
+      "child_pid": 6,
+      "expected_stdout": "banana:7\napple:5\n",
+      "byte_exact": true
+    },
+    {
+      "name": "explicit trusted normal script file",
+      "exit": 0,
+      "passed": true,
+      "child_pid": 7,
+      "expected_stdout": "rows=5 sum=18\n",
+      "byte_exact": true
+    },
+    {
+      "name": "unavailable identity metadata keys absent",
+      "exit": 0,
+      "passed": true,
+      "child_pid": 8,
+      "expected_stdout": "identity_keys_absent=1\n",
+      "byte_exact": true
+    },
+    {
+      "name": "missing local input",
+      "exit": 2,
+      "passed": true,
+      "child_pid": 9,
+      "expected_stdout": "",
+      "byte_exact": true
+    },
+    {
+      "name": "directory not regular input",
+      "exit": 2,
+      "passed": true,
+      "child_pid": 10,
+      "expected_stdout": "",
+      "byte_exact": true
+    },
+    {
+      "name": "unsupported local output redirection",
+      "exit": 2,
+      "passed": true,
+      "child_pid": 11,
+      "expected_stdout": "",
+      "byte_exact": true
+    },
+    {
+      "name": "unsupported profiling output",
+      "exit": 2,
+      "passed": true,
+      "child_pid": 12,
+      "expected_stdout": "",
+      "byte_exact": true
+    }
+  ],
+  "result": {
+    "parent_exit": 0,
+    "vfs_handles_clean": true,
+    "actual_generated_records": 5,
+    "actual_fields_per_record": 3,
+    "sum": 18,
+    "regex_matches": 2,
+    "original_csv_and_primary_script_preserved_exact": true,
+    "refused_output_destinations_absent": true,
+    "brk_enosys_fallback_count": 20
+  },
+  "markers": [
+    "GAWK_CLI_NATIVE created actual 5-record data and trusted local script",
+    "GAWK_CLI_NATIVE record/field split exact rows=5 fields=3",
+    "GAWK_CLI_NATIVE associative map exact sum=18 apples=7/2 bananas=8/2 pears=3/1",
+    "GAWK_CLI_NATIVE ordinary regex filter exact matched=2",
+    "GAWK_CLI_NATIVE inherited stdin and explicit trusted local -f exact",
+    "GAWK_CLI_NATIVE unavailable identity metadata absent",
+    "GAWK_CLI_NATIVE missing/non-regular/output/profile refused no-destination=yes inputs-preserved=yes"
+  ],
+  "initial_runs": [
+    {
+      "parent_exit": 25,
+      "reason": "Native console fd0 fstat EINVAL; replaced the inappropriate descriptor-validity test with real F_GETFD. Actual regular-file fstat still required."
+    },
+    {
+      "parent_exit": 32,
+      "reason": "Second fixture program exceeded existing 128-byte SpawnArgs individual string bound; moved longer trusted programs to real local -f files without changing ABI or kernel."
+    },
+    {
+      "parent_exit": 95,
+      "reason": "Upstream warned and returned success for EISDIR. Dunit local-data profile now propagates actual directory error as fatal instead."
+    }
+  ],
+  "rebuild": "Installed CLI and license byte-identical across independent pinned source builds.",
+  "limits": [
+    "Trusted generated local data and scripts only. No system(), pipes, socket/network, dynamically loaded extensions or untrusted scripts were exercised.",
+    "Always-enabled upstream sandbox is a restricted-function profile, not a general untrusted-code containment guarantee. This does not claim elimination of every unused implementation symbol (linked popen exists).",
+    "Explicit native read-only data/source input; file-producing diagnostic, persistent, arbitrary precision, and recursive includes unsupported. Console stdin, full upstream test suite, hostile corpus, performance and ARM runtime unqualified."
+  ]
+}

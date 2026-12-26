@@ -1,0 +1,215 @@
+--- a/main.c
++++ b/main.c
+@@ -135,7 +135,14 @@
+ 
+ bool using_persistent_malloc = false;
+ const char *persist_file;
++#ifdef DUNIT_NATIVE_PORT
++/* Minimal read-only local-data profile. Upstream's sandbox flag prevents
++ * program-level command execution and redirection; this port does not
++ * advertise a general untrusted-script containment guarantee. */
++enum do_flag_values do_flags = DO_SANDBOX;
++#else
+ enum do_flag_values do_flags = DO_FLAG_NONE;
++#endif
+ bool do_itrace = false;			/* provide simple instruction trace */
+ bool do_optimize = true;		/* apply default optimizations */
+ static int do_binary = false;		/* hands off my data! */
+@@ -224,6 +231,13 @@
+ 
+ 	myname = gawk_name(argv[0]);
+ 
++#ifdef DUNIT_NATIVE_PORT
++	if (getenv("GAWK_PERSIST_FILE") != NULL) {
++		fprintf(stderr, "%s: persistent memory is not supported by the Dunit local-data profile\n", myname);
++		exit(EXIT_FAILURE);
++	}
++#endif
++
+ 	using_persistent_malloc = enable_pma(argv);
+ #ifdef HAVE_MPFR
+ 	mp_set_memory_functions(mpfr_mem_alloc, mpfr_mem_realloc, mpfr_mem_free);
+@@ -278,7 +292,16 @@
+ 	Nnull_string = make_string("", 0);
+ 
+ 	/* Robustness: check that file descriptors 0, 1, 2 are open */
++#ifdef DUNIT_NATIVE_PORT
++	/* Descriptor validity is distinct from optional stat metadata on
++	 * native console/stream descriptors. Check the actual fd flags. */
++	for (int fd = 0; fd <= 2; ++fd)
++		if (fcntl(fd, F_GETFD) < 0)
++			fatal(_("Dunit local-data profile requires open standard fd %d: %s"),
++				fd, strerror(errno));
++#else
+ 	init_fds();
++#endif
+ 
+ 	/* init array handling. */
+ 	array_init();
+@@ -363,8 +386,10 @@
+ 		fatal(_("`--posix' and `--csv' conflict"));
+ 
+ 	if (do_lint) {
++#ifndef DUNIT_NATIVE_PORT
+ 		if (os_is_setuid())
+ 			lintwarn(_("running %s setuid root may be a security problem"), myname);
++#endif
+ 		if (do_intervals)
+ 			lintwarn(_("The -r/--re-interval options no longer have any effect"));
+ 	}
+@@ -378,8 +403,10 @@
+ 		init_mpfr(DEFAULT_PREC, DEFAULT_ROUNDMODE);
+ #endif
+ 
++#ifndef DUNIT_NATIVE_PORT
+ 	/* load group set */
+ 	init_groupset();
++#endif
+ 
+ #ifdef HAVE_MPFR
+ 	if (do_mpfr) {
+@@ -1040,6 +1067,7 @@
+ #define getpgrp_arg() getpid()
+ #endif
+ 
++#ifndef DUNIT_NATIVE_PORT
+ 	value = getpgrp(getpgrp_arg());
+ 	update_PROCINFO_num("pgrpid", value);
+ 
+@@ -1066,10 +1094,11 @@
+ 
+ 	value = getegid();
+ 	update_PROCINFO_num("egid", value);
++#endif
+ 
+ 	update_PROCINFO_str("FS", current_field_sep_str());
+ 
+-#if defined (HAVE_GETGROUPS) && defined(NGROUPS_MAX) && NGROUPS_MAX > 0
++#if !defined(DUNIT_NATIVE_PORT) && defined(HAVE_GETGROUPS) && defined(NGROUPS_MAX) && NGROUPS_MAX > 0
+ 	for (i = 0; i < ngroups; i++) {
+ 		sprintf(name, "group%d", i + 1);
+ 		value = groupset[i];
+@@ -1558,6 +1587,13 @@
+ 		if (do_posix)
+ 			opterr = true;
+ 
++#ifdef DUNIT_NATIVE_PORT
++		/* Do not enter file-producing diagnostic/debug or unavailable
++		 * extension/precision/persistence flows. */
++		if (c == 'd' || c == 'D' || c == 'g' || c == 'i' ||
++		    c == 'l' || c == 'p' || c == 'o' || c == 'T' || c == 'M')
++			fatal(_("requested option is unsupported by the Dunit local-data profile"));
++#endif
+ 		switch (c) {
+ 		case 'F':
+ 			add_preassign(PRE_ASSIGN_FS, optarg);
+--- a/io.c
++++ b/io.c
+@@ -411,10 +411,12 @@
+ 		update_ERRNO_int(errcode);
+ 		iop_close(iop);
+ 		*curfile = NULL;
++#ifndef DUNIT_NATIVE_PORT
+ 		if (! valid && errcode == EISDIR && ! do_traditional) {
+ 			warning(_("command line argument `%s' is a directory: skipped"), fname);
+ 			return;		/* read next file */
+ 		}
++#endif
+ 		fatal(_("cannot open file `%s' for reading: %s"),
+ 				fname, strerror(errcode));
+ 	}
+@@ -1854,6 +1856,44 @@
+ 	struct inet_socket_info isi;
+ 	int save_errno = 0;
+ 
++#ifdef DUNIT_NATIVE_PORT
++	/* Only caller-selected stdin and actual regular files are supported.
++	 * Avoid the /inet and /dev/fd pseudo-file path entirely; never
++	 * invent readable file metadata. */
++	if (mode[0] != 'r') {
++		errno = ENOTSUP;
++		return INVALID_HANDLE;
++	}
++	if (strcmp(name, "-") == 0)
++		return fileno(stdin);
++	if (strncmp(name, "/dev/", 5) == 0 ||
++	    inetfile(name, strlen(name), &isi)) {
++		errno = ENOTSUP;
++		return INVALID_HANDLE;
++	}
++	flag = str2mode(mode);
++	if ((flag & O_ACCMODE) != O_RDONLY) {
++		errno = ENOTSUP;
++		return INVALID_HANDLE;
++	}
++	openfd = open(name, flag, 0666);
++	if (openfd != INVALID_HANDLE) {
++		struct stat st;
++		int e = 0;
++		if (fstat(openfd, &st) < 0)
++			e = errno;
++		else if (!S_ISREG(st.st_mode))
++			e = S_ISDIR(st.st_mode) ? EISDIR : ENOTSUP;
++		if (e != 0) {
++			close(openfd);
++			errno = e;
++			return INVALID_HANDLE;
++		}
++		if (openfd > fileno(stderr))
++			os_close_on_exec(openfd, name, "file", "");
++	}
++	return openfd;
++#endif
+ 	openfd = devopen_simple(name, mode, false);
+ 	if (openfd != INVALID_HANDLE)
+ 		return openfd;
+--- a/awkgram.y
++++ b/awkgram.y
+@@ -2848,6 +2848,12 @@
+ 		*already_included = false;
+ 	if (errcode)
+ 		*errcode = 0;
++#ifdef DUNIT_NATIVE_PORT
++	/* No recursive source discovery or native library loading with
++	 * unavailable file identity metadata. Explicit -f remains read-only. */
++	if (stype == SRC_INC || stype == SRC_NSINC || stype == SRC_EXTLIB)
++		fatal(_("source includes and extensions are unsupported by the Dunit local-data profile"));
++#endif
+ 	if (stype == SRC_CMDLINE || stype == SRC_STDIN)
+ 		return do_add_srcfile(stype, src, NULL, thisfile);
+ 
+--- a/awkgram.c
++++ b/awkgram.c
+@@ -5374,6 +5374,12 @@
+ 		*already_included = false;
+ 	if (errcode)
+ 		*errcode = 0;
++#ifdef DUNIT_NATIVE_PORT
++	/* No recursive source discovery or native library loading with
++	 * unavailable file identity metadata. Explicit -f remains read-only. */
++	if (stype == SRC_INC || stype == SRC_NSINC || stype == SRC_EXTLIB)
++		fatal(_("source includes and extensions are unsupported by the Dunit local-data profile"));
++#endif
+ 	if (stype == SRC_CMDLINE || stype == SRC_STDIN)
+ 		return do_add_srcfile(stype, src, NULL, thisfile);
+ 
+--- a/posix/gawkmisc.c
++++ b/posix/gawkmisc.c
+@@ -304,9 +304,17 @@
+ {
+ 	struct stat st;
+ 
++#ifdef DUNIT_NATIVE_PORT
++	/* A zero inode from the native metadata bridge is unknown, not
++	 * evidence that two source files are the same. */
++	return (stat(path, & st) == 0 && st.st_ino != 0 &&
++		src->sbuf.st_ino != 0 && st.st_dev == src->sbuf.st_dev &&
++		st.st_ino == src->sbuf.st_ino);
++#else
+ 	return (stat(path, & st) == 0
+ 		&& st.st_dev == src->sbuf.st_dev
+ 		&& st.st_ino == src->sbuf.st_ino);
++#endif
+ }
+ 
+ void

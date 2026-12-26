@@ -1,0 +1,75 @@
+{
+  "kernel_sha256": "95501c5028b36172f815c5e9fb5c0316cb8eb1b5816bac84c4f56da686580a3e",
+  "curl_elf_sha256": "a1c2d8ae1522e62153f0d8deec083ed41f32305c96a92d0c3080318af0b800f1",
+  "stock_netd_sha256": "0b300891afab2d3db51c619360aeebcac2a14c0ea0f77397435a60b9dac7dcc0",
+  "private_init_sha256": "ab66c15e6278fb8a130f6cb632efcea29451407cbf2ee7b7d4f0fb11040d3585",
+  "native_environment": "QEMU TCG BIOS CPU max; trusted=ready source=cpu, emulated RDSEED/RDRAND; localhost-only test CA/peer",
+  "lanes": {
+    "trusted": {
+      "ok": true,
+      "wire": {
+        "ok": true,
+        "packets": 19,
+        "bytes": 1657,
+        "responses": 9,
+        "errors": [],
+        "transport": "localhost-tcp-qemu-socket",
+        "protocols": [
+          "ARP",
+          "UDP",
+          "DNS",
+          "TCP",
+          "TLS1.3",
+          "HTTP/1.1"
+        ],
+        "requests": [
+          [
+            "GET",
+            "/secure"
+          ]
+        ],
+        "tls_version": "TLSv1.3",
+        "host_tls_bytes": 1468,
+        "stages": [
+          "dns_resolved",
+          "tls_handshake_ok"
+        ],
+        "negative": false
+      },
+      "serial_sha256": "e701e02403ad4f311d2eb1618daa95d699feaf3d0752056f6248fb050155da54",
+      "iso_sha256": "e2d3d7af4e03e967003f013b7e736ff586d6cb0f2ca27cce2b2d59e24138c764"
+    },
+    "untrusted": {
+      "ok": true,
+      "wire": {
+        "ok": true,
+        "packets": 40,
+        "bytes": 3969,
+        "responses": 20,
+        "errors": [],
+        "transport": "localhost-tcp-qemu-socket",
+        "protocols": [
+          "ARP",
+          "UDP",
+          "DNS",
+          "TCP",
+          "TLS1.3",
+          "HTTP/1.1"
+        ],
+        "requests": [],
+        "tls_version": null,
+        "host_tls_bytes": 4359,
+        "stages": [
+          "dns_resolved"
+        ],
+        "negative": true
+      },
+      "serial_sha256": "42d19227c874665c22befb69d695be6b39e0df4fe0cd8b555ccbd31ba9f479b9",
+      "iso_sha256": "256a31856842f105d65cadcb9eabf67442eb42537f699701e1bdd71c8048026e"
+    }
+  },
+  "limits": [
+    "No default network grant, no global CA, no external traffic, no physical entropy assurance; exact strict V2 qualification only.",
+    "Untrusted handshake rejected exit60, no HTTP; upstream ssl_verify_result writeout not authoritative."
+  ]
+}
