@@ -1,0 +1,140 @@
+{
+  "format": 1,
+  "package": "libwebp",
+  "source_revision": "1.6.0",
+  "source_url": "https://storage.googleapis.com/downloads.webmproject.org/releases/webp/libwebp-1.6.0.tar.gz",
+  "source_sha256": "e4ab7009bf0629fd11982d4c2aa83964cf244cffba7347ecd39019a9e38c4564",
+  "source_verification": "Official Google WebM source archive, SHA256 recorded and pinned; original GCS content length and MD5 response matched. Signature file preserved but not verified.",
+  "source_md5_base64": "zOtkRxgPlhRzsYHJ7zi2MA==",
+  "target": "x86_64",
+  "mode": "musl-static",
+  "musl_revision": "7492af8fcdc070c546769403091930f7b55add76",
+  "musl_libc_sha256": "5d7b25547537849f735c0bea1eca5dd7876480eb5d9e253a0ac08ad9f4e417e9",
+  "target_dependencies": [],
+  "kernel_sha256": "7fc5591e82517759f46aa880c9f95fac855e78fece2c341803afe5f0044048ed",
+  "iso_sha256": "b8534cac477bb9e03a46f6e0ab6ec56e98bf8c04a932290bd4bf851c52649859",
+  "archive_sha256": "3d189b443fac98666bd284015a130272a86eba92ef52e33bc43ab88788c86974",
+  "serial_sha256": "9894c18ab1ab14daadcfbbd9fb6c93ef690979f613da37f6cfc4855d50efc110",
+  "native_qemu": {
+    "machine": "q35",
+    "firmware": "BIOS",
+    "accel": "tcg",
+    "vcpus": 1,
+    "mem_mib": 512,
+    "nic": "none"
+  },
+  "artifacts": [
+    {
+      "path": "/system/include/webp/decode.h",
+      "sha256": "e554551d085f234e930f36b5879a77ef58bfea34c48ebfd620426e63b224025c",
+      "size": 24342
+    },
+    {
+      "path": "/system/include/webp/encode.h",
+      "sha256": "928e8d3ed502baa0f47ed10913ee018ed6172afcd4f308e0ea005a126b83f27e",
+      "size": 28501
+    },
+    {
+      "path": "/system/include/webp/sharpyuv/sharpyuv.h",
+      "sha256": "4fcb150246232b0e8e605752deb66ca861872f86dd692308d9f854e10ad964ee",
+      "size": 7669
+    },
+    {
+      "path": "/system/include/webp/sharpyuv/sharpyuv_csp.h",
+      "sha256": "80c23c727edb1ce6a42b38f9458c3d75c572856c898f0cd913ba03468afb9d3a",
+      "size": 2152
+    },
+    {
+      "path": "/system/include/webp/types.h",
+      "sha256": "992d2ffe864adb6d80cc91b7a062074d167ed96772f28d104a650148eca31794",
+      "size": 3177
+    },
+    {
+      "path": "/system/lib/libsharpyuv.a",
+      "sha256": "7c45184581370ee5ec40ee86dfbfc4fbf8cb8c603e48eaf095b38e001f95789f",
+      "size": 37648
+    },
+    {
+      "path": "/system/lib/libwebp.a",
+      "sha256": "6cc28e96b0e8b3f2f9240ccd8d0d618e2cefe1dbf3c6f98b6f71efcbb6023f88",
+      "size": 663506
+    },
+    {
+      "path": "/system/share/licenses/libwebp/AUTHORS",
+      "sha256": "f251be89fd442bd9d701360730aea163cc8e2076ff03528f59267dc2c4f8b60a",
+      "size": 3279
+    },
+    {
+      "path": "/system/share/licenses/libwebp/COPYING",
+      "sha256": "5aec868f669e384a22372a4e8a1a6cd7d44c64cd451f960ca69cc170d1e13acf",
+      "size": 1496
+    },
+    {
+      "path": "/system/share/licenses/libwebp/PATENTS",
+      "sha256": "cc3273e0694ea5896145e0677699b53471b03ea43021ddc50e7923fbb9f5023c",
+      "size": 1436
+    }
+  ],
+  "combined_artifact_file_bytes": 773206,
+  "archive_x86_64_relocatable_members": {
+    "libwebp": 112,
+    "libsharpyuv": 7
+  },
+  "fixture": {
+    "path": "/app/libwebp-witness",
+    "sha256": "8f264112b2f596db8258a72a04b95d4cc814ecb33968f05ebd126e318758cf78",
+    "size": 384632
+  },
+  "cases": [
+    {
+      "name": "benign-generated-rgb-rgba-exact-lossless-memory",
+      "exit": 0,
+      "passed": true,
+      "linked_encoder": "1.6.0",
+      "linked_decoder": "1.6.0",
+      "linked_sharpyuv": "0.4.2 (version and linkage only)",
+      "images": [
+        {
+          "case": "RGB",
+          "dimensions": [
+            53,
+            39
+          ],
+          "channels": 3,
+          "pixel_bytes": 6201,
+          "pixel_fnv1a32": "d00c7bbf",
+          "fully_transparent_pixels_with_nonzero_rgb": 0,
+          "lossless_webp_bytes": 84,
+          "allocated_decode_exact": true,
+          "caller_strided_decode_exact": true,
+          "input_output_padding_unchanged": true
+        },
+        {
+          "case": "RGBA",
+          "dimensions": [
+            53,
+            39
+          ],
+          "channels": 4,
+          "pixel_bytes": 8268,
+          "pixel_fnv1a32": "04747941",
+          "fully_transparent_pixels_with_nonzero_rgb": 421,
+          "lossless_webp_bytes": 1288,
+          "allocated_decode_exact": true,
+          "caller_strided_decode_exact": true,
+          "input_output_padding_unchanged": true
+        }
+      ],
+      "guest_vfs_handles_clean": true
+    }
+  ],
+  "rebuild": "all staged library/public headers/licenses and independent witness executable byte-identical from fresh source",
+  "unsupported_diagnostics": {
+    "brk_enosys_allocator_fallback_count": 2
+  },
+  "limits": [
+    "Still-image libwebp and its SharpYUV link dependency only. Optional SIMD/threading, external image import/export, mux/demux, animation utilities and shared libraries disabled. No specific SharpYUV conversion qualification.",
+    "Only actual generated RGB/RGBA 8-bit lossless exact memory encode/allocated and strided decode qualified in ordinary x86_64 native QEMU. No external images or malformed hostile corpus.",
+    "No ARM runtime/general installed package launcher/full WebP spec compliance/hardware acceleration claim."
+  ]
+}
