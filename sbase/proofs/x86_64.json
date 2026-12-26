@@ -1,0 +1,187 @@
+{
+  "format": 1,
+  "package": "sbase",
+  "source_revision": "52f075d1fbaea818ae220cf90f800cde38d7fe44",
+  "target": "x86_64",
+  "mode": "musl-static",
+  "musl_revision": "7492af8fcdc070c546769403091930f7b55add76",
+  "kernel_sha256": "f2480d7feee0580cc94098e505e269b9a7da1180740c6e646d89f7a8f053fd94",
+  "iso_sha256": "95aeb381b7d3f8e8c71152f65b15e256d3feace1f9170ef6d825c74dceb05583",
+  "native_qemu": {
+    "machine": "q35",
+    "firmware": "BIOS",
+    "accel": "tcg",
+    "vcpus": 1,
+    "mem_mib": 512
+  },
+  "artifacts": [
+    {
+      "command": "basename",
+      "path": "/app/basename",
+      "sha256": "5b5c30f2ad51d56c09fd0ac94c39ed3b618814ad83ceea4209cefeefe92d7ed1",
+      "size": 46160,
+      "format": "ELF64 ET_EXEC static x86_64"
+    },
+    {
+      "command": "cat",
+      "path": "/app/cat",
+      "sha256": "8abc6be04c12b87beb278d27f3c8df33732eb50edb5dbd1b4570743895addaf6",
+      "size": 45368,
+      "format": "ELF64 ET_EXEC static x86_64"
+    },
+    {
+      "command": "grep",
+      "path": "/app/grep",
+      "sha256": "557036322e1eef7f2ced2edfd22297622941b3cc71f1723721f467559e75a4fd",
+      "size": 110160,
+      "format": "ELF64 ET_EXEC static x86_64"
+    },
+    {
+      "command": "head",
+      "path": "/app/head",
+      "sha256": "f4fafbbfa5907ad97039bc6883eeb61dd487fee1ae405c9016246ebb5ede1fe7",
+      "size": 56456,
+      "format": "ELF64 ET_EXEC static x86_64"
+    },
+    {
+      "command": "tail",
+      "path": "/app/tail",
+      "sha256": "72b6d38c2bf8f4fb600e9a8dcb4687b9a93c27949fdccde6d110b2465ae3de50",
+      "size": 56192,
+      "format": "ELF64 ET_EXEC static x86_64"
+    },
+    {
+      "command": "wc",
+      "path": "/app/wc",
+      "sha256": "5dbaf38ba815c32b80f5c6acac785414841bd77743e97b6c2c30b18e99271cbe",
+      "size": 51936,
+      "format": "ELF64 ET_EXEC static x86_64"
+    }
+  ],
+  "cases": [
+    {
+      "command": "cat",
+      "argv": [
+        "/data/sbase-text.txt",
+        "/data/sbase-second.txt"
+      ],
+      "exit": 0,
+      "stdout": "alpha one\nbeta two\nalpha three\nlast four\ntail end",
+      "stderr_contains": null,
+      "brk_enosys_fallback_count": 0,
+      "vfs_handles_clean": true,
+      "passed": true
+    },
+    {
+      "command": "head",
+      "argv": [
+        "-n",
+        "2",
+        "/data/sbase-text.txt"
+      ],
+      "exit": 0,
+      "stdout": "alpha one\nbeta two",
+      "stderr_contains": null,
+      "brk_enosys_fallback_count": 2,
+      "vfs_handles_clean": true,
+      "passed": true
+    },
+    {
+      "command": "tail",
+      "argv": [
+        "-n",
+        "2",
+        "/data/sbase-text.txt"
+      ],
+      "exit": 0,
+      "stdout": "alpha three\nlast four",
+      "stderr_contains": null,
+      "brk_enosys_fallback_count": 2,
+      "vfs_handles_clean": true,
+      "passed": true
+    },
+    {
+      "command": "wc",
+      "argv": [
+        "-lwc",
+        "/data/sbase-text.txt"
+      ],
+      "exit": 0,
+      "stdout": "4 8 41 /data/sbase-text.txt",
+      "stderr_contains": null,
+      "brk_enosys_fallback_count": 2,
+      "vfs_handles_clean": true,
+      "passed": true
+    },
+    {
+      "command": "grep",
+      "argv": [
+        "-n",
+        "alpha",
+        "/data/sbase-text.txt"
+      ],
+      "exit": 0,
+      "stdout": "1:alpha one\n3:alpha three",
+      "stderr_contains": null,
+      "brk_enosys_fallback_count": 2,
+      "vfs_handles_clean": true,
+      "passed": true
+    },
+    {
+      "command": "basename",
+      "argv": [
+        "/alpha/beta/file.txt",
+        ".txt"
+      ],
+      "exit": 0,
+      "stdout": "file",
+      "stderr_contains": null,
+      "brk_enosys_fallback_count": 0,
+      "vfs_handles_clean": true,
+      "passed": true
+    },
+    {
+      "command": "cat",
+      "argv": [
+        "/data/nonexistent.txt"
+      ],
+      "exit": 1,
+      "stdout": "",
+      "stderr_contains": "No such file or directory",
+      "brk_enosys_fallback_count": 0,
+      "vfs_handles_clean": true,
+      "passed": true
+    },
+    {
+      "command": "grep",
+      "argv": [
+        "absent",
+        "/data/sbase-text.txt"
+      ],
+      "exit": 1,
+      "stdout": "",
+      "stderr_contains": null,
+      "brk_enosys_fallback_count": 2,
+      "vfs_handles_clean": true,
+      "passed": true
+    },
+    {
+      "command": "wc",
+      "argv": [
+        "-m",
+        "/data/sbase-utf8.txt"
+      ],
+      "exit": 0,
+      "stdout": "16 /data/sbase-utf8.txt",
+      "stderr_contains": null,
+      "brk_enosys_fallback_count": 2,
+      "vfs_handles_clean": true,
+      "passed": true
+    }
+  ],
+  "limits": [
+    "Only listed cases on actual x86_64 DunitOS guest; not full upstream suite.",
+    "Dunit musl deliberately maps Linux brk to sentinel 0x44440004 -> ENOSYS; allocator falls back to native mmap. Observed brk diagnostics on stdio utilities are expected and did not break tested behavior.",
+    "No ARM runtime qualification; no network, privilege-changing or unsupported modes tested."
+  ]
+}

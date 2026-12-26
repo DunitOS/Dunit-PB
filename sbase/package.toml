@@ -1,0 +1,18 @@
+format = 1
+name = "sbase"
+version = "0.1+git.52f075d"
+description = "Selected suckless POSIX file/text utilities for DunitOS"
+license = "MIT"
+commands = ["cat", "head", "tail", "wc", "grep", "basename"]
+
+[source]
+kind = "git"
+url = "https://git.suckless.org/sbase"
+commit = "52f075d1fbaea818ae220cf90f800cde38d7fe44"
+
+[build]
+mode = "musl-static"
+script = "build.sh"
+host_dependencies = ["git", "make", "gcc", "binutils", "coreutils", "tar"]
+target_dependencies = []
+targets = ["x86_64"]
