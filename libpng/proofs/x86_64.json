@@ -1,0 +1,125 @@
+{
+  "format": 1,
+  "package": "libpng",
+  "source_revision": "libpng-1.6.59",
+  "source_url": "https://download.sourceforge.net/libpng/libpng-1.6.59.tar.gz",
+  "source_sha256": "86a3e4b501f7f50e392c4e456ea158893e9a595b1c63eb88c7bb9f6cf8772dad",
+  "source_verification": "Matches official published SHA256 on https://www.libpng.org/pub/png/libpng.html; no signature claim",
+  "target": "x86_64",
+  "mode": "musl-static",
+  "musl_revision": "7492af8fcdc070c546769403091930f7b55add76",
+  "musl_libc_sha256": "5d7b25547537849f735c0bea1eca5dd7876480eb5d9e253a0ac08ad9f4e417e9",
+  "target_dependency": {
+    "name": "zlib",
+    "version": "1.4",
+    "source_revision": "99623ef7097352da7993ba614161fd6a311e046e",
+    "qualified_native_proof_sha256": "12f986544cdd1eaaadd2cda4152de1bee8697feeccdb6c7375ee1ec7433c34d7",
+    "exact_artifacts": [
+      {
+        "path": "/system/lib/libz.a",
+        "sha256": "16eb40b0363fbf80da187a3a8b937e664e88a0ec345ec73c38612c8689828209",
+        "size": 143430
+      },
+      {
+        "path": "/system/include/zlib.h",
+        "sha256": "2c404dcaa08709c2a129aea18f3dad4fb5acc5cb52ef12b6223bf8e78c195801",
+        "size": 104881
+      },
+      {
+        "path": "/system/include/zconf.h",
+        "sha256": "7e5944546a1bdd0b1a447e7fea51c9b808b6db8de9aaa22787de8c09f40e8f2d",
+        "size": 17270
+      }
+    ]
+  },
+  "kernel_sha256": "7fc5591e82517759f46aa880c9f95fac855e78fece2c341803afe5f0044048ed",
+  "iso_sha256": "7620d82a196b8eca6ab0cba5986b08b25e8eb514f8e95c8008a8cebb30f82aa0",
+  "archive_sha256": "5b271b20318deee6ac131b0feb31f1ab938b9764bde1c42c634ecfcd6bc883d6",
+  "serial_sha256": "98a5516bf5e8f2d913d176a8de7cbccf28f0febc5930bdffa5e4a74b14ec0a4a",
+  "native_qemu": {
+    "machine": "q35",
+    "firmware": "BIOS",
+    "accel": "tcg",
+    "vcpus": 1,
+    "mem_mib": 512,
+    "nic": "none"
+  },
+  "artifacts": [
+    {
+      "path": "/system/include/png.h",
+      "sha256": "5758258cb691e429bafbf16057210e2d9bfa2c33b6c4636a6db562480f39b273",
+      "size": 148529
+    },
+    {
+      "path": "/system/include/pngconf.h",
+      "sha256": "3f1d9e8b05ec5165b65744f99af0ef3d0d10d77d6866551715b80ac884a0bf47",
+      "size": 22673
+    },
+    {
+      "path": "/system/include/pnglibconf.h",
+      "sha256": "4172045bef3f4032089a697f18758e24e02a3873851108409f00dadf6deb2530",
+      "size": 8090
+    },
+    {
+      "path": "/system/lib/libpng.a",
+      "sha256": "057ffcbf162bb958365f519392acea03c0211120fa7699f346cbb2b1caf90572",
+      "size": 390878
+    },
+    {
+      "path": "/system/share/licenses/libpng/LICENSE",
+      "sha256": "bdb0a645ea18c60507d0368379b1ac5474b92255fcc2d115e07486a7672ba526",
+      "size": 5345
+    }
+  ],
+  "combined_artifact_file_bytes": 575515,
+  "fixture": {
+    "path": "/app/libpng-witness",
+    "sha256": "77d94d6811e6afd1055b1a80a83afedb44ee8c270105808b5d05dc27341abedc",
+    "size": 264784
+  },
+  "cases": [
+    {
+      "name": "benign-generated-rgb-rgba-memory-and-file",
+      "exit": 0,
+      "passed": true,
+      "actual_linked_versions": [
+        "libpng 1.6.59",
+        "zlib 1.4"
+      ],
+      "images": [
+        {
+          "case": "RGB",
+          "width": 37,
+          "height": 23,
+          "bit_depth": 8,
+          "pixel_bytes": 2553,
+          "pixel_fnv1a32": "71c5d72a",
+          "encoded_memory_png_bytes": 249,
+          "memory_encode_decode_exact": true,
+          "actual_guest_file_encode_reopened_standard_row_decode_exact": true
+        },
+        {
+          "case": "RGBA",
+          "width": 37,
+          "height": 23,
+          "bit_depth": 8,
+          "pixel_bytes": 3404,
+          "pixel_fnv1a32": "8c082181",
+          "encoded_memory_png_bytes": 322,
+          "memory_encode_decode_exact": true,
+          "actual_guest_file_encode_reopened_standard_row_decode_exact": true
+        }
+      ],
+      "guest_vfs_handles_clean": true
+    }
+  ],
+  "rebuild": "all staged archive/public headers/license byte-identical from fresh source",
+  "unsupported_diagnostics": {
+    "brk_enosys_allocator_fallback_count": 2
+  },
+  "limits": [
+    "Only actual generated RGB/RGBA 8-bit memory and file readback tested on x86_64 native QEMU. No external images or malformed hostile corpus.",
+    "Upstream generic implementation and default prebuilt configuration; optional hardware acceleration disabled by upstream generic makefile, not a performance claim.",
+    "No ARM runtime/general installed package launcher or full PNG specification compliance claim."
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "description": "Benign generated 8-bit RGB/RGBA native libpng 1.6.59 and exact zlib 1.4 memory/file readback; no external images.",
+  "run": {
+    "ready_marker": "[TERM-007] Starting main loop",
+    "cmd": [
+      "exec /app/libpng-witness"
+    ],
+    "command_actions": {
+      "exec /app/libpng-witness": [
+        {
+          "wait_marker": "[EXEC] /app/libpng-witness returned code=0",
+          "timeout": 100
+        }
+      ]
+    }
+  },
+  "required": [
+    "[PNG-WITNESS] RGB 37x23 exact 2553 pixel bytes checksum=71c5d72a",
+    "[PNG-WITNESS] RGBA 37x23 exact 3404 pixel bytes checksum=8c082181",
+    "reopened file rows equal",
+    "[PNG-WITNESS] libpng 1.6.59 + zlib 1.4 native RGB/RGBA memory encode/decode and actual guest file readback complete",
+    "[EXEC] /app/libpng-witness returned code=0",
+    "[PROCESS-RUN] VFS handles clean"
+  ],
+  "forbidden": [
+    "[PANIC]",
+    "[USER-FAULT]",
+    "[PNG-WITNESS] FAIL"
+  ]
+}

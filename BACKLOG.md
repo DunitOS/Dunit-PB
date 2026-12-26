@@ -24,7 +24,8 @@ correct refusals for unsupported modes; recursive/symlink support is not ready. 
 TLS 1.3 with explicit trusted CA, rejection of an unrelated CA, and file/libcurl
 use; default Internet trust, ARM and integrated strict entropy are not yet
 qualified. `bzip2` qualifies stream CLI and libbz2 round-trip on x86_64;
-metadata-preserving named-file mode lacks fchmod. Other entries are
+metadata-preserving named-file mode lacks fchmod. `libpng` qualifies native
+RGB/RGBA memory and file image roundtrips using the qualified zlib. Other entries are
 planned or under investigation; a library build without native acceptance is
 not a qualified port. GUI applications require an actual
 native backend, not a Linux binary copied into the package. x86_64 and AArch64
