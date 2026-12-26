@@ -1,0 +1,214 @@
+{
+  "format": 1,
+  "package": "curl",
+  "version": "8.24.0",
+  "target": "x86_64",
+  "mode": "musl-static",
+  "musl_revision": "7492af8fcdc070c546769403091930f7b55add76",
+  "tls_backend": "Mbed TLS 4.1.2 LTS",
+  "native_qemu": "BIOS TCG q35 CPU max, localhost-only E1000 socket peer; four replay lanes after executor reset",
+  "source": "https://github.com/curl/curl/releases/tag/curl-8_24_0",
+  "artifacts": {
+    "http_elf": {
+      "sha256": "d35621f72523e8fa07ae506614be22c76a6c430c110669cdcf0cd626cf7bc9d6",
+      "bytes": 731528
+    },
+    "https_elf": {
+      "sha256": "a1c2d8ae1522e62153f0d8deec083ed41f32305c96a92d0c3080318af0b800f1",
+      "bytes": 1360376
+    },
+    "static_libcurl": {
+      "sha256": "d5e1051cb9f0f7a31014b2daa04c5d0aefd60e15309b71f8b6a8ca33bed6f3e6",
+      "bytes": 1540318
+    },
+    "external_library_consumer": {
+      "sha256": "6ce5c4340bec44d807d1aacedb1b8048dab086ee5b6b174944745d788b8ece09",
+      "bytes": 1390952
+    },
+    "http_iso": {
+      "sha256": "91b05486cf23906b6bf7839cf5a7ec445e09d8318d0d7394d369681e136a87b8",
+      "bytes": 9977856
+    },
+    "https_iso": {
+      "sha256": "1bf0d5540da9874e9b687cf58d9a6b0af4d0b28e4a10f6e47178e7e92eb6085f",
+      "bytes": 10608640
+    },
+    "https_untrusted_iso": {
+      "sha256": "11db4e2c69e1b9a46fc7f0857ee525b5c6bb0c3bb7aca4a79ebded6f8e091c6b",
+      "bytes": 10608640
+    },
+    "offline_iso": {
+      "sha256": "b798f69cbea710c6d02b1e99dc7682d8ba84ee1f5b465ec20ac3a445daec798c",
+      "bytes": 11522048
+    },
+    "kernel": {
+      "sha256": "7fc5591e82517759f46aa880c9f95fac855e78fece2c341803afe5f0044048ed",
+      "bytes": 4916672
+    },
+    "stock_netd": {
+      "sha256": "0b300891afab2d3db51c619360aeebcac2a14c0ea0f77397435a60b9dac7dcc0",
+      "bytes": 380208
+    },
+    "private_init": {
+      "sha256": "ab66c15e6278fb8a130f6cb632efcea29451407cbf2ee7b7d4f0fb11040d3585",
+      "bytes": 95424
+    },
+    "libmbedtls": {
+      "sha256": "8fbf91a4110bd011ae47f2229f3f94984d11422cb5a21b996a4b3c3fadcd281a",
+      "bytes": 554924
+    },
+    "libmbedx509": {
+      "sha256": "2f5cb99e55e6728b18294edf7626ff764281ddb78a7983f6600c26c9350e0a4a",
+      "bytes": 157950
+    },
+    "libmbedcrypto": {
+      "sha256": "2776501f387445b984171b58d93b059a1e0f3e1614024c9761556087e2f1a910",
+      "bytes": 1006306
+    },
+    "posix_socket_archive": {
+      "sha256": "1e9b9f659052332577bfaad95e86f6424e86ab51d56c158aeaaf4747ef59a62b",
+      "bytes": 22498
+    },
+    "upstream_curl_tar": {
+      "sha256": "fc2186817a3966cc99567da5d7284bcd5ed0538d654a634f666ebeeeebe4b174",
+      "bytes": 3043492
+    },
+    "trusted_public_ca": {
+      "sha256": "c478df400271f57fd88a3df7b31216ebda3f7cbed77d8f8a76d9d0c02a1afb73",
+      "bytes": 639
+    },
+    "server_public_leaf": {
+      "sha256": "8e43a5731545c04feaef4e477eee68ecbb5003f6879bdf324831b17b6b2026b7",
+      "bytes": 704
+    },
+    "untrusted_public_ca": {
+      "sha256": "5b44372f8eae322993e14fa4675b5cb6d617e7600d163680451324d8690fbe42",
+      "bytes": 648
+    }
+  },
+  "lanes": {
+    "http-final-clean": {
+      "result": "PASS",
+      "serial_sha256": "1d3c0f7aa85e0a9345b79bc5644883b5a3ba7c73c36effa3c8829e26492b6f10",
+      "markers": true,
+      "wire": {
+        "ok": true,
+        "packets": 19,
+        "bytes": 1475,
+        "responses": 13,
+        "errors": [],
+        "transport": "localhost-tcp-qemu-socket",
+        "protocols": [
+          "ARP",
+          "UDP",
+          "DNS",
+          "TCP",
+          "HTTP/1.1"
+        ],
+        "requests": [
+          [
+            "GET",
+            "/redirect"
+          ],
+          [
+            "GET",
+            "/chunked"
+          ],
+          [
+            "POST",
+            "/echo"
+          ]
+        ],
+        "stages": [
+          "dns_resolved"
+        ]
+      }
+    },
+    "https-final-clean": {
+      "result": "PASS",
+      "serial_sha256": "9eb8bbb904cbd4f8dc77c9f9ea7d0db2b7ee9b195b12951953e92b28c4d160ec",
+      "markers": true,
+      "wire": {
+        "ok": true,
+        "packets": 19,
+        "bytes": 1688,
+        "responses": 10,
+        "errors": [],
+        "transport": "localhost-tcp-qemu-socket",
+        "protocols": [
+          "ARP",
+          "UDP",
+          "DNS",
+          "TCP",
+          "TLS1.3",
+          "HTTP/1.1"
+        ],
+        "requests": [
+          [
+            "GET",
+            "/secure"
+          ]
+        ],
+        "tls_version": "TLSv1.3",
+        "host_tls_bytes": 1467,
+        "stages": [
+          "dns_resolved",
+          "tls_handshake_ok"
+        ],
+        "negative": false
+      },
+      "exit": 0
+    },
+    "https-final-untrusted-clean": {
+      "result": "PASS",
+      "serial_sha256": "0cc74e86c8ba8d564e0702aae0653a06e278d44dde1ed2b0aa952ffff1593363",
+      "markers": true,
+      "wire": {
+        "ok": true,
+        "packets": 38,
+        "bytes": 3847,
+        "responses": 18,
+        "errors": [],
+        "transport": "localhost-tcp-qemu-socket",
+        "protocols": [
+          "ARP",
+          "UDP",
+          "DNS",
+          "TCP",
+          "TLS1.3",
+          "HTTP/1.1"
+        ],
+        "requests": [],
+        "tls_version": null,
+        "host_tls_bytes": 4361,
+        "stages": [
+          "dns_resolved"
+        ],
+        "negative": true
+      },
+      "exit": 60,
+      "ssl_verify_result_writeout_observed": 0,
+      "certificate_rejection_source": "actual Mbed TLS diagnostic and nonzero exit; no HTTP"
+    },
+    "offline-final-clean": {
+      "result": "PASS",
+      "serial_sha256": "1d8ff210f19a30ba104b3a7e71112405398432ecdcbd74d28bf0200c80424037",
+      "markers": true,
+      "commands": [
+        "exec /app/curl --version",
+        "exec /app/curl -sS file:///data/curl-offline.txt",
+        "exec /app/curl-lib-probe"
+      ],
+      "vfs_clean_count": 3
+    }
+  },
+  "limitations": [
+    "Explicit existing NET_CONNECT grant; private argv fixture, no changed stock/default authority.",
+    "No real external Internet, ARM, physical hardware or whole upstream suite qualification.",
+    "HTTPS success validates local trust chain and matching hostname. Rejection proven by actual diagnostic/Exit60/no HTTP, not upstream ssl_verify_result writeout.",
+    "Default CA trust store provision is separate; no CA certs/keys installed by recipe.",
+    "Blocking resolver, no short Dunit name-lookup timeout guarantee; OOB readiness unsupported.",
+    "No HTTP/2/3 or optional compression libraries.",
+    "Pre-strict-entropy kernel. CPU max with RDSEED/RDRAND emulated; not physical entropy assurance."
+  ]
+}

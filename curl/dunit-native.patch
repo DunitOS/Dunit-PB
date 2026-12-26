@@ -1,0 +1,110 @@
+--- a/src/tool_main.c
++++ b/src/tool_main.c
+@@ -40,6 +40,10 @@
+ #include "tool_vms.h"
+ #include "tool_main.h"
+ #include "tool_stderr.h"
++
++#ifdef DUNIT_NATIVE_TOOL
++#include "dunit_net_bootstrap.h"
++#endif
+ 
+ #ifdef __VMS
+ /*
+@@ -153,6 +157,9 @@
+ #endif
+ {
+   CURLcode result = CURLE_OK;
++#ifdef DUNIT_NATIVE_TOOL
++  uint32_t dunit_grant = 0;
++#endif
+ 
+   CURL_MSVC_CRTDBG_INIT();
+ 
+@@ -188,6 +195,12 @@
+ 
+   /* Initialize memory tracking */
+   memory_tracking_init();
++#ifdef DUNIT_NATIVE_TOOL
++  if(dunit_curl_network(&dunit_grant)) {
++    errorf("Dunit network grant initialization failed: errno %d", errno);
++    return CURLE_FAILED_INIT;
++  }
++#endif
+ 
+   /* Initialize the curl library - do not call any libcurl functions before
+      this point */
+@@ -199,6 +212,9 @@
+     /* Perform the main cleanup */
+     globalconf_free();
+   }
++#ifdef DUNIT_NATIVE_TOOL
++  dunit_curl_close_grant(dunit_grant);
++#endif
+ 
+ #ifdef _WIN32
+   /* Flush buffers of all streams opened in write or update mode */
+--- a/lib/curlx/nonblock.c
++++ b/lib/curlx/nonblock.c
+@@ -37,6 +37,10 @@
+ 
+ #include "curlx/nonblock.h"
+ 
++#ifdef DUNIT_NATIVE_TOOL
++#include <dunit/posix-sockets.h>
++#endif
++
+ /*
+  * curlx_nonblock() set the given socket to either blocking or non-blocking
+  * mode based on the 'nonblock' boolean argument. This function is highly
+@@ -45,7 +49,9 @@
+ int curlx_nonblock(curl_socket_t sockfd,    /* operate on this */
+                    int nonblock   /* TRUE or FALSE */)
+ {
+-#ifdef HAVE_FCNTL_O_NONBLOCK
++#ifdef DUNIT_NATIVE_TOOL
++  return dunit_socket_set_nonblocking(sockfd, nonblock);
++#elif defined(HAVE_FCNTL_O_NONBLOCK)
+   /* most recent Unix versions */
+   int flags;
+   flags = sfcntl(sockfd, F_GETFL, 0);
+--- a/lib/select.c
++++ b/lib/select.c
+@@ -133,13 +133,23 @@
+   num = 0;
+   if(readfd != CURL_SOCKET_BAD) {
+     pfd[num].fd = readfd;
++#ifdef DUNIT_NATIVE_TOOL
++    /* The native adapter exposes normal readiness and terminal errors,
++       not optional priority/OOB readiness. Keep ERR/HUP/NVAL below. */
++    pfd[num].events = POLLRDNORM | POLLIN;
++#else
+     pfd[num].events = POLLRDNORM | POLLIN | POLLRDBAND | POLLPRI;
++#endif
+     pfd[num].revents = 0;
+     num++;
+   }
+   if(writefd != CURL_SOCKET_BAD) {
+     pfd[num].fd = writefd;
++#ifdef DUNIT_NATIVE_TOOL
++    pfd[num].events = POLLWRNORM | POLLOUT;
++#else
+     pfd[num].events = POLLWRNORM | POLLOUT | POLLPRI;
++#endif
+     pfd[num].revents = 0;
+     num++;
+   }
+--- a/lib/cf-socket.c
++++ b/lib/cf-socket.c
+@@ -1841,7 +1841,11 @@
+ 
+   /* Check with 0 timeout if there are any events pending on the socket */
+   pfd[0].fd = ctx->sock;
++#ifdef DUNIT_NATIVE_TOOL
++  pfd[0].events = POLLRDNORM | POLLIN;
++#else
+   pfd[0].events = POLLRDNORM | POLLIN | POLLRDBAND | POLLPRI;
++#endif
+   pfd[0].revents = 0;
+ 
+   r = Curl_poll(pfd, 1, 0);

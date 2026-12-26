@@ -20,7 +20,10 @@ builds. Mbed TLS has standalone crypto and local certificate verification tests,
 not an end-to-end HTTPS or deployment entropy guarantee. `git` is experimental:
 seven native read-only cases pass; repository writes and networking remain
 blocked. `diffutils` qualifies native regular-file diff/cmp (13 cases) and two
-correct refusals for unsupported modes; recursive/symlink support is not ready. Other entries are
+correct refusals for unsupported modes; recursive/symlink support is not ready. `curl` qualifies local native HTTP,
+TLS 1.3 with explicit trusted CA, rejection of an unrelated CA, and file/libcurl
+use; default Internet trust, ARM and integrated strict entropy are not yet
+qualified. Other entries are
 planned or under investigation; a library build without native acceptance is
 not a qualified port. GUI applications require an actual
 native backend, not a Linux binary copied into the package. x86_64 and AArch64

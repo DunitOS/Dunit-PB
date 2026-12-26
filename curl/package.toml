@@ -1,0 +1,19 @@
+format = 1
+name = "curl"
+version = "8.24.0"
+description = "Upstream cURL command-line transfer client for native DunitOS musl"
+license = "curl"
+commands = ["curl"]
+
+[source]
+kind = "archive"
+url = "https://curl.se/download/curl-8.24.0.tar.xz"
+sha256 = "fc2186817a3966cc99567da5d7284bcd5ed0538d654a634f666ebeeeebe4b174"
+release = "https://github.com/curl/curl/releases/tag/curl-8_24_0"
+
+[build]
+mode = "musl-static"
+script = "build.sh"
+host_dependencies = ["curl", "make", "gcc", "binutils", "coreutils", "tar", "xz", "pkg-config", "patch"]
+target_dependencies = ["mbedtls"]
+targets = ["x86_64"]
