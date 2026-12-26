@@ -1,0 +1,18 @@
+format = 1
+name = "xz"
+version = "5.8.5"
+description = "Native static liblzma and stdout-only xz CLI (single-thread profile)"
+license = "0BSD"
+commands = ["xz"]
+
+[source]
+kind = "archive"
+url = "https://github.com/tukaani-project/xz/releases/download/v5.8.5/xz-5.8.5.tar.xz"
+sha256 = "753b33d20371fc0765e202763ef7771000b255fcb0b73951cf8c2baa86be47d2"
+
+[build]
+mode = "musl-static"
+script = "build.sh"
+host_dependencies = ["curl", "git", "make", "gcc", "binutils", "coreutils", "tar", "xz", "sed", "awk"]
+target_dependencies = []
+targets = ["x86_64"]

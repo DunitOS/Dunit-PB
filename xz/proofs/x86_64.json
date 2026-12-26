@@ -1,0 +1,243 @@
+{
+  "format": 1,
+  "package": "xz",
+  "source_sha256": "753b33d20371fc0765e202763ef7771000b255fcb0b73951cf8c2baa86be47d2",
+  "source_tag_commit": "4ff438ec456af147cd881dc2e168c7d555ef5b51",
+  "signature": {
+    "valid_fingerprint": "3690C240CE51B4670D30AD1C38EE757D69184620",
+    "checked_against": "official upstream maintainer public key"
+  },
+  "target": "x86_64",
+  "mode": "musl-static",
+  "qualification": "single-thread library and stdout-only named-input CLI",
+  "musl_revision": "7492af8fcdc070c546769403091930f7b55add76",
+  "kernel_sha256": "7fc5591e82517759f46aa880c9f95fac855e78fece2c341803afe5f0044048ed",
+  "iso_sha256": "8f924fd278e9153e61a2a16e0d5784dc774e15fb1308dc3350a3ba317a66a8e8",
+  "native_qemu": {
+    "machine": "q35",
+    "firmware": "BIOS",
+    "accel": "tcg",
+    "vcpus": 1,
+    "mem_mib": 512
+  },
+  "artifacts": [
+    {
+      "path": "/app/xz",
+      "sha256": "fdeb70e0f4bae22b612ce48167fa368efeef0f7ca51602689e2083ac0cdf31e8",
+      "size": 278216
+    },
+    {
+      "path": "/system/lib/liblzma.a",
+      "sha256": "288a12b2b7d9c1d876bf62b52007b64aa54e4642ce49c4a5162f2a96f6c13571",
+      "size": 330496
+    },
+    {
+      "path": "/system/include/lzma.h",
+      "sha256": "6829350ef1ee35fae25481cc87a4f4b17c4b6c2a3df26f2b34dc1804df75c0d9",
+      "size": 9790
+    }
+  ],
+  "fixtures": [
+    {
+      "path": "build/xz-lib-probe",
+      "sha256": "cfce65e00fceb013a3b649e33231472a7699337a5b234e6bf18bf7eb50a8f161",
+      "size": 176168
+    },
+    {
+      "path": "build/xz-cli-probe",
+      "sha256": "cb20ce25b3d0705165d87312883f737eaf5cca3a9cc16fd7564a689956f3bdaa",
+      "size": 39704
+    },
+    {
+      "path": "build/xz-sample.bin",
+      "sha256": "628045b53db531788e6e912facc55651af4f557e6bc807f9b3ebd3ce8ecda69b",
+      "size": 65536
+    },
+    {
+      "path": "build/xz-hello.xz",
+      "sha256": "e6f18e1dafd5e665564cc861449a3df8c69c10a15842bea5cc059f3f7dea34f3",
+      "size": 88
+    }
+  ],
+  "patches": [
+    {
+      "path": "recipe/xz/patches/0001-config-sub-dunit.patch",
+      "sha256": "e8520cefe61b80da874c59fd431cecb2b76b7c1c23c9a52a46e6456f89c6efc1",
+      "size": 174
+    },
+    {
+      "path": "recipe/xz/patches/0002-native-stdout-only-guard.patch",
+      "sha256": "ab26bbf43970c02ca84d2ef53179fe78e342eb46851f6b7d9745492b8a59cd0e",
+      "size": 1090
+    }
+  ],
+  "cases": [
+    {
+      "command": "xz",
+      "argv": [
+        "--version"
+      ],
+      "exit": 0,
+      "markers": [
+        "xz (XZ Utils) 5.8.5",
+        "liblzma 5.8.5"
+      ],
+      "stderr_contains": null,
+      "syscall_fallbacks": {
+        "getrlimit": 2,
+        "sysinfo": 1,
+        "geteuid": 1,
+        "prlimit64": 2
+      },
+      "vfs_handles_clean": true,
+      "passed": true
+    },
+    {
+      "command": "xz-lib-probe",
+      "argv": [],
+      "exit": 0,
+      "markers": [
+        "LIBLZMA_NATIVE version=5.8.5 bytes=65536 compressed=496 exact-roundtrip=file+memory CRC64=9ffe2fc25955a130",
+        "LIBLZMA_NATIVE truncated-stream rejected=9"
+      ],
+      "stderr_contains": null,
+      "syscall_fallbacks": {
+        "brk": 2
+      },
+      "vfs_handles_clean": true,
+      "passed": true
+    },
+    {
+      "command": "xz",
+      "argv": [
+        "-t",
+        "/tmp/xz-lib-probe.xz"
+      ],
+      "exit": 0,
+      "markers": [],
+      "stderr_contains": null,
+      "syscall_fallbacks": {
+        "brk": 2,
+        "getrlimit": 2,
+        "sysinfo": 1,
+        "geteuid": 1,
+        "fadvise64": 1,
+        "prlimit64": 2
+      },
+      "vfs_handles_clean": true,
+      "passed": true
+    },
+    {
+      "command": "xz-cli-probe",
+      "argv": [],
+      "exit": 0,
+      "markers": [
+        "XZ_CLI_NATIVE compressed=",
+        "492",
+        "bytes exact-roundtrip=65536 source-preserved=yes",
+        "XZ_CLI_NATIVE named-output refused source-preserved=yes",
+        "XZ_CLI_NATIVE read-only cross-check library stream pass"
+      ],
+      "stderr_contains": "Dunit native package requires --stdout for named input; file metadata and source retirement are unsupported.",
+      "syscall_fallbacks": {
+        "brk": 8,
+        "getrlimit": 12,
+        "sysinfo": 6,
+        "geteuid": 6,
+        "fadvise64": 4,
+        "prlimit64": 12
+      },
+      "vfs_handles_clean": true,
+      "passed": true
+    },
+    {
+      "command": "xz",
+      "argv": [
+        "-d",
+        "-c",
+        "/data/xz-hello.xz"
+      ],
+      "exit": 0,
+      "markers": [
+        "Native Dunit xz stdout decode."
+      ],
+      "stderr_contains": null,
+      "syscall_fallbacks": {
+        "brk": 2,
+        "getrlimit": 2,
+        "sysinfo": 1,
+        "geteuid": 1,
+        "fadvise64": 1,
+        "prlimit64": 2
+      },
+      "vfs_handles_clean": true,
+      "passed": true
+    },
+    {
+      "command": "xz",
+      "argv": [
+        "-t",
+        "/data/xz-truncated.xz"
+      ],
+      "exit": 1,
+      "markers": [],
+      "stderr_contains": "/data/xz-truncated.xz: Unexpected end of input",
+      "syscall_fallbacks": {
+        "brk": 2,
+        "getrlimit": 2,
+        "sysinfo": 1,
+        "geteuid": 1,
+        "fadvise64": 1,
+        "prlimit64": 2
+      },
+      "vfs_handles_clean": true,
+      "passed": true
+    }
+  ],
+  "cli_children": [
+    {
+      "pid": 6,
+      "exit": 0,
+      "operation": "compress to explicitly owned stdout file"
+    },
+    {
+      "pid": 7,
+      "exit": 0,
+      "operation": "test CLI compressed stream"
+    },
+    {
+      "pid": 8,
+      "exit": 0,
+      "operation": "decompress to explicitly owned stdout file"
+    },
+    {
+      "pid": 9,
+      "exit": 1,
+      "operation": "named-output compression refused"
+    },
+    {
+      "pid": 10,
+      "exit": 1,
+      "operation": "forced named-output decompression refused"
+    },
+    {
+      "pid": 11,
+      "exit": 0,
+      "operation": "test liblzma-generated stream"
+    }
+  ],
+  "known_fallbacks": {
+    "1145307140": "brk",
+    "1145307212": "getrlimit",
+    "1145307214": "sysinfo",
+    "1145307222": "geteuid",
+    "1145307335": "fadvise64",
+    "1145307415": "prlimit64"
+  },
+  "limits": [
+    "Only real x86_64 single-thread library and stdout-only xz CLI behavior; no ARM runtime, metadata/ownership, named-output, full upstream test suite or other xz tools claims.",
+    "Named-output operations intentionally fail closed. No synthetic UID/device/inode/timestamps, no permission or kernel bypass.",
+    "Unsupported capability probes retained and listed; tested operation uses actual content I/O with bounded fixture data and no source retirement."
+  ],
+  "rebuild": "Native xz ELF and liblzma static archive both byte-identical across fresh pinned builds."
+}

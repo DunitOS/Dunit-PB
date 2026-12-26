@@ -25,7 +25,9 @@ TLS 1.3 with explicit trusted CA, rejection of an unrelated CA, and file/libcurl
 use; default Internet trust, ARM and integrated strict entropy are not yet
 qualified. `bzip2` qualifies stream CLI and libbz2 round-trip on x86_64;
 metadata-preserving named-file mode lacks fchmod. `libpng` qualifies native
-RGB/RGBA memory and file image roundtrips using the qualified zlib. Other entries are
+RGB/RGBA memory and file image roundtrips using the qualified zlib. `xz`/
+liblzma qualifies single-thread stdout compression, decompression and validation;
+named-output operations explicitly refuse rather than guess file ownership. Other entries are
 planned or under investigation; a library build without native acceptance is
 not a qualified port. GUI applications require an actual
 native backend, not a Linux binary copied into the package. x86_64 and AArch64

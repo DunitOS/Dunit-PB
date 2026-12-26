@@ -1,0 +1,10 @@
+--- a/build-aux/config.sub
++++ b/build-aux/config.sub
+@@ -2005,6 +2005,7 @@
+ 	| domain* \
+ 	| dragonfly* \
+ 	| drops* \
++	| dunit* \
+ 	| ebmon* \
+ 	| ecoff* \
+ 	| ekkobsd* \

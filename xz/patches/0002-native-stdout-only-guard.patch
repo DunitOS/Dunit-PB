@@ -1,0 +1,28 @@
+--- a/src/xz/main.c
++++ b/src/xz/main.c
+@@ -204,6 +204,25 @@
+ 	// returned to indicate stdin.
+ 	args_info args;
+ 	args_parse(&args, argc, argv);
++
++#ifdef DUNIT_NATIVE_PORT
++	/* The current native filesystem cannot provide the inode identity
++	 * or POSIX ownership/mode metadata that named-output operations
++	 * require for safe source retirement and metadata propagation.
++	 * Never enter that path; stdout-only processing does not retire
++	 * the source or create a named destination.  This also preserves
++	 * the normal implicit stdin-to-stdout case.
++	 */
++	if ((opt_mode == MODE_COMPRESS || opt_mode == MODE_DECOMPRESS)
++			&& !opt_stdout) {
++		bool stdout_only = args.files_name == NULL;
++		for (unsigned i = 0; i < args.arg_count; ++i)
++			if (strcmp(args.arg_names[i], "-") != 0)
++				stdout_only = false;
++		if (!stdout_only)
++			message_fatal("Dunit native package requires --stdout for named input; file metadata and source retirement are unsupported.");
++	}
++#endif
+ 
+ 	if (opt_mode != MODE_LIST && opt_robot)
+ 		message_fatal(_("Compression and decompression with --robot "
