@@ -1,0 +1,80 @@
+{
+  "format": 1,
+  "package": "pcre2",
+  "source_sha256": "6b82c13aec938cc8187e31d067277160ebd2262524c3ecd2dbf392511d623e4d",
+  "source_tag_commit": "0553d50c83f3862d5100518110f83ff7f7fe3e49",
+  "signature": {
+    "primary_fingerprint": "A95536204A3BB489715231282A98E77EB6F24CA8",
+    "valid_signing_subkey": "BACF71F10404D5761C09D392021DE40BFB63B406"
+  },
+  "target": "x86_64",
+  "mode": "musl-static",
+  "musl_revision": "7492af8fcdc070c546769403091930f7b55add76",
+  "kernel_sha256": "7fc5591e82517759f46aa880c9f95fac855e78fece2c341803afe5f0044048ed",
+  "iso_sha256": "e8cc9931c5a2f79c996c842512a01eab74138e613a80a0c501fb320fd5a1cc73",
+  "native_qemu": {
+    "machine": "q35",
+    "firmware": "BIOS",
+    "accel": "tcg",
+    "vcpus": 1,
+    "mem_mib": 512
+  },
+  "artifacts": [
+    {
+      "path": "/system/lib/libpcre2-8.a",
+      "sha256": "79a17e764e46803b54327ebbafe2ec16eb0578d0c862e6f7daccc4128aae67ed",
+      "size": 585834
+    },
+    {
+      "path": "/system/lib/libpcre2-posix.a",
+      "sha256": "23e88264d31005dc1e847f94facfdae8a0554cb08fc9ea1a30e3442593ab2e2d",
+      "size": 8970
+    },
+    {
+      "path": "/system/include/pcre2.h",
+      "sha256": "f8c5187bc3abd8e0478bf29e812355b3e3b2c6bfdaa4d7c4c044ac7ddac8636f",
+      "size": 72443
+    },
+    {
+      "path": "/system/include/pcre2posix.h",
+      "sha256": "fbd26bc81ac6c7506c7b4ee8c32d90da878e6efe804138087b5fadea92f41357",
+      "size": 7197
+    }
+  ],
+  "fixture": {
+    "path": "/app/pcre2-probe",
+    "sha256": "0e7963389542d7f0860a8ff384ef4f24c5686445dd3c54be43df3e3383a69265",
+    "size": 393360
+  },
+  "configuration": {
+    "code_unit_width": 8,
+    "unicode": true,
+    "jit": false,
+    "jit_executable_memory_allocator": false,
+    "explicit_match_limit": 1000,
+    "explicit_depth_limit": 64,
+    "explicit_heap_limit_kib": 128,
+    "sljit_defined_implementation_symbols": 0
+  },
+  "cases": [
+    {
+      "name": "bounded-native-normal-regex-fixture",
+      "exit": 0,
+      "passed": true,
+      "markers": [
+        "PCRE2_NATIVE version=10.50 2026-12-14 unicode=1 jit=0",
+        "PCRE2_NATIVE ascii capture=Dunit value=42 offsets=5:13,5:10,11:13",
+        "PCRE2_NATIVE case-insensitive=yes ordinary-nonmatch=yes",
+        "PCRE2_NATIVE UTF-8 Unicode property six letters offsets=4:16",
+        "PCRE2_NATIVE POSIX wrapper capture offsets=2:9,2:7 ordinary-nonmatch=yes"
+      ],
+      "vfs_handles_clean": true,
+      "brk_enosys_fallback_count": 2
+    }
+  ],
+  "limits": [
+    "Only simple benign bounded native 8-bit interpreter and POSIX wrapper matching on generated ASCII/UTF-8 text.",
+    "No JIT, executable-memory requests, 16-/32-bit, CLI, adversarial workload, broad performance/security or ARM runtime qualification."
+  ],
+  "rebuild": "Both native static archives and public headers byte-identical across fresh pinned builds."
+}

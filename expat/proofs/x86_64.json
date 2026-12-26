@@ -1,0 +1,184 @@
+{
+  "format": 1,
+  "package": "expat",
+  "version": "2.11.0",
+  "license": "MIT",
+  "source_commit": "bbdb35e85b68284cb20ad8876c56e9b80175babb",
+  "source_signature": {
+    "tag_sha": "7fcb907a10f5adb983ea07bf4329f3e2e4d0bd98",
+    "tag": "R_2_11_0",
+    "tag_verified": true,
+    "tag_reason": "valid",
+    "commit": "bbdb35e85b68284cb20ad8876c56e9b80175babb",
+    "commit_verified": true,
+    "commit_reason": "valid",
+    "method": "Official GitHub API verification; no claim of independent local GPG trust store verification"
+  },
+  "target": "x86_64",
+  "mode": "musl-static",
+  "musl_revision": "7492af8fcdc070c546769403091930f7b55add76",
+  "musl_libc_a_sha256": "5d7b25547537849f735c0bea1eca5dd7876480eb5d9e253a0ac08ad9f4e417e9",
+  "compiler": "native musl wrapper, GCC 14.2.0 baseline x86_64",
+  "cmake": "3.31.6",
+  "archive_format": "ELF64 REL x86_64; 6 native members",
+  "reproducibility": "two independent builds entire staged install byte-identical",
+  "target_artifacts": [
+    {
+      "path": "system/include/expat.h",
+      "sha256": "8dfdb5b7d0392391e74cd9cdb74455fcbebfdcfa75c5d7c6ac59fb5855af31fe",
+      "bytes": 47923
+    },
+    {
+      "path": "system/include/expat_config.h",
+      "sha256": "31cb41389187a31677e3490b32861578164ec7a45b20e3038dd510fc66d8c812",
+      "bytes": 3255
+    },
+    {
+      "path": "system/include/expat_external.h",
+      "sha256": "24bed28e7cbc1cbc5f1cda6b918b978f252495c12ddf83fd792c9d6e67bc7119",
+      "bytes": 6923
+    },
+    {
+      "path": "system/lib/cmake/expat-2.11.0/expat-config-version.cmake",
+      "sha256": "bf8ac7262e11e040df473f168f5aedf79149454fc4938abf1bf96879dfd56b33",
+      "bytes": 2765
+    },
+    {
+      "path": "system/lib/cmake/expat-2.11.0/expat-config.cmake",
+      "sha256": "dcf982cc550a6b23fcd7acd676a81cf986898dcf13b485df239a8435b33e4523",
+      "bytes": 3717
+    },
+    {
+      "path": "system/lib/cmake/expat-2.11.0/expat-release.cmake",
+      "sha256": "e8130686b94b1bfdef7506cc8a5fb942b489b483dc4653d4cef5998d421cbc08",
+      "bytes": 829
+    },
+    {
+      "path": "system/lib/cmake/expat-2.11.0/expat.cmake",
+      "sha256": "c2031d19e86a71337e75586348ad73d48d309f18d27cc3e87ec4e772aca7cb44",
+      "bytes": 4135
+    },
+    {
+      "path": "system/lib/libexpat.a",
+      "sha256": "d44cdaa6a46f52c626b8252d8d0e1883af84c536a2de2019123135253fe0ad9d",
+      "bytes": 400858
+    },
+    {
+      "path": "system/lib/pkgconfig/expat.pc",
+      "sha256": "212636a5bd051ec7f9867fef292cdd778de8e56dc105a83917b0d346b39b9cc0",
+      "bytes": 281
+    },
+    {
+      "path": "system/share/doc/expat/AUTHORS",
+      "sha256": "59f14371c6b75912cfebb46e6247ee5146766e803a0365b124e5d3011e7d0877",
+      "bytes": 142
+    },
+    {
+      "path": "system/share/doc/expat/changelog",
+      "sha256": "eaaa690c4de36183599dbf92d5b68e490f10847d559b325a37bc8376926358de",
+      "bytes": 131312
+    },
+    {
+      "path": "system/share/licenses/expat/AUTHORS",
+      "sha256": "59f14371c6b75912cfebb46e6247ee5146766e803a0365b124e5d3011e7d0877",
+      "bytes": 142
+    },
+    {
+      "path": "system/share/licenses/expat/COPYING",
+      "sha256": "31b15de82aa19a845156169a17a5488bf597e561b2c318d159ed583139b25e87",
+      "bytes": 1144
+    }
+  ],
+  "witness_elf": {
+    "path": "/app/expat_native_local",
+    "sha256": "22411f0b29e3535645cab28ff8330ab1f6b485324b6cf7fdd9c7479d4cc0d07c",
+    "bytes": 262352
+  },
+  "local_xml": {
+    "path": "/data/expat-local.xml",
+    "sha256": "9f4f53d6c0f9058c142c289c1e48718dcc79a2bc2687527307e6b62838505f32",
+    "bytes": 170
+  },
+  "kernel_sha256": "95501c5028b36172f815c5e9fb5c0316cb8eb1b5816bac84c4f56da686580a3e",
+  "root_archive_sha256": "850ce9ba849ae30fb894661b1fbfc0108e8befddaa8feab280ea7f961bc5057f",
+  "iso_sha256": "2328139f64e9231eecd5ebd912242f9af521c9e25de92e25d3b3b912023e9ea1",
+  "native_qemu": {
+    "machine": "q35",
+    "firmware": "BIOS",
+    "accel": "tcg",
+    "vcpus": 4,
+    "mem_mib": 512,
+    "lanes": [
+      {
+        "lane": "cpu",
+        "actual_entropy_source": "rdseed=1 rdrand=1 trusted=ready source=cpu",
+        "report": {
+          "path": "proof/native-cpu.json",
+          "sha256": "ae4d334aaf24b14be879061325800aba6d715881e270b0efd07ae9026ab30de5",
+          "bytes": 5955
+        },
+        "serial": {
+          "path": "build/qemu-cpu/qemu-serial.full.log",
+          "sha256": "b664286b4bfb782c420529cad02fd0cdb2c21756b458280ce029bd004f4e132c",
+          "bytes": 5170
+        },
+        "cases": [
+          {
+            "chunk": 170,
+            "calls": 1
+          },
+          {
+            "chunk": 7,
+            "calls": 25
+          },
+          {
+            "chunk": 1,
+            "calls": 170
+          }
+        ],
+        "exit": 0,
+        "vfs_handles_clean": true,
+        "passed": true
+      },
+      {
+        "lane": "virtio-modern",
+        "actual_entropy_source": "rdseed=0 rdrand=0 trusted=ready source=virtio",
+        "report": {
+          "path": "proof/native-virtio-modern.json",
+          "sha256": "1598e9713ca31a057cf84017be3ac18ab424a4e15409ae553943c88fbcb2dd52",
+          "bytes": 6097
+        },
+        "serial": {
+          "path": "build/qemu-virtio-modern/qemu-serial.full.log",
+          "sha256": "7cde7d35f2c1bc5f2a3c2625e38c0dc45df267afbe9a8939c6fadc91692fc494",
+          "bytes": 5299
+        },
+        "cases": [
+          {
+            "chunk": 170,
+            "calls": 1
+          },
+          {
+            "chunk": 7,
+            "calls": 25
+          },
+          {
+            "chunk": 1,
+            "calls": 170
+          }
+        ],
+        "exit": 0,
+        "vfs_handles_clean": true,
+        "passed": true
+      }
+    ]
+  },
+  "limits": [
+    "Experimental trusted local generated XML only; upstream explicitly warns unresolved security issues.",
+    "No untrusted XML production, hostile input, fuzzing, security audit, or full upstream suite claim.",
+    "Actual witness uses successful native getentropy before each parser and official XML_SetHashSalt16Bytes; never fabricated entropy.",
+    "Unmodified upstream library retains its own fallback behavior, so no unavailable-source safety claim or parser invocation without a trusted seed.",
+    "QEMU trusted platform source functionality only, not hardware entropy certification or ARM runtime.",
+    "Expected musl brk ENOSYS diagnostics precede successful mmap-backed allocation."
+  ]
+}

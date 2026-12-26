@@ -27,7 +27,10 @@ qualified. `bzip2` qualifies stream CLI and libbz2 round-trip on x86_64;
 metadata-preserving named-file mode lacks fchmod. `libpng` qualifies native
 RGB/RGBA memory and file image roundtrips using the qualified zlib. `xz`/
 liblzma qualifies single-thread stdout compression, decompression and validation;
-named-output operations explicitly refuse rather than guess file ownership. Other entries are
+named-output operations explicitly refuse rather than guess file ownership.
+`pcre2` qualifies interpreter 8-bit/Unicode/POSIX matching without JIT. `expat`
+qualifies benign generated XML with explicitly acquired trusted random seed;
+upstream security warnings remain, no production untrusted XML claim. Other entries are
 planned or under investigation; a library build without native acceptance is
 not a qualified port. GUI applications require an actual
 native backend, not a Linux binary copied into the package. x86_64 and AArch64

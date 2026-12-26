@@ -1,0 +1,20 @@
+format = 1
+name = "expat"
+version = "2.11.0"
+description = "Experimental native static Expat XML library for trusted local input"
+license = "MIT"
+package_type = "library"
+commands = []
+artifacts = ["system/lib/libexpat.a", "system/include/expat.h", "system/include/expat_external.h", "system/include/expat_config.h", "system/lib/pkgconfig/expat.pc", "system/lib/cmake/expat-2.11.0", "system/share/doc/expat", "system/share/licenses/expat"]
+
+[source]
+kind = "git"
+url = "https://github.com/libexpat/libexpat.git"
+commit = "bbdb35e85b68284cb20ad8876c56e9b80175babb"
+
+[build]
+mode = "musl-static"
+script = "build.sh"
+host_dependencies = ["git", "cmake", "make", "gcc", "binutils", "coreutils", "tar"]
+target_dependencies = []
+targets = ["x86_64"]

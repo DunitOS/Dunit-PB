@@ -1,0 +1,6 @@
+{
+  "description": "Experimental Expat trusted local generated XML, real native caller entropy and ordinary stream parsing only",
+  "run": {"cmd":["exec /app/expat_native_local"],"command_actions":{"exec /app/expat_native_local":[{"wait_marker":"[EXEC] /app/expat_native_local returned code=0"}]}},
+  "required": ["trusted=ready source=", "[EXPAT-NATIVE] chunk=7", "[EXPAT-NATIVE] chunk=1", "tags=3 entries=2 attrs=5 UTF-8 PASS", "[EXPAT-NATIVE] 2.11.0 trusted local XML; genuine caller seed, 3 ordinary parsing cases PASS", "[EXEC] /app/expat_native_local returned code=0", "[PROCESS-RUN] VFS handles clean"],
+  "forbidden": ["[PANIC]", "[USER-FAULT]", "AT_RANDOM compatibility-only"]
+}

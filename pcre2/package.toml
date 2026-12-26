@@ -1,0 +1,20 @@
+format = 1
+name = "pcre2"
+version = "10.50"
+description = "Native static PCRE2 8-bit Unicode and POSIX wrapper, interpreter only (no JIT)"
+license = "BSD-3-Clause WITH PCRE2-exception"
+package_type = "library"
+commands = []
+artifacts = ["system/include/pcre2.h", "system/include/pcre2posix.h", "system/lib/libpcre2-8.a", "system/lib/libpcre2-posix.a", "system/lib/pkgconfig/libpcre2-8.pc", "system/lib/pkgconfig/libpcre2-posix.pc", "system/share/licenses/pcre2/LICENCE.md"]
+
+[source]
+kind = "archive"
+url = "https://github.com/PCRE2Project/pcre2/releases/download/pcre2-10.50/pcre2-10.50.tar.gz"
+sha256 = "6b82c13aec938cc8187e31d067277160ebd2262524c3ecd2dbf392511d623e4d"
+
+[build]
+mode = "musl-static"
+script = "build.sh"
+host_dependencies = ["curl", "git", "make", "gcc", "binutils", "coreutils", "tar", "gzip", "sed", "awk"]
+target_dependencies = []
+targets = ["x86_64"]
