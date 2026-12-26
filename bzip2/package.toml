@@ -1,0 +1,19 @@
+format = 1
+name = "bzip2"
+version = "1.0.8"
+description = "Native bzip2 CLI and static libbz2 lossless compression library for DunitOS"
+license = "bzip2-1.0.6"
+commands = ["bzip2"]
+artifacts = ["app/bzip2", "system/lib/libbz2.a", "system/include/bzlib.h", "system/share/licenses/bzip2/LICENSE"]
+
+[source]
+kind = "archive"
+url = "https://sourceware.org/pub/bzip2/bzip2-1.0.8.tar.gz"
+sha256 = "ab5a03176ee106d3f0fa90e381da478ddae405918153cca248e682cd0c4a2269"
+
+[build]
+mode = "musl-static"
+script = "build.sh"
+host_dependencies = ["curl", "tar", "make", "gcc", "binutils", "coreutils"]
+target_dependencies = []
+targets = ["x86_64"]

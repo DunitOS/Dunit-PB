@@ -1,0 +1,45 @@
+{
+  "description": "Actual upstream libbz2 and bzip2 native CLI stream roundtrip and named-file mode classification; no host command executed.",
+  "run": {
+    "ready_marker": "[TERM-007] Starting main loop",
+    "cmd": [
+      "exec /app/bzip2 --help",
+      "exec /app/bzip2-witness stream",
+      "exec /app/bzip2-witness named"
+    ],
+    "command_actions": {
+      "exec /app/bzip2 --help": [
+        {
+          "wait_marker": "[EXEC] /app/bzip2 returned code=0",
+          "timeout": 100
+        }
+      ],
+      "exec /app/bzip2-witness stream": [
+        {
+          "wait_marker": "[EXEC] /app/bzip2-witness returned code=0",
+          "timeout": 100
+        }
+      ],
+      "exec /app/bzip2-witness named": [
+        {
+          "wait_marker": "[EXEC] /app/bzip2-witness returned code=0",
+          "timeout": 100
+        }
+      ]
+    }
+  },
+  "required": [
+    "Version 1.0.8",
+    "[EXEC] /app/bzip2 returned code=0",
+    "[BZ2-WITNESS] libbz2 1.0.8 exact 263321 bytes",
+    "[BZ2-WITNESS] actual CLI -1 -c, -t, -d -c exit0; exact 263321 bytes",
+    "[BZ2-WITNESS] actual CLI rejected truncated stream exit2; source retained",
+    "[EXEC] /app/bzip2-witness returned code=0",
+    "[BZ2-WITNESS] named"
+  ],
+  "forbidden": [
+    "[PANIC]",
+    "[USER-FAULT]",
+    "[BZ2-WITNESS] FAIL"
+  ]
+}

@@ -1,0 +1,105 @@
+{
+  "format": 1,
+  "package": "bzip2",
+  "source_revision": "bzip2-1.0.8",
+  "source_url": "https://sourceware.org/pub/bzip2/bzip2-1.0.8.tar.gz",
+  "source_sha256": "ab5a03176ee106d3f0fa90e381da478ddae405918153cca248e682cd0c4a2269",
+  "source_sha512": "083f5e675d73f3233c7930ebe20425a533feedeaaa9d8cc86831312a6581cefbe6ed0d08d2fa89be81082f2a5abdabca8b3c080bf97218a1bd59dc118a30b9f3",
+  "source_verification": "Pinned SHA256 and upstream Sourceware SHA512 checksum list matched (no signature claim)",
+  "target": "x86_64",
+  "mode": "musl-static",
+  "musl_revision": "7492af8fcdc070c546769403091930f7b55add76",
+  "musl_libc_sha256": "5d7b25547537849f735c0bea1eca5dd7876480eb5d9e253a0ac08ad9f4e417e9",
+  "kernel_sha256": "7fc5591e82517759f46aa880c9f95fac855e78fece2c341803afe5f0044048ed",
+  "iso_sha256": "4903fb920707bac18c58ee076b89dfb696a03303fb67408cf387859367565e43",
+  "archive_sha256": "60d0cf46dbebc9c6e1fe3b889e86b7a9f27025d758aee8002e6db9be7144ca24",
+  "serial_sha256": "4fa532fec9f969c57dff31ed760815a0c747c4310a3c9429f1725a4b996f4029",
+  "native_qemu": {
+    "machine": "q35",
+    "firmware": "BIOS",
+    "accel": "tcg",
+    "vcpus": 1,
+    "mem_mib": 512,
+    "nic": "none"
+  },
+  "artifacts": [
+    {
+      "path": "/app/bzip2",
+      "sha256": "5d211827e60a79d16edae01dd99d9931891407479c279969cf11a9cb50d0095a",
+      "size": 133856,
+      "format": "ELF64 ET_EXEC static x86_64"
+    },
+    {
+      "path": "/system/include/bzlib.h",
+      "sha256": "6ac62e811669598ee30c9e1c379b9e627f6ff17a5a3dc1e0b4fa8b8ea75e580d",
+      "size": 6240,
+      "format": "upstream header/license"
+    },
+    {
+      "path": "/system/lib/libbz2.a",
+      "sha256": "c0b2742465326af147f505157955fdcb4723bcae2e2f241ef697fa79351b52a7",
+      "size": 82170,
+      "format": "static archive"
+    },
+    {
+      "path": "/system/share/licenses/bzip2/LICENSE",
+      "sha256": "c6dbbf828498be844a89eaa3b84adbab3199e342eb5cb2ed2f0d4ba7ec0f38a3",
+      "size": 1896,
+      "format": "upstream header/license"
+    }
+  ],
+  "combined_artifact_file_bytes": 224162,
+  "fixture": {
+    "path": "/app/bzip2-witness",
+    "sha256": "3227e7019f8c4124ec8955435d72a486d220037c7b0da3e61c7dceb75c8c084e",
+    "size": 105032
+  },
+  "cases": [
+    {
+      "name": "upstream-help",
+      "exit": 0,
+      "passed": true
+    },
+    {
+      "name": "static-library-and-stream-cli",
+      "exit": 0,
+      "passed": true,
+      "input_bytes": 263321,
+      "input_fnv1a32": "9c95f802",
+      "compressed_bytes": 147723,
+      "library_roundtrip_exact": true,
+      "output_bound_refused": true,
+      "native_cli_child_exit_codes": [
+        0,
+        0,
+        0,
+        2
+      ],
+      "cli_compressed_bytes_identical_to_native_library": true,
+      "cli_roundtrip_exact": true,
+      "truncated_stream_rejected": true,
+      "source_retained": true,
+      "guest_vfs_handles_clean": true
+    },
+    {
+      "name": "named-file-mode-negative",
+      "passed": true,
+      "qualified_as_named_file_mode": false,
+      "actual_cli_exit": 1,
+      "actual_error": "ENOSYS fchmod (1145307206, 0x44440046)",
+      "source_bytes_retained_exact": 263321,
+      "guest_vfs_handles_clean": true
+    }
+  ],
+  "rebuild": "entire staged command/library/header/license byte-identical from fresh source",
+  "unsupported_diagnostics": {
+    "brk_enosys_allocator_fallback_count": 16,
+    "fchmod_named_mode_expected_failure_count": 1
+  },
+  "limits": [
+    "Native static library and CLI stream -c/-d -c/-t only qualified; named file-to-file without -c fails due to fchmod ENOSYS; no preservation bypass.",
+    "Actual POSIX-spawned native CLI with explicit stdout file actions; no claim of arbitrary shell behavior.",
+    "No ARM runtime qualification, recovery helpers or full upstream suite.",
+    "Upstream --version prints license then reads stdin when no filename; initial harness attempt preserved as unqualified, replaced by upstream help exit0."
+  ]
+}
