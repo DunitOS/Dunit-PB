@@ -1,0 +1,197 @@
+{
+  "format": 1,
+  "package": "tree",
+  "version": "2.3.2",
+  "source_commit": "1a41b51bea1cec4109eb9f726370449b384b4576",
+  "source_tag_object": "c5954949f99c3803997023245522edad5841b252",
+  "source_archive_sha256": "e5f795b681ab1c25afeb523bb2251852f2d7057f125e5ff3c3edc1c69406b720",
+  "source_url": "https://github.com/Old-Man-Programmer/tree.git",
+  "source_provenance": "Official upstream mirror, annotated tag fixed commit; no signature claim.",
+  "target": "x86_64",
+  "mode": "musl-static",
+  "musl_revision": "7492af8fcdc070c546769403091930f7b55add76",
+  "kernel_sha256": "7fc5591e82517759f46aa880c9f95fac855e78fece2c341803afe5f0044048ed",
+  "stock_archive_sha256": "e521d109e000e9642795a9dc9df2e40b6e5891153586894ebdc450334e4f157f",
+  "iso_sha256": "82d838cfd526ea391e1195867e4ce62b9033a010d2b942df00b04eb915000c3e",
+  "native_qemu": {
+    "version": "10.0.13",
+    "machine": "q35",
+    "firmware": "BIOS",
+    "accel": "tcg",
+    "vcpus": 1,
+    "mem_mib": 512
+  },
+  "artifacts": [
+    {
+      "path": "/app/tree",
+      "sha256": "f716200bf138361385cf3da39702484751041bddc505abe16638371dd0b4e695",
+      "size": 153432
+    },
+    {
+      "path": "/system/share/licenses/tree/LICENSE",
+      "sha256": "204d8eff92f95aac4df6c8122bc1505f468f3a901e5a4cc08940e0ede1938994",
+      "size": 18009
+    }
+  ],
+  "fixture": {
+    "path": "/app/tree-cli-probe",
+    "sha256": "cfccad929e1871d6a32736e1bd70bc281096ebcb042b8c0c593fa57d9a4dbaec",
+    "size": 42232
+  },
+  "cases": [
+    {
+      "name": "default recursive",
+      "exit": 0,
+      "passed": true,
+      "child_pid": 3,
+      "expected_stdout": {
+        "path": "fixtures/tree_cli_probe/expected/default.txt",
+        "sha256": "00ceeddebd264d6ce9fa9447c1b2a0af84c1755b157fd538d287fe0c79e1a3ad",
+        "size": 139
+      },
+      "byte_exact": true
+    },
+    {
+      "name": "-a include hidden",
+      "exit": 0,
+      "passed": true,
+      "child_pid": 4,
+      "expected_stdout": {
+        "path": "fixtures/tree_cli_probe/expected/all.txt",
+        "sha256": "e0928ef0276aaadcdd166a220864912bb3e2a3a1b2284a11cb39c6134d2bfed2",
+        "size": 151
+      },
+      "byte_exact": true
+    },
+    {
+      "name": "-d directories only",
+      "exit": 0,
+      "passed": true,
+      "child_pid": 5,
+      "expected_stdout": {
+        "path": "fixtures/tree_cli_probe/expected/dirs.txt",
+        "sha256": "bfac46e0de0f868773b74ef2bfb768b83ae31e8026fa90f16cb3d83b13f36a6d",
+        "size": 66
+      },
+      "byte_exact": true
+    },
+    {
+      "name": "-L 1 depth limit",
+      "exit": 0,
+      "passed": true,
+      "child_pid": 6,
+      "expected_stdout": {
+        "path": "fixtures/tree_cli_probe/expected/depth.txt",
+        "sha256": "dd6296e9fd012f02aab41907cf859301d45b0192e9e7a015f2b417a0399aab96",
+        "size": 89
+      },
+      "byte_exact": true
+    },
+    {
+      "name": "empty directory",
+      "exit": 0,
+      "passed": true,
+      "child_pid": 7,
+      "expected_stdout": {
+        "path": "fixtures/tree_cli_probe/expected/empty.txt",
+        "sha256": "f3e1f12e9b45d2d0b66133f56a0949487892983724118d5b533ab4b4f0456124",
+        "size": 49
+      },
+      "byte_exact": true
+    },
+    {
+      "name": "regular file as root (upstream diagnostic)",
+      "exit": 0,
+      "passed": true,
+      "child_pid": 8,
+      "expected_stdout": {
+        "path": "fixtures/tree_cli_probe/expected/regular.txt",
+        "sha256": "0a20009d94cd1b9f431ba153d7c735c2e8b71c04d967e27bd1df04558cb808a3",
+        "size": 73
+      },
+      "byte_exact": true
+    },
+    {
+      "name": "missing operand",
+      "exit": 2,
+      "passed": true,
+      "child_pid": 9,
+      "expected_stdout": {
+        "path": "fixtures/tree_cli_probe/expected/missing.txt",
+        "sha256": "f82d0897bbd3fd6ac1405978f3f4990ea71ffebc09d3b61c8140c318114342e9",
+        "size": 72
+      },
+      "byte_exact": true
+    },
+    {
+      "name": "unsupported permissions -p",
+      "exit": 1,
+      "passed": true,
+      "child_pid": 10,
+      "stdout_empty": true
+    },
+    {
+      "name": "unsupported UID/name -u",
+      "exit": 1,
+      "passed": true,
+      "child_pid": 11,
+      "stdout_empty": true
+    },
+    {
+      "name": "unsupported --inodes",
+      "exit": 1,
+      "passed": true,
+      "child_pid": 12,
+      "stdout_empty": true
+    },
+    {
+      "name": "unsupported symbolic follow -l",
+      "exit": 1,
+      "passed": true,
+      "child_pid": 13,
+      "stdout_empty": true
+    },
+    {
+      "name": "unsupported filesystem-device filter -x",
+      "exit": 1,
+      "passed": true,
+      "child_pid": 14,
+      "stdout_empty": true
+    },
+    {
+      "name": "unsupported output-file -o",
+      "exit": 1,
+      "passed": true,
+      "child_pid": 15,
+      "stdout_empty": true
+    }
+  ],
+  "result": {
+    "parent_exit": 0,
+    "vfs_handles_clean": true,
+    "actual_guest_fixture_directories": 4,
+    "actual_guest_fixture_regular_files": 5,
+    "default_visible_directories": 4,
+    "default_visible_files": 4,
+    "all_directories": 4,
+    "all_files": 5,
+    "input_files_preserved_exact": true,
+    "unsupported_destination_absent": true,
+    "brk_enosys_fallback_count": 26
+  },
+  "markers": [
+    "TREE_CLI_NATIVE fixture created actual directories=4 files=5",
+    "TREE_CLI_NATIVE default exact host output dirs=4 files=4",
+    "TREE_CLI_NATIVE hidden entry exact dirs=4 files=5",
+    "TREE_CLI_NATIVE directory-only and depth limit exact",
+    "TREE_CLI_NATIVE empty directory and regular operand match upstream",
+    "TREE_CLI_NATIVE missing error and metadata/output refusals pass fixture-preserved=yes"
+  ],
+  "rebuild": "Installed CLI and license byte-identical across independent pinned source builds.",
+  "limits": [
+    "Names/types and counts of ordinary directories and regular files only; no synthetic ownership, permissions, time, size, inode, device, same-filesystem, link traversal or advanced full-tree behavior.",
+    "Output files and unsupported metadata/mode options are explicitly refused; root directory open failures and iteration/close errors remain errors.",
+    "Regular-file operand retains upstream diagnostic ('error opening dir') with one file count and Exit 0; regular files inside a directory render normally.",
+    "No symlink fixture or traversal claims, no other file types, adversarial corpus, full upstream test suite, or ARM runtime support."
+  ]
+}

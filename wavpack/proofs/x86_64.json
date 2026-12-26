@@ -1,0 +1,140 @@
+{
+  "format": 1,
+  "package": "wavpack",
+  "source_revision": "5.9.0",
+  "source_url": "https://github.com/dbry/WavPack/releases/download/5.9.0/wavpack-5.9.0.tar.xz",
+  "source_sha256": "b5291bc4e6d69ebbd3da3800c5bf4a70f19bb92679b23e09b3b612c1e648d1ff",
+  "source_verification": "Official release API asset SHA-256 verified; no independent signature verification",
+  "upstream_release": "2026-01-18T04:55:18Z",
+  "target": "x86_64",
+  "mode": "musl-static",
+  "musl_revision": "7492af8fcdc070c546769403091930f7b55add76",
+  "musl_libc_sha256": "5d7b25547537849f735c0bea1eca5dd7876480eb5d9e253a0ac08ad9f4e417e9",
+  "native_configuration": {
+    "scalar": true,
+    "threads": false,
+    "dsd": false,
+    "legacy_pre_v4": false,
+    "cli": false,
+    "external_codec_dependencies": false
+  },
+  "kernel_sha256": "7fc5591e82517759f46aa880c9f95fac855e78fece2c341803afe5f0044048ed",
+  "base_archive_sha256": "e521d109e000e9642795a9dc9df2e40b6e5891153586894ebdc450334e4f157f",
+  "iso_sha256": "024700077d9b59bd348dac3e55359d48649a0c8032773f8f69e7d5bed63e7fcb",
+  "archive_sha256": "7630dfce30edad7fe705d3a51c77d3c6a9e0b79afd77ceba85caa37a17751052",
+  "serial_sha256": "7956992a47778d3e4920d36a8021597e4a18322a0c8c463c8670bb24cb55ad8c",
+  "native_qemu": {
+    "version": "10.0.13",
+    "machine": "q35",
+    "firmware": "BIOS",
+    "accel": "tcg",
+    "vcpus": 1,
+    "mem_mib": 512,
+    "nic": "none"
+  },
+  "runs": [
+    {
+      "run": "native-run",
+      "sha256": "7956992a47778d3e4920d36a8021597e4a18322a0c8c463c8670bb24cb55ad8c",
+      "actual_qemu_exit": 0
+    },
+    {
+      "run": "native-final",
+      "sha256": "7956992a47778d3e4920d36a8021597e4a18322a0c8c463c8670bb24cb55ad8c",
+      "actual_qemu_exit": 0
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "/system/include/wavpack/wavpack.h",
+      "sha256": "3c61d65511e258c5dc120a6daaee626d6a1051f3254ca9b67ac654a8f6212a97",
+      "size": 21004,
+      "format": "upstream header/license/source notices"
+    },
+    {
+      "path": "/system/lib/libwavpack.a",
+      "sha256": "d3a54fd29e866d1bc5a5e370640bdf7c7ed9688dec0bd4e3ffaf07c86f7aad8d",
+      "size": 235648,
+      "format": "static x86_64 archive, 21 checked native relocatable objects"
+    },
+    {
+      "path": "/system/share/licenses/wavpack/COPYING",
+      "sha256": "1703dd391c9b422910287add8483a27d9bead0b0b5ccd6d5017e995a7192b3e2",
+      "size": 1561,
+      "format": "upstream header/license/source notices"
+    },
+    {
+      "path": "/system/share/licenses/wavpack/SOURCE-NOTICES.txt",
+      "sha256": "2ec48a99fce4e5088142da0fd8b18acaeb76de12d137a2eedc9a273d53c0bf82",
+      "size": 17419,
+      "format": "upstream header/license/source notices"
+    }
+  ],
+  "combined_artifact_file_bytes": 275632,
+  "fixture": {
+    "path": "/app/wavpack-witness",
+    "sha256": "af2f31b9206ad9b2a5ca160384368685c6416eeb1db5ed1e8d7e23b730013bc4",
+    "size": 191888
+  },
+  "cases": [
+    {
+      "name": "generated-technical-pcm-16bit-2channel",
+      "passed": true,
+      "sample_rate": 48000,
+      "channels": 2,
+      "bits_per_sample": 16,
+      "frames": 65537,
+      "samples": 131074,
+      "pcm_bytes": 262148,
+      "pcm_fnv1a32": "91ec84f5",
+      "independent_pcm_sha256": "7ad5481ffb24dff200b89d55fd0f57cb0b90d304ea8e80d5584dde6e1b349236",
+      "stored_independent_pcm_md5": "b9c017845587999d7971ab72a26b5131",
+      "encoded_bytes": 154036,
+      "encoded_fnv1a32": "870ce0e6",
+      "codec_blocks": 17,
+      "block_extent_and_position": true,
+      "upstream_block_checksums": true,
+      "decoder_every_sample_exact": true,
+      "decoder_crc_and_eos": true,
+      "native_seek_points": 3,
+      "bounded_readonly_callbacks": true,
+      "no_audio_or_file_output": true
+    },
+    {
+      "name": "generated-technical-pcm-24bit-1channel",
+      "passed": true,
+      "sample_rate": 44100,
+      "channels": 1,
+      "bits_per_sample": 24,
+      "frames": 32771,
+      "samples": 32771,
+      "pcm_bytes": 98313,
+      "pcm_fnv1a32": "0811007d",
+      "independent_pcm_sha256": "125cc5cf34542a0f22d7c96cf13118cdfb5f48545de9878a223766208b96fb67",
+      "stored_independent_pcm_md5": "dd92c66d38565e0f2d884c75069f07aa",
+      "encoded_bytes": 36428,
+      "encoded_fnv1a32": "08650615",
+      "codec_blocks": 9,
+      "block_extent_and_position": true,
+      "upstream_block_checksums": true,
+      "decoder_every_sample_exact": true,
+      "decoder_crc_and_eos": true,
+      "native_seek_points": 3,
+      "bounded_readonly_callbacks": true,
+      "no_audio_or_file_output": true
+    },
+    {
+      "name": "native-witness-exit",
+      "passed": true,
+      "exit": 0,
+      "vfs_handles_clean": true
+    }
+  ],
+  "rebuild": "All staged artifacts and feature flags byte-identical across two independent clean sources. Both native runs matched all measured output.",
+  "limits": [
+    "Only finite generated benign technical integer PCM on x86_64 QEMU; no physical or ARM qualification",
+    "No playback, external audio, filesystem I/O, DSD, hybrid/float/legacy qualification, CLI, threads, hostile archives or wider upstream test-suite claims",
+    "WavPack stores and returns externally calculated test PCM MD5. Exact byte equality derived from independent generated fixture and each decoded sample, not a purported native decoder MD5 calculation.",
+    "Known brk syscall ENOSYS allocator fallback (two logged diagnostics in each run)"
+  ]
+}

@@ -1,0 +1,18 @@
+format = 1
+name = "tree"
+version = "2.3.2"
+description = "Native read-only recursive directory names and types listing"
+license = "GPL-2.0-or-later"
+commands = ["tree"]
+
+[source]
+kind = "git"
+url = "https://github.com/Old-Man-Programmer/tree.git"
+commit = "1a41b51bea1cec4109eb9f726370449b384b4576"
+
+[build]
+mode = "musl-static"
+script = "build.sh"
+host_dependencies = ["git", "make", "gcc", "binutils", "coreutils", "tar", "gzip"]
+target_dependencies = []
+targets = ["x86_64"]

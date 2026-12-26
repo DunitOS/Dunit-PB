@@ -1,0 +1,10 @@
+--- a/config.sub
++++ b/config.sub
+@@ -2004,6 +2004,7 @@
+ 	| domain* \
+ 	| dragonfly* \
+ 	| drops* \
++	| dunit* \
+ 	| ebmon* \
+ 	| ecoff* \
+ 	| ekkobsd* \

@@ -1,0 +1,145 @@
+--- a/tree.c
++++ b/tree.c
+@@ -17,6 +17,7 @@
+  */
+ 
+ #include "tree.h"
++#include <errno.h>
+ 
+ char *version = "$Version: $ tree v2.3.2 %s 1996 - 2026 by Steve Baker, Thomas Moore, Francesc Rocher, Florian Sesser, Kyosuke Tokoro $";
+ char *hversion= "\t\t tree v2.3.2 %s 1996 - 2026 by Steve Baker and Thomas Moore <br>\n"
+@@ -582,6 +583,24 @@
+     }
+   }
+   if (p) dirname[p] = NULL;
++
++#ifdef DUNIT_NATIVE_PORT
++  /* Dunit exports native names/types but not POSIX ownership, full mode,
++     timestamps, inode identity, mount device or symlink traversal semantics.
++     Do not report synthetic metadata as real. This is a stdout-only listing
++     profile; never generate output files or recursively follow links. */
++  if (outfilename || flag.R || flag.l || flag.xdev || flag.p || flag.u ||
++      flag.g || flag.D || flag.inode || flag.dev || flag.F || flag.force_color ||
++      flag.acl || flag.selinux || flag.s || flag.du || flag.fromfile || flag.hyper ||
++      flag.gitignore || flag.showinfo || flag.H || flag.J || flag.X ||
++      flag.prune || flag.matchdirs || flag.condense_singletons ||
++      basesort == mtimesort || basesort == ctimesort || basesort == fsizesort)
++    {
++      fprintf(stderr, "tree: requested option is unsupported by the Dunit read-only name/type profile\n");
++      exit(EXIT_FAILURE);
++    }
++  flag.nocolor = true;
++#endif
+ 
+   setoutput(outfilename);
+ 
+@@ -854,7 +873,22 @@
+ 
+   if (lbuf == NULL) lbuf = xmalloc(lbufsize = PATH_MAX);
+ 
+-  if (lstat(path,&lst) < 0) return NULL;
++  if (lstat(path,&lst) < 0) {
++#ifdef DUNIT_NATIVE_PORT
++    fprintf(stderr, "tree: cannot inspect %s: %s\n", path, strerror(errno));
++    errors++;
++#endif
++    return NULL;
++  }
++#ifdef DUNIT_NATIVE_PORT
++  /* If a filesystem does expose a link type, refuse it rather than guess
++     target identity or traverse it with unavailable POSIX metadata. */
++  if (!S_ISDIR(lst.st_mode) && !S_ISREG(lst.st_mode)) {
++    fprintf(stderr, "tree: unsupported file type: %s\n", path);
++    errors++;
++    return NULL;
++  }
++#endif
+ 
+   if ((lst.st_mode & S_IFMT) == S_IFLNK) {
+     if ((rs = stat(path,&st)) < 0) memset(&st, 0, sizeof(st));
+@@ -981,7 +1015,21 @@
+ 
+   dl = (struct _info **)xmalloc(sizeof(struct _info *) * (ne = MINIT));
+ 
++#ifdef DUNIT_NATIVE_PORT
++  /* Preserve real directory iteration failures; do not treat them as EOF. */
++  for (;;) {
++    errno = 0;
++    ent = readdir(d);
++    if (!ent) {
++      if (errno) {
++        fprintf(stderr, "tree: cannot read %s: %s\n", dir, strerror(errno));
++        errors++;
++      }
++      break;
++    }
++#else
+   while((ent = (struct dirent *)readdir(d))) {
++#endif
+     if (!strcmp("..",ent->d_name) || !strcmp(".",ent->d_name)) continue;
+     if (flag.H && !strcmp(ent->d_name,"00Tree.html")) continue;
+     if (!flag.a && ent->d_name[0] == '.') continue;
+@@ -1002,7 +1050,14 @@
+       dl[p++] = info;
+     }
+   }
++#ifdef DUNIT_NATIVE_PORT
++  if (closedir(d) != 0) {
++    fprintf(stderr, "tree: cannot close %s: %s\n", dir, strerror(errno));
++    errors++;
++  }
++#else
+   closedir(d);
++#endif
+ 
+   if ((*n = (ssize_t)p) == 0) {
+     free(dl);
+--- a/list.c
++++ b/list.c
+@@ -81,7 +81,15 @@
+     if (flag.H) htmldirlen = strlen(dirname[i]);
+ 
+     if ((n = lstat(dirname[i],&st)) >= 0) {
++#ifdef DUNIT_NATIVE_PORT
++      if (!S_ISDIR(st.st_mode) && !S_ISREG(st.st_mode)) {
++        fprintf(stderr, "tree: unsupported file type: %s\n", dirname[i]);
++        errors++;
++        continue;
++      }
++#else
+       saveino(st.st_ino, st.st_dev);
++#endif
+       info = stat2info(&st);
+       info->name = ""; //dirname[i];
+ 
+@@ -102,6 +110,11 @@
+       lc.error("error opening dir");
+       lc.newline(info, 0, 0, dirname[i+1] != NULL);
+       if (!info) errors++;
++#ifdef DUNIT_NATIVE_PORT
++      /* An actual directory that could not be opened is a traversal failure,
++         not a regular file. Preserve upstream's regular-file operand output. */
++      else if (info->isdir) { errors++; subtotal.dirs++; }
++#endif
+       else subtotal.files++;
+     } else if (flag.flimit > 0 && n > flag.flimit) {
+       sprintf(errbuf,"%ld entries exceeds filelimit, not opening dir", n);
+@@ -181,12 +194,18 @@
+       tot.dirs++;
+       if (flag.condense_singletons) tot.dirs += (*dir)->condensed;
+ 
++#ifdef DUNIT_NATIVE_PORT
++      /* Only actual, non-symbolic directory entries reach this listing;
++         inode/device identity is unavailable and cannot be inferred. */
++      found = false;
++#else
+       if (!hasfulltree) {
+ 	found = findino((*dir)->inode,(*dir)->dev);
+ 	if (!found) {
+ 	  saveino((*dir)->inode, (*dir)->dev);
+ 	}
+       } else found = false;
++#endif
+ 
+       if (!(flag.xdev && dev != (*dir)->dev) && (!(*dir)->lnk || ((*dir)->lnk && flag.l))) {
+ 	descend = 1;

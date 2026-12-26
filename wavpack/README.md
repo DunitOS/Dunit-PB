@@ -1,0 +1,5 @@
+# WavPack 5.9.0 native static library
+
+Pinned official upstream release (asset SHA-256 verified against the maintainer's GitHub release API). Dunit target triplet recognition is the sole source patch. The static native musl build disables CLI programs, DSD, legacy pre-v4 decoding, threads and architecture-specific assembly. No external dependencies. All copyright notices and upstream BSD-3-Clause license are staged with the library.
+
+The native smoke test uses only finite, generated technical PCM (fixed-frequency sample values, silence, extrema, ramp, deterministic PRNG); no external media, music, file output, or playback. The bounded in-memory API tests 16-bit stereo and 24-bit mono exact lossless packing/unpacking, independent PCM hashes, encoded block extent/checksum, metadata, seeking and end-of-stream. The stored MD5 is an independently calculated PCM digest; WavPack stores and returns it, while the witness independently compares every decoded sample and hash. No claim for other formats, file I/O, ARM, machine-specific acceleration or hostile inputs.

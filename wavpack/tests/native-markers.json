@@ -1,0 +1,31 @@
+{
+  "description": "Actual native WavPack bounded memory lossless technical PCM and seek test",
+  "run": {
+    "ready_marker": "[TERM-007] Starting main loop",
+    "cmd": [
+      "exec /app/wavpack-witness"
+    ],
+    "command_actions": {
+      "exec /app/wavpack-witness": [
+        {
+          "wait_marker": "[EXEC] /app/wavpack-witness returned code=0",
+          "timeout": 120
+        }
+      ]
+    }
+  },
+  "required": [
+    "[WAVPACK-WITNESS] upstream WavPack 5.9.0 technical PCM",
+    "PCM bits=16 ch=2 rate=48000 frames=65537 samples=131074 bytes=262148 fnv=91ec84f5 MD5=b9c017845587999d7971ab72a26b5131",
+    "native WAVPACK bits=16 packed=154036 fnv=870ce0e6 blocks=17 exact samples/MD5/CRC/seek/EOS OK",
+    "PCM bits=24 ch=1 rate=44100 frames=32771 samples=32771 bytes=98313 fnv=0811007d MD5=dd92c66d38565e0f2d884c75069f07aa",
+    "native WAVPACK bits=24 packed=36428 fnv=08650615 blocks=9 exact samples/MD5/CRC/seek/EOS OK",
+    "[WAVPACK-WITNESS] complete: generated technical signals, no playback or file writes",
+    "[EXEC] /app/wavpack-witness returned code=0"
+  ],
+  "forbidden": [
+    "[PANIC]",
+    "[USER-FAULT]",
+    "[WAVPACK-WITNESS] FAIL"
+  ]
+}

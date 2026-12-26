@@ -1,0 +1,20 @@
+format = 1
+name = "jq"
+version = "1.8.2"
+description = "Upstream native jq JSON processor and static libjq for ordinary local data, no regex"
+license = "MIT AND ICU AND BSD-2-Clause AND dtoa"
+commands = ["jq"]
+artifacts = ["app/jq", "system/lib/libjq.a", "system/include/jq.h", "system/include/jv.h", "system/lib/pkgconfig/libjq.pc", "system/share/licenses/jq/COPYING"]
+
+[source]
+kind = "archive"
+url = "https://github.com/jqlang/jq/releases/download/jq-1.8.2/jq-1.8.2.tar.gz"
+sha256 = "71b8d6e8f5fe81f6c6d0d110e3892251f6ce76ed095abd315e26e6e1193af3af"
+release = "https://github.com/jqlang/jq/releases/tag/jq-1.8.2"
+
+[build]
+mode = "musl-static"
+script = "build.sh"
+host_dependencies = ["curl", "make", "gcc", "binutils", "coreutils", "tar"]
+target_dependencies = []
+targets = ["x86_64"]

@@ -1,0 +1,177 @@
+{
+  "format": 1,
+  "package": "jq",
+  "version": "1.8.2",
+  "source": "https://github.com/jqlang/jq/releases/tag/jq-1.8.2",
+  "target": "x86_64",
+  "mode": "musl-static, original upstream JSON CLI and static libjq, decNumber, explicit regex disabled",
+  "musl_revision": "7492af8fcdc070c546769403091930f7b55add76",
+  "native": "BIOS QEMU TCG q35 CPU max, offline ordinary terminal, eleventh pre-strict entropy kernel",
+  "artifacts": {
+    "installed/app/jq": {
+      "sha256": "0ffcec3c2249424a80e38422b61a722000d01919d13e9f2b8fef9d50d14c7239",
+      "bytes": 450936
+    },
+    "installed/system/include/jq.h": {
+      "sha256": "976689e8c3dc0b4b7d7bba50dc560277c638694681a356be61ae93787b335f8d",
+      "bytes": 2550
+    },
+    "installed/system/include/jv.h": {
+      "sha256": "5b3cfa6962768d38a2f205fb51ff3a01aac2a4e5b4136f80fbe795b1e70bc46f",
+      "bytes": 10680
+    },
+    "installed/system/lib/libjq.a": {
+      "sha256": "7beb28c00582b3450414506653f4720b3887a32fb669169d07fbdefc92eeeb88",
+      "bytes": 779266
+    },
+    "installed/system/lib/pkgconfig/libjq.pc": {
+      "sha256": "c151270babd11ba2391fd820fca6933cf3917d3f6748cd7080a33649fee0dfd9",
+      "bytes": 271
+    },
+    "installed/system/share/licenses/jq/COPYING": {
+      "sha256": "ad2b4a266b2268939c1446979759706077421cf906a203aa188c6f396e8cfd74",
+      "bytes": 7887
+    },
+    "native_cli_probe": {
+      "sha256": "49e4eef34860cd6da42a1410eabafa861f8c116f7af75df56388db02cabc6b8d",
+      "bytes": 36960
+    },
+    "native_library_probe": {
+      "sha256": "229aa04227082ec8ba91b9b9fc8104f98c15d24c006029036062c7348403a1be",
+      "bytes": 455872
+    },
+    "native_symbol_table": {
+      "sha256": "ee60c1997d764feaa8fa3a4a321ca51c10d9a1a76e6a829d31d54a57e521a152",
+      "bytes": 211
+    },
+    "iso": {
+      "sha256": "a08b4c88388e59c5e5382d51bb7fcd6fae5d9f037b6c129f5771ee5988ade284",
+      "bytes": 9969664
+    },
+    "kernel": {
+      "sha256": "7fc5591e82517759f46aa880c9f95fac855e78fece2c341803afe5f0044048ed",
+      "bytes": 4916672
+    },
+    "upstream_archive": {
+      "sha256": "71b8d6e8f5fe81f6c6d0d110e3892251f6ce76ed095abd315e26e6e1193af3af",
+      "bytes": 1959950
+    },
+    "serial": {
+      "sha256": "6abc96623e072b5483a94db0f83962a440fafc6b86c63c881eda7da4f13ee86c",
+      "bytes": 6627
+    },
+    "host_reference": {
+      "sha256": "ee6bf67adc49789e258dc31a069e946c07da7a7bf043ee7df623445106165955",
+      "bytes": 2510
+    },
+    "build_configuration": {
+      "sha256": "b8c16a11a68a9b626507c163a51d36632312bb5181dfb1618c23b2d94c616cc7",
+      "bytes": 381
+    }
+  },
+  "reference": {
+    "reference": "Python json/ordinary calculation and independent host jq",
+    "host_jq_version": "jq-1.7",
+    "large_records": 2048,
+    "selected_records": 1365,
+    "outputs": {
+      "small": {
+        "bytes": 97,
+        "sha256": "52958b7e1540442782b707dfceffb32028be547a3b301c73149fdcf2a5bbd546"
+      },
+      "large": {
+        "bytes": 70810,
+        "sha256": "43eb98068168ff566187ab645f9790555bd281f8d01304a8222d43af90055e9d"
+      },
+      "summary": {
+        "bytes": 28,
+        "sha256": "ab2d14f7820d92bbf29e80b48a1cde0b7af6e47ccacb8c424a970151afc46ff9"
+      },
+      "raw": {
+        "bytes": 6,
+        "sha256": "7b49b9e063bd91a4f9252b413261f5557b9c570aa61516989499f64a62dbcdd6"
+      },
+      "empty": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "files": {
+      "small.json": {
+        "bytes": 213,
+        "sha256": "052c35f4985b7ea414ddb8c5e228327a9bcd6249fcb5bb994e09327c58b3850e"
+      },
+      "large.json": {
+        "bytes": 183626,
+        "sha256": "cfa1fd10487b20bcd843c1b548be98d3e944f771bce5c1cd122706e739c112d8"
+      },
+      "small.jq": {
+        "bytes": 60,
+        "sha256": "3330ddd0e58cf3736204e180b897235c01d3c36bd900bcced3d4c7e58a515e7e"
+      },
+      "small.expected": {
+        "bytes": 97,
+        "sha256": "52958b7e1540442782b707dfceffb32028be547a3b301c73149fdcf2a5bbd546"
+      },
+      "large.jq": {
+        "bytes": 65,
+        "sha256": "26fbadd795f75047e8401987a7d0909c25040f39add2b037171e6b68b85e7ce0"
+      },
+      "large.expected": {
+        "bytes": 70810,
+        "sha256": "43eb98068168ff566187ab645f9790555bd281f8d01304a8222d43af90055e9d"
+      },
+      "summary.jq": {
+        "bytes": 67,
+        "sha256": "85b6a7d0470119d7e6b792498e71db7a4116315916b7fc91615936450b10327e"
+      },
+      "summary.expected": {
+        "bytes": 28,
+        "sha256": "ab2d14f7820d92bbf29e80b48a1cde0b7af6e47ccacb8c424a970151afc46ff9"
+      },
+      "raw.jq": {
+        "bytes": 15,
+        "sha256": "1e7dea51ebb6dc70c52ce8f6b4dc9239b00e416b1a2a094cf30eb9bf18809865"
+      },
+      "raw.expected": {
+        "bytes": 6,
+        "sha256": "7b49b9e063bd91a4f9252b413261f5557b9c570aa61516989499f64a62dbcdd6"
+      },
+      "empty.jq": {
+        "bytes": 32,
+        "sha256": "867616cb0663630ba519dc4733a70337702c7e4a56d38fe0946fec99266399e6"
+      },
+      "empty.expected": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "regex.jq": {
+        "bytes": 22,
+        "sha256": "e400289ba128fd19a54ef6a6b0bd0ece2b13eb16de799bffd5c635dc1de8bf50"
+      }
+    }
+  },
+  "cases": {
+    "native_outer_processes": 3,
+    "outer_exit0": 3,
+    "outer_vfs_handles_clean": 3,
+    "child_cli_exit0": 4,
+    "ordinary_empty_result_exit4": 1,
+    "ordinary_regex_unavailable_exit5": 1,
+    "exact_cli_outputs": 5,
+    "exact_independent_libjq_outputs": 5,
+    "nonempty_per_group": 4,
+    "exact_output_bytes_per_group": 70941,
+    "reproducible_all_stage_bytes": true,
+    "native_libjq_symbols_verified": true,
+    "oniguruma_symbols_absent": true,
+    "readlink_enosys_existing_upstream_program_origin_fallback": 6,
+    "brk_enosys_allocator_fallback": 16
+  },
+  "limits": [
+    "Explicit absolute trusted local file paths, ordinary JSON/filter inputs, no regular expressions or archived Oniguruma linking.",
+    "Native readlink is unsupported in this tested kernel; upstream realpath fallback returns the unchanged path, not canonicalization. Module/include/import lookup and symlink/canonicalization semantics are not qualified.",
+    "No JIT/regex/shared/ARM/hardware or hostile-input/full upstream suite/security qualification.",
+    "No kernel/public ABI/network/authority change."
+  ]
+}
