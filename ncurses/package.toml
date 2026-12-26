@@ -1,0 +1,20 @@
+format = 1
+name = "ncurses"
+version = "6.6"
+description = "Native static wide-character ncurses and terminfo library; fixed builtin fixture lookup/format-only qualification"
+license = "X11"
+package_type = "library"
+commands = []
+artifacts = ["system/lib/libncursesw.a", "system/lib/libtinfo.a", "system/lib/libformw.a", "system/lib/libmenuw.a", "system/lib/libpanelw.a", "system/include/ncursesw", "system/lib/pkgconfig/formw.pc", "system/lib/pkgconfig/menuw.pc", "system/lib/pkgconfig/ncursesw.pc", "system/lib/pkgconfig/panelw.pc", "system/lib/pkgconfig/tinfo.pc", "system/bin/ncursesw6-config", "system/share/licenses/ncurses"]
+
+[source]
+kind = "archive"
+url = "https://ftp.gnu.org/gnu/ncurses/ncurses-6.6.tar.gz"
+sha256 = "355b4cbbed880b0381a04c46617b7656e362585d52e9cf84a67e2009b749ff11"
+
+[build]
+mode = "musl-static"
+script = "build.sh"
+host_dependencies = ["make", "gcc", "binutils", "awk", "sed", "grep", "pkg-config", "ncurses-bin", "coreutils", "tar", "gzip"]
+target_dependencies = []
+targets = ["x86_64"]

@@ -29,7 +29,7 @@ WRAPPER
 chmod 755 "$WORK/target-cc"
 (
 cd "$WORK/src"
-./configure --target-os=none --arch=x86_64 --enable-cross-compile --cc=../target-cc --ar="$DUNIT_SYSROOT/bin/x86_64-dunit-ar" --ranlib=ranlib --nm=nm --strip="$DUNIT_SYSROOT/bin/x86_64-dunit-strip" --disable-autodetect --disable-network --disable-devices --disable-asm --enable-pthreads --enable-ffmpeg --enable-ffprobe --disable-ffplay --disable-doc --disable-everything --disable-avdevice --enable-avfilter --enable-swscale --enable-swresample --enable-avformat --enable-avcodec --enable-avutil --enable-protocol=file --enable-demuxer=wav --enable-decoder=pcm_s16le --enable-encoder=pcm_s16le --enable-muxer=pcm_s16le --disable-shared --enable-static --extra-cflags=-O2 --prefix=/system
+./configure --target-os=none --arch=x86_64 --enable-cross-compile --cc=../target-cc --ar="$DUNIT_SYSROOT/bin/x86_64-dunit-ar" --ranlib=ranlib --nm=nm --strip="$DUNIT_SYSROOT/bin/x86_64-dunit-strip" --disable-autodetect --disable-network --disable-devices --disable-asm --enable-pthreads --enable-ffmpeg --enable-ffprobe --disable-ffplay --disable-doc --disable-everything --disable-avdevice --enable-avfilter --enable-swscale --enable-swresample --enable-avformat --enable-avcodec --enable-avutil --enable-protocol=file --enable-demuxer=wav --enable-decoder=pcm_s16le --enable-encoder=pcm_s16le --enable-muxer=pcm_s16le --enable-demuxer=flac --enable-decoder=flac --enable-encoder=flac --enable-muxer=flac --enable-parser=flac --disable-shared --enable-static --extra-cflags=-O2 --prefix=/system
 make -j"${JOBS:-2}" ffmpeg ffprobe
 )
 install -d "$DESTDIR/app" "$DESTDIR/system/share/licenses/ffmpeg"

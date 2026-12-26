@@ -1,0 +1,6 @@
+{
+  "description":"Native ncurses ordinary private compiled-in fallback lookup and ASCII-only parameter/callback witness",
+  "run":{"cmd":["exec /app/ncurses_native_terminfo"],"command_actions":{"exec /app/ncurses_native_terminfo":[{"wait_marker":"[EXEC] /app/ncurses_native_terminfo returned code=0"}]}},
+  "required":["[NCURSES-NATIVE] version=ncurses 6.6", "[NCURSES-NATIVE] terminfo am=1 cols=79 lines=21 colors=8 pairs=64 plain tokens and tparm/tputs R04C07/F5 exact PASS", "[NCURSES-NATIVE] termcap API am/co/li/cl/cm/tgoto R04C07 and caller area exact PASS", "[NCURSES-NATIVE] ordinary generated lookup/format witness PASS; private sink empty, no terminal output", "[EXEC] /app/ncurses_native_terminfo returned code=0", "[PROCESS-RUN] VFS handles clean"],
+  "forbidden":["[PANIC]", "[USER-FAULT]", "[NCURSES-NATIVE] FAIL"]
+}

@@ -1,0 +1,21 @@
+format = 1
+name = "jansson"
+version = "2.15.1"
+description = "Upstream Jansson static C JSON library for ordinary local DunitOS programs"
+license = "MIT AND dtoa"
+package_type = "library"
+commands = []
+artifacts = ["system/lib/libjansson.a", "system/include/jansson.h", "system/include/jansson_config.h", "system/lib/pkgconfig/jansson.pc", "system/share/licenses/jansson/LICENSE"]
+
+[source]
+kind = "archive"
+url = "https://github.com/akheron/jansson/releases/download/v2.15.1/jansson-2.15.1.tar.gz"
+sha256 = "0c7114dc0b2d22a670724a1f95922029d7077c19dbf79a584cb8084d2f267f2f"
+release = "https://github.com/akheron/jansson/releases/tag/v2.15.1"
+
+[build]
+mode = "musl-static"
+script = "build.sh"
+host_dependencies = ["curl", "make", "gcc", "binutils", "coreutils", "tar"]
+target_dependencies = []
+targets = ["x86_64"]

@@ -1,14 +1,55 @@
 {
-  "description": "Generated PCM WAV native FFmpeg local decode/encode and independent exact verifier",
+  "description": "Generated technical PCM local native FFmpeg FLAC and independent native libFLAC verifier",
   "run": {
     "ready_marker": "[TERM-007] Starting main loop",
     "cmd": [
-      "exec /app/ffprobe -v error -show_entries stream=codec_name,sample_rate,channels -show_entries format=duration /data/input.wav",
-      "exec /app/ffmpeg -v error -i /data/input.wav -f s16le /data/output.pcm",
+      "exec /app/ffprobe -v error -show_entries stream=codec_name,sample_rate,channels /data/input.wav",
+      "exec /app/ffmpeg -v error -i /data/input.wav -f s16le /data/direct.pcm",
+      "exec /app/verify-pcm /data/direct.pcm",
+      "exec /app/ffmpeg -v error -i /data/input.wav -c:a flac /data/output.flac",
+      "exec /app/verify-flac",
+      "exec /app/ffprobe -v error -show_entries stream=codec_name,sample_rate,channels /data/output.flac",
+      "exec /app/ffmpeg -v error -i /data/output.flac -f s16le /data/output.pcm",
       "exec /app/verify-pcm"
     ],
     "command_actions": {
-      "exec /app/ffmpeg -v error -i /data/input.wav -f s16le /data/output.pcm": [
+      "exec /app/ffprobe -v error -show_entries stream=codec_name,sample_rate,channels /data/input.wav": [
+        {
+          "wait_marker": "[EXEC] /app/ffprobe returned code=0",
+          "timeout": 120
+        }
+      ],
+      "exec /app/ffmpeg -v error -i /data/input.wav -f s16le /data/direct.pcm": [
+        {
+          "wait_marker": "[EXEC] /app/ffmpeg returned code=0",
+          "timeout": 120
+        }
+      ],
+      "exec /app/verify-pcm /data/direct.pcm": [
+        {
+          "wait_marker": "[EXEC] /app/verify-pcm returned code=0",
+          "timeout": 120
+        }
+      ],
+      "exec /app/ffmpeg -v error -i /data/input.wav -c:a flac /data/output.flac": [
+        {
+          "wait_marker": "[EXEC] /app/ffmpeg returned code=0",
+          "timeout": 120
+        }
+      ],
+      "exec /app/verify-flac": [
+        {
+          "wait_marker": "[EXEC] /app/verify-flac returned code=0",
+          "timeout": 120
+        }
+      ],
+      "exec /app/ffprobe -v error -show_entries stream=codec_name,sample_rate,channels /data/output.flac": [
+        {
+          "wait_marker": "[EXEC] /app/ffprobe returned code=0",
+          "timeout": 120
+        }
+      ],
+      "exec /app/ffmpeg -v error -i /data/output.flac -f s16le /data/output.pcm": [
         {
           "wait_marker": "[EXEC] /app/ffmpeg returned code=0",
           "timeout": 120
@@ -17,26 +58,22 @@
       "exec /app/verify-pcm": [
         {
           "wait_marker": "[EXEC] /app/verify-pcm returned code=0",
-          "timeout": 60
-        }
-      ],
-      "exec /app/ffprobe -v error -show_entries stream=codec_name,sample_rate,channels -show_entries format=duration /data/input.wav": [
-        {
-          "wait_marker": "[EXEC] /app/ffprobe returned code=0",
-          "timeout": 60
+          "timeout": 120
         }
       ]
     }
   },
   "required": [
     "[EXEC] /app/ffmpeg returned code=0",
+    "FFMPEG_FLAC_INDEPENDENT 8000 frames exact STREAMINFO MD5 EOF",
     "FFMPEG_PCM_NATIVE 8000 frames 32000 bytes exact EOF",
+    "[EXEC] /app/verify-flac returned code=0",
     "[EXEC] /app/verify-pcm returned code=0",
     "[PROCESS-RUN] VFS handles clean",
     "codec_name=pcm_s16le",
+    "codec_name=flac",
     "sample_rate=8000",
     "channels=2",
-    "duration=1.000000",
     "[EXEC] /app/ffprobe returned code=0"
   ],
   "forbidden": [

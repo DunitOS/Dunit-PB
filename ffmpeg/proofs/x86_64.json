@@ -1,5 +1,5 @@
 {
-  "status": "qualified-minimal-threaded-ffmpeg-ffprobe-local-wav-only",
+  "status": "qualified-experimental-threaded-ffmpeg-ffprobe-local-wav-flac",
   "architecture": "x86_64",
   "version": "9.1",
   "source_sha256": "1a4d394ae63d190a526cd052eb4415c156b5c5e2df37efab41a7de0b8fde2433",
@@ -8,52 +8,53 @@
   "compiler_atomic_header_sha256": "0aefe7b9013b2fcb7020c41e97d03ff11439d9a0d5bc27bf1233cbd091283ac0",
   "artifact_files": {
     "app/ffmpeg": {
-      "bytes": 1824552,
-      "sha256": "b6366d8027692404b854590123d0021079274f7b4a828a5c1f9b3fe6b59e42e7"
+      "bytes": 1947432,
+      "sha256": "51ba9ef07095c86ba328201bf5baea82a20388f60b39ebac96c7610be2b248d9"
     },
     "app/ffprobe": {
-      "bytes": 1611496,
-      "sha256": "0d4818ce67d2cb9abdad07d85220dcb7fde87e4d435139b24cb94312127fa9e8"
+      "bytes": 1738472,
+      "sha256": "d0572ca0d695dc63d49eda3936c78092e12f229da1de26023cee77a61b507086"
+    },
+    "system/share/licenses/ffmpeg/config.h": {
+      "bytes": 24502,
+      "sha256": "945d8a592640d51000f98e4e6d1507b47d83016dd1bc89b891c65da91ee07272"
+    },
+    "system/share/licenses/ffmpeg/config_components.h": {
+      "bytes": 77091,
+      "sha256": "6ed7b84f6c45f4934d32d285dc10e1340c97f175b8e688374d02958abc693b3e"
     },
     "system/share/licenses/ffmpeg/COPYING.LGPLv2.1": {
       "bytes": 26517,
       "sha256": "246041b6ecf9bc32d718a62c57877c78b5eb397b6467e74ed7ae2626ab189c30"
-    },
-    "system/share/licenses/ffmpeg/config.h": {
-      "bytes": 24395,
-      "sha256": "15dff781fcd27e1965a70ed5e916e26dc3bbca91d4e49670efe3589fa4105c00"
-    },
-    "system/share/licenses/ffmpeg/config_components.h": {
-      "bytes": 77091,
-      "sha256": "76e920c9356b4e51dcfe680d1d25281ef2476e80586525d38660e1ab9d665055"
     }
   },
   "reproduced_all_staged_files": true,
   "native": {
-    "kernel_sha256": "7fc5591e82517759f46aa880c9f95fac855e78fece2c341803afe5f0044048ed",
-    "iso_sha256": "dfcee776cd6115bd74f355829da5a46adfe82dd9d2635693db06dc668ffcbb36",
-    "root_archive_sha256": "5f6c238cf028a484c46a343e9c483f856c45aa207079da73004ba502beab2b43",
-    "serial_sha256": "c8fe3a82b7ed90ffd7ca6307a4264579417cde387c081fb1705fd2e34536c707",
-    "result_sha256": "c563751a0a26ed03415e740843f8cf53917a00611a397c0d935ac74132f82b6c",
-    "fixture_wav_sha256": "891add9ee271e7d77a5079e006eba2c765693f31e3d1a13f018257556549d133",
-    "ffprobe_exit": 0,
-    "ffmpeg_exit": 0,
-    "independent_verifier_exit": 0,
-    "ffprobe_metadata": {
-      "codec_name": "pcm_s16le",
-      "sample_rate": 8000,
-      "channels": 2,
-      "duration": "1.000000"
+    "kernel_sha256": "4379b10c46aa89621e577db7f8b8598505640804010b56d85b671ea325149320",
+    "iso_sha256": "7e3255450eb2f0564998e56cc705b7b79e13e37b6f2053b357bc68ce50e31eec",
+    "root_archive_sha256": "194d28800e9112231db24477fcbabf54873d28fa111d015835a4b89c4dd825a4",
+    "serial_sha256": "36ceb7cb8d2b32798d0fe1a182ee1a1e08173956d9a3550300b3067d74148746",
+    "result_sha256": "53533355209a4dcd44ffa1d25498d1d80fa66493337cb9bd53391a149a00ff8f",
+    "architecture": "x86_64",
+    "qemu": "BIOS four CPUs no NIC",
+    "strict_entropy": "trusted=ready source=cpu",
+    "commands_passed": 8,
+    "vfs_clean_processes": 8,
+    "native_ffmpeg_invocations": 3,
+    "threads_per_invocation": 5,
+    "pcm_exact_stereo_frames": 8000,
+    "pcm_exact_bytes": 32000,
+    "pcm_exact_eof": true,
+    "independent_flac_streaminfo_md5_eof": true,
+    "independent_flac_decoder_archive_sha256": "9681f5757a8db0ebcc5cee8d9a5d20756bcd7126e5f51d31534c6bab24463c45",
+    "independent_verifiers": {
+      "verify-pcm": "8b1a5575f649220a1403313c3a7570d94aa8b7079311d0ce3b7ccef77c6d865a",
+      "verify-flac": "0a7bc7c74d99c58099274e586ac663ade1329ff880e48b78b050f47200592ae1"
     },
-    "independent_verifier_elf_sha256": "21f5609ab3643c8dcad3f528b60aaa4aaff575cc28c476a838779060c2893278",
-    "exact_stereo_frames": 8000,
-    "exact_pcm_bytes": 32000,
-    "exact_eof": true,
-    "native_ffmpeg_threads_joined": 5,
-    "vfs_clean_processes": 3,
-    "test_atomic_threads_separate_witness": 2,
-    "test_atomic_exact_counter": 2000,
-    "qemu_network": "no NIC",
+    "ffprobe_metadata": [
+      "pcm_s16le 8000 Hz 2 channels",
+      "flac 8000 Hz 2 channels"
+    ],
     "unsupported_fallback_diagnostics": [
       "brk",
       "getrusage",
@@ -61,5 +62,5 @@
       "sched_getaffinity"
     ]
   },
-  "qualified_scope": "local generated WAV PCM metadata and exact PCM transcode only, no playback/all codecs/security/ARM/network or general SDK libs"
+  "qualified_scope": "trusted generated local WAV/PCM and FLAC only; no arbitrary input, all codecs, playback, security, ARM, network, or general SDK libs"
 }

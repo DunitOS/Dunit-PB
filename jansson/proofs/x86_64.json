@@ -1,0 +1,111 @@
+{
+  "format": 1,
+  "package": "jansson",
+  "version": "2.15.1",
+  "source": "https://github.com/akheron/jansson/releases/tag/v2.15.1",
+  "target": "x86_64",
+  "mode": "musl-static, original upstream C library, dtoa and default urandom enabled",
+  "musl_revision": "7492af8fcdc070c546769403091930f7b55add76",
+  "native": "BIOS QEMU TCG q35 CPU max, offline ordinary terminal, exact strict entropy V2 candidate; CPU source ready",
+  "artifacts": {
+    "installed/system/include/jansson.h": {
+      "sha256": "899dc9038f70430e7c5fc6d76cfc85bd0bd7dab04e600ef8be882e097838c627",
+      "bytes": 16645
+    },
+    "installed/system/include/jansson_config.h": {
+      "sha256": "e73bb56652077335e06d53df5751dc3e4e70aa8d98d0af9869a42f5fdfe5663e",
+      "bytes": 1513
+    },
+    "installed/system/lib/libjansson.a": {
+      "sha256": "fd498ca8ae748f2d0438e230b9464c43c1f10ec8cb5d4c34ea089fdc4c09dda2",
+      "bytes": 185458
+    },
+    "installed/system/lib/pkgconfig/jansson.pc": {
+      "sha256": "eadef164303dcdaa4dca35a43a7fb6a949ff7d0864fbec1f8c6b79e37bbccdaf",
+      "bytes": 246
+    },
+    "installed/system/share/licenses/jansson/LICENSE": {
+      "sha256": "150d90904cd8de73609bb177b42edd3867b07b4b7b786dbba319f30de39fcda2",
+      "bytes": 1912
+    },
+    "native_consumer": {
+      "sha256": "36d490fd25d5916d8b5082435a090f0942c91132a72e0a9fbc897d6cb8773b1b",
+      "bytes": 167056
+    },
+    "native_symbol_table": {
+      "sha256": "dbe44360fc41b2034626695e40fce69d95b83a4d476373c1e25589b239b2c603",
+      "bytes": 352
+    },
+    "iso": {
+      "sha256": "09206553930d4f3805a73a094d6a6e6f58169da639eb33b1df840bdd912d5cd1",
+      "bytes": 9232384
+    },
+    "strict_kernel": {
+      "sha256": "95501c5028b36172f815c5e9fb5c0316cb8eb1b5816bac84c4f56da686580a3e",
+      "bytes": 4948976
+    },
+    "upstream_archive": {
+      "sha256": "0c7114dc0b2d22a670724a1f95922029d7077c19dbf79a584cb8084d2f267f2f",
+      "bytes": 623952
+    },
+    "serial": {
+      "sha256": "703b32facd7a1bef591ff6609f5400550ee92f418b379ad29dc67dd55c69f260",
+      "bytes": 4766
+    },
+    "host_reference": {
+      "sha256": "9732401c3a7e59e9f674e3582b00a556abf253d2fdc7f32645b7f111997aa795",
+      "bytes": 784
+    }
+  },
+  "reference": {
+    "reference": "Python standard json sorted compact UTF-8 bytes",
+    "large_records": 1536,
+    "files": {
+      "small.json": {
+        "bytes": 213,
+        "sha256": "376b14fc03656e5088938d94522d8c02c99e5a925358ae7ce123a75d34526ec6"
+      },
+      "small.expected": {
+        "bytes": 146,
+        "sha256": "a2f6e48f6b0f124ed0933acb4b154e6b9dd38e31a1e8a2397847ebac899dcfe5"
+      },
+      "large.json": {
+        "bytes": 139153,
+        "sha256": "67e0bbd40318fab67da0a918a754bb6b97823c06dc19c608c3ae073dac1a57c1"
+      },
+      "large.expected": {
+        "bytes": 122258,
+        "sha256": "97f6ad87c4c4e1b163ff93e955a37b5a7e83e630d2413284f5e41f19774a8126"
+      },
+      "constructed.expected": {
+        "bytes": 84,
+        "sha256": "e6b3c601f24e691152e7d74328f0932352d15a440544ede656bf1afd77849374"
+      }
+    }
+  },
+  "cases": {
+    "native_processes": 1,
+    "exit0": 1,
+    "vfs_handles_clean": 1,
+    "exact_encodes": 9,
+    "distinct_values": 3,
+    "distinct_encode_methods": 3,
+    "exact_output_bytes_per_method": 122488,
+    "large_records": 1536,
+    "ordinary_decode_types_values": true,
+    "ordinary_refcounts_transfer_retention": true,
+    "ordinary_deep_copy_isolation": true,
+    "pack_unpack": true,
+    "default_hash_seed_actual_urandom_open_read4_close": true,
+    "fixture_only_passive_seed_comparison_without_printing_seed": true,
+    "reproducible_all_stage_bytes": true,
+    "unsupported_metadata_syscalls": 0,
+    "brk_enosys_allocator_fallback": 2
+  },
+  "limits": [
+    "Ordinary trusted local C JSON only. No deep/hostile input, fuzzing, full upstream test suite, or security claim.",
+    "Original upstream time/PID fallback if urandom fails is unchanged; only strict trusted positive native lane observed, no failure-path seed security or physical entropy claim.",
+    "Fixture-only passive wrappers forward actual calls unchanged and compare observed four seed bytes, never export raw seed or modify installed library.",
+    "No ARM runtime, multithreaded refcount/locale, CLI, C++ or shared-library qualification; no network or kernel/public ABI/security-policy change."
+  ]
+}

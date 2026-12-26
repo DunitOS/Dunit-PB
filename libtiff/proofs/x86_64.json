@@ -1,0 +1,206 @@
+{
+  "format": 1,
+  "package": "libtiff",
+  "source_revision": "4.7.2",
+  "source_url": "https://download.osgeo.org/libtiff/tiff-4.7.2.tar.gz",
+  "source_sha256": "672bd7d10aee4606171afb864f3570b83340f6a33e2c186dc0512f7145ffdf6a",
+  "source_verification": "Official OSGeo gzip and xz release archives decompress to byte-identical tar; SHA256 pinned, signature retained but not verified.",
+  "source_tar_sha256": "e9fe86ff1ff9fd61af2b6c180c64b7f00574abf530d79fb91197eae3b1e2ebf9",
+  "target": "x86_64",
+  "mode": "musl-static",
+  "musl_revision": "7492af8fcdc070c546769403091930f7b55add76",
+  "musl_libc_sha256": "5d7b25547537849f735c0bea1eca5dd7876480eb5d9e253a0ac08ad9f4e417e9",
+  "target_dependency": {
+    "name": "zlib",
+    "version": "1.4",
+    "source_revision": "99623ef7097352da7993ba614161fd6a311e046e",
+    "qualified_native_proof_sha256": "12f986544cdd1eaaadd2cda4152de1bee8697feeccdb6c7375ee1ec7433c34d7",
+    "exact_artifacts": [
+      {
+        "path": "/system/lib/libz.a",
+        "sha256": "16eb40b0363fbf80da187a3a8b937e664e88a0ec345ec73c38612c8689828209",
+        "size": 143430
+      },
+      {
+        "path": "/system/include/zlib.h",
+        "sha256": "2c404dcaa08709c2a129aea18f3dad4fb5acc5cb52ef12b6223bf8e78c195801",
+        "size": 104881
+      },
+      {
+        "path": "/system/include/zconf.h",
+        "sha256": "7e5944546a1bdd0b1a447e7fea51c9b808b6db8de9aaa22787de8c09f40e8f2d",
+        "size": 17270
+      }
+    ]
+  },
+  "kernel_sha256": "7fc5591e82517759f46aa880c9f95fac855e78fece2c341803afe5f0044048ed",
+  "iso_sha256": "3752685744e4453470d0c7b2877189fa9ca00ab27f8d3491f482752ab8ddd04f",
+  "archive_sha256": "b4f2dc49ecc1d2cf214d4241ff59adb4f71790e97d10357af17894dc37b5b574",
+  "serial_sha256": "1fa946726e75e8abc636a36c78dbdde64f16a981e3b74f06eee449d4ae203b55",
+  "native_qemu": {
+    "machine": "q35",
+    "firmware": "BIOS",
+    "accel": "tcg",
+    "vcpus": 1,
+    "mem_mib": 512,
+    "nic": "none"
+  },
+  "artifacts": [
+    {
+      "path": "/system/include/tiff.h",
+      "sha256": "ff8668357867cefdb31d7807a441fea04422bcff929303be09e16d99c7528fa6",
+      "size": 59948
+    },
+    {
+      "path": "/system/include/tiffconf.h",
+      "sha256": "f3a4ab78e86d6c69e1b39d198e5f5d4d2c80aecc0e7405df6ec971c0160917cd",
+      "size": 4014
+    },
+    {
+      "path": "/system/include/tiffio.h",
+      "sha256": "03ed4a148b230ae5ae3636b07b66e97d55956f9a13c4baf98ed707fc7e712f5e",
+      "size": 29505
+    },
+    {
+      "path": "/system/include/tiffvers.h",
+      "sha256": "9febac3e31b5a359fa4d79c4f359d59e368e847fe718c70ea3335a579836f272",
+      "size": 1415
+    },
+    {
+      "path": "/system/lib/libtiff.a",
+      "sha256": "b446e352414555512b0c406cc0b77ebdc5b3ab86e5f075fa89a4563a056f4572",
+      "size": 732738
+    },
+    {
+      "path": "/system/share/licenses/libtiff/LICENSE.md",
+      "sha256": "0e27c2382d7b8147972bbb746e04059a1152c8d0fda9d03ef1399d1a433c4ade",
+      "size": 2416
+    }
+  ],
+  "combined_artifact_file_bytes": 830036,
+  "archive_x86_64_relocatable_members": 43,
+  "fixture": {
+    "path": "/app/libtiff-witness",
+    "sha256": "fe6bfd86de80ed21a320cddc36ac0428f7c115ca6d64219894c4ab9703ba07a3",
+    "size": 319456
+  },
+  "cases": [
+    {
+      "name": "benign-generated-uncompressed-deflate-rgb-rgba-file",
+      "exit": 0,
+      "passed": true,
+      "actual_linked_versions": [
+        "libtiff 4.7.2",
+        "zlib 1.4"
+      ],
+      "images": [
+        {
+          "case": "RGB",
+          "compression": "none",
+          "width": 37,
+          "height": 23,
+          "channels": 3,
+          "bits_per_sample": 8,
+          "pixel_bytes": 2553,
+          "pixel_fnv1a32": "8e1ae30f",
+          "tiff_file_bytes": 2895,
+          "scanlines_exact": true,
+          "independent_reopened_strips_exact": true,
+          "rows_per_strip": 5,
+          "strips": 5,
+          "final_strip_rows": 3,
+          "metadata_exact": true,
+          "orientation": "top_left",
+          "planar_config": "contiguous",
+          "resolution_unit": "inch",
+          "x_resolution": 144,
+          "y_resolution": 96,
+          "unassociated_alpha": false,
+          "horizontal_predictor": false
+        },
+        {
+          "case": "RGB",
+          "compression": "deflate",
+          "width": 37,
+          "height": 23,
+          "channels": 3,
+          "bits_per_sample": 8,
+          "pixel_bytes": 2553,
+          "pixel_fnv1a32": "8e1ae30f",
+          "tiff_file_bytes": 535,
+          "scanlines_exact": true,
+          "independent_reopened_strips_exact": true,
+          "rows_per_strip": 5,
+          "strips": 5,
+          "final_strip_rows": 3,
+          "metadata_exact": true,
+          "orientation": "top_left",
+          "planar_config": "contiguous",
+          "resolution_unit": "inch",
+          "x_resolution": 144,
+          "y_resolution": 96,
+          "unassociated_alpha": false,
+          "horizontal_predictor": true
+        },
+        {
+          "case": "RGBA",
+          "compression": "none",
+          "width": 37,
+          "height": 23,
+          "channels": 4,
+          "bits_per_sample": 8,
+          "pixel_bytes": 3404,
+          "pixel_fnv1a32": "fc94b941",
+          "tiff_file_bytes": 3761,
+          "scanlines_exact": true,
+          "independent_reopened_strips_exact": true,
+          "rows_per_strip": 5,
+          "strips": 5,
+          "final_strip_rows": 3,
+          "metadata_exact": true,
+          "orientation": "top_left",
+          "planar_config": "contiguous",
+          "resolution_unit": "inch",
+          "x_resolution": 144,
+          "y_resolution": 96,
+          "unassociated_alpha": true,
+          "horizontal_predictor": false
+        },
+        {
+          "case": "RGBA",
+          "compression": "deflate",
+          "width": 37,
+          "height": 23,
+          "channels": 4,
+          "bits_per_sample": 8,
+          "pixel_bytes": 3404,
+          "pixel_fnv1a32": "fc94b941",
+          "tiff_file_bytes": 1423,
+          "scanlines_exact": true,
+          "independent_reopened_strips_exact": true,
+          "rows_per_strip": 5,
+          "strips": 5,
+          "final_strip_rows": 3,
+          "metadata_exact": true,
+          "orientation": "top_left",
+          "planar_config": "contiguous",
+          "resolution_unit": "inch",
+          "x_resolution": 144,
+          "y_resolution": 96,
+          "unassociated_alpha": true,
+          "horizontal_predictor": true
+        }
+      ],
+      "guest_vfs_handles_clean": true
+    }
+  ],
+  "rebuild": "all staged library/public headers/license and independent witness executable byte-identical from fresh source",
+  "unsupported_diagnostics": {
+    "brk_enosys_allocator_fallback_count": 2
+  },
+  "limits": [
+    "Only actual generated RGB/RGBA 8-bit TIFF uncompressed and Deflate+horizontal predictor with five-row strips, exact metadata, actual guest non-mapped read reopen, exact scanlines and independent strips qualified in ordinary x86_64 QEMU. No external images or malformed hostile corpus.",
+    "Upstream predictor uses x86_64 baseline SSE2 compiler intrinsics; matching GCC resource header path explicitly supplied, no extra ISA flags or host libc headers. Other optional codecs/C++/utilities/shared libraries off.",
+    "No ARM runtime/general installed package launcher/full TIFF specification compliance/security/hardware performance claim."
+  ]
+}

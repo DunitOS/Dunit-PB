@@ -1,7 +1,7 @@
 #include <stdio.h>
 #include <stdint.h>
-int main(void) {
-    FILE *f=fopen("/data/output.pcm","rb");
+int main(int argc, char **argv) {
+    FILE *f=fopen(argc == 2 ? argv[1] : "/data/output.pcm","rb");
     if(!f) { perror("open output"); return 1; }
     for(int i=0;i<8000;++i) {
        int a=(i%101-50)*200, b=(i%67-33)*300;

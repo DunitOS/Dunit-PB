@@ -1,0 +1,5 @@
+# Private fixture. Intentionally plain ASCII tokens, not control sequences.
+dunit-pb-fixture|Dunit PB private format lookup fixture,
+	am, cols#79, lines#21, colors#8, pairs#64,
+	clear=clear-token, bold=bold-token, sgr0=reset-token,
+	cup=R%i%p1%02dC%p2%02d, setaf=F%p1%d,

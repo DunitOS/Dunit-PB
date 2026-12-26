@@ -1,0 +1,303 @@
+{
+  "format": 1,
+  "package": "ncurses",
+  "version": "6.6",
+  "release_patch": "20251230",
+  "license": "X11-style original COPYING/AUTHORS unchanged",
+  "profile": "minimal classic color/4096-byte entry, fixed private built-in fallback prototype only; not general interactive dependency",
+  "source": {
+    "path": "src/ncurses-6.6.tar.gz",
+    "sha256": "355b4cbbed880b0381a04c46617b7656e362585d52e9cf84a67e2009b749ff11",
+    "bytes": 3791150,
+    "url": "https://ftp.gnu.org/gnu/ncurses/ncurses-6.6.tar.gz"
+  },
+  "source_signature": {
+    "detached_signature": {
+      "path": "src/ncurses-6.6.tar.gz.sig",
+      "sha256": "459822d985aa13f2c4df94ea624868c8d0015fa7f8ef9eb62900fc9ed13f1324",
+      "bytes": 438
+    },
+    "official_key_url": "https://invisible-island.net/public/",
+    "primary_fingerprint": "19882D92DDA4C400C22C0D56CC2AF4472167BE03",
+    "result": "GOODSIG, VALIDSIG, TRUST_UNDEFINED, exit 0",
+    "independent_web_of_trust_certification": false
+  },
+  "target": "x86_64",
+  "mode": "musl-static",
+  "musl_revision": "7492af8fcdc070c546769403091930f7b55add76",
+  "musl_libc_a_sha256": "5d7b25547537849f735c0bea1eca5dd7876480eb5d9e253a0ac08ad9f4e417e9",
+  "compiler": "native musl wrapper GCC 14.2.0 baseline; separate host-only code generators",
+  "build_options": "wide-character core with --disable-ext-colors; --disable-database; --with-fallbacks=dunit-pb-fixture; no external termcap text parser requested, no target programs/tests, no home/root path overrides",
+  "fallback_generation": {
+    "fixture": {
+      "path": "recipe/ncurses/tests/fixture.ti",
+      "sha256": "e32ffea9bcd5c269ddeb2fd0f2efabac692f5247bd4d65a4ff28314b6371d2ef",
+      "bytes": 271
+    },
+    "host_tic_infocmp_version": "6.5.20250216",
+    "actual_native_fallback_object": {
+      "path": "proof/fallback.o",
+      "sha256": "f1c6d45d15e7721eb23f701f22d838c7e85590a234a2a9732e27b4473af9c487",
+      "bytes": 6976
+    },
+    "guest_archive_has_no_external_terminfo": true,
+    "guest_overlay_paths": {
+      "path": "proof/final-overlay-paths.txt",
+      "sha256": "5f9cc3a9734097470da9e538c762f91138f50e12978692cdc74dc96262555214",
+      "bytes": 126
+    }
+  },
+  "archive_format": {
+    "format": "ELF64 REL x86_64",
+    "members": {
+      "libformw.a": 40,
+      "libmenuw.a": 26,
+      "libncursesw.a": 109,
+      "libtinfo.a": 53,
+      "libpanelw.a": 15
+    },
+    "total": 243
+  },
+  "reproducibility": "two independent complete staged installs byte-identical including link target; explicit GNU ar crD / ranlib -D; canonical generated comment source path only",
+  "target_artifacts": [
+    {
+      "path": "system/bin/ncursesw6-config",
+      "sha256": "4f0e8f9be4175ec97033aa1c509c9efafb84f69dd89173d0d2101ac94c19cc47",
+      "bytes": 9517,
+      "kind": "file"
+    },
+    {
+      "path": "system/include/ncursesw/curses.h",
+      "sha256": "792db13af68a76247a5353f24fc3aed3cbe3d3614118d3e8441ed316b81e5e4a",
+      "bytes": 105282,
+      "kind": "file"
+    },
+    {
+      "path": "system/include/ncursesw/eti.h",
+      "sha256": "43ad9607033a45272cfdf3dd864889661720b88f0f59f91f9a6f5a1261d0ec72",
+      "bytes": 2969,
+      "kind": "file"
+    },
+    {
+      "path": "system/include/ncursesw/form.h",
+      "sha256": "39c735c0e6371b8e34155f03318af771ff88e9a0158f036d142a9d5252c064ec",
+      "bytes": 18917,
+      "kind": "file"
+    },
+    {
+      "path": "system/include/ncursesw/menu.h",
+      "sha256": "f6e77052064163a14516f8d09bf10b23e67f2f1a3c5ce30d848102b90e467410",
+      "bytes": 11893,
+      "kind": "file"
+    },
+    {
+      "path": "system/include/ncursesw/ncurses.h",
+      "kind": "symlink",
+      "target": "curses.h"
+    },
+    {
+      "path": "system/include/ncursesw/ncurses_dll.h",
+      "sha256": "8ce112a66482f18fa5e0378b46a4f028b21a80f8e6c43815c562ad0d6b7ed727",
+      "bytes": 4183,
+      "kind": "file"
+    },
+    {
+      "path": "system/include/ncursesw/panel.h",
+      "sha256": "08511870b7da8bc2c206932fb659e9e8e93d8ca63921e42e6f76dbe622c2b681",
+      "bytes": 4521,
+      "kind": "file"
+    },
+    {
+      "path": "system/include/ncursesw/term.h",
+      "sha256": "d1142cb815ef5ebb39154947dddba5eab52b770e18ce51cdbd40447299548589",
+      "bytes": 41331,
+      "kind": "file"
+    },
+    {
+      "path": "system/include/ncursesw/termcap.h",
+      "sha256": "4c5ea583c1cd3808dc1c1f6ffd39f680e3752269209bc366d0a1ea03e239a55b",
+      "bytes": 3477,
+      "kind": "file"
+    },
+    {
+      "path": "system/include/ncursesw/unctrl.h",
+      "sha256": "9db3d9ef728f5ce90433d52667946be6c0685861910ec5337d0fe1308752d366",
+      "bytes": 3223,
+      "kind": "file"
+    },
+    {
+      "path": "system/lib/libformw.a",
+      "sha256": "0a942e962cdfcd0ff355c853edd7775085dd635ab1fb189e7970db8d91e29889",
+      "bytes": 153180,
+      "kind": "file"
+    },
+    {
+      "path": "system/lib/libmenuw.a",
+      "sha256": "ffcd148df30e3370865781a17a13396ba87fa2a72a06caca2a97181b4e62606d",
+      "bytes": 68230,
+      "kind": "file"
+    },
+    {
+      "path": "system/lib/libncursesw.a",
+      "sha256": "bd8caeb738b9f7a49cc0268d0f8a0a54815acf55fc843068fdd44a6301fce898",
+      "bytes": 437542,
+      "kind": "file"
+    },
+    {
+      "path": "system/lib/libpanelw.a",
+      "sha256": "d91255578719d6304ead45d180d0e0ad71d9567c44e0cf1af7ab965c292015b7",
+      "bytes": 24818,
+      "kind": "file"
+    },
+    {
+      "path": "system/lib/libtinfo.a",
+      "sha256": "add8f70ea5419811fc3606d59695dac0ae6011adbb40e1ebbabe29db6640fbe3",
+      "bytes": 325464,
+      "kind": "file"
+    },
+    {
+      "path": "system/lib/pkgconfig/formw.pc",
+      "sha256": "4b023897a99c37ca11964b17ca4ee8938e8df2384bbee61c39b98fa79f0cc862",
+      "bytes": 468,
+      "kind": "file"
+    },
+    {
+      "path": "system/lib/pkgconfig/menuw.pc",
+      "sha256": "ae7cd52609b2150540d3f589fc158e6df74769497a060b70bb159e28794a6922",
+      "bytes": 468,
+      "kind": "file"
+    },
+    {
+      "path": "system/lib/pkgconfig/ncursesw.pc",
+      "sha256": "a627db9557d1aaee3ff86726ef486d40f5498d6231a13a1cdb7b047f240d24d2",
+      "bytes": 467,
+      "kind": "file"
+    },
+    {
+      "path": "system/lib/pkgconfig/panelw.pc",
+      "sha256": "cde552046061c27719e73ec00aedb3faf506958362bea3b276a6b07ac8a0faf7",
+      "bytes": 470,
+      "kind": "file"
+    },
+    {
+      "path": "system/lib/pkgconfig/tinfo.pc",
+      "sha256": "423114bf58cca4a3ea1f5f969a3c279f373063fc076a5eda92c1252aacaeb8ea",
+      "bytes": 472,
+      "kind": "file"
+    },
+    {
+      "path": "system/share/licenses/ncurses/AUTHORS",
+      "sha256": "94ee3c58154b9fe6c800e4d3801d95cde5f8fa409241f4ed661afffe4a892b11",
+      "bytes": 2651,
+      "kind": "file"
+    },
+    {
+      "path": "system/share/licenses/ncurses/COPYING",
+      "sha256": "708999f95527e1ffa670c6fce288c6c600cb477dd04afcc1171422b3dd4ee226",
+      "bytes": 1447,
+      "kind": "file"
+    }
+  ],
+  "witness_elf": {
+    "path": "build/overlay/app/ncurses_native_terminfo",
+    "sha256": "867b64ffd4698f1ae9984167ae13c310ec4720eb49e0892f985ca534ed272600",
+    "bytes": 190280
+  },
+  "witness_source": {
+    "path": "recipe/ncurses/tests/native_terminfo.c",
+    "sha256": "62d6c030e04615a771df964d24b8e3979e2de99b26fd537ef4e9f90366cd945f",
+    "bytes": 3949
+  },
+  "witness_build_script": {
+    "path": "recipe/ncurses/tests/build_witness.sh",
+    "sha256": "e3cc909561375fabe4acaebbdcbe3f1ee3e37e8fb1ac5e66a2c2201866d7e94e",
+    "bytes": 636
+  },
+  "kernel_provenance": "stock eleventh preserved compatible native kernel, not strict RNG candidate",
+  "kernel_sha256": "7fc5591e82517759f46aa880c9f95fac855e78fece2c341803afe5f0044048ed",
+  "root_archive_sha256": "673d81a7f5cce2325cb8ce768f8e0e4356ca52484513b0012a28e5ebb9c327a6",
+  "iso_sha256": "100d1417f24f0bec3bfc172fd73d640fdb9586635c699939e20c44be4726072c",
+  "native_qemu": {
+    "machine": "q35",
+    "firmware": "BIOS",
+    "accel": "tcg",
+    "vcpus": 4,
+    "mem_mib": 512,
+    "lanes": [
+      {
+        "lane": "cpu",
+        "actual_boot_log": "[ENTROPY] csprng=chacha20 rdseed=1 rdrand=1",
+        "virtio_modern_seeded_64B": false,
+        "report": {
+          "path": "proof/native-cpu.json",
+          "sha256": "87bb33446c8668f115a67d88c5c5ca1e84324225d6f3e89d1d24b1932ed159f0",
+          "bytes": 6002
+        },
+        "serial": {
+          "path": "build/qemu-cpu/qemu-serial.full.log",
+          "sha256": "68146bd887f16641692690fb2eb9bf6363ad808cbdb0b012004d4251f8a75477",
+          "bytes": 5206
+        },
+        "caps": {
+          "am": 1,
+          "cols": 79,
+          "lines": 21,
+          "colors": 8,
+          "pairs": 64
+        },
+        "formatted": "R04C07 and F5",
+        "termcap_exact": true,
+        "empty_private_sink_and_cleanup": true,
+        "exit": 0,
+        "vfs_handles_clean": true,
+        "passed": true
+      },
+      {
+        "lane": "virtio-modern",
+        "actual_boot_log": "[ENTROPY] csprng=chacha20 rdseed=0 rdrand=0",
+        "virtio_modern_seeded_64B": true,
+        "report": {
+          "path": "proof/native-virtio-modern.json",
+          "sha256": "41aa2b413b50bf3c1f06ef8ab91d46d7ac272680a392700ce9039fa06a1384ab",
+          "bytes": 6139
+        },
+        "serial": {
+          "path": "build/qemu-virtio-modern/qemu-serial.full.log",
+          "sha256": "d97473a943943a7a24fe00fe60baca17893b72f3799d2d5537ad8d8064d1b5db",
+          "bytes": 5331
+        },
+        "caps": {
+          "am": 1,
+          "cols": 79,
+          "lines": 21,
+          "colors": 8,
+          "pairs": 64
+        },
+        "formatted": "R04C07 and F5",
+        "termcap_exact": true,
+        "empty_private_sink_and_cleanup": true,
+        "exit": 0,
+        "vfs_handles_clean": true,
+        "passed": true
+      }
+    ]
+  },
+  "known_blockers": [
+    {
+      "profile": "upstream extended colors and file database",
+      "ordinary_observation": "default 64KiB user main stack page fault in nested 0x8028-byte frames, exact original witness",
+      "proof_archive_sha256": "da80b6600aa4578b13151077452c47e035f19cdb114a29cadad75041bee51183"
+    },
+    {
+      "profile": "classic color + file database",
+      "ordinary_observation": "stat own 881-byte file and open/read succeeded, F_OK=0, access(R_OK)=-1 EOPNOTSUPP(95); setupterm=-1 status0 EPERM; UID/GID ENOSYS sentinel; no guard bypass",
+      "proof_archive_sha256": "54d197a4b7c70d8e69dae789e5254c4b01057bf1d34372fe8811957b8ea843da"
+    }
+  ],
+  "limits": [
+    "Fixed generated private ASCII fallback only, no external database or actual terminal access, screen drawing, keyboard/mouse/wide display, untrusted input or injection testing.",
+    "Full core and companion archives built but only standalone tinfo runtime APIs qualified. Not a general interactive application dependency.",
+    "Retained configure diagnostics: _XOPEN_SOURCE, cross setvbuf assumption, MB_LEN_MAX missing/inconsistent; no claim resolved or widechar runtime qualification.",
+    "Ordinary stock-kernel QEMU proof, not strict entropy, ARM, hardware or security claim."
+  ]
+}
