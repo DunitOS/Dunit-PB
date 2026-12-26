@@ -1,0 +1,55 @@
+{
+  "status": "qualified-minimal-ffprobe-local-wav-only",
+  "architecture": "x86_64",
+  "version": "9.1",
+  "source_sha256": "1a4d394ae63d190a526cd052eb4415c156b5c5e2df37efab41a7de0b8fde2433",
+  "source_signature_key": "FCF986EA15E6E293A5644F10B4322F04D67658D8",
+  "build_mode": "native Dunit musl static, generic target, no threads/network/device/asm",
+  "artifact_files": {
+    "app/ffprobe": {
+      "bytes": 1173144,
+      "sha256": "5e539f4057a758734147317e3cf8092378a6342516cb7d33315a041c1269691a"
+    },
+    "system/share/licenses/ffmpeg/config.h": {
+      "bytes": 24200,
+      "sha256": "079b58e49a181d2a199a8914f581693ea8572b2bbec218a732dd4b1e98f0d1d5"
+    },
+    "system/share/licenses/ffmpeg/config_components.h": {
+      "bytes": 77091,
+      "sha256": "4b44f79510be235202c1d13d28ae2d250085a0bfd8925619674bc2d4ae5bd252"
+    },
+    "system/share/licenses/ffmpeg/COPYING.LGPLv2.1": {
+      "bytes": 26517,
+      "sha256": "246041b6ecf9bc32d718a62c57877c78b5eb397b6467e74ed7ae2626ab189c30"
+    }
+  },
+  "reproduced_all_staged_files": true,
+  "native": {
+    "kernel_sha256": "7fc5591e82517759f46aa880c9f95fac855e78fece2c341803afe5f0044048ed",
+    "iso_sha256": "44b2d94793ca9b4c8402ff4d687361c48642164eee290126b0f50ed6bd022469",
+    "root_archive_sha256": "c1dedaecd529992d33a8f971e385a255930cda6698be62058b8b1358981cc4dc",
+    "serial_sha256": "58c958cdaa750a05bb6775f415d9a669bdb39b72e30befebab772333cb2d0a23",
+    "result_sha256": "8b95bd25a0c4bea910229b27bc26428d90f934383d02215e237a5195337425e9",
+    "fixture_wav_sha256": "891add9ee271e7d77a5079e006eba2c765693f31e3d1a13f018257556549d133",
+    "ffprobe_exit": 0,
+    "ffprobe_metadata": {
+      "codec_name": "pcm_s16le",
+      "sample_rate": 8000,
+      "channels": 2,
+      "duration": "1.000000"
+    },
+    "independent_decode_elf_sha256": "8d15e423f1c3c0949ed80871ad2eb19b300f69ee260ea319748dbc116770ec62",
+    "decode_exit": 0,
+    "decode_exact_stereo_frames": 8000,
+    "decode_exact_pcm_bytes": 32000,
+    "vfs_clean": true
+  },
+  "limitations": [
+    "ffmpeg and ffplay not built",
+    "only local file WAV PCM s16le qualified",
+    "single-thread library configuration, no general multi-thread use",
+    "independent decode witness linked original same configure profile archives before debug path normalization; final ffprobe exact normalized recipe artifact rerun",
+    "musl logs unsupported brk syscall and uses its ordinary allocator fallback",
+    "no ARM/hardware/general codec/production security claim"
+  ]
+}

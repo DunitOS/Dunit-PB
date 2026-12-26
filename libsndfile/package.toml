@@ -1,0 +1,20 @@
+format = 1
+name = "libsndfile"
+version = "1.2.2"
+description = "Experimental native static sound file library; trusted generated WAV PCM profile only"
+license = "LGPL-2.1-or-later"
+package_type = "library"
+commands = []
+artifacts = ["system/lib/libsndfile.a", "system/include/sndfile.h", "system/include/sndfile.hh", "system/lib/pkgconfig/sndfile.pc", "system/lib/cmake/SndFile", "system/share/doc/libsndfile", "system/share/licenses/libsndfile"]
+
+[source]
+kind = "archive"
+url = "https://github.com/libsndfile/libsndfile/releases/download/1.2.2/libsndfile-1.2.2.tar.xz"
+sha256 = "3799ca9924d3125038880367bf1468e53a1b7e3686a934f098b7e1d286cdb80e"
+
+[build]
+mode = "musl-static"
+script = "build.sh"
+host_dependencies = ["cmake", "make", "gcc", "g++", "binutils", "coreutils", "tar", "xz-utils"]
+target_dependencies = []
+targets = ["x86_64"]

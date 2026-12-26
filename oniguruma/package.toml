@@ -1,0 +1,21 @@
+format = 1
+name = "oniguruma"
+version = "6.9.10"
+description = "Upstream Oniguruma interpreted regex library for local trusted DunitOS programs"
+license = "BSD-2-Clause"
+package_type = "library"
+commands = []
+artifacts = ["system/lib/libonig.a", "system/include/oniguruma.h", "system/include/oniggnu.h", "system/lib/pkgconfig/oniguruma.pc", "system/share/licenses/oniguruma/COPYING", "system/share/licenses/oniguruma/AUTHORS"]
+
+[source]
+kind = "archive"
+url = "https://github.com/kkos/oniguruma/releases/download/v6.9.10/onig-6.9.10.tar.gz"
+sha256 = "2a5cfc5ae259e4e97f86b68dfffc152cdaffe94e2060b770cb827238d769fc05"
+release = "https://github.com/kkos/oniguruma/releases/tag/v6.9.10"
+
+[build]
+mode = "musl-static"
+script = "build.sh"
+host_dependencies = ["curl", "make", "gcc", "binutils", "coreutils", "tar"]
+target_dependencies = []
+targets = ["x86_64"]

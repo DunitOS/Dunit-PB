@@ -1,0 +1,32 @@
+{
+  "description": "Actual native libFLAC finite non-musical generated technical PCM, bounded memory callbacks, independent MD5 and exact samples",
+  "run": {
+    "ready_marker": "[TERM-007] Starting main loop",
+    "cmd": [
+      "exec /app/flac-witness"
+    ],
+    "command_actions": {
+      "exec /app/flac-witness": [
+        {
+          "wait_marker": "[EXEC] /app/flac-witness returned code=0",
+          "timeout": 120
+        }
+      ]
+    }
+  },
+  "required": [
+    "[FLAC-WITNESS] libFLAC 1.5.0 scalar single-thread technical PCM; Ogg absent",
+    "PCM bits=16 ch=2 rate=48000 frames=65537 samples=131074 bytes=262148 fnv=91ec84f5 MD5=b9c017845587999d7971ab72a26b5131",
+    "native FLAC bits=16 packed=119026 fnv=5f54e50d frames=17 exact samples/STREAMINFO/MD5/EOS OK",
+    "PCM bits=24 ch=1 rate=44100 frames=32771 samples=32771 bytes=98313 fnv=0811007d MD5=dd92c66d38565e0f2d884c75069f07aa",
+    "native FLAC bits=24 packed=42881 fnv=9e787dc2 frames=9 exact samples/STREAMINFO/MD5/EOS OK",
+    "[FLAC-WITNESS] complete: generated technical signals, no playback or file writes",
+    "[EXEC] /app/flac-witness returned code=0"
+  ],
+  "forbidden": [
+    "[PANIC]",
+    "[USER-FAULT]",
+    "[FLAC-WITNESS] FAIL",
+    "unexpected decoder error"
+  ]
+}

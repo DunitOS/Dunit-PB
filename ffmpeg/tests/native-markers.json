@@ -1,40 +1,46 @@
 {
-  "description": "Native ffprobe WAV PCM stereo 8 kHz 1s, exact generated file",
+  "description": "Generated PCM WAV native FFmpeg local decode/encode and independent exact verifier",
   "run": {
     "ready_marker": "[TERM-007] Starting main loop",
     "cmd": [
-      "exec /app/ffprobe -v error -show_entries stream=codec_name,sample_rate,channels:format=duration -of default=noprint_wrappers=1 /data/test.wav",
-      "exec /app/native_decode"
+      "exec /app/ffprobe -v error -show_entries stream=codec_name,sample_rate,channels -show_entries format=duration /data/input.wav",
+      "exec /app/ffmpeg -v error -i /data/input.wav -f s16le /data/output.pcm",
+      "exec /app/verify-pcm"
     ],
     "command_actions": {
-      "exec /app/ffprobe -v error -show_entries stream=codec_name,sample_rate,channels:format=duration -of default=noprint_wrappers=1 /data/test.wav": [
+      "exec /app/ffmpeg -v error -i /data/input.wav -f s16le /data/output.pcm": [
         {
-          "wait_marker": "[EXEC] /app/ffprobe returned code=0",
+          "wait_marker": "[EXEC] /app/ffmpeg returned code=0",
           "timeout": 120
         }
       ],
-      "exec /app/native_decode": [
+      "exec /app/verify-pcm": [
         {
-          "wait_marker": "[EXEC] /app/native_decode returned code=0",
-          "timeout": 120
+          "wait_marker": "[EXEC] /app/verify-pcm returned code=0",
+          "timeout": 60
+        }
+      ],
+      "exec /app/ffprobe -v error -show_entries stream=codec_name,sample_rate,channels -show_entries format=duration /data/input.wav": [
+        {
+          "wait_marker": "[EXEC] /app/ffprobe returned code=0",
+          "timeout": 60
         }
       ]
     }
   },
   "required": [
+    "[EXEC] /app/ffmpeg returned code=0",
+    "FFMPEG_PCM_NATIVE 8000 frames 32000 bytes exact EOF",
+    "[EXEC] /app/verify-pcm returned code=0",
+    "[PROCESS-RUN] VFS handles clean",
     "codec_name=pcm_s16le",
     "sample_rate=8000",
     "channels=2",
     "duration=1.000000",
-    "[EXEC] /app/ffprobe returned code=0",
-    "[FFPROBE-DECODE] exact 8000",
-    " frames 32000 bytes",
-    "[EXEC] /app/native_decode returned code=0",
-    "[PROCESS-RUN] VFS handles clean"
+    "[EXEC] /app/ffprobe returned code=0"
   ],
   "forbidden": [
     "[PANIC]",
-    "[USER-FAULT]",
-    "[FFPROBE-DECODE] FAIL"
+    "[USER-FAULT]"
   ]
 }

@@ -1,0 +1,325 @@
+{
+  "format": 1,
+  "package": "oniguruma",
+  "version": "6.9.10",
+  "source": "https://github.com/kkos/oniguruma/releases/tag/v6.9.10",
+  "upstream_archived": true,
+  "target": "x86_64",
+  "mode": "musl-static, original upstream interpreter, statistics/POSIX API and shared disabled",
+  "musl_revision": "7492af8fcdc070c546769403091930f7b55add76",
+  "native": "BIOS QEMU TCG q35 CPU max, offline ordinary terminal, eleventh pre-strict entropy kernel",
+  "artifacts": {
+    "installed/system/include/oniggnu.h": {
+      "sha256": "fdb9bfc28287f7573a5ccad2ba45c7759aa2cbc11c57b05b86908809e1ac5f9a",
+      "bytes": 3361
+    },
+    "installed/system/include/oniguruma.h": {
+      "sha256": "bceb20b139315fbe2fb02e58f3b499107d5d4c2dc9953c677c332ccb1cb305ef",
+      "bytes": 49245
+    },
+    "installed/system/lib/libonig.a": {
+      "sha256": "975c6c238bf07d72a9d87058c73761e53f9f8d4687e9b8f0c91e341f8373fefc",
+      "bytes": 982640
+    },
+    "installed/system/lib/pkgconfig/oniguruma.pc": {
+      "sha256": "c40b591636846a538c4537039327479a63dae324fc1e2dd12cd51b87c62e37cd",
+      "bytes": 261
+    },
+    "installed/system/share/licenses/oniguruma/AUTHORS": {
+      "sha256": "172a2a72c080d3067969599308c91385af86fdeb2419f8ad687883ca5a8ff912",
+      "bytes": 32
+    },
+    "installed/system/share/licenses/oniguruma/COPYING": {
+      "sha256": "70ba5469ea0bab6e18a32d7009068f996503168d27be57747e08da34337ff26f",
+      "bytes": 1340
+    },
+    "native_consumer": {
+      "sha256": "64bd6e0605f332ec34090f3b85145c3f05efbb744d0d5277c24a5e0c7c5dd54c",
+      "bytes": 591056
+    },
+    "native_symbol_table": {
+      "sha256": "ce97e7cdffca7923ccbd18a24a4048c3250e94a784790ef8f25a554b76d2099e",
+      "bytes": 227
+    },
+    "iso": {
+      "sha256": "3d10cd1903d1d7dcf6dc6d176354d2dba5981948eae44859a4c93ca72144a727",
+      "bytes": 9361408
+    },
+    "kernel": {
+      "sha256": "7fc5591e82517759f46aa880c9f95fac855e78fece2c341803afe5f0044048ed",
+      "bytes": 4916672
+    },
+    "upstream_archive": {
+      "sha256": "2a5cfc5ae259e4e97f86b68dfffc152cdaffe94e2060b770cb827238d769fc05",
+      "bytes": 979159
+    },
+    "published_checksum": {
+      "sha256": "6403c32a503729552d69d9c2154e023d0ff8a4f25cdda23dc8287be8dd744866",
+      "bytes": 85
+    },
+    "serial": {
+      "sha256": "6cf0fde19e5ff9c3cfe4c13b0101565913dbe6de72f53101237d379873d808cb",
+      "bytes": 4714
+    },
+    "host_reference": {
+      "sha256": "a5672d145248ab33f2ee0691ad65c11d6cd3fe04bde2180f4ba701e6fe8a3296",
+      "bytes": 3801
+    },
+    "generated_known_vectors": {
+      "sha256": "fd1d2f5bb081019b359f87a39662ee8c9adebf9717464ab1b6fbe4f80ef6d59d",
+      "bytes": 2139
+    }
+  },
+  "reference": {
+    "reference": "Python re, common ordinary syntax subset; character spans converted to UTF-8 bytes",
+    "cases": 12,
+    "matches": 10,
+    "nomatch": 2,
+    "spans": 29,
+    "named": 2,
+    "vectors": [
+      {
+        "pattern": "(café) ([0-9]+)",
+        "subject": "préfixe café 42 fin",
+        "ignorecase": false,
+        "byte_spans": [
+          [
+            9,
+            17
+          ],
+          [
+            9,
+            14
+          ],
+          [
+            15,
+            17
+          ]
+        ],
+        "name": null,
+        "named_index": 0
+      },
+      {
+        "pattern": "(?<greeting>Привет) (?<place>мир)",
+        "subject": "текст Привет мир!",
+        "ignorecase": false,
+        "byte_spans": [
+          [
+            11,
+            30
+          ],
+          [
+            11,
+            23
+          ],
+          [
+            24,
+            30
+          ]
+        ],
+        "name": "place",
+        "named_index": 2
+      },
+      {
+        "pattern": "(日本語)(😀)",
+        "subject": "挨拶 日本語😀 終",
+        "ignorecase": false,
+        "byte_spans": [
+          [
+            7,
+            20
+          ],
+          [
+            7,
+            16
+          ],
+          [
+            16,
+            20
+          ]
+        ],
+        "name": null,
+        "named_index": 0
+      },
+      {
+        "pattern": "^([0-9]{4})-([0-9]{2})-([0-9]{2})$",
+        "subject": "2026-12-26",
+        "ignorecase": false,
+        "byte_spans": [
+          [
+            0,
+            10
+          ],
+          [
+            0,
+            4
+          ],
+          [
+            5,
+            7
+          ],
+          [
+            8,
+            10
+          ]
+        ],
+        "name": null,
+        "named_index": 0
+      },
+      {
+        "pattern": "(item)(?: ([0-9]+))?",
+        "subject": "item",
+        "ignorecase": false,
+        "byte_spans": [
+          [
+            0,
+            4
+          ],
+          [
+            0,
+            4
+          ],
+          [
+            -1,
+            -1
+          ]
+        ],
+        "name": null,
+        "named_index": 0
+      },
+      {
+        "pattern": "(item)(?: ([0-9]+))?",
+        "subject": "item 7",
+        "ignorecase": false,
+        "byte_spans": [
+          [
+            0,
+            6
+          ],
+          [
+            0,
+            4
+          ],
+          [
+            5,
+            6
+          ]
+        ],
+        "name": null,
+        "named_index": 0
+      },
+      {
+        "pattern": "(café) ([0-9]+)",
+        "subject": "Menu CAFÉ 12.",
+        "ignorecase": true,
+        "byte_spans": [
+          [
+            5,
+            13
+          ],
+          [
+            5,
+            10
+          ],
+          [
+            11,
+            13
+          ]
+        ],
+        "name": null,
+        "named_index": 0
+      },
+      {
+        "pattern": "(café|thé)",
+        "subject": "boisson thé chaud",
+        "ignorecase": false,
+        "byte_spans": [
+          [
+            8,
+            12
+          ],
+          [
+            8,
+            12
+          ]
+        ],
+        "name": null,
+        "named_index": 0
+      },
+      {
+        "pattern": "(?<fruit>梨)",
+        "subject": "fruits: 桃 梨",
+        "ignorecase": false,
+        "byte_spans": [
+          [
+            12,
+            15
+          ],
+          [
+            12,
+            15
+          ]
+        ],
+        "name": "fruit",
+        "named_index": 1
+      },
+      {
+        "pattern": "(猫) ([a-z]+)",
+        "subject": "日本 猫 neko",
+        "ignorecase": false,
+        "byte_spans": [
+          [
+            7,
+            15
+          ],
+          [
+            7,
+            10
+          ],
+          [
+            11,
+            15
+          ]
+        ],
+        "name": null,
+        "named_index": 0
+      },
+      {
+        "pattern": "山",
+        "subject": "海と空",
+        "ignorecase": false,
+        "byte_spans": [],
+        "name": null,
+        "named_index": 0
+      },
+      {
+        "pattern": "Mika",
+        "subject": "mika",
+        "ignorecase": false,
+        "byte_spans": [],
+        "name": null,
+        "named_index": 0
+      }
+    ]
+  },
+  "cases": {
+    "native_processes": 1,
+    "exit0": 1,
+    "vfs_handles_clean": 1,
+    "ordinary_regex_cases": 12,
+    "match": 10,
+    "nomatch": 2,
+    "exact_utf8_byte_spans": 29,
+    "named_groups": 2,
+    "anchored_matches": 10,
+    "native_onig_symbols_verified": true,
+    "reproducible_all_stage_bytes": true,
+    "unsupported_metadata_syscalls": 0,
+    "brk_enosys_allocator_fallback": 2
+  },
+  "limits": [
+    "Upstream archived/unmaintained; local trusted ordinary text patterns/data only. Functional qualification is not an untrusted-input or security guarantee. No hostile/adversarial tests.",
+    "No JIT or executable-memory allocator, POSIX API, statistics, CLI, shared runtime, ARM runtime or hardware result.",
+    "No network or kernel/public ABI/security-policy change."
+  ]
+}

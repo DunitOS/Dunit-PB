@@ -1,0 +1,166 @@
+{
+  "format": 1,
+  "package": "flac",
+  "source_revision": "1.5.0",
+  "source_url": "https://downloads.xiph.org/releases/flac/flac-1.5.0.tar.xz",
+  "source_sha256": "f2c1c76592a82ffff8413ba3c4a1299b6c7ab06c734dee03fd88630485c2b920",
+  "source_verification": "Official Xiph download SHA-256 matches; no independent signature verification claim",
+  "target": "x86_64",
+  "mode": "musl-static",
+  "musl_revision": "7492af8fcdc070c546769403091930f7b55add76",
+  "musl_libc_sha256": "5d7b25547537849f735c0bea1eca5dd7876480eb5d9e253a0ac08ad9f4e417e9",
+  "native_configuration": {
+    "scalar": true,
+    "x86_intrinsics": false,
+    "neon_intrinsics": false,
+    "ogg": false,
+    "pthread": false,
+    "actual_parallel_api_refusal_verified": true
+  },
+  "kernel_sha256": "7fc5591e82517759f46aa880c9f95fac855e78fece2c341803afe5f0044048ed",
+  "iso_sha256": "b60f1b496a81ff64a3de0a61e7708376782f5c34699badf38b02506d6ef9afe3",
+  "archive_sha256": "67bc3f99c510134ae0eb45a75812c7c9abf199da62d6d74a1ab58a60bf73784e",
+  "serial_sha256": "22f04dea4f311403d4a65f6237c7efb9d008025facbb09025e559da4d82edc59",
+  "native_qemu": {
+    "version": "10.0.13",
+    "machine": "q35",
+    "firmware": "BIOS",
+    "accel": "tcg",
+    "vcpus": 1,
+    "mem_mib": 512,
+    "nic": "none"
+  },
+  "artifacts": [
+    {
+      "path": "/system/include/FLAC/all.h",
+      "sha256": "ff88842fac3d3a79223df3cb2f80af926cd73cbeb32fb925e82d26c6ca65d9eb",
+      "size": 22074,
+      "format": "upstream header/license"
+    },
+    {
+      "path": "/system/include/FLAC/assert.h",
+      "sha256": "f819c5f88e7b6ea1efbcf5476faf4042db65915b519231449b7895e5d16ac539",
+      "size": 2153,
+      "format": "upstream header/license"
+    },
+    {
+      "path": "/system/include/FLAC/callback.h",
+      "sha256": "72340f12ab7197b0492eb7ce0b3d465e6ac359e976dcd222759034f82e56a992",
+      "size": 7649,
+      "format": "upstream header/license"
+    },
+    {
+      "path": "/system/include/FLAC/export.h",
+      "sha256": "0020243b53cafd9a9f7f5185c02984e450b74d9318a02e717f8071cebb240a26",
+      "size": 4102,
+      "format": "upstream header/license"
+    },
+    {
+      "path": "/system/include/FLAC/format.h",
+      "sha256": "7311a9c8e5be7aa44b3f48c0d98c96a6fde937a009ac9d4311d82f01b1b6d512",
+      "size": 41367,
+      "format": "upstream header/license"
+    },
+    {
+      "path": "/system/include/FLAC/metadata.h",
+      "sha256": "ed54ca45d24c4e3d18a8ba867ef7e66d7ed510a3b87f3cb1a14d0efb517bce8f",
+      "size": 102906,
+      "format": "upstream header/license"
+    },
+    {
+      "path": "/system/include/FLAC/ordinals.h",
+      "sha256": "206c45b8573fd50fec359028e4d69c626a5dfbeb75a53027195704d5f9a60c63",
+      "size": 2081,
+      "format": "upstream header/license"
+    },
+    {
+      "path": "/system/include/FLAC/stream_decoder.h",
+      "sha256": "375f08a6983ce0f75a00169b114d753965d0176fd95c620ecf265244e61be5f3",
+      "size": 80537,
+      "format": "upstream header/license"
+    },
+    {
+      "path": "/system/include/FLAC/stream_encoder.h",
+      "sha256": "5aedffc9654871ed89055155b92ce3e784f3d059837b6d4d972a489d85f8dbb7",
+      "size": 87898,
+      "format": "upstream header/license"
+    },
+    {
+      "path": "/system/lib/libFLAC.a",
+      "sha256": "9681f5757a8db0ebcc5cee8d9a5d20756bcd7126e5f51d31534c6bab24463c45",
+      "size": 535878,
+      "format": "static x86_64 archive, 29 native relocatable objects"
+    },
+    {
+      "path": "/system/share/licenses/flac/COPYING.Xiph",
+      "sha256": "7866ee98760fc1f0156b4fe6bf530257e02be487ab3fd94e2b63799dd32d6b2c",
+      "size": 1509,
+      "format": "upstream header/license"
+    }
+  ],
+  "combined_artifact_file_bytes": 888154,
+  "fixture": {
+    "path": "/app/flac-witness",
+    "sha256": "4860b5a84aefab2a82d0cd190291f67e01bde9fd2637be8aed256c3a905c3126",
+    "size": 292560
+  },
+  "cases": [
+    {
+      "name": "generated-technical-pcm-16bit-2channel",
+      "passed": true,
+      "sample_rate": 48000,
+      "channels": 2,
+      "bits_per_sample": 16,
+      "frames": 65537,
+      "samples": 131074,
+      "pcm_bytes": 262148,
+      "pcm_fnv1a32": "91ec84f5",
+      "pcm_md5": "b9c017845587999d7971ab72a26b5131",
+      "independent_pcm_sha256": "7ad5481ffb24dff200b89d55fd0f57cb0b90d304ea8e80d5584dde6e1b349236",
+      "encoded_flac_bytes": 119026,
+      "encoded_fnv1a32": "5f54e50d",
+      "codec_blocks": 17,
+      "encoder_verification": true,
+      "independent_streaminfo_fields_and_md5": true,
+      "decoder_every_sample_exact": true,
+      "decoder_md5_and_eos": true,
+      "no_audio_or_file_output": true
+    },
+    {
+      "name": "generated-technical-pcm-24bit-1channel",
+      "passed": true,
+      "sample_rate": 44100,
+      "channels": 1,
+      "bits_per_sample": 24,
+      "frames": 32771,
+      "samples": 32771,
+      "pcm_bytes": 98313,
+      "pcm_fnv1a32": "0811007d",
+      "pcm_md5": "dd92c66d38565e0f2d884c75069f07aa",
+      "independent_pcm_sha256": "125cc5cf34542a0f22d7c96cf13118cdfb5f48545de9878a223766208b96fb67",
+      "encoded_flac_bytes": 42881,
+      "encoded_fnv1a32": "9e787dc2",
+      "codec_blocks": 9,
+      "encoder_verification": true,
+      "independent_streaminfo_fields_and_md5": true,
+      "decoder_every_sample_exact": true,
+      "decoder_md5_and_eos": true,
+      "no_audio_or_file_output": true
+    },
+    {
+      "name": "native-witness-exit",
+      "passed": true,
+      "exit": 0,
+      "vfs_handles_clean": true
+    }
+  ],
+  "rebuild": "All staged files byte-identical across two independent clean release-source builds; identical native output in two actual runs.",
+  "unsupported_diagnostics": {
+    "brk_enosys_allocator_fallback_count": 2
+  },
+  "limits": [
+    "Generated non-musical technical PCM memory path only; no playback, device, file output, music, or persistence.",
+    "Only 16-bit stereo48k and 24-bit mono44.1k finite scenarios qualified, not all FLAC formats, sample/channel configurations, hostile input or whole upstream suite.",
+    "Scalar single-threaded native library build; Ogg FLAC, CLI, C++ and optimized/parallel codec deliberately omitted; no ARM claim."
+  ]
+}

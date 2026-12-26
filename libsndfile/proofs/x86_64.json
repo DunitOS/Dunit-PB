@@ -1,0 +1,281 @@
+{
+  "format": 1,
+  "package": "libsndfile",
+  "version": "1.2.2",
+  "license": "LGPL-2.1-or-later; upstream COPYING and AUTHORS exact; witness GPL-2.0-or-later",
+  "profile": "experimental/trusted generated WAV PCM only; other built-ins not removed or qualified; do not use for untrusted input",
+  "source": {
+    "path": "src/libsndfile-1.2.2.tar.xz",
+    "sha256": "3799ca9924d3125038880367bf1468e53a1b7e3686a934f098b7e1d286cdb80e",
+    "bytes": 730760,
+    "url": "https://github.com/libsndfile/libsndfile/releases/download/1.2.2/libsndfile-1.2.2.tar.xz"
+  },
+  "source_signature": {
+    "detached_signature": {
+      "path": "src/libsndfile-1.2.2.tar.xz.asc",
+      "sha256": "84ee7165e52f266e18b76a37d7cc8a4522fa6c5a0571776e936b9ddafeff98fa",
+      "bytes": 662
+    },
+    "official_project_key_url": "https://libsndfile.github.io/libsndfile/",
+    "refresh_url": "https://github.com/SoapGentoo.gpg",
+    "primary_fingerprint": "31D95CAB6D80D262244A1750A47620E801E47E95",
+    "signing_subkey_fingerprint": "B8D5315DA00072C0A860889FCE36E117202E3842",
+    "original_key_status": "expired (EXPKEYSIG, VALIDSIG)",
+    "refreshed_same_primary_signature_status": "GOODSIG, VALIDSIG, TRUST_UNDEFINED, exit 0",
+    "independent_web_of_trust_certification": false
+  },
+  "target": "x86_64",
+  "mode": "musl-static",
+  "musl_revision": "7492af8fcdc070c546769403091930f7b55add76",
+  "musl_libc_a_sha256": "5d7b25547537849f735c0bea1eca5dd7876480eb5d9e253a0ac08ad9f4e417e9",
+  "compiler": "native musl wrapper GCC/G++ 14.2.0; CXX trivial configure probe only",
+  "cmake": "3.31.6",
+  "archive_format": "92 native ELF64 REL x86_64 object members",
+  "build_options": "static built-in formats; optional external codecs, MPEG, programs/tests disabled; no CPU clip assumption; -U__SSE2__ selects existing generic C path without host intrinsic headers; stack protector symbol present",
+  "reproducibility": "two independent builds entire staged install byte-identical",
+  "target_artifacts": [
+    {
+      "path": "system/include/sndfile.h",
+      "sha256": "911098ea4b66f0c5ad59785b176f2b19f6e657042c15c93791edb53467efd6c0",
+      "bytes": 29558
+    },
+    {
+      "path": "system/include/sndfile.hh",
+      "sha256": "dea133a9521918fb48b1d5922d08ca00de372e6049dc65bb747242a1158c4d6b",
+      "bytes": 13436
+    },
+    {
+      "path": "system/lib/cmake/SndFile/SndFileConfig.cmake",
+      "sha256": "c62ef1669754e196221369f8e7e2bbfce7436c42868425d7297155bbd388e14b",
+      "bytes": 1912
+    },
+    {
+      "path": "system/lib/cmake/SndFile/SndFileConfigVersion.cmake",
+      "sha256": "5c44ee46e2c0e6a14e3e2c84c6f1d41bd4c3770049597206b6403351127828bc",
+      "bytes": 2762
+    },
+    {
+      "path": "system/lib/cmake/SndFile/SndFileTargets-release.cmake",
+      "sha256": "cb34518aded67d2d6c1c00325fd33870c5086c9e08b5574a3df3721cee0b6cfd",
+      "bytes": 853
+    },
+    {
+      "path": "system/lib/cmake/SndFile/SndFileTargets.cmake",
+      "sha256": "3ee985029a7736bf3c95c3842a0ea4fdc070a5d13b1999478f915e8a96a9dbf7",
+      "bytes": 4537
+    },
+    {
+      "path": "system/lib/libsndfile.a",
+      "sha256": "cfa55b472ea20ac3863da3cd85103740f71ce5070faaf5477a82909afceec913",
+      "bytes": 1068650
+    },
+    {
+      "path": "system/lib/pkgconfig/sndfile.pc",
+      "sha256": "d71389bf3cd77e6f495e4a8b277b7b2922887646ecadbddd51c117c495d608f1",
+      "bytes": 269
+    },
+    {
+      "path": "system/share/doc/libsndfile/FAQ.md",
+      "sha256": "b5a940334e798ab0b38056b40e9cb7d86de4ca758215800e199452ea637077cc",
+      "bytes": 24036
+    },
+    {
+      "path": "system/share/doc/libsndfile/api.md",
+      "sha256": "ebd2ccdbee3381ffd488702f8483aa4ef7871d7d2aa67e0ab10d5dae9e253a46",
+      "bytes": 35274
+    },
+    {
+      "path": "system/share/doc/libsndfile/bugs.md",
+      "sha256": "e2214c9ce1709c6656bf5bcdac47fa47631d1e0e8460796d6e006da68ef76e76",
+      "bytes": 2106
+    },
+    {
+      "path": "system/share/doc/libsndfile/command.md",
+      "sha256": "fc3cf7c01f9dfb7980585ab2ae95b3df2a7ff05d2af3ee154a1bcb2377501fd6",
+      "bytes": 50027
+    },
+    {
+      "path": "system/share/doc/libsndfile/embedded_files.md",
+      "sha256": "fb9ca2dd4128ea64d3b28022d2d51d74b38de4b9e026f14562585cedfd456866",
+      "bytes": 727
+    },
+    {
+      "path": "system/share/doc/libsndfile/formats.md",
+      "sha256": "994ebdb0682c162633ceefa1f9581fad7b828a9e2c17c7f743391b84b28e734e",
+      "bytes": 10046
+    },
+    {
+      "path": "system/share/doc/libsndfile/index.md",
+      "sha256": "903c678e2b85ed613cd5a4990b8624a3bd4414f24583307eebb9bc452396f8bd",
+      "bytes": 17458
+    },
+    {
+      "path": "system/share/doc/libsndfile/libsndfile.css",
+      "sha256": "8b88bf89c95da3f17bcc7ca40d385a53bb39d30ae0bc3ebcc4e3743b251c86e2",
+      "bytes": 1739
+    },
+    {
+      "path": "system/share/doc/libsndfile/libsndfile.jpg",
+      "sha256": "e8635d9344f17f6020488a33ed47cfa5e2ce648e893a0f9dd3ae97116efdfa6f",
+      "bytes": 22043
+    },
+    {
+      "path": "system/share/doc/libsndfile/lists.md",
+      "sha256": "a5f41fad585ed0415a109b6a4f66497377b87f854ebb3ca0406f1a52355213b0",
+      "bytes": 1189
+    },
+    {
+      "path": "system/share/doc/libsndfile/new_file_type_howto.md",
+      "sha256": "6d1a68976845846b698547dc02201ba899b533bd86c010aa4a957e0274dbad4c",
+      "bytes": 4672
+    },
+    {
+      "path": "system/share/doc/libsndfile/octave.md",
+      "sha256": "335a8368bb44ceeefd21fabb5dee224f33076243e3dca766bb57e7a69b5dfd42",
+      "bytes": 3148
+    },
+    {
+      "path": "system/share/doc/libsndfile/print.css",
+      "sha256": "2f354daaaa5c75b8f0fe1431be00c2b8b756438a63e900343bc32d69ac3ea956",
+      "bytes": 122
+    },
+    {
+      "path": "system/share/doc/libsndfile/sndfile_info.md",
+      "sha256": "2e49b33583295c598d5dbc8bcb510550aa49b12f49b22277e35676d90779e64d",
+      "bytes": 928
+    },
+    {
+      "path": "system/share/doc/libsndfile/tutorial.md",
+      "sha256": "cd268dae907a29b821430c62e8c10540e8ca46079e39fd470a0d180daf2d3cdd",
+      "bytes": 284
+    },
+    {
+      "path": "system/share/doc/libsndfile/win32.md",
+      "sha256": "d2a0f0a8433e4a83c1b67b53d2589fd0a505475b23998a61e2a26cc39b8bdd37",
+      "bytes": 631
+    },
+    {
+      "path": "system/share/licenses/libsndfile/AUTHORS",
+      "sha256": "373fb9abaa154db5da8ab692853da32ced8977b817a713913953c63e50eb4499",
+      "bytes": 11603
+    },
+    {
+      "path": "system/share/licenses/libsndfile/COPYING",
+      "sha256": "ad01ea5cd2755f6048383c8d54c88459cd6fcb17757c5c8892f8c5ea060f6140",
+      "bytes": 26518
+    }
+  ],
+  "witness_elf": {
+    "path": "build/overlay/app/sndfile_native_wav",
+    "sha256": "8a8510118ccd022a9cc4c038cfe1c776275c4b2982ecb7a832aadf8cb88c8164",
+    "bytes": 643504
+  },
+  "witness_object": {
+    "path": "build/overlay/app/sndfile_native_wav.o",
+    "sha256": "7883a07edc4cec9ef3ca5ef07962a588ceefea53a8380b4b8d879be45b81f4a2",
+    "bytes": 8032
+  },
+  "witness_source": {
+    "path": "recipe/libsndfile/tests/native_wav.c",
+    "sha256": "0df0e476d66788f545663901049b9512e8a5c78232d42090edea6467aade8e63",
+    "bytes": 5781
+  },
+  "witness_relink_script": {
+    "path": "recipe/libsndfile/tests/build_witness.sh",
+    "sha256": "c9fbd1b9853d70429078b467d957748d00448d89a8c1edcdfd687b22fd675b36",
+    "bytes": 770
+  },
+  "kernel_provenance": "stock eleventh preserved compatible native kernel, not strict RNG candidate",
+  "kernel_sha256": "7fc5591e82517759f46aa880c9f95fac855e78fece2c341803afe5f0044048ed",
+  "root_archive_sha256": "4b5b67496b2764e604a7d54c1f4f1d52519961c9fcc30c6abaefcfa4b1294f6c",
+  "iso_sha256": "fea9de4d6e3dbef54268b85ec86c048879d83bceb40d06ed72866c0c64afe4a7",
+  "generated_cases": {
+    "sample_rate": 48000,
+    "format": "RIFF WAVE PCM16 signed little endian",
+    "frames_per_file": 2048,
+    "tone_frames": 1920,
+    "mono_hz": 997,
+    "stereo_hz": [
+      997,
+      1999
+    ],
+    "silence_frames": 128
+  },
+  "native_qemu": {
+    "machine": "q35",
+    "firmware": "BIOS",
+    "accel": "tcg",
+    "vcpus": 4,
+    "mem_mib": 512,
+    "lanes": [
+      {
+        "lane": "cpu",
+        "actual_boot_log": "[ENTROPY] csprng=chacha20 rdseed=1 rdrand=1",
+        "virtio_modern_seeded_64B": false,
+        "report": {
+          "path": "proof/native-cpu.json",
+          "sha256": "6f95211d74967bc3c6424bcafa3a696373ffcfb649192f1809ad23c5fdb664d5",
+          "bytes": 6020
+        },
+        "serial": {
+          "path": "build/qemu-cpu/qemu-serial.full.log",
+          "sha256": "7e5b5903b0b36d24d565dc3f141538496793c64fec6fff4f11f9cba4db110fda",
+          "bytes": 5229
+        },
+        "mono": {
+          "frames": 2048,
+          "samples": 2048,
+          "wire_data_bytes": 4096
+        },
+        "stereo": {
+          "frames": 2048,
+          "samples": 4096,
+          "wire_data_bytes": 8192
+        },
+        "exact_wire_readback_and_seek": true,
+        "exact_silence_frames_per_file": 128,
+        "exclusive_create_and_cleanup": true,
+        "exit": 0,
+        "vfs_handles_clean": true,
+        "passed": true
+      },
+      {
+        "lane": "virtio-modern",
+        "actual_boot_log": "[ENTROPY] csprng=chacha20 rdseed=0 rdrand=0",
+        "virtio_modern_seeded_64B": true,
+        "report": {
+          "path": "proof/native-virtio-modern.json",
+          "sha256": "0f0fc227747cda8fd1235f4395af95d230fd913f1d1df1ff2161ef36c721d2f1",
+          "bytes": 6157
+        },
+        "serial": {
+          "path": "build/qemu-virtio-modern/qemu-serial.full.log",
+          "sha256": "dbf4c4f7d4508b2c9462e02023d706d67d439abc6ca56f289c47c64447bb2275",
+          "bytes": 5354
+        },
+        "mono": {
+          "frames": 2048,
+          "samples": 2048,
+          "wire_data_bytes": 4096
+        },
+        "stereo": {
+          "frames": 2048,
+          "samples": 4096,
+          "wire_data_bytes": 8192
+        },
+        "exact_wire_readback_and_seek": true,
+        "exact_silence_frames_per_file": 128,
+        "exclusive_create_and_cleanup": true,
+        "exit": 0,
+        "vfs_handles_clean": true,
+        "passed": true
+      }
+    ]
+  },
+  "limits": [
+    "Upstream issue tracker reports unresolved security concerns on 1.2.2; no malformed/untrusted data or audit/remediation claim.",
+    "This qualification is only generated trusted lossless PCM WAV, not an actual format restriction or all supported formats.",
+    "No physical audio device playback, network/real-time, ARM or strict entropy readiness proof. Stock older kernel used for ordinary noncryptographic test.",
+    "Expected musl brk ENOSYS diagnostics precede successful mmap-backed allocation."
+  ]
+}

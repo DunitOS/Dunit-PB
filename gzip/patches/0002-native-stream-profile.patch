@@ -1,0 +1,48 @@
+--- a/gzip.c
++++ b/gzip.c
+@@ -636,6 +636,28 @@
+ 
+     file_count = argc - optind;
+ 
++#if defined DUNIT_NATIVE_PORT
++    /* The native Dunit file metadata contract does not yet support the
++       ownership/mode/link-identity guarantees needed to replace input files.
++       Reject named-output and recursive modes before opening any operands,
++       including with --force or --keep. Standard streams and ordinary
++       read-only -c/-t remain available.  */
++    if (recursive || list)
++      {
++        fprintf (stderr, "%s: recursive/list mode is not supported by this Dunit stream profile\n",
++                 program_name);
++        do_exit (ERROR);
++      }
++    if (!to_stdout)
++      for (int i = optind; i < argc; ++i)
++        if (!strequ (argv[i], "-"))
++          {
++            fprintf (stderr, "%s: named output requires unsupported Dunit file metadata; use -c or stdin\n",
++                     program_name);
++            do_exit (ERROR);
++          }
++#endif
++
+ #if O_BINARY
+ #else
+     if (ascii && !quiet) {
+@@ -1309,7 +1331,15 @@
+   else if (atfd == ATDIR_SET_ERROR)
+     return -1;
+ 
+-  fd = openat (atfd, base, flags, 0);
++#if defined DUNIT_NATIVE_PORT
++  /* Dunit does not implement dirfd-relative openat yet. Preserve every
++     requested open flag and use the exact equivalent open only for an
++     unanchored path; never discard a directory descriptor. */
++  if (atfd == AT_FDCWD || ISSLASH (base[0]))
++    fd = open (base, flags, 0);
++  else
++#endif
++    fd = openat (atfd, base, flags, 0);
+   if (0 <= fd && fstat (fd, st) != 0)
+     {
+       int e = errno;

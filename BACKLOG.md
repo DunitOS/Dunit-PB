@@ -1,6 +1,6 @@
 # Porting queue
 
-These are **65 candidate packages**, not 64 ported applications. Only a
+These are **66 candidate packages**, not 64 ported applications. Only a
 directory with a real pinned recipe is a package base entry; only a target
 with actual artifact/guest receipts is qualified. Coordinate dependency
 work so independent builds can proceed without duplicating libraries.
@@ -12,7 +12,7 @@ work so independent builds can proceed without duplicating libraries.
 | P1 data libraries | libarchive, gzip, tar, unzip, zip, libpng, libjpeg-turbo, libwebp, libtiff, giflib, freetype, harfbuzz, utf8proc, oniguruma | Native library/sample fixture with known bytes or pixels; explicit dependency and staging output. |
 | P2 terminal/development | ncurses, libedit, readline, dash, bash, less, nano, vim, lua, make, gawk, diffutils | Native process, TTY/PTY, terminal rendering or deterministic file/text behavior; don't assume general Linux semantics. |
 | P2 networking | ca-certificates, libpsl, libidn2, c-ares, nghttp2, mbedtls, wget, openssh | Documented capabilities, native controlled network behavior, time/entropy and verified trust. |
-| P3 media/UI | libogg, opus, libvorbis, flac, wavpack, ffmpeg, sdl3, gstreamer, wpewebkit | Native codec/sample/frame and file fixtures first; display/input/audio/device integration separately. |
+| P3 media/UI | libogg, opus, libvorbis, flac, libsndfile, wavpack, ffmpeg, sdl3, gstreamer, wpewebkit | Native codec/sample/frame and file fixtures first; display/input/audio/device integration separately. |
 
 Current evidence: `sbase` has six independently tested native x86_64 commands.
 `zlib` and `mbedtls` have native x86_64 static library receipts and reproducible
@@ -34,11 +34,10 @@ upstream security warnings remain, no production untrusted XML claim. `zstd`
 qualifies stream CLI and library with safe named-output refusals; `sqlite`
 qualifies in-memory CLI/database transactions only (file VFS explicitly
 refuses). `libjpeg-turbo` qualifies native generated RGB encode/decode. `ffmpeg`
-is a minimal local `ffprobe` WAV PCM profile only, not the ffmpeg command or
-multimedia playback. `cmark` qualifies local native Markdown rendering and
+qualifies native threaded `ffmpeg` and `ffprobe` for generated local WAV/PCM, exact 8000 stereo frames and 32000 bytes, not multimedia playback or general codecs. `cmark` qualifies local native Markdown rendering and
 UTF-8; `utf8proc` qualifies generated Unicode normalization, casefold and
 grapheme/width examples. `libwebp` qualifies generated native lossless RGB and
-RGBA (including transparent color) roundtrips. `xxhash` qualifies non-cryptographic checksums and streaming library, including upstream sanity vectors and expected checksum mismatch rejection. `libogg` qualifies synthetic packet/page and CRC framing. `libarchive` qualifies memory-only ustar and gzip roundtrips against actual zlib; extraction and CLI are not qualified. `opus` qualifies generated test signal packet encode/decode and silence, not playback or general conformance. `libvorbis` qualifies a generated test signal encode/decode and Vorbisfile seek with exact frame count and bounded RMS error. `freetype` qualifies original generated glyph rasterization at two scales and memory/file equality. `libiconv` qualifies generated UTF-8/16 and Latin-1 conversions, buffer resumption and unsupported encoding rejection. Other entries are
+RGBA (including transparent color) roundtrips. `xxhash` qualifies non-cryptographic checksums and streaming library, including upstream sanity vectors and expected checksum mismatch rejection. `libogg` qualifies synthetic packet/page and CRC framing. `libarchive` qualifies memory-only ustar and gzip roundtrips against actual zlib; extraction and CLI are not qualified. `opus` qualifies generated test signal packet encode/decode and silence, not playback or general conformance. `libvorbis` qualifies a generated test signal encode/decode and Vorbisfile seek with exact frame count and bounded RMS error. `freetype` qualifies original generated glyph rasterization at two scales and memory/file equality. `libiconv` qualifies generated UTF-8/16 and Latin-1 conversions, buffer resumption and unsupported encoding rejection. `flac` qualifies generated 16/24-bit PCM lossless memory roundtrips and STREAMINFO MD5 checks. `libsndfile` qualifies trusted generated WAV PCM16 file read/write/seek, not untrusted audio (upstream unresolved security reports). `oniguruma` qualifies benign locally generated interpreted UTF-8 regex; upstream archived and no security assurance. `gzip` qualifies stream compression/decompression, exact 64 KiB, named read-only input, explicit refusal of named mutation or truncation. Other entries are
 planned or under investigation; a library build without native acceptance is
 not a qualified port. GUI applications require an actual
 native backend, not a Linux binary copied into the package. x86_64 and AArch64

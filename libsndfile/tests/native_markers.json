@@ -1,0 +1,6 @@
+{
+  "description": "Native libsndfile positive generated own WAV PCM16 witness",
+  "run": {"cmd":["exec /app/sndfile_native_wav"],"command_actions":{"exec /app/sndfile_native_wav":[{"wait_marker":"[EXEC] /app/sndfile_native_wav returned code=0"}]}},
+  "required": ["[SNDFILE-NATIVE] version=libsndfile-1.2.2", "[SNDFILE-NATIVE] mono WAV PCM16 48000Hz 2048 frames 2048 samples 4096 data bytes exact RIFF/readback/seek/128 silence frames/cleanup PASS", "[SNDFILE-NATIVE] stereo WAV PCM16 48000Hz 2048 frames 4096 samples 8192 data bytes exact RIFF/readback/seek/128 silence frames/cleanup PASS", "[SNDFILE-NATIVE] ordinary generated lossless WAV witness PASS", "[EXEC] /app/sndfile_native_wav returned code=0", "[PROCESS-RUN] VFS handles clean"],
+  "forbidden": ["[PANIC]", "[USER-FAULT]", "[SNDFILE-NATIVE] FAIL"]
+}

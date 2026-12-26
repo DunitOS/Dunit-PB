@@ -1,0 +1,185 @@
+{
+  "format": 1,
+  "package": "gzip",
+  "version": "1.15",
+  "source_sha256": "9aa0cc780dec156b8282844833b342ab7cb08c25d2cd9a1869cdd0df31deff48",
+  "source_signature_sha256": "50ead97fe85a1101b1da9053bfceb159f701730ab5225b720633d7995dd1b0a3",
+  "source_signature": {
+    "validsig": true,
+    "fingerprint": "155D3FC500C834486D1EEA677FD9FCCB000BEEEE",
+    "keyring": "https://ftp.gnu.org/gnu/gnu-keyring.gpg",
+    "keyring_sha256": "4ca09b53f83528ed6b73d2e212f03f659fedc7e16da6369f0ae7b6da5c0acf82",
+    "trust_scope": "Signature cryptographically verified using the official GNU project keyring; no independent personal trust certification asserted."
+  },
+  "target": "x86_64",
+  "mode": "musl-static",
+  "musl_revision": "7492af8fcdc070c546769403091930f7b55add76",
+  "kernel_sha256": "7fc5591e82517759f46aa880c9f95fac855e78fece2c341803afe5f0044048ed",
+  "stock_archive_sha256": "e521d109e000e9642795a9dc9df2e40b6e5891153586894ebdc450334e4f157f",
+  "iso_sha256": "4c2071698ff617d3f9b1d0aecdb5dd3fa2c67fdd2c8b42911c5cd965affeeac6",
+  "native_qemu": {
+    "version": "10.0.13",
+    "machine": "q35",
+    "firmware": "BIOS",
+    "accel": "tcg",
+    "vcpus": 1,
+    "mem_mib": 512
+  },
+  "artifacts": [
+    {
+      "path": "/app/gzip",
+      "sha256": "4c57ff70e219683974ee8c77c3c63c05b3077665f6236457d3f7f4d2bc6c44fa",
+      "size": 164560
+    },
+    {
+      "path": "/system/share/licenses/gzip/COPYING",
+      "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
+      "size": 35149
+    }
+  ],
+  "fixture": {
+    "path": "/app/gzip-cli-probe",
+    "sha256": "c132c499e0e694a9b0bca4aa2a7f90c1f845f756f27561cad33cfdef26fd4ca6",
+    "size": 42432
+  },
+  "synthetic_data": [
+    {
+      "path": "build/gzip-sample.bin",
+      "sha256": "628045b53db531788e6e912facc55651af4f557e6bc807f9b3ebd3ce8ecda69b",
+      "size": 65536
+    },
+    {
+      "path": "build/gzip-host.gz",
+      "sha256": "4c1f9f97dbcfbee6455cb70c1726ff0ce2c360e5a507323016b8810962f32a1f",
+      "size": 787
+    },
+    {
+      "path": "build/gzip-truncated.gz",
+      "sha256": "faeabe83927277fdf8c6046c01fe9bb802b3f18e208e477a9f2082c12aa69123",
+      "size": 786
+    }
+  ],
+  "cases": [
+    {
+      "name": "--version",
+      "exit": 0,
+      "passed": true,
+      "child_pid": 3
+    },
+    {
+      "name": "-n via redirected stdin/stdout",
+      "exit": 0,
+      "passed": true,
+      "child_pid": 4
+    },
+    {
+      "name": "-t - on native compressed stream",
+      "exit": 0,
+      "passed": true,
+      "child_pid": 5
+    },
+    {
+      "name": "-d via redirected stdin/stdout: exact bytes",
+      "exit": 0,
+      "passed": true,
+      "child_pid": 6
+    },
+    {
+      "name": "-dc - on host-generated gzip stream: exact bytes",
+      "exit": 0,
+      "passed": true,
+      "child_pid": 7
+    },
+    {
+      "name": "-t - on ordinary truncated gzip copy",
+      "exit": 1,
+      "passed": true,
+      "child_pid": 8
+    },
+    {
+      "name": "named compression",
+      "exit": 1,
+      "passed": true,
+      "child_pid": 9
+    },
+    {
+      "name": "named compression -f -k",
+      "exit": 1,
+      "passed": true,
+      "child_pid": 10
+    },
+    {
+      "name": "named decompression -d -f",
+      "exit": 1,
+      "passed": true,
+      "child_pid": 11
+    },
+    {
+      "name": "named read-only -t",
+      "exit": 0,
+      "passed": true,
+      "child_pid": 12
+    },
+    {
+      "name": "named read-only -dc: exact bytes",
+      "exit": 0,
+      "passed": true,
+      "child_pid": 13
+    },
+    {
+      "name": "named read-only -nc: exact packed bytes",
+      "exit": 0,
+      "passed": true,
+      "child_pid": 14
+    },
+    {
+      "name": "recursive -rc",
+      "exit": 1,
+      "passed": true,
+      "child_pid": 15
+    },
+    {
+      "name": "list -l",
+      "exit": 1,
+      "passed": true,
+      "child_pid": 16
+    },
+    {
+      "name": "-t missing path",
+      "exit": 1,
+      "passed": true,
+      "child_pid": 17
+    }
+  ],
+  "result": {
+    "parent_exit": 0,
+    "vfs_handles_clean": true,
+    "input_bytes": 65536,
+    "compressed_bytes": 787,
+    "exact_decode_bytes": 65536,
+    "exact_host_decode_bytes": 65536,
+    "exact_named_decode_bytes": 65536,
+    "named_encode_identical": true,
+    "named_source_preserved": true,
+    "named_output_absent": true,
+    "truncated_refused": true,
+    "brk_enosys_fallback_count": 14
+  },
+  "markers": [
+    "GZIP_CLI_NATIVE compressed=787 bytes exact-stdin-roundtrip=65536 source-preserved=yes",
+    "GZIP_CLI_NATIVE host gzip stream decoded exactly; truncated stream refused",
+    "GZIP_CLI_NATIVE named-output refused source-preserved=yes",
+    "GZIP_CLI_NATIVE named read-only encode/test/decode exact=yes",
+    "GZIP_CLI_NATIVE recursive/list/missing refused"
+  ],
+  "initial_build": {
+    "passed": false,
+    "reason": "Building gzip target directly did not generate upstream version.h; recipe now explicitly runs make version.c version.h first."
+  },
+  "rebuild": "Installed gzip and license byte-identical across independent pinned source builds.",
+  "limits": [
+    "Stream-only profile (stdin/stdout and read-only -c/-t named operands). Named replacement/output, recursive, and list modes refused before I/O, even -f/-k.",
+    "Read-only openat adapter preserves all flags and only uses ordinary open for AT_FDCWD or absolute paths; no directory anchor removed.",
+    "No hostile corpus, full upstream test suite, shell wrappers, or ARM runtime claim."
+  ]
+}

@@ -1,0 +1,32 @@
+format = 1
+name = "flac"
+version = "1.5.0"
+description = "Native static FLAC lossless audio library for DunitOS"
+license = "BSD-3-Clause"
+package_type = "library"
+commands = []
+artifacts = [
+  "system/lib/libFLAC.a",
+  "system/include/FLAC/all.h",
+  "system/include/FLAC/assert.h",
+  "system/include/FLAC/callback.h",
+  "system/include/FLAC/export.h",
+  "system/include/FLAC/format.h",
+  "system/include/FLAC/metadata.h",
+  "system/include/FLAC/ordinals.h",
+  "system/include/FLAC/stream_decoder.h",
+  "system/include/FLAC/stream_encoder.h",
+  "system/share/licenses/flac/COPYING.Xiph"
+]
+
+[source]
+kind = "archive"
+url = "https://downloads.xiph.org/releases/flac/flac-1.5.0.tar.xz"
+sha256 = "f2c1c76592a82ffff8413ba3c4a1299b6c7ab06c734dee03fd88630485c2b920"
+
+[build]
+mode = "musl-static"
+script = "build.sh"
+host_dependencies = ["curl", "tar", "xz", "patch", "make", "gcc", "g++", "binutils", "coreutils", "grep", "python3"]
+target_dependencies = []
+targets = ["x86_64"]
