@@ -1,0 +1,25 @@
+{
+  "status": "PASS",
+  "profile": "QtQml 6.12.1 native interpreter-only static x86_64",
+  "native_worker_stack_bytes": 1051288,
+  "worker_guard_bytes": 4096,
+  "qml_jit": false,
+  "fixture_scope": "ordinary trusted generated QJSEngine JavaScript arithmetic, arrays, objects, callable, JSON, regex, expected error and 32\u00d7128 records/GC",
+  "archive_sha256": "d1cbfd7269a59abfa4bb30afb68f4f85f9e2269f3a0230391110e5c22e3868e6",
+  "fixture_sha256": "ca367bc6d1a49d13597d09208e42032e5f130e5f3967e46e08b4c160296d515c",
+  "qml_resource_sha256": "5dc10f9cb815cd1e0af413f33454ff2d6229a02758c42d42fa97e97b764166da",
+  "iso_sha256": "4dee67f688617b32330aa6b6bbc7e5af60e0ba77dbb22bd10a83672a17c30f90",
+  "serial_sha256": "acf29421e5463011889603bc4c1343980f2c7ed948242a7217ef3ee416d8035f",
+  "kernel_sha256": "02c81e1ead9a3184876a9768026ad4ce1d95723e756122070c74288ce0f00d1f",
+  "markers": [
+    "[QT-QJS] native thread stack 1051288 guard 4096",
+    "[QT-QJS] PASS arithmetic objects functions JSON regexp errors garbage collection",
+    "[QT-QJS] worker joined cleanly",
+    "[THREAD] joined tid=4 kind=0 code=0",
+    "[LAUNCH-STATE] ordinary external child Exit0",
+    "[EXEC] /app/abi_test returned code=0",
+    "[PROCESS-RUN] VFS handles clean"
+  ],
+  "input_timing": "post-boot-delay 4; settle 4; BIOS QEMU TCG, 2 vCPU/512MiB/no NIC",
+  "limitations": "trusted finite local scripts and custom declarative QObject only; no general QML imports or GUI/Quick/GPU/network/debugging/ARM/security guarantee; optional syscall diagnostics remained unsupported"
+}

@@ -1,0 +1,334 @@
+--- a/src/CMakeLists.txt
++++ b/src/CMakeLists.txt
+@@ -1,137 +1,4 @@
+-# Copyright (C) 2022 The Qt Company Ltd.
+-# SPDX-License-Identifier: BSD-3-Clause
+-
+-# Generated from src.pro.
+-# special case skip regeneration
+-
+-if(NOT QT_FEATURE_commandlineparser OR NOT QT_FEATURE_regularexpression)
+-    message(FATAL_ERROR "QT_FEATURE_commandlineparser and QT_FEATURE_regularexpression required to compile qmltyperegistrar")
+-endif()
+-
+ add_subdirectory(qmltoolingsettings)
+ add_subdirectory(qmltyperegistrar)
+ add_subdirectory(qmlintegration)
+ add_subdirectory(qml)
+-add_subdirectory(qmlpreview)
+-add_subdirectory(qmlmodels)
+-
+-add_subdirectory(core)
+-
+-if(QT_FEATURE_qml_network)
+-    add_subdirectory(qmlnetwork)
+-endif()
+-
+-if(QT_FEATURE_qml_worker_script)
+-    add_subdirectory(qmlworkerscript)
+-endif()
+-
+-add_subdirectory(qmlmeta)
+-
+-if(TARGET Qt::Sql)
+-   add_subdirectory(qmllocalstorage)
+- endif()
+-
+-if(QT_FEATURE_qml_xmllistmodel)
+-    add_subdirectory(qmlxmllistmodel)
+-endif()
+-
+-if(TARGET Qt::Gui AND TARGET Qt::qsb AND QT_FEATURE_qml_animation)
+-    add_subdirectory(quick)
+-    add_subdirectory(quicklayouts)
+-
+-    if(QT_FEATURE_quick_particles)
+-        add_subdirectory(particles)
+-    endif()
+-
+-    if(QT_FEATURE_quick_shadereffect)
+-        add_subdirectory(effects)
+-    endif()
+-
+-    if(QT_FEATURE_quick_path)
+-        add_subdirectory(quickshapes)
+-    endif()
+-
+-    if(QT_FEATURE_quick_vectorimage)
+-        add_subdirectory(quickvectorimage)
+-    endif()
+-
+-    if(TARGET Qt::Widgets)
+-        add_subdirectory(quickwidgets)
+-    endif()
+-
+-    add_subdirectory(quicktemplates)
+-    add_subdirectory(quickcontrolsimpl)
+-    add_subdirectory(quickcontrols)
+-
+-else()
+-    qt_configure_add_summary_section(NAME "Qt Quick")
+-    qt_configure_add_summary_entry(TYPE "message" ARGS "Qt Quick support" MESSAGE "no")
+-    qt_configure_add_report_entry(
+-        TYPE NOTE
+-        MESSAGE "Qt Quick modules not built due to not finding the qtshadertools 'qsb' tool."
+-    )
+-endif()
+-
+-if(QT_FEATURE_qml_labs)
+-    add_subdirectory(labs)
+-endif()
+-
+-if(QT_FEATURE_quick_dialogs AND TARGET Qt::QuickTemplates2 AND QT_FEATURE_quicktemplates2_container)
+-    add_subdirectory(quickdialogs)
+-endif()
+-
+-# special case begin
+-# These need to be included here since they have dependencies on the modules
+-# specified above.
+-
+-add_subdirectory(qmlcompiler)
+-add_subdirectory(qmldom)
+-add_subdirectory(qmllint)
+-add_subdirectory(qmltc)
+-
+-if(QT_FEATURE_commandlineparser)
+-    add_subdirectory(qmlformat)
+-endif()
+-
+-# Build qmlcachegen now, so that we can use it in src/imports.
+-if(QT_FEATURE_xmlstreamwriter)
+-    add_subdirectory(../tools/qmlaotstats qmlaotstats)
+-    add_subdirectory(../tools/qmlcachegen qmlcachegen)
+-endif()
+-
+-if(QT_FEATURE_thread AND QT_FEATURE_filesystemwatcher AND QT_FEATURE_processenvironment
+-        AND TARGET Qt::LanguageServerPrivate)
+-    if(NOT CMAKE_CROSSCOMPILING OR QT_FORCE_BUILD_TOOLS)
+-        add_subdirectory(qmlls)
+-    endif()
+-endif()
+-
+-add_subdirectory(plugins)
+-add_subdirectory(imports)
+-
+-if(QT_FEATURE_qml_network)
+-
+-    if(QT_FEATURE_thread AND QT_FEATURE_localserver AND QT_FEATURE_qml_debug)
+-        add_subdirectory(qmldebug)
+-    endif()
+-endif()
+-
+-if(TARGET Qt::Gui AND TARGET Qt::qsb AND QT_FEATURE_qml_animation)
+-    find_package(Qt6 ${PROJECT_VERSION} QUIET CONFIG OPTIONAL_COMPONENTS Test)
+-    if(QT_FEATURE_testlib AND TARGET Qt::Test)
+-        add_subdirectory(qmltest)
+-        if(QT_FEATURE_network AND QT_FEATURE_quick_itemview)
+-            add_subdirectory(quicktestutils)
+-
+-            if(TARGET Qt::QuickControls2 AND NOT (WASM AND BUILD_SHARED_LIBS))
+-                add_subdirectory(quickcontrolstestutils)
+-            endif()
+-        endif()
+-    endif()
+-endif()
+-
+-if(QT_FEATURE_qml_designsupport)
+-    add_subdirectory(qmldesignsupport)
+-endif()
+-
+-# special case end
+--- a/tools/CMakeLists.txt
++++ b/tools/CMakeLists.txt
+@@ -1,77 +1,2 @@
+-# Copyright (C) 2022 The Qt Company Ltd.
+-# SPDX-License-Identifier: BSD-3-Clause
+-
+-# Generated from tools.pro.
+-
+-add_subdirectory(qmldom)
+-if(QT_FEATURE_commandlineparser)
+-    add_subdirectory(qmllint)
+-    add_subdirectory(qmltc)
+-    add_subdirectory(qmltyperegistrar)
+-    add_subdirectory(qmljsrootgen)
+-    add_subdirectory(qmlformat)
+-    if(QT_FEATURE_qmlcontextpropertydump)
+-        if (NOT CMAKE_CROSSCOMPILING
+-                        OR (TARGET ${QT_CMAKE_EXPORT_NAMESPACE}::qmlcontextpropertydump
+-                            AND QT_FORCE_BUILD_TOOLS))
+-            add_subdirectory(qmlcontextpropertydump)
+-        endif()
+-    endif()
+-endif()
++add_subdirectory(qmltyperegistrar)
+ add_subdirectory(qmlimportscanner)
+-if(TARGET Qt::LanguageServerPrivate AND QT_FEATURE_commandlineparser AND QT_FEATURE_filesystemwatcher)
+-    if (NOT CMAKE_CROSSCOMPILING OR QT_FORCE_BUILD_TOOLS)
+-        add_subdirectory(qmlls)
+-    endif()
+-endif()
+-if(QT_FEATURE_xmlstreamwriter)
+-    # special case begin
+-    # Do not build qmlcachegen here but build it at src/
+-    # time, so that we can use it for our own .qml files in src/imports.
+-    # add_subdirectory(qmlcachegen)
+-    # special case end
+-endif()
+-
+-if(NOT (ANDROID OR WASM OR IOS OR VISIONOS OR rtems OR OHOS))
+-    add_subdirectory(qml)
+-    if(QT_FEATURE_qml_profiler)
+-        add_subdirectory(qmlprofiler)
+-    endif()
+-    if(QT_FEATURE_qml_preview)
+-        add_subdirectory(qmlpreview)
+-    endif()
+-    if(QT_BUILD_SHARED_LIBS AND TARGET Qt::Quick)
+-        add_subdirectory(qmlscene)
+-        add_subdirectory(qmltime)
+-    endif()
+-    if(QT_BUILD_SHARED_LIBS
+-        AND QT_FEATURE_process
+-        AND QT_FEATURE_regularexpression
+-        AND TARGET Qt::Quick)
+-        add_subdirectory(qmlplugindump)
+-    endif()
+-    if(TARGET Qt::QuickTest)
+-        add_subdirectory(qmltestrunner)
+-    endif()
+-    if(QT_FEATURE_private_tests)
+-        add_subdirectory(qmljs)
+-    endif()
+-
+-    if(TARGET Qt::Quick
+-            AND TARGET Qt::Widgets
+-            AND QT_FEATURE_checkbox
+-            AND QT_FEATURE_combobox
+-            AND QT_FEATURE_dialogbuttonbox
+-            AND QT_FEATURE_formlayout
+-            AND QT_FEATURE_groupbox
+-            AND QT_FEATURE_lineedit
+-            AND QT_FEATURE_mainwindow
+-            AND QT_FEATURE_spinbox
+-            AND QT_FEATURE_textedit)
+-        add_subdirectory(qmleasing)
+-    endif()
+-
+-    if(TARGET Qt::Quick AND QT_FEATURE_quick_vectorimage)
+-        add_subdirectory(svgtoqml)
+-    endif()
+-endif() # NOT (ANDROID OR WASM OR IOS OR rtems OR OHOS)
+--- a/src/qml/CMakeLists.txt
++++ b/src/qml/CMakeLists.txt
+@@ -456,6 +456,10 @@
+         ../3rdparty/masm
+ )
+ 
++if(DUNIT AND DUNIT_RUNTIME_MODE STREQUAL "static" AND NOT BUILD_SHARED_LIBS)
++    qt_internal_set_exceptions_flags(Qml TRUE)
++endif()
++
+ _qt_internal_add_qml_deploy_info_finalizer(Qml)
+ _qt_internal_add_import_qml_plugins_finalizer(Qml)
+ _qt_internal_add_qml_enable_preview_finalizer(Qml)
+--- a/src/3rdparty/masm/wtf/Platform.h
++++ b/src/3rdparty/masm/wtf/Platform.h
+@@ -469,7 +469,8 @@
+     || OS(VXWORKS)          \
+     || defined(unix)        \
+     || defined(__unix)      \
+-    || defined(__unix__)
++    || defined(__unix__)     \
++    || defined(Q_OS_DUNIT)
+ #define WTF_OS_UNIX 1
+ #endif
+ 
+--- a/src/3rdparty/masm/wtf/OSAllocatorPosix.cpp
++++ b/src/3rdparty/masm/wtf/OSAllocatorPosix.cpp
+@@ -132,6 +132,11 @@
+ 
+ void* OSAllocator::reserveAndCommit(size_t bytes, Usage usage, bool writable, bool executable, bool includesGuardPages)
+ {
++#if defined(Q_OS_DUNIT)
++    // Interpreter-only native profile: no executable allocation request.
++    if (executable)
++        CRASH();
++#endif
+     // All POSIX reservations start out logically committed.
+     int protection = PROT_READ;
+     if (writable)
+@@ -192,12 +197,20 @@
+ #endif
+ 
+     if (result && includesGuardPages) {
++#if defined(Q_OS_DUNIT)
++        // The native mprotect contract preserves the owned reservation.
++        // Never continue with a stack if either guard could not be installed.
++        if (mprotect(result, pageSize(), PROT_NONE)
++            || mprotect(static_cast<char*>(result) + bytes - pageSize(), pageSize(), PROT_NONE))
++            CRASH();
++#else
+         // We use mmap to remap the guardpages rather than using mprotect as
+         // mprotect results in multiple references to the code region.  This
+         // breaks the madvise based mechanism we use to return physical memory
+         // to the OS.
+         mmap(result, pageSize(), PROT_NONE, MAP_FIXED | MAP_PRIVATE | MAP_ANON, fd, 0);
+         mmap(static_cast<char*>(result) + bytes - pageSize(), pageSize(), PROT_NONE, MAP_FIXED | MAP_PRIVATE | MAP_ANON, fd, 0);
++#endif
+     }
+ 
+ #if OS(LINUX)
+@@ -210,6 +223,10 @@
+ 
+ void OSAllocator::commit(void* address, size_t bytes, bool writable, bool executable)
+ {
++#if defined(Q_OS_DUNIT)
++    if (executable)
++        CRASH();
++#endif
+ #if OS(QNX)
+     int protection = PROT_READ;
+     if (writable)
+@@ -278,7 +295,14 @@
+         CRASH();
+ }
+ 
+-#if OS(MAC_OS_X) && CPU(X86_64)
++#if defined(Q_OS_DUNIT)
++// This profile does not negotiate dynamic executable memory.
++bool OSAllocator::canAllocateExecutableMemory()
++{
++    return false;
++}
++
++#elif OS(MAC_OS_X) && CPU(X86_64)
+ 
+ // For unknown reasons, the correct detection (see below) causes crashes on macOS on x86_64.
+ // Use the known good one from Qt 6.8.0 for now.
+--- a/src/qml/memory/qv4stacklimits.cpp
++++ b/src/qml/memory/qv4stacklimits.cpp
+@@ -234,6 +234,9 @@
+ #  if defined(PTHREAD_NP_H) || defined(_PTHREAD_NP_H_) || defined(Q_OS_NETBSD)
+     pthread_attr_init(&sattr);
+     pthread_attr_get_np(thread, &sattr);
++#  elif defined(Q_OS_DUNIT)
++    if (pthread_getattr_np(thread, &sattr) != 0)
++        qFatal("Cannot query native Dunit thread stack");
+ #  else
+     pthread_getattr_np(thread, &sattr);
+ #  endif
+@@ -247,6 +250,13 @@
+ 
+     if (rc)
+         qFatal("Cannot find stack base");
++#if defined(Q_OS_DUNIT)
++    // Keep the upstream safety margin. An undersized or unknown stack
++    // must not expose an interpreter with impossible stack limits.
++    if (!stackBase || regionSize <= PlatformSafetyMargin
++        || (stackSize && size_t(stackSize) > regionSize))
++        qFatal("Native Dunit thread stack is smaller than the QV4 safety margin");
++#endif
+ 
+ #  if Q_STACK_GROWTH_DIRECTION < 0
+     stackBase = decrementStackPointer(stackBase, regionSize);

@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "upstream_revision": "15756723441db956c385652f2da572a63efe70ef",
+  "source_archive_sha256": "80ed1ebbc71cbbc8ecd142cba58a8ce4585acd7375c0e83a02295102e06e9493",
+  "source_date_epoch": 1783249821,
+  "os_revision": "e67be02270214a561257acc76e6bdbd4564be46b",
+  "qpa_sdk_revision": "9d918085ec4a407ab48611904bf700f1ffd8c858",
+  "wm_revision": "497616921c5f00e937d5b082e8cfab0154ae10da",
+  "qt_static_inputs": {
+    "lib/libQt6BundledFreetype.a": "80867eb6db0c8063cebe245c69871e272f8ee69966ffc5eac590ba7250765f9d",
+    "lib/libQt6BundledHarfbuzz.a": "204d1e62e2a57dc2d0f635df577efa2dc8e39034e3401772710eab4aeabdbf0b",
+    "lib/libQt6BundledLibpng.a": "86d3967879b92ae7b1ca977e41a029ab1e2a3b31bb10038571c9bb38ad0dba9d",
+    "lib/libQt6BundledPcre2.a": "9383a1c63cc0639e2416db1bed8cad5ac5fd5d9c473584e39c1840d572995ec2",
+    "lib/libQt6BundledZLIB.a": "48db280c9ace64c238dabba056a3f4743a04d17a14bb916d1a89bc6cf3928538",
+    "lib/libQt6Core.a": "3047e4bc17acef9c9cbb33222472b03a9d8f78a4b329e0ccf5216384439c1d7f",
+    "lib/libQt6Gui.a": "e4f1b9185b155a12e70d835c0186df66dbdefd142c055509aab9d1e74e546605",
+    "lib/libQt6Widgets.a": "954810e987215849255fd92a4ab8837656c8609d70fe93eebdcb3545b74da0b7",
+    "src/widgets/CMakeFiles/Widgets_resources_1.dir/.qt/rcc/qrc_qstyle_init.cpp.o": "e24e49a680f88de8b67d9be393e153080b7491418830b6f7091fc35fb2897a88",
+    "src/widgets/CMakeFiles/Widgets_resources_2.dir/.qt/rcc/qrc_qstyle1_init.cpp.o": "0929fd847d131fa746ede2ab64906c370f654e0937f0dc039b61af393b4ab446",
+    "src/widgets/CMakeFiles/Widgets_resources_3.dir/.qt/rcc/qrc_qstyle_fusion_init.cpp.o": "c785f35bfefdb7adadffd55a93af76c8019050a3055c3b4e37344667c943479d",
+    "src/widgets/CMakeFiles/Widgets_resources_4.dir/.qt/rcc/qrc_qmessagebox_init.cpp.o": "d72087bb11953eaa017af518733d97593185b443797f05f866c02192bcf58a2f",
+    "src/gui/CMakeFiles/Gui_resources_1.dir/.qt/rcc/qrc_qpdf_init.cpp.o": "87c86ae4c9691e4328dff07c8cca6dc543bbb3b1c36c9d350953ef8be92a0749",
+    "src/gui/CMakeFiles/Gui_resources_2.dir/.qt/rcc/qrc_gui_shaders_init.cpp.o": "bb9673eabe0f033218718fa2efbde5047ffa39bb72ecd958b1b5f0bc9e7b3824"
+  },
+  "printsupport_library_sha256": "0b1b65c491ae0dcab599ebd30fa17c1705e31fe1ec71a65267e3f31fa2c015e7",
+  "printsupport_config_sha256": "cc50397131e0e5c458d1dbc2555a304d9dcffbfd3c3921588dce5ee4b955e694",
+  "qpa_plugin_sha256": "ca79aa47fa91ce5fac59a2a4d2b5dbd635adad769809a0a98e6f8de27c456e72",
+  "qpa_bridge_sha256": "fe3d23a931f21d2fd43e862eec7ca8743dd677c80c874a42298f191aedb3712a",
+  "application_objects": {
+    "notepad.o": "24d2a047ead384e578484a2ea6f965b197918027da5fb865c71c651d15e051a6",
+    "main.o": "880c089d64866360d85ae28d5d142abd6b83aaea016d3f1a5e6fb4aa493bac36",
+    "static-platform.o": "b58eb3abe26674481491595bfdf44869715c89e70e033225b0e6227f5bb64771",
+    "moc_notepad.o": "bd986bf65ef3673a231b5ab2e69f0043eb139e604f758c3adebb0525995d3d9a",
+    "qrc_notepad.o": "74f9bd1751a9b5f128d706385bce9d9e6745c458167c1734d025f6c570aaee50"
+  },
+  "app_sha256": "a2144f7936955b15686940cd02937b5cf317d1f4cd91c180dfd6c992ce399952"
+}

@@ -18,6 +18,8 @@ installable PBC package, production security, AArch64, or physical hardware.
 | [QtPrintSupport](qtprintsupport/README.md) | Native QPrinter writes a two-page A4 PDF, independent text and raster checks | No physical printer, CUPS, print dialogs or preview |
 | [JPEG QPA-independent plugin](qtjpeg/README.md) | Generated 47×35 RGB encode/decode, Q95/Q75, measured lossy error | Explicit static plugin; no general codec/hostile input claim |
 | [WebP QtImageFormats plugin](qtwebp/README.md) | Generated RGB/RGBA lossless roundtrip, all 14,469 channel values exact | No animation, external data or general codec coverage |
+| [QtQml](qtqml/README.md) | QJSEngine interpreter and QQmlComponent reactive property on ordinary guarded native worker; both native exit0 | No JIT, Quick, general QML imports or main 64KiB stack support |
+| [Notepad](notepad/README.md) | Actual upstream Qt6 editor open generated local file, edit, pixel-exact Undo | No save/print/clipboard claim |
 | [Peg-E](peg-e/README.md), [XaoS](xaos/MODAL.md) | Upstream Qt6 native games/visualization menu, dialogs, actual board move/Undo and actual fractal zoom | Tested application paths only, no full app conformance |
 | [QFileDialog](qtwidgets/file-dialog-witness/README.md) | Real dialog lists generated local file, keyboard selects it, exact native QFile read and remove | No broad filesystem, external mount or general chooser claim |
 
@@ -27,8 +29,8 @@ installable PBC package, production security, AArch64, or physical hardware.
   input composition, additional application workflows, real resize and
   multi-monitor/DPI checks. Use existing scoped native SDK contracts, not X11
   or Wayland as a substitute for missing native behavior.
-- QtDeclarative/QML/QtQuick needs independent native interpreter/render-loop
-  qualification; never remove guard pages or silently enable a JIT. GPU/RHI
+- QtQuick needs independent scene graph and render-loop qualification after
+  the interpreter-only QtQml witness; never remove guard pages or silently enable a JIT. GPU/RHI
   remains a separate contract and hardware qualification.
 - Complete the networking, file-backed DB and print/display prerequisites
   transparently. Preserve fail-closed behavior whenever native functionality
