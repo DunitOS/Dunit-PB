@@ -1,0 +1,196 @@
+{
+  "format": 1,
+  "package": "gobject",
+  "version": "2.90.3",
+  "target": "x86_64",
+  "mode": "musl-static",
+  "source_sha256": "03210c169b2e5f122fd7e12070c7423f4fbf9139cecdeb9c6a11ef4d46773574",
+  "source_digest_matches_publisher": true,
+  "signature_verified": false,
+  "native_sysroot_libc_sha256": "f183d7fbd4167e97367371052d25b981a6a42ed90935dd73ff5d8c8ce6297bbc",
+  "dependencies": {
+    "glib-core": "27b7667547a6a2fa07555c55adfe69bce5b8ed9bcdc37c1431dfc3e7425e5def",
+    "libffi-call": "8e8368c2d9625b2bef7b27add645efeff90c48fbe746a2bd4da8322e76ca7fcf",
+    "pcre2": "79a17e764e46803b54327ebbafe2ec16eb0578d0c862e6f7daccc4128aae67ed",
+    "zlib": "16eb40b0363fbf80da187a3a8b937e664e88a0ec345ec73c38612c8689828209"
+  },
+  "static_archive_members": 21,
+  "artifacts": {
+    "system/include/glib-2.0/glib-object.h": {
+      "bytes": 1580,
+      "sha256": "060b79399c3828720d2265c22053e36f5ae30315fd1c0bd0a470901c90c0ee12"
+    },
+    "system/include/glib-2.0/gobject/gbinding.h": {
+      "bytes": 6549,
+      "sha256": "90db4a489a1048c2907ad8106674d45dea4d60138f742983b59d1aff4d86477c"
+    },
+    "system/include/glib-2.0/gobject/gbindinggroup.h": {
+      "bytes": 3921,
+      "sha256": "d4c92a76c3db6aa58ef34cb45bc5683e0043f5737100718abf1a08a89e1572c8"
+    },
+    "system/include/glib-2.0/gobject/gboxed.h": {
+      "bytes": 4021,
+      "sha256": "0d6b74a09608aba7697816575aa8e030a488cbefc893f300ed8a0bab48831631"
+    },
+    "system/include/glib-2.0/gobject/gclosure.h": {
+      "bytes": 10853,
+      "sha256": "6ee435f316e50f73f39ecb1c4bb93df0dcfe8c2ab13d96d1a2b3bea342c5b7a5"
+    },
+    "system/include/glib-2.0/gobject/genums.h": {
+      "bytes": 11707,
+      "sha256": "1d8717feff02f43687eccc94aac3889ffa607354ed96141607d17f0508a143c9"
+    },
+    "system/include/glib-2.0/gobject/glib-enumtypes.h": {
+      "bytes": 955,
+      "sha256": "d993486bcaaf07cc39bb612b06a5e82898c68f522140c1d1bf4955d0f5bbaacf"
+    },
+    "system/include/glib-2.0/gobject/glib-types.h": {
+      "bytes": 10120,
+      "sha256": "8fc0aba6e64e9b5ce69bc70a20857d270686a41d6277ad5acd1e4a29b772f6c0"
+    },
+    "system/include/glib-2.0/gobject/gmarshal.h": {
+      "bytes": 21973,
+      "sha256": "a0bf6b50af3703586f22f4f69bf7a32f6672e384bf64d391c77597de44a76833"
+    },
+    "system/include/glib-2.0/gobject/gobject-autocleanups.h": {
+      "bytes": 1484,
+      "sha256": "0d84932dc1daf529b28ed12cd7e05d157e09cdea63acb14ccd70a794a340978a"
+    },
+    "system/include/glib-2.0/gobject/gobject-visibility.h": {
+      "bytes": 56126,
+      "sha256": "e817f4393d77af1f85c6b73c3f172e1b2fa8ff8b090f82edd41f3f689b878087"
+    },
+    "system/include/glib-2.0/gobject/gobject.h": {
+      "bytes": 34844,
+      "sha256": "98d9650ecd613a8989d686ad86cba5df43ed98abe4e599d02b8ab5f9c5694862"
+    },
+    "system/include/glib-2.0/gobject/gobjectnotifyqueue.c": {
+      "bytes": 5595,
+      "sha256": "7d41807e35ac05d14a275c07e19826a73dc8c3d88d019bf7af4caa76baf8fe4d"
+    },
+    "system/include/glib-2.0/gobject/gparam.h": {
+      "bytes": 17141,
+      "sha256": "9b89516be741e6b9c23e85e3f0f03d512bdf27a26cc6a6ee850e8ffcd8c30ef1"
+    },
+    "system/include/glib-2.0/gobject/gparamspecs.h": {
+      "bytes": 34179,
+      "sha256": "15e677d389e094d547932f33f03f4ad01392f77e242d8bcf9ab30a1d65d5c4ac"
+    },
+    "system/include/glib-2.0/gobject/gsignal.h": {
+      "bytes": 27366,
+      "sha256": "4de13a0247bc812763662fb022effa566d9136df927a449768566037fc809f0b"
+    },
+    "system/include/glib-2.0/gobject/gsignalgroup.h": {
+      "bytes": 4284,
+      "sha256": "4d0d1f0b380ea5d8f48712280af52a21dce860f6d3094778379fc89d4327f0e0"
+    },
+    "system/include/glib-2.0/gobject/gsourceclosure.h": {
+      "bytes": 1330,
+      "sha256": "b3fddf72cafbff985b1c47736e13ae8de81864b865931de7d354a2115114cfcc"
+    },
+    "system/include/glib-2.0/gobject/gtype.h": {
+      "bytes": 103947,
+      "sha256": "95b6ef1a2c4e08ed67938aac771a13dd6c90678f4d0032b1e3136aca6994f1b6"
+    },
+    "system/include/glib-2.0/gobject/gtypemodule.h": {
+      "bytes": 10798,
+      "sha256": "85156af22aa15f029110a4ed775556a8cc591ad0986a6cdb850d4e447c066adc"
+    },
+    "system/include/glib-2.0/gobject/gtypeplugin.h": {
+      "bytes": 4880,
+      "sha256": "dc09d87728dd0470a728fc7954233078fb53c903cb5581ea7b1fe9dc17e26a8d"
+    },
+    "system/include/glib-2.0/gobject/gvalue.h": {
+      "bytes": 7715,
+      "sha256": "5aed70494f3d44ce3bf910c50185282823dfc86318ae90b946325b59f4356a0d"
+    },
+    "system/include/glib-2.0/gobject/gvaluearray.h": {
+      "bytes": 3123,
+      "sha256": "c595e9f52487f526e1d2a1af06ae86e7106f57b22af67a73e1ca573d78be6fd3"
+    },
+    "system/include/glib-2.0/gobject/gvaluecollector.h": {
+      "bytes": 10326,
+      "sha256": "31a52fdac77ea10bb7c87d5db2f6c950a26444b34e051e0b2ae71dac5712bafa"
+    },
+    "system/include/glib-2.0/gobject/gvaluetypes.h": {
+      "bytes": 10509,
+      "sha256": "e1372518a01940c93b89846fa975e67d2da6b1c7b1614d4d959646cb50d99757"
+    },
+    "system/lib/libgobject-2.0.a": {
+      "bytes": 767232,
+      "sha256": "4bbaaedbfb4cdd11cebdf06dc6d934dc35dba4872559df7acd0986352260cf9d"
+    },
+    "system/lib/pkgconfig/gobject-2.0.pc": {
+      "bytes": 255,
+      "sha256": "fc874991ff500cd86b254c7f4a77fb9f6666b7c75739aa58eb38dbee6bc70fd2"
+    },
+    "system/share/licenses/gobject/COPYING": {
+      "bytes": 25967,
+      "sha256": "fa6f36630bb1e0c571d34b2bbdf188d08495c9dbf58f28cac112f303fc1f58fb"
+    },
+    "system/share/licenses/gobject/LICENSES/AFL-2.0.txt": {
+      "bytes": 8987,
+      "sha256": "7ecc7db84298adb05d2cf10339c63a5315a1c5c270a68d97d7d40a53b508ccde"
+    },
+    "system/share/licenses/gobject/LICENSES/Apache-2.0.txt": {
+      "bytes": 10280,
+      "sha256": "074e6e32c86a4c0ef8b3ed25b721ca23aca83df277cd88106ef7177c354615ff"
+    },
+    "system/share/licenses/gobject/LICENSES/CC-BY-SA-3.0.txt": {
+      "bytes": 22240,
+      "sha256": "3f941b3b89cf7b8370ceb83cc76d2120d471b58735d8ca60238a751a48d7f72f"
+    },
+    "system/share/licenses/gobject/LICENSES/CC0-1.0.txt": {
+      "bytes": 7048,
+      "sha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499"
+    },
+    "system/share/licenses/gobject/LICENSES/GPL-2.0-or-later.txt": {
+      "bytes": 17337,
+      "sha256": "aaf135472f81c5b4a0dca9367e5bb5e9750032b5bebe5442b36e4c0a47430df3"
+    },
+    "system/share/licenses/gobject/LICENSES/LGPL-2.1-only.txt": {
+      "bytes": 25967,
+      "sha256": "fa6f36630bb1e0c571d34b2bbdf188d08495c9dbf58f28cac112f303fc1f58fb"
+    },
+    "system/share/licenses/gobject/LICENSES/LGPL-2.1-or-later.txt": {
+      "bytes": 25967,
+      "sha256": "fa6f36630bb1e0c571d34b2bbdf188d08495c9dbf58f28cac112f303fc1f58fb"
+    },
+    "system/share/licenses/gobject/LICENSES/LLVM-exception.txt": {
+      "bytes": 919,
+      "sha256": "e34c58338bd89d43e709e226610d8f32b3e3c47f4ad9a99a8dc1d4ac7842488e"
+    },
+    "system/share/licenses/gobject/LICENSES/LicenseRef-old-glib-tests.txt": {
+      "bytes": 841,
+      "sha256": "fb261b2d5dbe76c4850f90da763210bc385e52428df6bbfd7b06295ac8a32914"
+    },
+    "system/share/licenses/gobject/LICENSES/MIT.txt": {
+      "bytes": 1078,
+      "sha256": "b85dcd3e453d05982552c52b5fc9e0bdd6d23c6f8e844b984a88af32570b0cc0"
+    },
+    "system/share/licenses/gobject/LICENSES/MPL-1.1.txt": {
+      "bytes": 23669,
+      "sha256": "6214f8b1300bb9f37b16ebc146f8f61af0187e0025042ff95c8b3030744a8795"
+    }
+  },
+  "reproducibility": "native first stage and final recipe stage exact archive, public headers, pkg-config; independently reproduced core matches published glib-core",
+  "native": {
+    "kernel_sha256": "4379b10c46aa89621e577db7f8b8598505640804010b56d85b671ea325149320",
+    "iso_sha256": "4b65f4c87a657012c6f0286f343aaebb7add787563a95c82a6c6959013198740",
+    "root_archive_sha256": "eebd9e4ef46829d44727366df6dd19c63d77610e61d75c4b3e125db15e4d86d0",
+    "witness_elf_sha256": "4a089bb7b9a3e52f763fcd6a9ee110430d3aa70126522f251403a7969dad5bff",
+    "serial_sha256": "27efe090a45bf99e1c6b8febab9d9601f4a9c1b409d3cbfcb94186a846a091e4",
+    "result_sha256": "49d0432f2ab39e3019ee01e97e497734ee3786cefd6f98ae391d17ea9137d24d",
+    "cpus": 2,
+    "nic": null,
+    "exit": 0,
+    "vfs_clean": true,
+    "ordinary_object_property": true,
+    "fixed_C_generic_marshaller_two_calls": true,
+    "weak_lifetime": true,
+    "fallback_diagnostics": [
+      "brk"
+    ]
+  },
+  "qualified_scope": "trusted generated ordinary object/property and generic known fixed C callback int/double; no runtime closures, GIO/GI, GTK, ARM or general conformance claim"
+}

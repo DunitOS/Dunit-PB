@@ -1,0 +1,1 @@
+{"run":{"cmd":["exec /app/gobject_witness"]},"required":["[GOBJECT] property, generic fixed C callback int/double, emitv and weak lifetime OK","/app/gobject_witness returned code=0","VFS handles clean"],"forbidden":["[PANIC]","VFS handles leaked","[USER-FAULT]","GLib-GObject-CRITICAL"]}

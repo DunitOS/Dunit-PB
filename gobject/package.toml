@@ -1,0 +1,20 @@
+format = 1
+name = "gobject"
+version = "2.90.3"
+description = "Experimental native GObject type and signal library with static libffi-call"
+license = "LGPL-2.1-or-later"
+package_type = "library"
+commands = []
+artifacts = ["system/lib/libgobject-2.0.a", "system/include/glib-2.0/glib-object.h", "system/include/glib-2.0/gobject", "system/lib/pkgconfig/gobject-2.0.pc", "system/share/licenses/gobject"]
+
+[source]
+kind = "archive"
+url = "https://download.gnome.org/sources/glib/2.90/glib-2.90.3.tar.xz"
+sha256 = "03210c169b2e5f122fd7e12070c7423f4fbf9139cecdeb9c6a11ef4d46773574"
+
+[build]
+mode = "musl-static"
+script = "build.sh"
+host_dependencies = ["curl", "tar", "xz", "patch", "meson", "ninja", "pkg-config", "python3", "gcc", "binutils", "coreutils"]
+target_dependencies = ["glib-core", "libffi-call", "pcre2", "zlib"]
+targets = ["x86_64"]

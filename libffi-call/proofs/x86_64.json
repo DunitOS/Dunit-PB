@@ -1,0 +1,99 @@
+{
+  "format": 1,
+  "package": "libffi-call",
+  "version": "3.8.3",
+  "target": "x86_64",
+  "mode": "musl-static",
+  "source_sha256": "ec4eced49619165c5a18a66b00a0a501250e74eb1b0e7b6547c8beabf95a98e2",
+  "source_digest_matches_publisher": true,
+  "signature_verified": false,
+  "native_sysroot_libc_sha256": "f183d7fbd4167e97367371052d25b981a6a42ed90935dd73ff5d8c8ce6297bbc",
+  "source_recipe_patch_sha256": "701390f853cc234d0d9ea649cddea4c966d4103935da767b31dfb5f65784a4d2",
+  "artifact_reproducibility": {
+    "independent_clean_builds": 2,
+    "all_staged_files_byte_identical": true,
+    "witness_elf_byte_identical": true
+  },
+  "artifacts": {
+    "system/include/libffi-call/ffi.h": {
+      "bytes": 16273,
+      "sha256": "fa53c0d49b9c3336c78dfa5839ac4d621a6349676aa6063b39adadb08b198074"
+    },
+    "system/include/libffi-call/ffitarget.h": {
+      "bytes": 6132,
+      "sha256": "b0a7de275adbed9afa80f80728b7e47800fef9fa7cd146363c2a57435532e93f"
+    },
+    "system/lib/libffi-call.a": {
+      "bytes": 24400,
+      "sha256": "8e8368c2d9625b2bef7b27add645efeff90c48fbe746a2bd4da8322e76ca7fcf"
+    },
+    "system/lib/pkgconfig/libffi-call.pc": {
+      "bytes": 247,
+      "sha256": "c5dc6d3249bbf2f63a0b76f355b3dc54dff1511d4c93ab82592c0042ca2bdb4a"
+    },
+    "system/share/licenses/libffi-call/LICENSE": {
+      "bytes": 1132,
+      "sha256": "17b64dc60f3b6897a60f971e288b973f655c2edcdf08b25f3c3dd5549857881c"
+    }
+  },
+  "archive_members": [
+    "prep_cif.c.o",
+    "types.c.o",
+    "ffi64.c.o",
+    "unix64.S.o"
+  ],
+  "archive_external_c_symbols": [
+    "abort",
+    "free",
+    "malloc",
+    "memcpy",
+    "realloc"
+  ],
+  "profile": {
+    "abi": "FFI_UNIX64 LP64",
+    "call_implementation": "upstream",
+    "runtime_generated_closures": false,
+    "go_closures": false,
+    "raw_function_api": false,
+    "win64_backend": false,
+    "exec_memory_calls": false,
+    "nx_stack": true,
+    "generic_libffi_pkgconfig_installed": false
+  },
+  "native_witness": {
+    "sha256": "167965d533f8d8aabc11b1859697c1ff173b2c0cf4d04350d148e3c388d11c25",
+    "bytes": 65656,
+    "real_static_elf_loads": 4,
+    "cases": [
+      "64 repeated fixed int calls, including negative values",
+      "double/int register call=10.75",
+      "8 int arguments, including stack=36",
+      "16-byte mixed int64/double struct argument+return, offsets and alignment",
+      "24-byte wide by-value struct argument+return, offsets, unchanged source and pointer array",
+      "pointer/void static callback",
+      "non-SysV FFI_WIN64 and FFI_GNUW64 preparation rejected with FFI_BAD_ABI"
+    ]
+  },
+  "native_runs": [
+    {
+      "kernel_sha256": "7fc5591e82517759f46aa880c9f95fac855e78fece2c341803afe5f0044048ed",
+      "iso_sha256": "b9c17bfbbf1f983582e5f2e5f4167a4210dd132fb04b73b8c6a7c8c2ec6544b8",
+      "serial_sha256": "d25e556c6ca69cf21a6e3dedfae8bb759b16d33963c5c4bfc8cdd27bc376a9b9",
+      "cpus": 2,
+      "qemu_cpu": "default",
+      "exit_code": 0,
+      "vfs_handles_clean": true
+    },
+    {
+      "kernel_sha256": "4379b10c46aa89621e577db7f8b8598505640804010b56d85b671ea325149320",
+      "iso_sha256": "f76ed0491a37904c8b77d181ce5068bb4bc3395a839e1eb910b8e87c86cd8f4c",
+      "serial_sha256": "30d8730f46b7a653a5f49b39369f77270be02a97b203fbb408331de6e5102dbe",
+      "cpus": 1,
+      "qemu_cpu": "qemu64",
+      "same_kernel_as_qualified_glib_core": true,
+      "exit_code": 0,
+      "vfs_handles_clean": true
+    }
+  ],
+  "scope": "Only statically linked known local functions with trusted fixed signatures on native x86-64 QEMU. No untrusted-input/security, closures or JIT, foreign code loading, ARM, dynamic library, or GObject/GTK runtime claim. Variadic/call-plan/complex/vector/long-double call profiles not qualified."
+}

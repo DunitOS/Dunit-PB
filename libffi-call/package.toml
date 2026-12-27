@@ -1,0 +1,20 @@
+format = 1
+name = "libffi-call"
+version = "3.8.3"
+description = "Experimental static System V call-only marshalling, no runtime-generated closures"
+license = "MIT"
+package_type = "library"
+commands = []
+artifacts = ["system/lib/libffi-call.a", "system/include/libffi-call/ffi.h", "system/include/libffi-call/ffitarget.h", "system/lib/pkgconfig/libffi-call.pc", "system/share/licenses/libffi-call/LICENSE"]
+
+[source]
+kind = "archive"
+url = "https://github.com/libffi/libffi/releases/download/v3.8.3/libffi-3.8.3.tar.gz"
+sha256 = "ec4eced49619165c5a18a66b00a0a501250e74eb1b0e7b6547c8beabf95a98e2"
+
+[build]
+mode = "musl-static"
+script = "build.sh"
+host_dependencies = ["curl", "tar", "gzip", "patch", "gcc", "binutils", "coreutils"]
+target_dependencies = []
+targets = ["x86_64"]
