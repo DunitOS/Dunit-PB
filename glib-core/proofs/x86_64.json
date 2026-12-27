@@ -1,0 +1,452 @@
+{
+  "format": 1,
+  "package": "glib-core",
+  "version": "2.90.3",
+  "target": "x86_64",
+  "mode": "musl-static",
+  "source_sha256": "03210c169b2e5f122fd7e12070c7423f4fbf9139cecdeb9c6a11ef4d46773574",
+  "source_digest_matches_publisher": true,
+  "signature_verified": false,
+  "native_sysroot_libc_sha256": "f183d7fbd4167e97367371052d25b981a6a42ed90935dd73ff5d8c8ce6297bbc",
+  "dependencies": {
+    "pcre2": "79a17e764e46803b54327ebbafe2ec16eb0578d0c862e6f7daccc4128aae67ed",
+    "zlib": "16eb40b0363fbf80da187a3a8b937e664e88a0ec345ec73c38612c8689828209"
+  },
+  "static_archive_members": 96,
+  "artifacts": {
+    "system/include/glib-2.0/glib/deprecated/gallocator.h": {
+      "bytes": 3256,
+      "sha256": "5fcfeedce2b1c72df6a9840534a32a57d9e13fd311d9020f6f58c91be5f5fee4"
+    },
+    "system/include/glib-2.0/glib/deprecated/gcache.h": {
+      "bytes": 3036,
+      "sha256": "4355a64befcf717950d4beac8c3b8642b1c884ccc8c8ec05c24b2b353cfc9a8f"
+    },
+    "system/include/glib-2.0/glib/deprecated/gcompletion.h": {
+      "bytes": 2976,
+      "sha256": "9b13a5a037e882a118de2a4009a8b5624ade22e2fa344a4d0f947c27169280ff"
+    },
+    "system/include/glib-2.0/glib/deprecated/gmain.h": {
+      "bytes": 4442,
+      "sha256": "72322bcbf1fc6336dba37cbc00431b172918a1aa1e97b9d6b15036463f287729"
+    },
+    "system/include/glib-2.0/glib/deprecated/grel.h": {
+      "bytes": 2976,
+      "sha256": "b3a1dce40f90d4d5dc05b5a1e7063dac70460d0768a835b87c9e914ec459364a"
+    },
+    "system/include/glib-2.0/glib/deprecated/gthread.h": {
+      "bytes": 11277,
+      "sha256": "606c6e20791fce6054e22f8c2c55f90b9133b1ef327667560bb5224faae2d783"
+    },
+    "system/include/glib-2.0/glib/galloca.h": {
+      "bytes": 5435,
+      "sha256": "37761621cf111e8eba5f81554dd35bdf2c728bb5142fb74764d86d7bc78160f7"
+    },
+    "system/include/glib-2.0/glib/garray.h": {
+      "bytes": 13839,
+      "sha256": "62ac3d19ee7bfdac23931dbb3c856d28575a35c77804f5d57e926454418bf943"
+    },
+    "system/include/glib-2.0/glib/gasyncqueue.h": {
+      "bytes": 5775,
+      "sha256": "894f1f1e9cba6f0c27393d51a5c7a954293c7849e27b50f6aa46cf14314d4466"
+    },
+    "system/include/glib-2.0/glib/gatomic.h": {
+      "bytes": 36616,
+      "sha256": "9c82ff6cae1c16d1b4182505ddc5ac6d8dd825ea95a40d0bac1194af0baa7793"
+    },
+    "system/include/glib-2.0/glib/gbacktrace.h": {
+      "bytes": 2842,
+      "sha256": "f587bc7568a1e41b5398e7e54606f4e9835c20fcd5f06c97cefe3e9314dd65b2"
+    },
+    "system/include/glib-2.0/glib/gbase64.h": {
+      "bytes": 2372,
+      "sha256": "ebf27f7cb916e7ec0b28f59269a3f16d8c569589a002d7a9bcb3f4ffda04f40c"
+    },
+    "system/include/glib-2.0/glib/gbitlock.h": {
+      "bytes": 4726,
+      "sha256": "32d68e1452516db8696fd02d0a2b3ca1907b9295a46736ad80c7421711c33362"
+    },
+    "system/include/glib-2.0/glib/gbookmarkfile.h": {
+      "bytes": 14871,
+      "sha256": "45783cbdef5c96199650211420d92810169fdb0831c65f8f9e55a6421b895bfd"
+    },
+    "system/include/glib-2.0/glib/gbytes.h": {
+      "bytes": 3710,
+      "sha256": "23d00e6de7aca933045281f3063d89eb18989d2a5a2f2eefce24da5eb9e67359"
+    },
+    "system/include/glib-2.0/glib/gcharset.h": {
+      "bytes": 1627,
+      "sha256": "18f78ad2c6050ce1d9359de906435d9e0d5436956cd59100454055b52eba75be"
+    },
+    "system/include/glib-2.0/glib/gchecksum.h": {
+      "bytes": 3709,
+      "sha256": "f49a60c4832fa960ae349f8054c2efe1ded7400132eef2a558fd14397622e37e"
+    },
+    "system/include/glib-2.0/glib/gconvert.h": {
+      "bytes": 5972,
+      "sha256": "37e3abdc61f2c59acacb1035631ef6f49e1e09de87de627844db3ce9cae9be38"
+    },
+    "system/include/glib-2.0/glib/gdataset.h": {
+      "bytes": 6522,
+      "sha256": "51f3d2ccd8f78b6fb91a154d1d620c4ff39b065e639ba233c42d4f8fd775f160"
+    },
+    "system/include/glib-2.0/glib/gdate.h": {
+      "bytes": 12508,
+      "sha256": "ef0cf1215c506494feb0d6e2d788b1c1bdf5f256324b2d5a714f1f0cd87b841f"
+    },
+    "system/include/glib-2.0/glib/gdatetime.h": {
+      "bytes": 16334,
+      "sha256": "11e84ba505f9830adafceec3ccf73dbf9992a45f1691bf8d4806e9d9ac39df88"
+    },
+    "system/include/glib-2.0/glib/gdir.h": {
+      "bytes": 1871,
+      "sha256": "3b400d2f61a6bb1576620bc2ca075fc69b192bcbe1e21473718c99240117dfa4"
+    },
+    "system/include/glib-2.0/glib/genviron.h": {
+      "bytes": 2413,
+      "sha256": "8d874f2aa016f31df0743abaa5dd80f6856a87f7012234afb7da4dfb1e837ec4"
+    },
+    "system/include/glib-2.0/glib/gerror.h": {
+      "bytes": 11406,
+      "sha256": "a27053cfbbfdf574dc84d0bb1a9e5388f8ea4447b226e2e0478fc56ab0a2cfb4"
+    },
+    "system/include/glib-2.0/glib/gfileutils.h": {
+      "bytes": 7937,
+      "sha256": "2ea9d5d88271f4d4824236303025f35743879c685496e460721d9db04c111320"
+    },
+    "system/include/glib-2.0/glib/ggettext.h": {
+      "bytes": 2473,
+      "sha256": "3d27f62cef97f1849fa75d8938b3b320a7c56a06e4c02c2d751bc5c6dc63caf6"
+    },
+    "system/include/glib-2.0/glib/ghash.h": {
+      "bytes": 8613,
+      "sha256": "a42530b22c661438bdf1259b4d79453629bb4d5cc29f8ac7d0ef6784208eadcc"
+    },
+    "system/include/glib-2.0/glib/ghmac.h": {
+      "bytes": 3341,
+      "sha256": "1c5c3fc77d6b8910853b82adbc877b694323b3ceb963c88a42030b77bb9356a6"
+    },
+    "system/include/glib-2.0/glib/ghook.h": {
+      "bytes": 6532,
+      "sha256": "e4b7989b8722a8ee4270d2642dd9cb73c85b8e8cb48f9faa284b5c6ae75dbec6"
+    },
+    "system/include/glib-2.0/glib/ghostutils.h": {
+      "bytes": 1505,
+      "sha256": "999217d1fa5d839fe925414b18d243aa76be4b23a46fb09b258358bd14e87cbb"
+    },
+    "system/include/glib-2.0/glib/gi18n-lib.h": {
+      "bytes": 1419,
+      "sha256": "fe39a999b3476fd3410d3aa5a4e700077afd1f64ffa2ddda7a94343145f7d418"
+    },
+    "system/include/glib-2.0/glib/gi18n.h": {
+      "bytes": 1216,
+      "sha256": "a7f9e6845c9d47db1a37fc4fa302e93d7ce21f8121caa6da8af161c5a7968b34"
+    },
+    "system/include/glib-2.0/glib/giochannel.h": {
+      "bytes": 15498,
+      "sha256": "5c4e43b6548b63f710bcc4bad14b7292aff3d87d1708e6bb08484872cca139d1"
+    },
+    "system/include/glib-2.0/glib/gkeyfile.h": {
+      "bytes": 15705,
+      "sha256": "49fa060bec98d89bb8dc16b8069850ab32468b8bb9b3238919e9d17531a96ded"
+    },
+    "system/include/glib-2.0/glib/glib-autocleanups.h": {
+      "bytes": 5125,
+      "sha256": "682c7fc5d0e823e2b12edd8fe33716b7a5384b795c25a032704b5b48eced7534"
+    },
+    "system/include/glib-2.0/glib/glib-typeof.h": {
+      "bytes": 1706,
+      "sha256": "787e0a7c1e19382c15d7a871be704218ca4348183cd245227034a3541a3bf8dd"
+    },
+    "system/include/glib-2.0/glib/glib-visibility.h": {
+      "bytes": 52862,
+      "sha256": "8c29d1736bb22f7e460c22517a9d9e76f1cf1c59f00425e02c195f0f4eede2d8"
+    },
+    "system/include/glib-2.0/glib/glist.h": {
+      "bytes": 6979,
+      "sha256": "452c9630d10791f6275127bbc4b62d9b88d9c1ad692b8270e3e959a4a8ecca84"
+    },
+    "system/include/glib-2.0/glib/gmacros.h": {
+      "bytes": 53984,
+      "sha256": "45f9d7639d5beb5d2b343a1c69b4b464b305aacd46c26e2b3cd4809ae3c2bdfe"
+    },
+    "system/include/glib-2.0/glib/gmain.h": {
+      "bytes": 37611,
+      "sha256": "0a105da4d9bd643cecaad56022e74c562f451f9d2912ef9a74ffff2b1426d94c"
+    },
+    "system/include/glib-2.0/glib/gmappedfile.h": {
+      "bytes": 2035,
+      "sha256": "9a81686c79212be22d95ea3571dff300db823af436379b3cc9b596d6d790b7d6"
+    },
+    "system/include/glib-2.0/glib/gmarkup.h": {
+      "bytes": 12646,
+      "sha256": "60b12532e015017062a813f944d3cf6446c8b1009bcb46ec3a41ce58fd835af7"
+    },
+    "system/include/glib-2.0/glib/gmem.h": {
+      "bytes": 16094,
+      "sha256": "6d5e6343da8f8c1dbcb41db907d7d071b48e3dde80c95e36996c2d9252176d51"
+    },
+    "system/include/glib-2.0/glib/gmessages.h": {
+      "bytes": 27969,
+      "sha256": "cce29142b0cc59b5972d0e1e612e5fa922bbeef412b19cbaad8ebb7f6a57fb66"
+    },
+    "system/include/glib-2.0/glib/gnode.h": {
+      "bytes": 8766,
+      "sha256": "b3be538a4d34ef7ed14dc47fa4561c10edf891cc6a817e1a9b0d33659cd775cc"
+    },
+    "system/include/glib-2.0/glib/goption.h": {
+      "bytes": 17004,
+      "sha256": "b8105be2fcca64a48229a6f095b67b720ff49170e1eabcb624a0bae0d58d09d2"
+    },
+    "system/include/glib-2.0/glib/gpathbuf.h": {
+      "bytes": 2467,
+      "sha256": "7f607c0d3787efbcda518be3c7fcf354cfd79d158d662dd84e468d26ad812deb"
+    },
+    "system/include/glib-2.0/glib/gpattern.h": {
+      "bytes": 2359,
+      "sha256": "f95f0521ea27f51749ba2efae6eb664009eae937c35cafc9031de4148af7fd9b"
+    },
+    "system/include/glib-2.0/glib/gpoll.h": {
+      "bytes": 4174,
+      "sha256": "c48074f7b7ab6d13572f1ec445d5fdf84579bd62b9d016eefffff4e52dc5308b"
+    },
+    "system/include/glib-2.0/glib/gprimes.h": {
+      "bytes": 1743,
+      "sha256": "38736c190298d71c831c6087790873152ed610ff393f69d6450278a726c48d88"
+    },
+    "system/include/glib-2.0/glib/gprintf.h": {
+      "bytes": 2033,
+      "sha256": "d0bde603f7734da145f7807f8494305f61472a0d89fe66de47b0f237db17fd01"
+    },
+    "system/include/glib-2.0/glib/gqsort.h": {
+      "bytes": 1836,
+      "sha256": "3e8ada455d7defd180df5cf28e9fbae2b730a6fe629211bae447fff89decf78c"
+    },
+    "system/include/glib-2.0/glib/gquark.h": {
+      "bytes": 2736,
+      "sha256": "d062db44a40dc9dae1e6c98d8075fa0f70255155e6337080a48253c2849f39a3"
+    },
+    "system/include/glib-2.0/glib/gqueue.h": {
+      "bytes": 7815,
+      "sha256": "fda6ce559dbf04ee496611828694019b914e9c2dcb3a9e72fd94728ff1edee5c"
+    },
+    "system/include/glib-2.0/glib/grand.h": {
+      "bytes": 3230,
+      "sha256": "9b447f5ecae63a8e3c73f96f5918ada4cab9f28a29d83643f7734c3588c3ca63"
+    },
+    "system/include/glib-2.0/glib/grcbox.h": {
+      "bytes": 3856,
+      "sha256": "97ff37002f38583b5d0ebb00daa35993d8fb39ef8e694c31dbc88d77920b090e"
+    },
+    "system/include/glib-2.0/glib/grefcount.h": {
+      "bytes": 5191,
+      "sha256": "828700ecbc4dfda4b3773ea75f0d03b0e15e1fa15261d1dfcd95051afb700661"
+    },
+    "system/include/glib-2.0/glib/grefstring.h": {
+      "bytes": 2036,
+      "sha256": "e5bd77e88b72c3a097a8525b9f33b395d5a80d01589433b78fd5ae2948ebc977"
+    },
+    "system/include/glib-2.0/glib/gregex.h": {
+      "bytes": 28858,
+      "sha256": "4bd3019a775bd6c64359ae7cf329580719a5cade47abec33e9a4ef11d3899dd9"
+    },
+    "system/include/glib-2.0/glib/gscanner.h": {
+      "bytes": 8910,
+      "sha256": "881f46d946f58014f31ba2a16d6b4b9b042d399715a9d9081c5d578e529c5b96"
+    },
+    "system/include/glib-2.0/glib/gsequence.h": {
+      "bytes": 8884,
+      "sha256": "7015babfcd1d4c8b1294481c93a61394ca5b312764ee4628938a2835ad685aff"
+    },
+    "system/include/glib-2.0/glib/gshell.h": {
+      "bytes": 1801,
+      "sha256": "7b64a16225e137aa024537d4f789f0b109d003b4e2c3f3899f25b0cd50fc4e8f"
+    },
+    "system/include/glib-2.0/glib/gslice.h": {
+      "bytes": 5020,
+      "sha256": "92aa4c2998d3401cfdd1027d08ad3890b466e046b7b824aa58533b044972eb02"
+    },
+    "system/include/glib-2.0/glib/gslist.h": {
+      "bytes": 6600,
+      "sha256": "b0a77cf06286d8ed9b77d18e39e22615b8f587c6b7fa2bb45f9a2e324fef4f26"
+    },
+    "system/include/glib-2.0/glib/gspawn.h": {
+      "bytes": 13947,
+      "sha256": "812044ee7b70e5b82c3e72005c10ae4eb68f4f38195c7efc3264515c20ac18c4"
+    },
+    "system/include/glib-2.0/glib/gstdio.h": {
+      "bytes": 8216,
+      "sha256": "1fe92b1feeec81617b70d968eac6269b9dec239b3945d419bc15bed62a791d33"
+    },
+    "system/include/glib-2.0/glib/gstrfuncs.h": {
+      "bytes": 25254,
+      "sha256": "298b0dc4c82805322df7534152b917f9acd54d44e81132988476bb59a6426e23"
+    },
+    "system/include/glib-2.0/glib/gstring.h": {
+      "bytes": 11910,
+      "sha256": "09d4428436725aa82da61ca2a10138cf41387f8584d28b2d6ac64b7e0bd72036"
+    },
+    "system/include/glib-2.0/glib/gstringchunk.h": {
+      "bytes": 2179,
+      "sha256": "06e1d69ba1c1d47feff1c8b8f20609b012aee58815b4c49e6b6c31abad3dd671"
+    },
+    "system/include/glib-2.0/glib/gstrvbuilder.h": {
+      "bytes": 2007,
+      "sha256": "a275c675242a9175ce85aee271c1defa2fce33257363c182c015618209e19d5b"
+    },
+    "system/include/glib-2.0/glib/gtestutils.h": {
+      "bytes": 42788,
+      "sha256": "a313bf1435657920c3e1a3dd86c8a577a4de12c423de007c49dff2ec28c4bcd6"
+    },
+    "system/include/glib-2.0/glib/gthread.h": {
+      "bytes": 26520,
+      "sha256": "767bcecf9b93e82b8fb68f4d2cc627591a73cdf811930f44161bf4514c5c0542"
+    },
+    "system/include/glib-2.0/glib/gthreadpool.h": {
+      "bytes": 4357,
+      "sha256": "cce4bd554a3207d75ff91670b9e2eacb61c2534d5c5ab23048caa3fcb26a6f9f"
+    },
+    "system/include/glib-2.0/glib/gtimer.h": {
+      "bytes": 2708,
+      "sha256": "fba4e2d11890dd372b922da3d9f318758330a2553491b08ea7002439fb97e0ee"
+    },
+    "system/include/glib-2.0/glib/gtimezone.h": {
+      "bytes": 3954,
+      "sha256": "55f1656503344425eb48e578048397f570001b07ec591170727bbc57011ae9ea"
+    },
+    "system/include/glib-2.0/glib/gtrashstack.h": {
+      "bytes": 1955,
+      "sha256": "b44a7c735e2aa51eb63b0f6c0cf401c5126f6818d14e3bd5ce1c01be65217d38"
+    },
+    "system/include/glib-2.0/glib/gtree.h": {
+      "bytes": 6588,
+      "sha256": "ac7bf3599faeace791615e39653a08e33eb3055874d4d295f57e51f546d7854b"
+    },
+    "system/include/glib-2.0/glib/gtypes.h": {
+      "bytes": 21602,
+      "sha256": "c868ce87eb6583c14e9e6085947e02e527e8ce7b8b33bedc8eb14d26ba73d85e"
+    },
+    "system/include/glib-2.0/glib/gunicode.h": {
+      "bytes": 45741,
+      "sha256": "a7b2acf473e8c3eb8b6dd765741fad7235c1d4fd86d521c6fa8f49ae67ed50e1"
+    },
+    "system/include/glib-2.0/glib/guri.h": {
+      "bytes": 16546,
+      "sha256": "3b74d47a67faa00c1b1ace4789e59e579f417f03a3794f677929a27962b59dce"
+    },
+    "system/include/glib-2.0/glib/gutils.h": {
+      "bytes": 15655,
+      "sha256": "a08c6b7be2498031c4df696e29c6cef82805ec6a84cf864346114ce24a58100a"
+    },
+    "system/include/glib-2.0/glib/guuid.h": {
+      "bytes": 1291,
+      "sha256": "356fd3f2381a68933ba4c19e22d2e6162a7940c7e73a9f3e2f9ba2d7e64eb726"
+    },
+    "system/include/glib-2.0/glib/gvariant.h": {
+      "bytes": 32014,
+      "sha256": "54fce32ac0112e4bc0cb6a36ccda8f49e4cc3c9b0b00cc79b56f7346718f94fa"
+    },
+    "system/include/glib-2.0/glib/gvarianttype.h": {
+      "bytes": 13747,
+      "sha256": "16ffc548a6431617f38475b90d4bcf34e6ed0c34152f901bd9fc0918a50af2cf"
+    },
+    "system/include/glib-2.0/glib/gversion.h": {
+      "bytes": 2030,
+      "sha256": "554d6eb15172eb55a0133c8023b1e0a5fd68c0c9454a50a917fd18fa472d97fa"
+    },
+    "system/include/glib-2.0/glib/gversionmacros.h": {
+      "bytes": 14907,
+      "sha256": "42df87452cca4ccd736842f133225efea64b95dd7e2a989ad207bfea287448ed"
+    },
+    "system/include/glib-2.0/glib-unix.h": {
+      "bytes": 11615,
+      "sha256": "211963296a0660f357c8791a85ca3f6b859d64be70580eeaac26d9636d6c84a0"
+    },
+    "system/include/glib-2.0/glib.h": {
+      "bytes": 3513,
+      "sha256": "39e27b80c444380f44063a3b24822c70416325c951b33b52a80e8d57d6fe6ca1"
+    },
+    "system/lib/glib-2.0/include/glibconfig.h": {
+      "bytes": 5923,
+      "sha256": "39efa8f024f86921c3fc37d857a2d7d892f2f4386076776b3a7c67f055a4c113"
+    },
+    "system/lib/libglib-2.0.a": {
+      "bytes": 2395374,
+      "sha256": "27b7667547a6a2fa07555c55adfe69bce5b8ed9bcdc37c1431dfc3e7425e5def"
+    },
+    "system/lib/pkgconfig/glib-2.0.pc": {
+      "bytes": 267,
+      "sha256": "df23dda04df8bc24c2deeb5ae0094f2317b6b00a6348bcdd002fad5a4707d995"
+    },
+    "system/share/licenses/glib-core/COPYING": {
+      "bytes": 25967,
+      "sha256": "fa6f36630bb1e0c571d34b2bbdf188d08495c9dbf58f28cac112f303fc1f58fb"
+    },
+    "system/share/licenses/glib-core/LICENSES/AFL-2.0.txt": {
+      "bytes": 8987,
+      "sha256": "7ecc7db84298adb05d2cf10339c63a5315a1c5c270a68d97d7d40a53b508ccde"
+    },
+    "system/share/licenses/glib-core/LICENSES/Apache-2.0.txt": {
+      "bytes": 10280,
+      "sha256": "074e6e32c86a4c0ef8b3ed25b721ca23aca83df277cd88106ef7177c354615ff"
+    },
+    "system/share/licenses/glib-core/LICENSES/CC-BY-SA-3.0.txt": {
+      "bytes": 22240,
+      "sha256": "3f941b3b89cf7b8370ceb83cc76d2120d471b58735d8ca60238a751a48d7f72f"
+    },
+    "system/share/licenses/glib-core/LICENSES/CC0-1.0.txt": {
+      "bytes": 7048,
+      "sha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499"
+    },
+    "system/share/licenses/glib-core/LICENSES/GPL-2.0-or-later.txt": {
+      "bytes": 17337,
+      "sha256": "aaf135472f81c5b4a0dca9367e5bb5e9750032b5bebe5442b36e4c0a47430df3"
+    },
+    "system/share/licenses/glib-core/LICENSES/LGPL-2.1-only.txt": {
+      "bytes": 25967,
+      "sha256": "fa6f36630bb1e0c571d34b2bbdf188d08495c9dbf58f28cac112f303fc1f58fb"
+    },
+    "system/share/licenses/glib-core/LICENSES/LGPL-2.1-or-later.txt": {
+      "bytes": 25967,
+      "sha256": "fa6f36630bb1e0c571d34b2bbdf188d08495c9dbf58f28cac112f303fc1f58fb"
+    },
+    "system/share/licenses/glib-core/LICENSES/LLVM-exception.txt": {
+      "bytes": 919,
+      "sha256": "e34c58338bd89d43e709e226610d8f32b3e3c47f4ad9a99a8dc1d4ac7842488e"
+    },
+    "system/share/licenses/glib-core/LICENSES/LicenseRef-old-glib-tests.txt": {
+      "bytes": 841,
+      "sha256": "fb261b2d5dbe76c4850f90da763210bc385e52428df6bbfd7b06295ac8a32914"
+    },
+    "system/share/licenses/glib-core/LICENSES/MIT.txt": {
+      "bytes": 1078,
+      "sha256": "b85dcd3e453d05982552c52b5fc9e0bdd6d23c6f8e844b984a88af32570b0cc0"
+    },
+    "system/share/licenses/glib-core/LICENSES/MPL-1.1.txt": {
+      "bytes": 23669,
+      "sha256": "6214f8b1300bb9f37b16ebc146f8f61af0187e0025042ff95c8b3030744a8795"
+    }
+  },
+  "reproducibility": "first corrected build and clean actual recipe stage exact archive, public headers and pkg-config. Licenses copied from pinned source.",
+  "native": {
+    "kernel_sha256": "4379b10c46aa89621e577db7f8b8598505640804010b56d85b671ea325149320",
+    "iso_sha256": "228e19b98aa714cc862d86855ca87100dd8a855f5398abe809672fd9afaea2a6",
+    "root_archive_sha256": "869dcd3db17b23178eb1de14570e1f6f737c8dbb0203a542d8dd6f12cb6db9c7",
+    "witness_elf_sha256": "9d8bb5ccfe4ed24ce91fdbf277604cc3ef68df359ef40679ce4ef925385c9b3d",
+    "serial_sha256": "7588b2ab17e9830ca420bef6a4bdac2975bbc66926c3d9d7d4d721ad741df625",
+    "result_sha256": "ed9c73b754d325101e7aea7816e5349e9a8d3b0c24044c591ae08e26816d9ded",
+    "cross_probe_result_sha256": "17931fdd4aebd16c244d86e96392a7405d4135c08687eb0e30a0bb5c603f0497",
+    "va_list_compile_refusal_sha256": "cb7e1226933174d8d42dd19b48cf5d113a21e40b1b4389db70ede9676aa3d948",
+    "cpus": 2,
+    "nic": null,
+    "exit": 0,
+    "vfs_clean": true,
+    "ordinary_pipe_readiness": true,
+    "timed_main_context_callback": true,
+    "fd_path_unsupported": true,
+    "fallback_diagnostics": [
+      "brk"
+    ]
+  },
+  "qualified_scope": "trusted generated utility and one pipe/timer event loop case only; no GObject/GIO/GModule/GThread/GI, GTK, ARM, arbitrary inputs or broad conformance claim"
+}

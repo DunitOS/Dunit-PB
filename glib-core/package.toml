@@ -1,0 +1,20 @@
+format = 1
+name = "glib-core"
+version = "2.90.3"
+description = "Experimental native GLib C utility core, no GObject/GIO"
+license = "LGPL-2.1-or-later"
+package_type = "library"
+commands = []
+artifacts = ["system/lib/libglib-2.0.a", "system/include/glib-2.0/glib.h", "system/include/glib-2.0/glib-unix.h", "system/include/glib-2.0/glib", "system/lib/glib-2.0/include/glibconfig.h", "system/lib/pkgconfig/glib-2.0.pc", "system/share/licenses/glib-core"]
+
+[source]
+kind = "archive"
+url = "https://download.gnome.org/sources/glib/2.90/glib-2.90.3.tar.xz"
+sha256 = "03210c169b2e5f122fd7e12070c7423f4fbf9139cecdeb9c6a11ef4d46773574"
+
+[build]
+mode = "musl-static"
+script = "build.sh"
+host_dependencies = ["curl", "tar", "xz", "patch", "meson", "ninja", "pkg-config", "python3", "gcc", "binutils", "coreutils"]
+target_dependencies = ["pcre2", "zlib"]
+targets = ["x86_64"]

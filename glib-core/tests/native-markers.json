@@ -1,0 +1,1 @@
+{"run":{"cmd":["exec /app/glib_core_witness"]},"required":["[GLIB-CORE] string array hash regex UTF-8 pipe readiness main-context timer and explicit fd path unsupported OK","/app/glib_core_witness returned code=0","VFS handles clean"],"forbidden":["poll(2) failed","1145307384","1145307403","[PANIC]","VFS handles leaked","[USER-FAULT]"]}
