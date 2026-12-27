@@ -1,0 +1,11 @@
+--- a/src/ui/mainwindow.cpp
++++ b/src/ui/mainwindow.cpp
+@@ -1386,6 +1386,8 @@
+ #ifdef __wasm
+ #define STATUS_VIA_STDOUT
+ //#define STATUS_VIA_PROGRESSBAR
++#elif defined(__dunit__)
++#define STATUS_VIA_WINDOWTITLE
+ #else
+ #define STATUS_VIA_PROGRESSBAR
+ // #define STATUS_VIA_WINDOWTITLE

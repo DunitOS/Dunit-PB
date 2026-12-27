@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "upstream_revision": "85318a73f076443e234e5e41a8354b4441150c61",
+  "profile": "Dunit optional status-title alternate, original destructor unchanged",
+  "source_patch_sha256": "dc1cf194241111b33801040bd723b820c99980b1f26d05ac0ccbc6165a9dc988",
+  "elf_sha256": "0a183a35a248a94e86b996c7ceea4ccd9cd80620a2d85c529c7da05a5acf1fc3",
+  "independent_rebuild_exact": true,
+  "iso_sha256": "e3168cd3f2770bbf799b0896b1bbe1b4d5e09b09c893f9b05cffdb069485f1ac",
+  "zoom_run": {
+    "result": "PASS",
+    "serial_sha256": "2518c23c2cf3b6b139b6541898f0fba89ef78068175db2fabb2b57f8f81a4d18",
+    "before_png_sha256": "cb649d395ca78f61cb59361633960ba69ce91195bdabbfa4c2434629bf73c1b0",
+    "zoom_png_sha256": "d04b167a22233d4a248fd720ad100e515cfdf530e75b1fc18cbdb7f41d8e396f",
+    "changed_pixels": 314590,
+    "canvas_crop": [
+      320,
+      190,
+      1080,
+      710
+    ]
+  },
+  "close_run": {
+    "result": "FAIL",
+    "serial_sha256": "0d81e5e359c86d28a9ac0085ddbc5528a115eb039f2d0d83dc791be4fa7f6898",
+    "presented": true,
+    "wait_kind": 1,
+    "wait_code": -14,
+    "reaped": true,
+    "observed": [
+      "[USER-FAULT]",
+      "[GUI-EXIT] app=xaos kind=1 code=-14",
+      "gui_server: reaped client pid=5 clients=0 (spawn slot freed)"
+    ],
+    "symbolized_fault": "MainWindow::~MainWindow()"
+  },
+  "ownership_review": "uih_freecontext frees context after destroying filters, not borrowed display image/palette; original destructor later dereferences freed context. Other renderer call sites retain separate image/palette and destroy after context. No claim beyond this close witness."
+}

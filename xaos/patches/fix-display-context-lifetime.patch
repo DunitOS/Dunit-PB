@@ -1,0 +1,28 @@
+--- a/src/ui/mainwindow.cpp
++++ b/src/ui/mainwindow.cpp
+@@ -714,17 +714,18 @@
+ {
+     uih_cycling_off(uih);
+     uih_freecatalog(uih);
++    // The context borrows the display image and palette; retain their
++    // pointers before tearing down the filters and freeing the context.
++    struct image *image = uih->image;
++    struct palette *palette = image->palette;
++    widget->setImage(nullptr);
+     uih_freecontext(uih);
++    uih = nullptr;
+     tl_free_timer(maintimer);
+     tl_free_timer(arrowtimer);
+     tl_free_timer(loopt);
+-    // Sometimes the image pointer is set to to 0xFEEEFEEEFEEEFEEE when we get
+-    // here and it crashes without this guard. Not sure why. Possibly
+-    // related to https://sourceforge.net/p/mingw-w64/bugs/727/
+-    if (uih->image != (image *)0xFEEEFEEEFEEEFEEE) {
+-        destroypalette(uih->image->palette);
+-        destroy_image(uih->image);
+-    }
++    destroy_image(image);
++    destroypalette(palette);
+ }
+ 
+ void MainWindow::readSettings()

@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "upstream_revision": "85318a73f076443e234e5e41a8354b4441150c61",
+  "profile": "actual original source plus static native QPA import; default experimental progress popup",
+  "elf_sha256": "ec334c12aa9d3669efec9c23bbe8d73da6016381d5ca6611447dd1a20db43887",
+  "elf_bytes": 29417304,
+  "iso_sha256": "1f4d9d4a6b086d8e652a6f9cc55990e5edc04e02097c155adedecde4f45120d4",
+  "serial_sha256": "6253c437a157a2677e26cb25b5856917b19ed6b085b6bc35ce85b1784dd4d6c1",
+  "observed": [
+    "Dunit QPA: only one native raster top-level per process is qualified",
+    "[GUI-EXIT] app=xaos kind=6 code=-6"
+  ],
+  "presented": false,
+  "scope": "Fail-closed startup. Upstream optional desktop progress window before main window conflicts with one-surface QPA; Dunit-only existing status-title alternative selected in later candidate."
+}

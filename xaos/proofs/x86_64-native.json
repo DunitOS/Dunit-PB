@@ -1,0 +1,126 @@
+{
+  "schema": 1,
+  "upstream_revision": "85318a73f076443e234e5e41a8354b4441150c61",
+  "upstream_tree": "5aa8dfdfacfe85ff0e092fd739e4bf8958c83a28",
+  "git_archive_sha256": "235b01de127ea293a5f8e4609715b9a9499b6cd6ea7be1347a1ee684568a46ea",
+  "source_date_epoch": 1705561552,
+  "sdk_revision": "b6dc60e45cde0da3fe4bfb00864a19410a33bb77",
+  "llvm_version": "23.1.5",
+  "qt_version": "6.12.1",
+  "host_tools": {
+    "moc_sha256": "a62b4433aea1a38ebecbc689960b5cae231f49684fe97d3c212e2c99e11b06f0",
+    "rcc_sha256": "983dfd3195a0fd7c716903c6ec0b288285232ad71b2a0e997b90f85dbde2e22c",
+    "lrelease_version": "5.15.15",
+    "lrelease_sha256": "05936f8b7d5b30cb9eada4596c4d9d88585521a5c1b6b541967cee8376800453"
+  },
+  "patch_sha256": {
+    "dunit-status-title.patch": "dc1cf194241111b33801040bd723b820c99980b1f26d05ac0ccbc6165a9dc988",
+    "fix-display-context-lifetime.patch": "ace85c36225e35a7a65e6ea780d9e478213cddaecd8895214a3471e6f3d4835b"
+  },
+  "elf_sha256": "a73c06d39a1f86f352877349677e03d92c3339c2631cea791db07bd839bcf75e",
+  "elf_bytes": 29395840,
+  "independent_rebuild_exact": true,
+  "object_hashes": {
+    "3d.o": "b7b6118626d87fefecea5176b909acb7fd0ee93f5b6d99aa156a919e284842f5",
+    "anti.o": "5e6685ff268448beae2c778f58032ad3981f4b051008631f51fd7c621b559579",
+    "autopilot.o": "9ea678c88962690bd76ad63a44fd7aa2a8ab2a143435a1af2906fdf93b89d629",
+    "blur.o": "8424603a3aae27cd3e48a25424ef4f9acd01280a9cce570b6b91cccf0b181e5a",
+    "btrace.o": "d3b145132bf68b9c6808864cea50be49153d71e2e3d25a71fbc230e4d0cf1e2a",
+    "catalog.o": "f4e69a511c202e1bf3b4f369655f357f0bfb6068d45fede3fdec8e9f6f72df21",
+    "customdialog.o": "224d18fba6611cb7b0994d649e108f03759f6908e89d85367caec0ac67d40aa2",
+    "edge.o": "1ebc7994ea7b63fc0d912877fd776d5fac34c2f6482703d4c1d4e753b3030da0",
+    "edge2.o": "e8b4b3a65490020e4f5ef18f53605aed56e619b00c4fcf2103a7d7b9bffbe565",
+    "emboss.o": "b3d66b992f59bcf8346905819f4216aac0641d99f122b500e3f6323b175c45a3",
+    "filter.o": "9b522fe4a53ac9b76bc3d4e2196d0d4e3e63cb1ece8c803a6ac12b5fb7919c6a",
+    "formulas.o": "365b3a95ef8a440b53f87f8d4e189c455045b712758c12fdb60011fd9f0abc20",
+    "fractal.o": "c6006654f22e088d218fcca841aa85b1c6903f8b2aff5c473cc9fbbaae1c9102",
+    "fractalwidget.o": "fc73a14df235ffecbe59ec922658c0dbbaea6a1af4104ff984de0981bcce55d3",
+    "gsl_complex_math.o": "9b834736f64add54c89ec8f702d267f7f8214a37f861633859c5a3e70c2e0675",
+    "image.o": "89c5f077462f3368dce423fb1ccfdabd636356d7f908928ef3e446c68dd8eeb5",
+    "image_qt.o": "ccb1bf3083cb48d5477eb20d8c560a931f7d6e070a1a46d1b66db4f803e6d45e",
+    "interlace.o": "7820e5145492f55623228179567b608fef3705e974dbc19ca124210acbc893a4",
+    "itersmall.o": "3e8d1cff1d584b60b7db5982c7de458fa2a18b1288977f86d04fcfc54cc30039",
+    "julia.o": "9dc8d7866b720e54cd68ede43c817f8a8ed93d10d5908b9a0dc948f088f72f63",
+    "main.o": "1263b586ee79b9e9256da9cb57f752d1d1d3df3958c1a4ad19fc3ac8a1ce7803",
+    "mainwindow.o": "3acdd365aa6c421efb18c55284552435bb26b69901db37eff124d7740bcc1faa",
+    "menu.o": "e2b92200218dccd376759a1e5cfea37041204a8bd02d6e904e50f3e480c74309",
+    "messg.o": "27f0bc032d5c6b55e65481c951d77ff42a57e3f25192124ea45cf9264ed61ae7",
+    "moc_customdialog.o": "4310b7fc70dd880cb8146c4c98e25963d6473f210bf04a4ebfe4ab089e612fdc",
+    "moc_fractalwidget.o": "73caeef90ad711ac0f4c5df5d46b035eba03a8fda45b3994eec828e266a1640f",
+    "moc_mainwindow.o": "fac8b968c0dd23150abd1c307ccb2d34276967e41a16500724d3b534416577ea",
+    "palette.o": "c2ad80cb9f70a9d96c7ee17397189677acf85496147c9cf0fea2c0beefffafc3",
+    "palettef.o": "5f3bc535b171732ff92c4f32d4aab0a2d5c22b3a8486ea3996189cbbc2e2fc67",
+    "plane.o": "2ffa8b053eaa3e9a687fc0d50bc3bdf785d18543c5def0928e528969ed1a9d9e",
+    "play.o": "0fee8366591d75e5bacf38647ff501efc23d7d38d43e7f6612b93231672afecd",
+    "playtext.o": "0e63a9fdbebece3b3c84194d5909b5f5804c62c2d0cec8da611e6890e04b2d46",
+    "qrc_XaoS.o": "d0a16e1b4f178766dce99eab4e733aecfa0b32213bf198786cd6cc4df386b96a",
+    "random.o": "e16c5fb213b4f546a296650ed7452dc70479d3d22a1d78234f24c413870b2b3f",
+    "render.o": "1f70d805010bca18248664b1b51de447bd01abe59d9316d661902dc0caad034a",
+    "rotate.o": "6e282d2b7bba8195535310c31e4d92f2b3942a017304b44e294b096c2bd0a1cf",
+    "save.o": "5ba8d8a21f56107106d432577ea31332f2fb64120ed8ac2f5ecabb9ed1163042",
+    "sffe.o": "05c3baf099247f7b6c2bd8f3f07e5d22dfd8363119921da52f8cdb30864992a4",
+    "sffe_cmplx_gsl.o": "0db75b30e349da1e545825fec2fdc88573d23c0728b9b407d8f24ec5f92d2112",
+    "star.o": "88b57604f92921cb48610cb07a1cdee4c3f00c464efb37793dbaa4c3a32aa960",
+    "static-platform.o": "b58eb3abe26674481491595bfdf44869715c89e70e033225b0e6227f5bb64771",
+    "stereogram.o": "cd468ce872e01578342870d80dcce07806d71fc95efe8b49d0439babbc328c1c",
+    "subwindow.o": "42f0b048e619bcbe5cfef7bc44910756a9cc11724d4f29fdfebc3ae3033b0a67",
+    "thread.o": "849bc5b0d3f8052586c8357b5c43a5898fd5995841ed305e4045176c44f5d491",
+    "timers.o": "03dc8330517ec981b10dc47880fc9af583ab57ad6faf48dd86ff2c07685e73f2",
+    "ui_helper.o": "52b89cbb014c567854608ed943c22317d57c8188767d791b16284dde3cc1f3f2",
+    "wstack.o": "a9dbab342f288574f6c3af5df9b19e6834c238598b897f01424ee5d3d7d90537",
+    "xerror.o": "a8ecff6fed55af518fc953d96914e2b84ce0010cb78d20dbf09869203eb3da1f",
+    "xmenu.o": "04b754d930540791540fc0ed1c273df02bec2052dfadef8cae2687142fec3257",
+    "xstdio.o": "3b817afa4c9365549852bbc6c35eb7b81a3098fb8039d2e9bea0b42f0c3f6d37",
+    "xstring.o": "a0d05902b9e8804b2beeac26a29f0cf3bf11d256b918f67c4d8ffb3f0d0b1a17",
+    "zoom.o": "b19d3f2fbfc97d84db3247764d34393c8f0a17ea28e5eb99e4fa93e4a8be69a2"
+  },
+  "qtwidgets_proof": "../../qtwidgets/proofs/x86_64-widgets.json",
+  "native": {
+    "result": "PASS",
+    "iso_sha256": "61e8545993d5b45548feb1230a480d8d7835218d3c5f8264234916d82494ce84",
+    "kernel_sha256": "02c81e1ead9a3184876a9768026ad4ce1d95723e756122070c74288ce0f00d1f",
+    "compositor_sha256": "7f2c225aa70dee82b5a39132dee87409cbe288db1e5f393234f913171251a5ff",
+    "serial_sha256": "21b58c6113d70a86c897cadab08bfb3198110470122c555caa4a9ab980be6fa2",
+    "screen": [
+      1920,
+      1080
+    ],
+    "zoom_canvas_crop": [
+      320,
+      190,
+      1080,
+      710
+    ],
+    "changed_pixels": 314616,
+    "canvas_pixels": 395200,
+    "zoom_screen_point": [
+      792,
+      421
+    ],
+    "zoom_hold_ms": 1800,
+    "close_screen_point": [
+      318,
+      116
+    ],
+    "exit": 0,
+    "reaped": true,
+    "screenshots_sha256": {
+      "before.png": "207962030b31208ea8ec735ec077465d5b909740c63d49c413564906fe936699",
+      "zoom.png": "438b81ca7d8fed1b831c576a74605e5a86de48c75693959dd4659cf7a3d2b647",
+      "closed.png": "faaba6c5917c3b9982998d6fe6baf2e51132c1306e4c2375888cc6554330d728"
+    },
+    "required_observed": [
+      "[GUI-PRESENT] app=xaos",
+      "Thank you for using XaoS",
+      "[GUI-EXIT] app=xaos kind=0 code=0",
+      "gui_server: reaped client pid=5 clients=0 (spawn slot freed)"
+    ],
+    "forbidden_not_seen": [
+      "[USER-FAULT]",
+      "[PANIC]",
+      "Dunit QPA: only one native raster top-level per process is qualified",
+      "Dunit QPA: native operation failed"
+    ]
+  },
+  "scope": "actual upstream native single-canvas fractal render, real mouse zoom and red titlebar close; not popup menus/dialogs, persistence, network, ARM, GPU, physical hardware or full Qt/POSIX."
+}
