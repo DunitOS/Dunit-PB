@@ -1,0 +1,28 @@
+{
+  "status": "PASS",
+  "extent": [
+    300,
+    133,
+    320,
+    480
+  ],
+  "delegate_initial": [
+    0,
+    40,
+    320,
+    43
+  ],
+  "click": [
+    406,
+    194
+  ],
+  "delegate_initial_final_height": [
+    43,
+    130
+  ],
+  "changed_framebuffer_pixels": 64838,
+  "iso_sha256": "62e6175a26b1e0150b0b1bafb58782f30fc5817231ac94b9bcd201acbd9ecab1",
+  "initial_screenshot_sha256": "732526e5e89fb904e1d4cfc400a83dd046f2dec442c6557dd224b57e6d67ba7a",
+  "clicked_screenshot_sha256": "302d46303fed1764da975a74dd707defc649a3118ab6f01ae85645480cfa5a29",
+  "serial_sha256": "fa70bf54cdc828f06908ce142a5b9b6640c3ed17dcd591bb6cd92e21846d4687"
+}
