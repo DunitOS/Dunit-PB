@@ -34,3 +34,6 @@ linked qualification ELF matched across the replay. The Rust build preserves
 normalized diagnostic paths, keeps the path dependencies below one Cargo
 manifest, and uses deterministic archive ordering. The locked Rust sources
 and toolchain must be present in the offline Cargo cache.
+
+The later [native modal and stable identity profile](modal/README.md)
+qualifies both modal scopes and real upstream Peg-E and XaoS interactions.

@@ -1,0 +1,287 @@
+{
+  "schema": 1,
+  "profile": "native-x86_64-static-qpa-modal-stable-WId",
+  "qtbase_version": "6.12.1",
+  "os_commit": "9d918085ec4a407ab48611904bf700f1ffd8c858",
+  "wm_commit": "1b7ffa4c77bb51de44a5d52ec7574c8b132da637",
+  "kernel_build_source": "a7603c2e329b67a14c099d9d68acbd5ec20f869c",
+  "kernel_sha256": "02c81e1ead9a3184876a9768026ad4ce1d95723e756122070c74288ce0f00d1f",
+  "wm_sha256": "d52368e8ce6a5d1b1bc5abb73244b61b6f8aa1b94fa4ee77c5d744067cec2190",
+  "artifacts": {
+    "libqdunit_modal.a": {
+      "sha256": "8a3048a6461d148ea29b4d32fcde18ac00017a7bb0c8c873e040ff7134f6eee7",
+      "bytes": 86414
+    },
+    "libdunit_qpa_private.a": {
+      "sha256": "755afe71e8f212dcf8a8a119dd70cd81d21df63e5f6b8aaa64a81b3d3ac8a92d",
+      "bytes": 269262
+    },
+    "qt_modal_fixture": {
+      "sha256": "b991705d5bf112387567e5746822c4f759c2b599ddecd68f4ead1d3ff08d8785",
+      "bytes": 28204944
+    },
+    "qt_qmenu_regression": {
+      "sha256": "340e8b67cd3c7809e9899470bb075b2f1dbbef480cc2892f70432e6384075329",
+      "bytes": 28204760
+    }
+  },
+  "host_bridge_tests": 5,
+  "reproducibility": "Exact public SDK git-archive portable rebuild produced byte-identical plugin, sealed bridge and modal fixture to the successful native V3 test. The portable QMenu regression executable was separately run on V3. All library and six Qt resource init hashes checked.",
+  "stable_wid": "Qt process-local nonzero WId assigned before platform window show to satisfy QWidget::internalWinId/nativeParentWidget; native DGUI IDs remain separate private registry. Real XaoS ordinary zoom recovered without app changes.",
+  "native_modal_v3": {
+    "status": "PASS",
+    "iso_sha256": "3453498b37c70f2e0e46bae1b4f226d7b840d8e2a11eef1256a43e2f23d5e462",
+    "serial_sha256": "caff5438088a86abaad888f780cf9d2db3b0329a0acc1e79e330b47fa339d245",
+    "native_map": [
+      [
+        1,
+        2,
+        0,
+        0
+      ],
+      [
+        2,
+        3,
+        0,
+        0
+      ],
+      [
+        3,
+        13,
+        2,
+        3
+      ],
+      [
+        4,
+        34,
+        2,
+        4
+      ]
+    ],
+    "blocked_window_click": [
+      345,
+      249
+    ],
+    "blocked_application_click": [
+      231,
+      155
+    ],
+    "root_a": [
+      1,
+      300,
+      133,
+      480,
+      320
+    ],
+    "root_b": [
+      2,
+      131,
+      99,
+      480,
+      320
+    ],
+    "window_modal": [
+      3,
+      380,
+      173,
+      300,
+      160,
+      248,
+      135
+    ],
+    "application_modal": [
+      4,
+      380,
+      173,
+      300,
+      160,
+      248,
+      135
+    ],
+    "screenshots": {
+      "a-raised.png": "377602bfc7aecd09630b229eead4aa2c109acab8e0275a62991815f888a3487e",
+      "app-modal-blocked.png": "52a3d919a4a3d3c7f34413954ba5b0f639885913cb305b6ef02820277191291f",
+      "app-modal.png": "ffa867ccdede6ca321021ed08136a98d3f5b4dad5f684a2500195d3910aea7e1",
+      "b-survives.png": "00a93a9756d2c08a8b39c8d2a291e0918e58889c3ff5e6f332ff047e6bfb1ed3",
+      "both-recovered.png": "ff286eb18410647a75736ffb9cc82a5da1799dbd5d92f3567d153f456c2c57d0",
+      "both.png": "c58c49c0538cb40b01faa084645ec63b69551c439d5cb58467b3c1ad84092006",
+      "closed.png": "bd76ebe6567ef8327e82a31efe56fd4f3eb434e806e049f7feab4c08103fd9c3",
+      "window-modal-canceled.png": "601f4505432d5f96af2315a2fd7ec2f0ae800de85b6c568bf45f506e955c2dff",
+      "window-modal.png": "043b72d650619f40ce342caa71920e83602e570b7a8c6781b68a695b9e55a227"
+    }
+  },
+  "native_qmenu_v3": {
+    "status": "PASS",
+    "iso_sha256": "4cf48ac514ad169353c735044303af0f683e7d904537cfd4be57e04791cbe9d7",
+    "serial_sha256": "f17e1a95eb3f74279316ae0d982a6126ff762ab64592f97505cc2696ef5b44da",
+    "native_map": [
+      [
+        1,
+        2,
+        0,
+        0
+      ],
+      [
+        2,
+        7,
+        2,
+        1
+      ],
+      [
+        3,
+        16,
+        2,
+        1
+      ]
+    ],
+    "root": [
+      1,
+      300,
+      133,
+      480,
+      320
+    ],
+    "popup": [
+      2,
+      324,
+      213,
+      170,
+      94,
+      84,
+      23
+    ],
+    "reopened": [
+      3,
+      324,
+      213,
+      170,
+      94,
+      84,
+      23
+    ],
+    "screenshots": {
+      "action.png": "effecb5caade12997baea3831f1417a0ed833f446a5b791c01bb119c8009b4e7",
+      "closed.png": "98f07db4703e478144c0966dae3af0c8533ad6231282dcf3f62ae3a1626c106c",
+      "dismissed.png": "0ecfbfa47a4dc3570986f51e3d4a2cfa13237c9f49aa6e3539a08cbb4e0aebc5",
+      "parent.png": "d8c43658785891d3819805fae4478ce96bcc14d9f52ef6894149e272f8d4f2f2",
+      "popup-reopened.png": "53599a00ef4762afac395eae75b6f238aa47e598a568b2921f71c245ce587cc7",
+      "popup.png": "e8abb9e531c8537ec124e27043c21b6a923a4eae1eb855c36fed96d2af8cba0a"
+    }
+  },
+  "native_multi_v2_regression": {
+    "wm_sha256": "a0004470991e2e82bdefe5c00c5abbc019d00b357b84db9294519bbe0d97e0b2",
+    "elf": {
+      "sha256": "5c128f5c350bc720511529140853a16c95d86acb1d2f7dfd914075971d9e8c72",
+      "bytes": 20314656
+    },
+    "receipt": {
+      "status": "PASS",
+      "iso_sha256": "58defd32cae28e5d4e0ac87c2ed65e9be1f82a61c9f97cedce432d14bbfb8172",
+      "serial_sha256": "7ce3773446b0642bc9127fc799c93c6cbcd34446b4f44e6478b8423565dbde81",
+      "initial_a": [
+        300,
+        133,
+        400,
+        280
+      ],
+      "initial_b": [
+        131,
+        99,
+        360,
+        240
+      ],
+      "resized_a": [
+        300,
+        133,
+        464,
+        328
+      ],
+      "actions": [
+        [
+          "click",
+          "A",
+          [
+            504,
+            193
+          ]
+        ],
+        [
+          "click",
+          "B",
+          [
+            143,
+            159
+          ]
+        ],
+        [
+          "raise",
+          "A",
+          [
+            504,
+            193
+          ]
+        ],
+        [
+          "resize",
+          "A",
+          [
+            698,
+            411
+          ],
+          [
+            64,
+            48
+          ]
+        ],
+        [
+          "close",
+          "A",
+          [
+            318,
+            116
+          ]
+        ],
+        [
+          "close",
+          "B",
+          [
+            148,
+            82
+          ]
+        ]
+      ],
+      "screenshots": {
+        "a-input.png": "0d960c009a2e546d42603769218290409cfc92f9049e6652601926b5a9435907",
+        "a-resized.png": "a156f9d84a4e34958c8d93cf5466fe959a1b69549871d0db759c7dba28a335da",
+        "b-after-close-input.png": "ae2cfb6c27e2da058a5d6b13a963c35be46d813dd203e369aaef93c977864d2c",
+        "b-input.png": "a627a5760da582c5385dabc4bffe7e076d0a3fefc856e306726db04d9f7d1805",
+        "b-survives.png": "c312dfbe67dfe54df84f32561ac90981af27d7adeb83e4cabc741a52beb58279",
+        "both.png": "99157bb1d7e193215fdf023e9806dafcc38bd04295da507d359454c1eb009cf6",
+        "closed.png": "cf4f9678d56da6b5537a82e74c7ae567e3dcaf1021657381bd348f554264291a"
+      }
+    }
+  },
+  "genuine_apps": {
+    "peg_e_v3": {
+      "sha256": "c6836399faec70d0c31a892d5b7f6c2191d6b13127c8a08d73877e9d5ce27c2c",
+      "bytes": 2411
+    },
+    "xaos_v3": {
+      "sha256": "8b4378419df8e46bba3b213833dd546df9ef8a74ecee9720fd194ab3bd350d63",
+      "bytes": 4187
+    },
+    "xaos_stable_wid_v4": {
+      "sha256": "61f40a3b627d75d3d4fa03443da9c53fb334b39106fa98bd8f7c44bd2e5aacb5",
+      "bytes": 3659
+    }
+  },
+  "native_exit": 0,
+  "native_reaped": true,
+  "optional_enosys_sentinels": [
+    "0x44440004",
+    "0x44440044",
+    "0x44440135",
+    "0x444400b7"
+  ],
+  "known_limitations": "Generic chrome title remains (e.g. Peg-E New Game), arbitrary raise/key grabs unsupported, optional ENOSYS diagnostics. No global grab, parentless modal guess, runtime role mutation, foreign native window embedding, IME, GL, ARM, complete Qt application or physical hardware claim."
+}

@@ -1,0 +1,13 @@
+--- a/src/xml/CMakeLists.txt
++++ b/src/xml/CMakeLists.txt
+@@ -20,6 +20,10 @@
+     PRIVATE_MODULE_INTERFACE
+         Qt::CorePrivate
+ )
++if(DUNIT AND DUNIT_RUNTIME_MODE STREQUAL "static" AND NOT BUILD_SHARED_LIBS)
++    qt_internal_set_exceptions_flags(Xml TRUE)
++endif()
++
+ 
+ qt_internal_extend_target(Xml CONDITION QT_FEATURE_dom
+     SOURCES

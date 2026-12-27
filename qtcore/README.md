@@ -66,3 +66,6 @@ qualifies direct numeric IPv4 TCP and a local HTTP/1.1 fixture.
 
 A separately pinned [QtSql candidate](../qtsql/README.md)
 qualifies QSQLITE in-memory transactions, query models, and UTF-8/blob data.
+
+A separately pinned [QtXml candidate](../qtxml/README.md)
+qualifies trusted generated DOM parse, edit, and exact serialization.
