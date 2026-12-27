@@ -1,0 +1,100 @@
+--- a/src/network/CMakeLists.txt
++++ b/src/network/CMakeLists.txt
+@@ -79,6 +79,10 @@
+     PRECOMPILED_HEADER
+         "../corelib/global/qt_pch.h"
+ )
++if(DUNIT AND DUNIT_RUNTIME_MODE STREQUAL "static" AND NOT BUILD_SHARED_LIBS)
++    qt_internal_set_exceptions_flags(Network TRUE)
++endif()
++
+ 
+ ## Scopes:
+ #####################################################################
+--- a/src/network/socket/qnet_unix_p.h
++++ b/src/network/socket/qnet_unix_p.h
+@@ -48,7 +48,7 @@
+     Q_ASSERT((flags & ~O_NONBLOCK) == 0);
+ 
+     int fd;
+-#ifdef QT_THREADSAFE_CLOEXEC
++#if defined(QT_THREADSAFE_CLOEXEC) || defined(Q_OS_DUNIT)
+     int newtype = type | SOCK_CLOEXEC;
+     if (flags & O_NONBLOCK)
+         newtype |= SOCK_NONBLOCK;
+--- a/src/network/socket/qabstractsocketengine_p.h
++++ b/src/network/socket/qabstractsocketengine_p.h
+@@ -43,6 +43,9 @@
+ public:
+ 
+     static QAbstractSocketEngine *createSocketEngine(QAbstractSocket::SocketType socketType, const QNetworkProxy &, QObject *parent);
++#if defined(Q_OS_DUNIT) && defined(QT_NO_NETWORKPROXY)
++    static QAbstractSocketEngine *createSocketEngine(QAbstractSocket::SocketType socketType, QObject *parent);
++#endif
+     static QAbstractSocketEngine *createSocketEngine(qintptr socketDescriptor, QObject *parent);
+ 
+     QAbstractSocketEngine(QObject *parent = nullptr);
+--- a/src/network/socket/qabstractsocketengine.cpp
++++ b/src/network/socket/qabstractsocketengine.cpp
+@@ -85,6 +85,15 @@
+     return new QNativeSocketEngine(parent);
+ }
+ 
++#if defined(Q_OS_DUNIT) && defined(QT_NO_NETWORKPROXY)
++// This native profile has no proxy engine handlers. Never manufacture a
++// reference to an absent QNetworkProxy just to initialize the native engine.
++QAbstractSocketEngine *QAbstractSocketEngine::createSocketEngine(QAbstractSocket::SocketType, QObject *parent)
++{
++    return new QNativeSocketEngine(parent);
++}
++#endif
++
+ QAbstractSocketEngine *QAbstractSocketEngine::createSocketEngine(qintptr socketDescripter, QObject *parent)
+ {
+     QMutexLocker locker(&socketHandlers()->mutex);
+--- a/src/network/socket/qabstractsocket.cpp
++++ b/src/network/socket/qabstractsocket.cpp
+@@ -553,7 +553,7 @@
+ */
+ bool QAbstractSocketPrivate::initSocketLayer(QAbstractSocket::NetworkLayerProtocol protocol)
+ {
+-#ifdef QT_NO_NETWORKPROXY
++#if defined(QT_NO_NETWORKPROXY) && !defined(Q_OS_DUNIT)
+     // this is here to avoid a duplication of the call to createSocketEngine below
+     static const QNetworkProxy &proxyInUse = *(QNetworkProxy *)0;
+ #endif
+@@ -572,7 +572,11 @@
+ #endif
+ 
+     resetSocketLayer();
++#if defined(Q_OS_DUNIT) && defined(QT_NO_NETWORKPROXY)
++    socketEngine = QAbstractSocketEngine::createSocketEngine(q->socketType(), q);
++#else
+     socketEngine = QAbstractSocketEngine::createSocketEngine(q->socketType(), proxyInUse, q);
++#endif
+     if (!socketEngine) {
+         setError(QAbstractSocket::UnsupportedSocketOperationError,
+                  QAbstractSocket::tr("Operation on socket is not supported"));
+--- a/src/network/socket/qtcpserver.cpp
++++ b/src/network/socket/qtcpserver.cpp
+@@ -294,14 +294,18 @@
+     QAbstractSocket::NetworkLayerProtocol proto = address.protocol();
+     QHostAddress addr = address;
+ 
+-#ifdef QT_NO_NETWORKPROXY
++#if defined(QT_NO_NETWORKPROXY) && !defined(Q_OS_DUNIT)
+     static const QNetworkProxy &proxy = *(QNetworkProxy *)0;
+-#else
++#elif !defined(QT_NO_NETWORKPROXY)
+     QNetworkProxy proxy = d->resolveProxy(addr, port);
+ #endif
+ 
+     delete d->socketEngine;
++#if defined(Q_OS_DUNIT) && defined(QT_NO_NETWORKPROXY)
++    d->socketEngine = QAbstractSocketEngine::createSocketEngine(d->socketType, this);
++#else
+     d->socketEngine = QAbstractSocketEngine::createSocketEngine(d->socketType, proxy, this);
++#endif
+     if (!d->socketEngine) {
+         d->serverSocketError = QAbstractSocket::UnsupportedSocketOperationError;
+         d->serverSocketErrorString = tr("Operation on socket is not supported");

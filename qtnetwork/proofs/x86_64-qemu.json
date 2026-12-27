@@ -1,0 +1,17 @@
+{
+  "status": "PASS",
+  "peer": {
+    "ok": true,
+    "packets": 15,
+    "bytes": 1089,
+    "responses": 9,
+    "errors": [],
+    "transport": "localhost-tcp-qemu-socket",
+    "requests": [
+      "/qt-tcp",
+      "/qt-http"
+    ]
+  },
+  "iso_sha256": "0516b13fb81d3e033e8e56e664b0180a4868fdff3c8deb5b75f6beec1dbc648c",
+  "serial_sha256": "baddcb9414332ae221934e29531b5fa6939f89aa3287d984f3899a96e5dbbcd5"
+}

@@ -1,0 +1,5 @@
+name = "qt-network-test"
+exec = "/system/libexec/qt_network_fixture"
+net_connect = 2
+restart = "never"
+critical = false

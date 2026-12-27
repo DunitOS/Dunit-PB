@@ -1,0 +1,7 @@
+cmake_minimum_required(VERSION 3.25)
+include(.cmake.conf)
+project(QtNetwork VERSION "${QT_REPO_MODULE_VERSION}" DESCRIPTION "Qt Network Libraries" HOMEPAGE_URL "https://qt.io/" LANGUAGES CXX C)
+find_package(Qt6 ${PROJECT_VERSION} CONFIG REQUIRED COMPONENTS BuildInternals)
+qt_internal_project_setup()
+find_package(Qt6 ${PROJECT_VERSION} CONFIG REQUIRED COMPONENTS Core)
+qt_build_repo()

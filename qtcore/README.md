@@ -60,3 +60,6 @@ hardware, AArch64, dynamic linking, or general application/security
 guarantee is claimed. Next: the real QtGui raster/display/input backend
 over Dunit's native window protocol, then Widgets. Installed Qt CMake
 exports and staged headers/archives still need their own qualification.
+
+A separately pinned [QtNetwork candidate](../qtnetwork/README.md)
+qualifies direct numeric IPv4 TCP and a local HTTP/1.1 fixture.
