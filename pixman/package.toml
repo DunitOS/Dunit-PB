@@ -1,0 +1,20 @@
+format = 1
+name = "pixman"
+version = "0.46.4"
+description = "Native static software pixel compositing library, generic CPU"
+license = "MIT"
+package_type = "library"
+commands = []
+artifacts = ["system/lib/libpixman-1.a", "system/include/pixman-1/pixman.h", "system/include/pixman-1/pixman-version.h", "system/lib/pkgconfig/pixman-1.pc", "system/share/licenses/pixman/COPYING"]
+
+[source]
+kind = "archive"
+url = "https://www.cairographics.org/releases/pixman-0.46.4.tar.xz"
+sha256 = "a098c33924754ad43f981b740f6d576c70f9ed1006e12221b1845431ebce1239"
+
+[build]
+mode = "musl-static"
+script = "build.sh"
+host_dependencies = ["curl", "tar", "xz", "meson", "ninja", "pkg-config", "gcc", "binutils", "coreutils"]
+target_dependencies = []
+targets = ["x86_64"]

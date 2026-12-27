@@ -1,0 +1,54 @@
+{
+  "format": 1,
+  "package": "pixman",
+  "version": "0.46.4",
+  "target": "x86_64",
+  "mode": "musl-static",
+  "source_sha256": "a098c33924754ad43f981b740f6d576c70f9ed1006e12221b1845431ebce1239",
+  "source_sha512": "83b133e7969ba34f883f4e08dcc5d388c4397f43ce836c191c05945fe77c16ff501d531600780c12678a0d08105828a6bdeff2156b63f9c1a84087bc7f40ae9f",
+  "source_digest_matches_publisher": true,
+  "signature_verified": false,
+  "native_sysroot_libc_sha256": "f183d7fbd4167e97367371052d25b981a6a42ed90935dd73ff5d8c8ce6297bbc",
+  "static_archive_members": 32,
+  "artifacts": {
+    "system/include/pixman-1/pixman-version.h": {
+      "bytes": 1786,
+      "sha256": "eebbff4b66cbcc98b3ffa16c68a919d4a16dfcffb86cd1fb85faea4f07bcd76b"
+    },
+    "system/include/pixman-1/pixman.h": {
+      "bytes": 55372,
+      "sha256": "af49363cee8b2340a215e1ea477761c2c867905c17abe129e5778bfc65033f53"
+    },
+    "system/lib/libpixman-1.a": {
+      "bytes": 1021864,
+      "sha256": "fddd0a8203dd053073f1f31c72b2ad72f6041e9a507d2a186afdf7a9e78fe334"
+    },
+    "system/lib/pkgconfig/pixman-1.pc": {
+      "bytes": 223,
+      "sha256": "28f483ddf0b87d5519c5619c589192658691fa9c9313ef390a740bdf7bfb59b0"
+    },
+    "system/share/licenses/pixman/COPYING": {
+      "bytes": 2087,
+      "sha256": "fac9270f0987b96ff4533fca3548c633e02083cbba4a0172a3b149b2e4019793"
+    }
+  },
+  "reproducibility": "native first stage and final recipe stage exact archive/headers/pc; license exact source bytes. Initial mismatch due solely to relative source dirname, fixed recipe uses upstream basename.",
+  "native": {
+    "kernel_sha256": "7fc5591e82517759f46aa880c9f95fac855e78fece2c341803afe5f0044048ed",
+    "iso_sha256": "254b3b0081d61a139cac278442f9845ff96fff20ea834f955d46c55180c50556",
+    "root_archive_sha256": "e8ff714d7b233bd833597508df8b43972537d09b7b7402bcac80276b84ef4057",
+    "witness_elf_sha256": "c102e17151a43147558e24c340ac3e51baa48497162fa8b968c4110e5c410a06",
+    "serial_sha256": "d29c335a88558575d652d3930bf415a4c7dcdf33d32d4b0e2619c803c9ab67d7",
+    "result_sha256": "18371a435e3b77ba95c958b39066420153100f2cb979455e13ba610eef84a8cd",
+    "cpus": 2,
+    "nic": null,
+    "exit": 0,
+    "vfs_clean": true,
+    "exact_pixels": 234,
+    "region_intersection": true,
+    "fallback_diagnostics": [
+      "brk"
+    ]
+  },
+  "qualified_scope": "trusted generated CPU-memory clipped OVER and SRC, region intersection; no GUI/backend/GPU/ARM or broad conformance claim"
+}

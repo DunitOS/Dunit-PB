@@ -1,0 +1,5 @@
+{
+  "run": {"cmd":["exec /app/pixman_witness"]},
+  "required":["[PIXMAN] 234 exact pixels: clipped OVER, SRC, region intersection OK","/app/pixman_witness returned code=0","VFS handles clean"],
+  "forbidden":["[PIXMAN] mismatch","[PANIC]","VFS handles leaked"]
+}
