@@ -1,0 +1,51 @@
+--- a/src/CMakeLists.txt
++++ b/src/CMakeLists.txt
+@@ -2,3 +2,6 @@
+ add_subdirectory(qmltyperegistrar)
+ add_subdirectory(qmlintegration)
+ add_subdirectory(qml)
++add_subdirectory(qmlmodels)
++add_subdirectory(qmlmeta)
++add_subdirectory(quick)
+--- a/src/qmlmodels/CMakeLists.txt
++++ b/src/qmlmodels/CMakeLists.txt
+@@ -31,6 +31,11 @@
+         Qt::QmlPrivate
+     )
+ 
++if(DUNIT AND DUNIT_RUNTIME_MODE STREQUAL "static" AND NOT BUILD_SHARED_LIBS)
++    qt_internal_set_exceptions_flags(QmlModels TRUE)
++    qt_internal_set_exceptions_flags(modelsplugin TRUE)
++endif()
++
+ qt_internal_extend_target(QmlModels CONDITION QT_FEATURE_qml_itemmodel
+     SOURCES
+         qqmlmodelindexvaluetype.cpp qqmlmodelindexvaluetype_p.h
+--- a/src/qmlmeta/CMakeLists.txt
++++ b/src/qmlmeta/CMakeLists.txt
+@@ -56,6 +56,11 @@
+         ${qmlmeta_private_dependencies}
+ )
+ 
++if(DUNIT AND DUNIT_RUNTIME_MODE STREQUAL "static" AND NOT BUILD_SHARED_LIBS)
++    qt_internal_set_exceptions_flags(QmlMeta TRUE)
++    qt_internal_set_exceptions_flags(qmlplugin TRUE)
++endif()
++
+ add_dependencies(QmlMeta BuiltinsOutput)
+ 
+ # Linking to the static qml plugin should also automatically link to the worker script
+--- a/src/quick/CMakeLists.txt
++++ b/src/quick/CMakeLists.txt
+@@ -254,6 +254,11 @@
+         Qt::QmlMetaPrivate
+     )
+ 
++if(DUNIT AND DUNIT_RUNTIME_MODE STREQUAL "static" AND NOT BUILD_SHARED_LIBS)
++    qt_internal_set_exceptions_flags(Quick TRUE)
++    qt_internal_set_exceptions_flags(qtquick2plugin TRUE)
++endif()
++
+ # We need to do additional initialization, so we have to provide our own
+ # plugin class rather than using the generated one
+ qt_internal_extend_target(qtquick2plugin

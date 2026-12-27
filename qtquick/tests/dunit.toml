@@ -1,0 +1,8 @@
+schema_version = 1
+[application]
+id = "qt_quick_fixture"
+name = "Qt Quick Software Witness"
+kind = "gui"
+binary = "qt_quick_fixture"
+icon = "/assets/icons/calculator.rgba"
+capabilities = []

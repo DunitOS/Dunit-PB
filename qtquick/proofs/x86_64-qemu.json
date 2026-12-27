@@ -1,0 +1,106 @@
+{
+  "status": "PASS",
+  "extent": [
+    300,
+    133,
+    320,
+    240
+  ],
+  "initial": [
+    [
+      10,
+      10,
+      [
+        32,
+        48,
+        64
+      ]
+    ],
+    [
+      80,
+      60,
+      [
+        230,
+        68,
+        102
+      ]
+    ],
+    [
+      220,
+      70,
+      [
+        39,
+        107,
+        217
+      ]
+    ],
+    [
+      160,
+      170,
+      [
+        240,
+        191,
+        56
+      ]
+    ]
+  ],
+  "clicked": [
+    [
+      10,
+      10,
+      [
+        32,
+        48,
+        64
+      ]
+    ],
+    [
+      80,
+      60,
+      [
+        230,
+        68,
+        102
+      ]
+    ],
+    [
+      220,
+      70,
+      [
+        49,
+        203,
+        120
+      ]
+    ],
+    [
+      160,
+      170,
+      [
+        240,
+        191,
+        56
+      ]
+    ]
+  ],
+  "click": [
+    485,
+    176
+  ],
+  "iso_sha256": "1b368290c73676dbcad103d155cd6ea72d7276cc69765ff6a5977869788e4dcc",
+  "initial_screenshot_sha256": "cddc23bd8e5c63b0d359504ec79d6490bc59b5d249ec35d88142afacb9ed0d23",
+  "clicked_screenshot_sha256": "536b23855cf44b919df526bba8359dd45650fc9919fa6bdc4040a87bf684ac9c",
+  "serial_sha256": "0a8e911041e3b9a45898e26be513912fcadc545f05376f0906ce923d73bf222f",
+  "profile": "QtQuick 6.12.1 native x86_64 software only, QtQml interpreter",
+  "native_worker_stack_bytes": 2099832,
+  "native_worker_guard_bytes": 4096,
+  "qml_jit": false,
+  "graphics_api": "QSGRendererInterface::Software",
+  "backing_store_readback": "not supported on exact QPA pin; independent real framebuffer oracle",
+  "clean_worker_join": true,
+  "gui_exit_code": 0,
+  "client_reaped": true,
+  "initial_negative": "mapped scene but 0x0 QQuickWindow::grabWindow; original diagnostic framebuffer displayed same exact colors",
+  "fixture_sha256": "4ae94c80c51816830c1d88547c553192c3cd695d4e47eccb5690daa157230fda",
+  "archive_sha256": "9d856ba1ed6c46e32cf006e904b0ae3c007c7dc0ed9df69ec241741c849463e8",
+  "qml_archive_sha256": "d1cbfd7269a59abfa4bb30afb68f4f85f9e2269f3a0230391110e5c22e3868e6"
+}
