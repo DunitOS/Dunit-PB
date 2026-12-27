@@ -1,0 +1,494 @@
+// SPDX-License-Identifier: BSD-3-Clause
+// Dunit native QPA, bounded multi-XRGB-top-level candidate.
+// Uses the private Rust SDK bridge, never a desktop/framebuffer lease.
+#include "dunit_qpa_private.h"
+
+#include <QtCore/QCoreApplication>
+#include <QtCore/QTimer>
+#include <QtCore/QHash>
+#include <optional>
+#include <cstddef>
+#include <QtGui/QWindow>
+#include <QtGui/QImage>
+#include <QtGui/QRegion>
+#include <QtGui/private/qfreetypefontdatabase_p.h>
+#include <QtGui/private/qgenericunixeventdispatcher_p.h>
+#include <qpa/qplatformintegrationplugin.h>
+#include <qpa/qplatformintegration.h>
+#include <qpa/qplatformscreen.h>
+#include <qpa/qplatformwindow.h>
+#include <qpa/qplatformbackingstore.h>
+#include <qpa/qwindowsysteminterface.h>
+
+QT_BEGIN_NAMESPACE
+namespace {
+QRect rect(dunit_qpa_rect_t r)
+{
+    return QRect(r.x, r.y, int(r.width), int(r.height));
+}
+QSize size(dunit_qpa_size_t s)
+{
+    return QSize(int(s.width), int(s.height));
+}
+Qt::KeyboardModifiers mods(unsigned m)
+{
+    Qt::KeyboardModifiers out;
+    if (m & 1) out |= Qt::ShiftModifier;
+    if (m & 2) out |= Qt::ControlModifier;
+    if (m & 4) out |= Qt::AltModifier;
+    if (m & 8) out |= Qt::MetaModifier;
+    return out;
+}
+int keyFor(unsigned usage)
+{
+    // Negotiated multi-surface DGUI uses USB HID page 0x07, not PS/2 codes.
+    if (usage >= 4 && usage <= 29) return Qt::Key_A + int(usage - 4);
+    if (usage >= 30 && usage <= 38) return Qt::Key_1 + int(usage - 30);
+    if (usage == 39) return Qt::Key_0;
+    if (usage >= 58 && usage <= 69) return Qt::Key_F1 + int(usage - 58);
+    switch (usage) {
+    case 0x28: return Qt::Key_Return;
+    case 0x29: return Qt::Key_Escape;
+    case 0x2a: return Qt::Key_Backspace;
+    case 0x2b: return Qt::Key_Tab;
+    case 0x2c: return Qt::Key_Space;
+    case 0x2d: return Qt::Key_Minus;
+    case 0x2e: return Qt::Key_Equal;
+    case 0x2f: return Qt::Key_BracketLeft;
+    case 0x30: return Qt::Key_BracketRight;
+    case 0x31: return Qt::Key_Backslash;
+    case 0x33: return Qt::Key_Semicolon;
+    case 0x34: return Qt::Key_Apostrophe;
+    case 0x35: return Qt::Key_QuoteLeft;
+    case 0x36: return Qt::Key_Comma;
+    case 0x37: return Qt::Key_Period;
+    case 0x38: return Qt::Key_Slash;
+    case 0x39: return Qt::Key_CapsLock;
+    case 0x46: return Qt::Key_Print;
+    case 0x47: return Qt::Key_ScrollLock;
+    case 0x48: return Qt::Key_Pause;
+    case 0x49: return Qt::Key_Insert;
+    case 0x4a: return Qt::Key_Home;
+    case 0x4b: return Qt::Key_PageUp;
+    case 0x4c: return Qt::Key_Delete;
+    case 0x4d: return Qt::Key_End;
+    case 0x4e: return Qt::Key_PageDown;
+    case 0x4f: return Qt::Key_Right;
+    case 0x50: return Qt::Key_Left;
+    case 0x51: return Qt::Key_Down;
+    case 0x52: return Qt::Key_Up;
+    case 0x53: return Qt::Key_NumLock;
+    case 0xe0: case 0xe4: return Qt::Key_Control;
+    case 0xe1: case 0xe5: return Qt::Key_Shift;
+    case 0xe2: case 0xe6: return Qt::Key_Alt;
+    case 0xe3: case 0xe7: return Qt::Key_Meta;
+    default: return Qt::Key_unknown;
+    }
+}
+
+Qt::MouseButton mouseButton(unsigned button)
+{
+    switch (button) {
+    case 1:return Qt::LeftButton;
+    case 2:return Qt::RightButton;
+    case 3:return Qt::MiddleButton;
+    case 4:return Qt::BackButton;
+    case 5:return Qt::ForwardButton;
+    default:return Qt::NoButton;
+    }
+}
+
+static_assert(sizeof(dunit_qpa_multi_event_t)==272);
+static_assert(alignof(dunit_qpa_multi_event_t)==8);
+static_assert(offsetof(dunit_qpa_multi_event_t,kind)==16);
+static_assert(offsetof(dunit_qpa_multi_event_t,size)==40);
+static_assert(offsetof(dunit_qpa_multi_event_t,geometry)==48);
+static_assert(offsetof(dunit_qpa_multi_event_t,screen)==64);
+static_assert(offsetof(dunit_qpa_multi_event_t,text)==108);
+static_assert(offsetof(dunit_qpa_multi_event_t,reserved)==268);
+
+class Screen final : public QPlatformScreen
+{
+public:
+    explicit Screen(dunit_qpa_screen_t info) : info_(info) {}
+    QRect geometry() const override { return rect(info_.screen); }
+    QRect availableGeometry() const override { return rect(info_.work_area); }
+    int depth() const override { return 32; }
+    QImage::Format format() const override { return QImage::Format_RGB32; }
+    qreal devicePixelRatio() const override { return qreal(info_.scale_milli) / 1000.0; }
+    QString name() const override { return QStringLiteral("Dunit primary output"); }
+    void update(dunit_qpa_screen_t next)
+    {
+        const auto oldScale = info_.scale_milli;
+        info_ = next;
+        QWindowSystemInterface::handleScreenGeometryChange(screen(), geometry(), availableGeometry());
+        // The current DWM contract's compositor raster scale is 1:1.
+        // If a nonintegral scale arrives later, require explicit high-DPI review.
+        if (oldScale != info_.scale_milli)
+            qWarning("Dunit QPA: output scale changed; dynamic scaling is not yet qualified");
+    }
+private:
+    dunit_qpa_screen_t info_;
+};
+
+class FontDatabase final : public QFreeTypeFontDatabase
+{
+public:
+    QString fontDir() const override { return QStringLiteral("/assets/fonts"); }
+};
+
+class Integration;
+class Window final : public QPlatformWindow
+{
+public:
+    Window(QWindow *window, Integration *integration);
+    ~Window() override;
+    void setGeometry(const QRect &requested) override;
+    void setVisible(bool visible) override;
+    bool isExposed() const override { return exposed_; }
+    bool isActive() const override { return focused_; }
+    WId winId() const override { return WId(surface_); }
+    void applySize(QSize actual);
+    void event(const dunit_qpa_multi_event_t &ev, const QString &text = {});
+    void fail(int code);
+    void retired();
+    uint64_t surface() const { return surface_; }
+    bool opened() const { return surface_ != 0; }
+    void loseFocus() { focused_ = false; }
+    void loseTransport();
+private:
+    QPointF globalPoint(QPointF local) const;
+    void closeSurface();
+    Integration *integration_;
+    uint64_t surface_ = 0;
+    bool exposed_ = false, focused_ = false, entered_ = false;
+    bool positioned_ = false;
+    QRect displayed_; // Actual compositor surface rect, not client raster size.
+    QSize rasterSize_;
+    QPointF lastPointer_;
+    Qt::MouseButtons buttons_;
+};
+
+class BackingStore final : public QPlatformBackingStore
+{
+public:
+    explicit BackingStore(QWindow *window) : QPlatformBackingStore(window) {}
+    QPaintDevice *paintDevice() override { return &image_; }
+    void resize(const QSize &s, const QRegion &) override
+    {
+        if (image_.size() == s) return;
+        if (s.width() < 1 || s.height() < 1 || s.width() > 4096 || s.height() > 4096)
+            qFatal("Dunit multi QPA: invalid backing store dimensions");
+        image_ = QImage(s, QImage::Format_RGB32);
+        if (image_.isNull()) qFatal("Dunit multi QPA: allocation failed");
+        image_.fill(Qt::black);
+    }
+    void flush(QWindow *target, const QRegion &, const QPoint &offset) override
+    {
+        if (target != window() || offset != QPoint() || !target->handle())
+            qFatal("Dunit multi QPA: child/offset raster flush unsupported");
+        auto *native = static_cast<Window *>(target->handle());
+        if (!native->opened() || image_.isNull()) return;
+        const uint64_t id = native->surface();
+        const int status = dunit_qpa_multi_present(id,
+            reinterpret_cast<const uint32_t *>(image_.constBits()),
+            size_t(image_.sizeInBytes()), uint32_t(image_.width()),
+            uint32_t(image_.height()), size_t(image_.bytesPerLine()));
+        if (status == 1) {
+            dunit_qpa_size_t actual{};
+            const int result = dunit_qpa_multi_query_size(id, &actual);
+            if (result != 0) native->fail(result);
+            else native->applySize(size(actual)); // acknowledge only target
+        } else if (status == 2) {
+            native->retired(); // stale accepted attach, exact surface retired
+        } else if (status != 0) native->fail(status);
+    }
+private:
+    QImage image_;
+};
+
+class Integration final : public QPlatformIntegration
+{
+public:
+    explicit Integration(dunit_qpa_screen_t screen) : screen_(new Screen(screen))
+    {
+        QWindowSystemInterface::handleScreenAdded(screen_, true);
+    }
+    ~Integration() override
+    {
+        timer_.stop();
+        if (screen_) QWindowSystemInterface::handleScreenRemoved(screen_);
+        if (!closed_) (void)dunit_qpa_multi_disconnect();
+    }
+    bool hasCapability(Capability capability) const override
+    {
+        return capability == NonFullScreenWindows || capability == MultipleWindows;
+    }
+    QPlatformWindow *createPlatformWindow(QWindow *window) const override
+    {
+        if (closed_ || window->parent() || window->transientParent()
+            || window->surfaceType() != QSurface::RasterSurface
+            || window->type() != Qt::Window)
+            qFatal("Dunit multi QPA: only unrelated native raster top-level windows are qualified");
+        return new Window(window, const_cast<Integration *>(this));
+    }
+    QPlatformBackingStore *createPlatformBackingStore(QWindow *window) const override
+    { return new BackingStore(window); }
+    QAbstractEventDispatcher *createEventDispatcher() const override
+    { return createUnixEventDispatcher(); }
+    QPlatformFontDatabase *fontDatabase() const override { return &fonts_; }
+    void initialize() override
+    {
+        QPlatformIntegration::initialize();
+        QObject::connect(&timer_, &QTimer::timeout, &timer_, [this] { pump(); });
+        timer_.start(12);
+    }
+    void registerSurface(uint64_t id, Window *w)
+    {
+        if (!id || windows_.contains(id)) qFatal("Dunit multi QPA: duplicate surface identity");
+        windows_.insert(id, w);
+    }
+    void forget(uint64_t id, Window *w)
+    {
+        if (windows_.value(id, nullptr) == w) windows_.remove(id);
+        if (pendingKey_ && pendingKey_->surface == id) pendingKey_.reset();
+        if (focusedId_ == id) {
+            focusedId_ = 0;
+            QWindowSystemInterface::handleFocusWindowChanged(nullptr);
+        }
+    }
+    void focus(uint64_t id)
+    {
+        if (focusedId_ != id) {
+            if (auto *old = windows_.value(focusedId_, nullptr)) old->loseFocus();
+            focusedId_ = id;
+        }
+    }
+    void blur(uint64_t id)
+    {
+        if (focusedId_ == id) {
+            focusedId_ = 0;
+            QWindowSystemInterface::handleFocusWindowChanged(nullptr);
+        }
+    }
+    Qt::KeyboardModifiers keyboardModifiers() const { return modifiers_; }
+    void setKeyboardModifiers(unsigned value) { modifiers_ = mods(value); }
+    bool closed() const { return closed_; }
+    void failConnection(int code)
+    {
+        if (closed_) return;
+        qCritical("Dunit multi QPA: native operation failed (%d)", code);
+        closed_ = true;
+        timer_.stop();
+        pendingKey_.reset();
+        const auto all=windows_.values();
+        windows_.clear();focusedId_=0;
+        for (auto *w:all) w->loseTransport();
+        (void)dunit_qpa_multi_disconnect();
+        QCoreApplication::exit(1);
+    }
+    void dispatch(const dunit_qpa_multi_event_t &ev, const QString &text = {})
+    {
+        if (ev.kind == DUNIT_MULTI_SCREEN) { screen_->update(ev.screen); return; }
+        if (auto *target=windows_.value(ev.surface, nullptr)) target->event(ev,text);
+    }
+    void flushPendingKey()
+    {
+        if (!pendingKey_) return;
+        const auto event=*pendingKey_;pendingKey_.reset();
+        dispatch(event);
+    }
+    void pump()
+    {
+        if (closed_) return;
+        // Hold one physical key briefly so its causative, same-frame ASCII
+        // text can be merged into a SINGLE Qt KeyPress. Never synthesize a
+        // second press, and never attach text to a different surface.
+        bool startedWithPending=pendingKey_.has_value();
+        for (int i=0;i<32;++i) {
+            dunit_qpa_multi_event_t ev{};
+            const int status=dunit_qpa_multi_next_event(&ev);
+            if (status==0) {
+                if (startedWithPending) flushPendingKey();
+                return;
+            }
+            if (status<0) { failConnection(status); return; }
+            if (pendingKey_) {
+                if (ev.kind==DUNIT_MULTI_TEXT && ev.surface==pendingKey_->surface
+                    && ev.time_ns==pendingKey_->time_ns && ev.text_len<=160) {
+                    const auto physical=*pendingKey_;pendingKey_.reset();
+                    dispatch(physical,QString::fromUtf8(reinterpret_cast<const char *>(ev.text), int(ev.text_len)));
+                    startedWithPending=false;
+                    continue;
+                }
+                flushPendingKey();startedWithPending=false;
+            }
+            if (ev.kind==DUNIT_MULTI_KEY && (ev.flags&1)) pendingKey_=ev;
+            else if (ev.kind!=DUNIT_MULTI_TEXT) dispatch(ev);
+            if (closed_) return;
+        }
+    }
+private:
+    Screen *screen_;
+    mutable FontDatabase fonts_;
+    QTimer timer_;
+    QHash<uint64_t,Window *> windows_;
+    std::optional<dunit_qpa_multi_event_t> pendingKey_;
+    Qt::KeyboardModifiers modifiers_;
+    uint64_t focusedId_=0;
+    bool closed_=false;
+};
+
+Window::Window(QWindow *window, Integration *integration)
+    : QPlatformWindow(window),integration_(integration) {}
+Window::~Window() { closeSurface(); }
+
+void Window::setGeometry(const QRect &requested)
+{
+    // DWM owns placement. Before create, keep requested raster dimensions.
+    // Once mapped, report only measured origin and acknowledged raster size.
+    if (!opened()) QPlatformWindow::setGeometry(QRect(QPoint(),requested.size()));
+    else QWindowSystemInterface::handleGeometryChange(window(),geometry());
+}
+void Window::applySize(QSize actual)
+{
+    rasterSize_=actual;
+    const QRect r(positioned_?displayed_.topLeft():QPoint(),actual);
+    QPlatformWindow::setGeometry(r);
+    QWindowSystemInterface::handleGeometryChange(window(),r);
+    if (exposed_) QWindowSystemInterface::handleExposeEvent(window(),QRegion(QRect(QPoint(),actual)));
+}
+void Window::closeSurface()
+{
+    if (!opened()) return;
+    const auto id=surface_;
+    surface_=0;exposed_=false;entered_=false;focused_=false;positioned_=false;buttons_=Qt::NoButton;
+    integration_->forget(id,this);
+    if (!integration_->closed()) {
+        const int status=dunit_qpa_multi_destroy(id);
+        if (status!=0) integration_->failConnection(status);
+    }
+}
+void Window::setVisible(bool visible)
+{
+    if (!visible) {
+        closeSurface();
+        QWindowSystemInterface::handleExposeEvent(window(),QRegion());
+        return;
+    }
+    if (opened()) return;
+    const QSize requested=geometry().size();
+    if (requested.isEmpty()||requested.width()>4096||requested.height()>4096)
+        qFatal("Dunit multi QPA: explicit bounded initial window size required");
+    uint64_t id=0;
+    dunit_qpa_size_t actual{};
+    const int status=dunit_qpa_multi_open(uint32_t(requested.width()),uint32_t(requested.height()),&id,&actual);
+    if (status!=0){
+        if (status==-28 || status==-22) {
+            qWarning("Dunit multi QPA: top-level creation refused (%d)",status);
+            QWindowSystemInterface::handleCloseEvent(window());return;
+        }
+        fail(status);return;
+    }
+    surface_=id;integration_->registerSurface(id,this);
+    exposed_=true;
+    applySize(size(actual));
+}
+void Window::retired()
+{
+    const auto id=surface_;
+    surface_=0;exposed_=false;entered_=false;focused_=false;positioned_=false;buttons_=Qt::NoButton;
+    integration_->forget(id,this);
+    QWindowSystemInterface::handleExposeEvent(window(),QRegion());
+    // Native cleanup already happened. No additional destroy/disconnect and
+    // no fabricated mapped state; the Qt window may create a new surface
+    // only through a later explicit show.
+    window()->setVisible(false);
+    QWindowSystemInterface::handleCloseEvent(window());
+}
+void Window::loseTransport()
+{
+    surface_=0;exposed_=false;entered_=false;focused_=false;positioned_=false;buttons_=Qt::NoButton;
+    QWindowSystemInterface::handleExposeEvent(window(),QRegion());
+}
+void Window::fail(int code) { integration_->failConnection(code); }
+QPointF Window::globalPoint(QPointF local) const
+{
+    // DGUI local positions are raster coordinates; the measured displayed
+    // content rect may be temporarily scaled during an ordinary resize.
+    if (!positioned_||rasterSize_.isEmpty()) return local;
+    return QPointF(displayed_.x()+local.x()*displayed_.width()/rasterSize_.width(),
+                   displayed_.y()+local.y()*displayed_.height()/rasterSize_.height());
+}
+void Window::event(const dunit_qpa_multi_event_t &ev,const QString &text)
+{
+    switch (ev.kind) {
+    case DUNIT_MULTI_RESIZE: applySize(size(ev.size));return;
+    case DUNIT_MULTI_GEOMETRY:
+        positioned_=(ev.flags&1)!=0;
+        displayed_=rect(ev.geometry);
+        if (positioned_) {
+            const QRect r(displayed_.topLeft(),rasterSize_);
+            if (geometry()!=r) {
+                QPlatformWindow::setGeometry(r);
+                QWindowSystemInterface::handleGeometryChange(window(),r);
+            }
+        }
+        return;
+    case DUNIT_MULTI_CLOSE: QWindowSystemInterface::handleCloseEvent(window());return;
+    case DUNIT_MULTI_KEY_ENTER:
+        focused_=true;integration_->focus(surface_);integration_->setKeyboardModifiers(ev.modifiers);
+        QWindowSystemInterface::handleFocusWindowChanged(window());return;
+    case DUNIT_MULTI_KEY_LEAVE:
+        focused_=false;integration_->blur(surface_);return;
+    case DUNIT_MULTI_KEY:{
+        const bool down=(ev.flags&1)!=0;
+        integration_->setKeyboardModifiers(ev.modifiers);
+        QWindowSystemInterface::handleKeyEvent(window(),down?QEvent::KeyPress:QEvent::KeyRelease,
+            keyFor(ev.value),mods(ev.modifiers),down?text:QString(),(ev.flags&2)!=0);
+        return;
+    }
+    case DUNIT_MULTI_POINTER_ENTER:
+        lastPointer_=QPointF(qreal(ev.x)/256.0,qreal(ev.y)/256.0);entered_=true;
+        QWindowSystemInterface::handleEnterEvent(window(),lastPointer_,globalPoint(lastPointer_));return;
+    case DUNIT_MULTI_POINTER_LEAVE:
+        entered_=false;buttons_=Qt::NoButton;QWindowSystemInterface::handleLeaveEvent(window());return;
+    case DUNIT_MULTI_POINTER_MOTION:
+        lastPointer_=QPointF(qreal(ev.x)/256.0,qreal(ev.y)/256.0);
+        QWindowSystemInterface::handleMouseEvent(window(),lastPointer_,globalPoint(lastPointer_),
+            buttons_,Qt::NoButton,QEvent::MouseMove,integration_->keyboardModifiers());return;
+    case DUNIT_MULTI_POINTER_BUTTON:{
+        const auto button=mouseButton(ev.value);
+        if (button==Qt::NoButton)return;
+        const bool down=(ev.flags&1)!=0;
+        if (down)buttons_|=button;else buttons_&=~button;
+        QWindowSystemInterface::handleMouseEvent(window(),lastPointer_,globalPoint(lastPointer_),
+            buttons_,button,down?QEvent::MouseButtonPress:QEvent::MouseButtonRelease,integration_->keyboardModifiers());
+        return;
+    }
+    case DUNIT_MULTI_POINTER_AXIS:
+        QWindowSystemInterface::handleWheelEvent(window(),lastPointer_,globalPoint(lastPointer_),QPoint(),
+            QPoint(-120*qBound(-32,ev.x/256,32),-120*qBound(-32,ev.y/256,32)),integration_->keyboardModifiers());return;
+    default:return;
+    }
+}
+} // namespace
+
+class QDunitIntegrationPlugin final : public QPlatformIntegrationPlugin
+{
+    Q_OBJECT
+    Q_PLUGIN_METADATA(IID QPlatformIntegrationFactoryInterface_iid FILE "dunit.json")
+public:
+    QPlatformIntegration *create(const QString &key,const QStringList &) override
+    {
+        if (key.compare(QStringLiteral("dunit"),Qt::CaseInsensitive)!=0)return nullptr;
+        dunit_qpa_screen_t screen{};
+        const int init=dunit_qpa_multi_init();
+        if(init!=0){qCritical("Dunit multi QPA: owner initialization failed (%d)",init);return nullptr;}
+        const int status=dunit_qpa_multi_connect(&screen);
+        if(status!=0){qCritical("Dunit multi QPA: authenticated multi/screen handshake failed (%d)",status);return nullptr;}
+        return new Integration(screen);
+    }
+};
+QT_END_NAMESPACE
+#include "qdunit.moc"

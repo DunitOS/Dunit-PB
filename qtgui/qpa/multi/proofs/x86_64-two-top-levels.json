@@ -1,0 +1,130 @@
+{
+  "schema": 1,
+  "profile": "native-x86_64-static-qpa-independent-multi-XRGB",
+  "qtbase_version": "6.12.1",
+  "os_commit": "efcb146091e4aee051cdca2c148c2a90a3a18ba8",
+  "wm_commit": "cce3263588b7d9093137c9364d0c3d67323669df",
+  "kernel_build_source": "a7603c2e329b67a14c099d9d68acbd5ec20f869c",
+  "kernel_sha256": "02c81e1ead9a3184876a9768026ad4ce1d95723e756122070c74288ce0f00d1f",
+  "wm_sha256": "3f216ee06a09f4a21376abd1190e2dbd80acd9338afa201f01775d40b4d5d4c5",
+  "artifacts": {
+    "libqdunit_multi.a": {
+      "sha256": "bcc5479a0212bba2fa2e9efd1026a59ade1d9996fefd676f1f5fbe8ddcad94a6",
+      "bytes": 74750
+    },
+    "libdunit_qpa_private.a": {
+      "sha256": "161d10b62a18b307c1aa7c72b05fe59adb1014da07fcdd10fd2c6b9aa7cf0357",
+      "bytes": 265048
+    },
+    "qt_multi_fixture": {
+      "sha256": "ee8b0b5a33e7306502bc3b686abdd63767ab7c8ae8243a7eb791d2e4c2e7a2f6",
+      "bytes": 20305104
+    }
+  },
+  "host_bridge_tests": 5,
+  "reproducibility": {
+    "plugin": "two separate compilation directories byte-exact archive",
+    "bridge": "portable rebuilt from exact clean SDK git archive; not claimed byte-identical to earlier symlinked draft",
+    "fixture": "corrected close/resize marker filter compiled with verified same archive"
+  },
+  "native_run": {
+    "status": "PASS",
+    "iso_sha256": "017b8b5e7e6ebda769ac95c6fd7b595301bbda2328e03579ac15ea7da6c47845",
+    "serial_sha256": "b58cf7cb10ec15cb2c225fcf6ff9ad9cd1b6cf7b794f11a27d97b6264613cac7",
+    "initial_a": [
+      300,
+      133,
+      400,
+      280
+    ],
+    "initial_b": [
+      131,
+      99,
+      360,
+      240
+    ],
+    "resized_a": [
+      300,
+      133,
+      464,
+      328
+    ],
+    "actions": [
+      [
+        "click",
+        "A",
+        [
+          504,
+          193
+        ]
+      ],
+      [
+        "click",
+        "B",
+        [
+          143,
+          159
+        ]
+      ],
+      [
+        "raise",
+        "A",
+        [
+          504,
+          193
+        ]
+      ],
+      [
+        "resize",
+        "A",
+        [
+          698,
+          411
+        ],
+        [
+          64,
+          48
+        ]
+      ],
+      [
+        "close",
+        "A",
+        [
+          318,
+          116
+        ]
+      ],
+      [
+        "close",
+        "B",
+        [
+          148,
+          82
+        ]
+      ]
+    ],
+    "screenshots": {
+      "a-input.png": "bc200b291a8363a08e7533dab9ca5aa73f230089008b9b7780a9626c6b290fe8",
+      "a-resized.png": "501947931f9024ddd767d4415d706a6630ae9a1637b89f3235ee5717995238bf",
+      "b-after-close-input.png": "0acaaa7808480cc4f39ce1ffd2f7d74d3eb6c366e4586a31ff11ad2e4f53e9bd",
+      "b-input.png": "744455df594d4495714fc02c9eb4948931feebd8593879948f52fa268d019765",
+      "b-survives.png": "0b4366d4239a9a1f65aff5016f4028912a25ef00789fb4738e3fda9d5b1adddc",
+      "both.png": "99157bb1d7e193215fdf023e9806dafcc38bd04295da507d359454c1eb009cf6",
+      "closed.png": "35f2aca930b930831a61a2ea77b96429b1ccc59d9857193d373f0fbc31ef1d80"
+    }
+  },
+  "native_pid": 5,
+  "native_surface_ids": [
+    2,
+    3
+  ],
+  "exit": 0,
+  "reaped": true,
+  "optional_enosys_sentinels": [
+    "0x44440004",
+    "0x44440044",
+    "0x44440135",
+    "0x444400b7"
+  ],
+  "scope": "two real QWindow/QBackingStore XRGB top-levels, native input/focus/key text/resize/close; no complete Qt apps, popup/transient, GPU, ARM, physical hardware or package installation claim"
+}
