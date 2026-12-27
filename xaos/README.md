@@ -66,3 +66,10 @@ hardware. The guest logs unsupported musl syscall sentinels and a Qt
 size-hint warning; no substituted success or relaxed privilege is claimed.
 This is a genuine native single-canvas upstream app candidate, not an installed
 package or a claim of full application support.
+
+## Separate stable identity and modal candidate
+
+The legacy profile and its limits above remain unchanged. The separate
+[modal profile](MODAL.md) qualifies the same real XaoS app against the newer
+native modal QPA: Fractal menu action, ordinary zoom, and actual application-
+modal About dialog on the pinned Stage5 WM. It is not the default profile.

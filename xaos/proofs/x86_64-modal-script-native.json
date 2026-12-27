@@ -1,0 +1,33 @@
+{
+  "status": "PASS",
+  "modal_creates": [
+    [
+      "3",
+      "14",
+      "2"
+    ],
+    [
+      "5",
+      "28",
+      "2"
+    ]
+  ],
+  "blocked_canvas_changes": [
+    0,
+    0
+  ],
+  "zoom_after_modal_changed_pixels": 314504,
+  "zoom_crop_pixels": 395200,
+  "serial_sha256": "aa3ee6d33f93af86cc6f641b011177f4d3f303806114fe864c1eafc583d79c3a",
+  "screenshot_sha256": {
+    "before": "b7daea64bd637924fcdd744fdae65a8264adbabb98023d723db19bb079a6d09d",
+    "help-menu": "579830e91ea3c3d0dc48df0ea91d0a96b2ce113d9f5959bbfa329b15145f7d00",
+    "about": "7f181102209009c7f76ce3e84bf109f97ce8603d63096e29687e8dfb274db6b5",
+    "blocked-canvas": "b702f904801b24d6d2b5818a9971b9e53fd2fcafcd1d81c6b020a67bda159a4b",
+    "blocked-close": "1170a1a874903bc60188c4bf0af2ded4d153c46b3d508295833ae3f454effe71",
+    "about-reopen": "2d450771d4f0a86f010987009aa240a23e80deac8eb133a8564807ed9b190fe3",
+    "accepted": "f01e1024c5057855ee4505a1422a3bd89c88c1509fa7c4add1995368263b4baf",
+    "zoom-after-modal": "6cf2e0cc1cb7f1b5a08be812c1d97f2c5664a7ff3cd6675c7e23976b7c1242ff",
+    "closed": "ebbbbf8314925faf057a7b27dcde6288a5901509eedbe896ac4228d8e7b89035"
+  }
+}

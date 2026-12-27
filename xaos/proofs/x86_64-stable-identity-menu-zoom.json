@@ -1,0 +1,69 @@
+{
+  "status": "PASS stable Qt WId, role1 related fallback only; two native QEMU sessions; genuine XaoS 4.3.2 official patched app; no modal claim",
+  "sources": {
+    "revision": "85318a73f076443e234e5e41a8354b4441150c61",
+    "tree": "5aa8dfdfacfe85ff0e092fd739e4bf8958c83a28",
+    "archive": "235b01de127ea293a5f8e4609715b9a9499b6cd6ea7be1347a1ee684568a46ea",
+    "objects": "6c33452497ab17816698ec78fc227b86ed33637678218867f54a23052d6caa4c",
+    "patches": {
+      "dunit-status-title": "dc1cf194241111b33801040bd723b820c99980b1f26d05ac0ccbc6165a9dc988",
+      "fix-display-context-lifetime": "ace85c36225e35a7a65e6ea780d9e478213cddaecd8895214a3471e6f3d4835b"
+    }
+  },
+  "link": {
+    "elf": "d3b1d427b37b674d79ac6545e35366bbc6b23ea331bfd8a898a12d48a8bc37b6",
+    "bytes": 29419152,
+    "plugin": "8a3048a6461d148ea29b4d32fcde18ac00017a7bb0c8c873e040ff7134f6eee7",
+    "bridge": "755afe71e8f212dcf8a8a119dd70cd81d21df63e5f6b8aaa64a81b3d3ac8a92d",
+    "wm": "f34c40fd88c260ce05a58a77d71f5d47e8ca5e78ee1b583a75a85688f27f7106",
+    "kernel": "02c81e1ead9a3184876a9768026ad4ce1d95723e756122070c74288ce0f00d1f",
+    "iso": "4966a9a912fc8c6870559c5ca4cca60998f47c97561feeddae6379ec8f7a78c2"
+  },
+  "ordinary_zoom_run": {
+    "serial": "c0826b0125183032bcdfa2b07dfdbfb7fc577bc02a69e7d884df1a96b455bc14",
+    "screenshots": {
+      "before.png": "b2212b44fa18591e99ee1ca22ab090987f83d4c8a60a4600b1044071d48aa097",
+      "zoom.png": "8425f377d98181da01ddb98848d49b67ca66fbf43ee17df3812764e7f3c3844e",
+      "closed.png": "f45a51cebbadca80de5bd53a2e38f0023a410dad19125d3cc6046af6d6bdbe7e"
+    },
+    "changed_pixels": 314691,
+    "crop_pixels": 395200,
+    "exit": "0, reaped"
+  },
+  "menu_run": {
+    "serial": "013d06deb95e59fbf91d74eed59e1ff0068edb9e661909cb90140d638fe77724",
+    "commands": {
+      "command-0.json": "930a645550b2b334458688814d33f629b4e6bfd722b55b0cfd3e331882b1de52",
+      "command-1.json": "fcd2cf970a71eecc26b6419bbe255a09f6a372e15937e814b19812216f1845ec",
+      "command-2.json": "990fd1e062e2ca44ccb11c81104e6dffa8d0d448e9086a857dd9e0bcab189fc2",
+      "command-3.json": "e3544fbf857d0b94995b7fe3fa04d6682044fd8b227a6c83a734d5d04cbb579a",
+      "command-4.json": "d87fe4f2aa66962265b1cbfd73d34faddef541caf080e2af7b5ce01234db24fd"
+    },
+    "screenshots": {
+      "settled.png": "f1cfb2d9d0a2bc6fc259b33edbe7872907c19107adfb9393b61a30e4361a01ef",
+      "menu.png": "1a2e47613043d1d771d77273d1e9db7d73b6826480934df56d7e62bbbc9be5d9",
+      "menu-after-action.png": "1a71564701f031d27cd290c83e1e369822bfd6c7514f395de91ed49a07931765",
+      "outside-dismiss.png": "3bf9c3358a5834c44fc9dbb71b2e8380f8fea30deac03ea10e1761012029a0e2",
+      "zoom.png": "235e5e38c8604f7087abc7de79d2f387074acaec8dfad85d0bcce1b26e0a7956",
+      "closed.png": "25cd36cbccf9420e1355e1af64834c58b4fc9bb7e7209cd854cbb47b20465d27"
+    },
+    "observations": [
+      "Real Fractal menu",
+      "Actual Fast julia mode checked after click and app message Enabling: Fast julia mode",
+      "Toggle off, reopen menu, outside click dismisses",
+      "Canvas zoom changes after menu",
+      "Ordinary GUI close Exit0, reaped",
+      "QPA role=1 child attached parent=2 observed for menu"
+    ],
+    "post_popup_zoom_changed_pixels": 314680,
+    "crop_pixels": 395200,
+    "exit": "0, reaped"
+  },
+  "limits": [
+    "Modal bit7 absent in Stage4 compositor used",
+    "No XaoS native file dialog tested",
+    "No nested menu or keyboard grab support claim",
+    "CPU raster x86_64 QEMU offline only, no hardware or ARM claim",
+    "Guest emits known invalid syscall number and Qt raise/keyboard grab/size-hints unsupported warnings; no crash or blocked tested action"
+  ]
+}

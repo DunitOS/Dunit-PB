@@ -1,0 +1,113 @@
+{
+  "status": "PASS",
+  "app_sha256": "7192b8972f0c072dfebfe0c84fa3db9a8aca27c3b6212878d680b2fdbca5bef3",
+  "wm_sha256": "d52368e8ce6a5d1b1bc5abb73244b61b6f8aa1b94fa4ee77c5d744067cec2190",
+  "iso_sha256": "127cb6b3c7708b2c6f9aac3305ceec3ad6a6628fff4b3aa391afa951e0022643",
+  "serial_sha256": "bb6b1d0fabbc50ace3e507fe351b5d2bb10feaebcb42ead3b3c8c2f0f3291448",
+  "board_box": [
+    301,
+    191,
+    699,
+    532
+  ],
+  "dialog_box": [
+    370,
+    178,
+    612,
+    376
+  ],
+  "probe_points": [
+    [
+      448,
+      410
+    ],
+    [
+      448,
+      360
+    ],
+    [
+      448,
+      311
+    ]
+  ],
+  "blue_states": {
+    "before": [
+      true,
+      true,
+      false
+    ],
+    "after-cancel": [
+      true,
+      true,
+      false
+    ],
+    "after-move": [
+      false,
+      false,
+      true
+    ],
+    "after-undo": [
+      true,
+      true,
+      false
+    ]
+  },
+  "modal_visible_probe_indices": [
+    0
+  ],
+  "modal_visible_probe_states": {
+    "before": [
+      true
+    ],
+    "new-dialog": [
+      true
+    ],
+    "blocked-parent": [
+      true
+    ]
+  },
+  "board_after_cancel_exact": true,
+  "board_after_undo_exact": true,
+  "exit": 0,
+  "reaped": true,
+  "screenshots": {
+    "after-undo.png": "c918aeb1e72dca6ceaa83d7186d783b14222503f28ca30fd341ef3cc79bb3b82",
+    "menu-open.png": "53db7545e0ea33f4490dfd7b5ab7b76493c9ba46df526c5cc28e65b0ca12074a",
+    "after-move.png": "9110cd79ba9dbea58a4216edeef67c4916ebad762dbf0f8d3c769d486d694ae8",
+    "after-cancel.png": "761d34a8f1a74e5e8efed132a63e27217d961d3fed2afd802311ab96acb12d25",
+    "blocked-parent.png": "d82c3496ddeaa5b4604fd2a2699e70f8f57a31484942c79ece927100449af173",
+    "before.png": "bcbd257fb907dadc1b74bf805c5378e84af23e561b5c06161da71814b42f02b8",
+    "new-dialog.png": "7ef48916d17b7f2f9cca29a73c2db3057e2b0d514013d6d3f6bae6d6541b0d5f",
+    "after-close.png": "aa5653ea3a9661f7692e35842c91a8d20a44fc0fdf35061a5fa32ee273c65541"
+  },
+  "unsupported_syscall_count": 208,
+  "known_caveat": "Dialog title chrome displayed generic Window rather than New Game; actual genuine upstream dialog contents and Cancel visible. Unsupported syscall diagnostics and raise/keyboard grab notices preserved.",
+  "scope": "Ordinary upstream Peg-E Game menu, observed New Game modal, blocked parent interaction followed by actual Cancel, parent game move/undo/close; no other dialog/menu/keyboard modality or broad Qt/GPU/ARM/security claim.",
+  "kernel_sha256": "02c81e1ead9a3184876a9768026ad4ce1d95723e756122070c74288ce0f00d1f",
+  "initrd_sha256": "db59407494239f4fa2d64ea3decdca056ce0b59b54b815b0e06e1c15f52dcf5a",
+  "plugin_sha256": "8a3048a6461d148ea29b4d32fcde18ac00017a7bb0c8c873e040ff7134f6eee7",
+  "bridge_sha256": "755afe71e8f212dcf8a8a119dd70cd81d21df63e5f6b8aaa64a81b3d3ac8a92d",
+  "wm_patch_sha256": "c2655b35297d3956e8905a02f3c8e3a1ddf27f749af1b75d82105314018de12a",
+  "native_modal_role": "DUNIT-QPA created qt=3 native=12 parent=2 role=4",
+  "mode_scope": "Application modal within same process; other independent-peer scope not this test. Random board differed from V2, so only visibly exposed owner drag source was probed while modal shown, not occluded endpoints. Full board after Cancel and Undo exact.",
+  "schema": 1,
+  "upstream_revision": "8fd74569a37cda5a6593b42691e36cd4c0ad7b65",
+  "source_archive_sha256": "e38874e73b56feea6af6bf68445399480fec51a5db2774ed26a1a54a8b6a160b",
+  "source_date_epoch": 1784812256,
+  "sdk_revision": "9d918085ec4a407ab48611904bf700f1ffd8c858",
+  "wm_commit": "1b7ffa4c77bb51de44a5d52ec7574c8b132da637",
+  "build_profile": "modal",
+  "evidence_archive_sha256": "02821b311c28ff8952d3a4edf7caa9aca992bcf888f44d66b448df28107c84d4",
+  "original_v2_native_receipt_sha256": "0598346a4362c6e8f43769ce7244b9fbfd9e71fad051fc33873895be06383464",
+  "native_test_note": "In V3 the legal owner drag source was visible outside the modal, while other probe points were occluded. After Cancel the whole game board was pixel-identical and the same move succeeded. Earlier V2 also had all three board points visible and unchanged while modal was mapped.",
+  "fresh_recipe_replay": {
+    "status": "exact_native_ELF_and_all_13_application_objects",
+    "sdk_revision": "9d918085ec4a407ab48611904bf700f1ffd8c858",
+    "elf_sha256": "7192b8972f0c072dfebfe0c84fa3db9a8aca27c3b6212878d680b2fdbca5bef3",
+    "elf_bytes": 28471080,
+    "validator": "OK loads=4 symbols=67123",
+    "build_log_sha256": "f8e401d9962506c546d0750ccaac11480305123cd70820fe42ae11a30e2a9841",
+    "source_archive_sha256": "e38874e73b56feea6af6bf68445399480fec51a5db2774ed26a1a54a8b6a160b",
+    "scope": "Clean fresh source build exactly matches already native-qualified ELF. No additional QEMU run needed for identical executable; compiler artifacts verified."
+  }
+}

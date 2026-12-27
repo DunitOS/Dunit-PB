@@ -1,0 +1,16 @@
+{
+  "lib/libQt6BundledFreetype.a": "80867eb6db0c8063cebe245c69871e272f8ee69966ffc5eac590ba7250765f9d",
+  "lib/libQt6BundledHarfbuzz.a": "204d1e62e2a57dc2d0f635df577efa2dc8e39034e3401772710eab4aeabdbf0b",
+  "lib/libQt6BundledLibpng.a": "86d3967879b92ae7b1ca977e41a029ab1e2a3b31bb10038571c9bb38ad0dba9d",
+  "lib/libQt6BundledPcre2.a": "9383a1c63cc0639e2416db1bed8cad5ac5fd5d9c473584e39c1840d572995ec2",
+  "lib/libQt6BundledZLIB.a": "48db280c9ace64c238dabba056a3f4743a04d17a14bb916d1a89bc6cf3928538",
+  "lib/libQt6Core.a": "3047e4bc17acef9c9cbb33222472b03a9d8f78a4b329e0ccf5216384439c1d7f",
+  "lib/libQt6Gui.a": "e4f1b9185b155a12e70d835c0186df66dbdefd142c055509aab9d1e74e546605",
+  "lib/libQt6Widgets.a": "954810e987215849255fd92a4ab8837656c8609d70fe93eebdcb3545b74da0b7",
+  "src/widgets/CMakeFiles/Widgets_resources_1.dir/.qt/rcc/qrc_qstyle_init.cpp.o": "e24e49a680f88de8b67d9be393e153080b7491418830b6f7091fc35fb2897a88",
+  "src/widgets/CMakeFiles/Widgets_resources_2.dir/.qt/rcc/qrc_qstyle1_init.cpp.o": "0929fd847d131fa746ede2ab64906c370f654e0937f0dc039b61af393b4ab446",
+  "src/widgets/CMakeFiles/Widgets_resources_3.dir/.qt/rcc/qrc_qstyle_fusion_init.cpp.o": "c785f35bfefdb7adadffd55a93af76c8019050a3055c3b4e37344667c943479d",
+  "src/widgets/CMakeFiles/Widgets_resources_4.dir/.qt/rcc/qrc_qmessagebox_init.cpp.o": "d72087bb11953eaa017af518733d97593185b443797f05f866c02192bcf58a2f",
+  "src/gui/CMakeFiles/Gui_resources_1.dir/.qt/rcc/qrc_qpdf_init.cpp.o": "87c86ae4c9691e4328dff07c8cca6dc543bbb3b1c36c9d350953ef8be92a0749",
+  "src/gui/CMakeFiles/Gui_resources_2.dir/.qt/rcc/qrc_gui_shaders_init.cpp.o": "bb9673eabe0f033218718fa2efbde5047ffa39bb72ecd958b1b5f0bc9e7b3824"
+}

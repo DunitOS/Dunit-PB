@@ -1,0 +1,66 @@
+{
+  "status": "PARTIAL PASS: real menu/action/ordinary window close; ordinary zoom FAIL; no modal claim",
+  "sources": {
+    "revision": "85318a73f076443e234e5e41a8354b4441150c61",
+    "tree": "5aa8dfdfacfe85ff0e092fd739e4bf8958c83a28",
+    "archive": "235b01de127ea293a5f8e4609715b9a9499b6cd6ea7be1347a1ee684568a46ea",
+    "objects": "6c33452497ab17816698ec78fc227b86ed33637678218867f54a23052d6caa4c",
+    "patches": {
+      "dunit-status-title": "dc1cf194241111b33801040bd723b820c99980b1f26d05ac0ccbc6165a9dc988",
+      "fix-display-context-lifetime": "ace85c36225e35a7a65e6ea780d9e478213cddaecd8895214a3471e6f3d4835b"
+    }
+  },
+  "link": {
+    "elf": "da6152da32d6d1026efc31e4ce88f0966a8e358e05b4e3dbf96d532e1d5340bf",
+    "bytes": 29410192,
+    "plugin": "6d2082fcc0054699660552e35b555ed5bb42308e49602bcfec23380c838a9704",
+    "bridge": "00264e58c73ec1ac04742e0c6a0eb39995d7c92d874fbdaa594bc6887691f547",
+    "wm": "f34c40fd88c260ce05a58a77d71f5d47e8ca5e78ee1b583a75a85688f27f7106",
+    "kernel": "02c81e1ead9a3184876a9768026ad4ce1d95723e756122070c74288ce0f00d1f",
+    "iso": "ff1710b4ba71938c3f6641aa8a5b4da7bb84dfa6dc9dad18c1e786e328a27b67"
+  },
+  "menu_run": {
+    "serial": "6610d7c60b80314a4d1730c59061856d3684805397abec1edd61f61b039f3a4b",
+    "commands": {
+      "command-0.json": "930a645550b2b334458688814d33f629b4e6bfd722b55b0cfd3e331882b1de52",
+      "command-1.json": "fcd2cf970a71eecc26b6419bbe255a09f6a372e15937e814b19812216f1845ec",
+      "command-2.json": "990fd1e062e2ca44ccb11c81104e6dffa8d0d448e9086a857dd9e0bcab189fc2",
+      "command-3.json": "c4204c759e86983bc96f5223d3c38053852e4975ac21255d16564c3ba275517a",
+      "command-4.json": "6cabf5a1e0c6011d5d7e306b60433684b1764627fa502deb8478bb799eaa92f6",
+      "command-5.json": "e3544fbf857d0b94995b7fe3fa04d6682044fd8b227a6c83a734d5d04cbb579a",
+      "command-6.json": "d87fe4f2aa66962265b1cbfd73d34faddef541caf080e2af7b5ce01234db24fd"
+    },
+    "screenshots": {
+      "closed.png": "a196d6970eec44d09848a301403e3a183794b666663e0e63fca7833d06941418",
+      "menu-after-action.png": "aa18ccb21814a025e4f84ea5cc863db74d16ab11236c8c20020e1aad5740031a",
+      "menu.png": "ec0a02c6f6fe8c6d4f43d66b3a872e3d3fe3159a1879fbda40be4b24e8937b95",
+      "outside-dismiss.png": "9c8378ddc7b1cbbb334c7383661b3c76dbdfbfe244fc307be2df4c98f30c6f67",
+      "settled.png": "23b6e38ebd2858c1cd73486dda4bf433d75ba4a8b6760c173c2565bc1f400c48",
+      "zoom-3.png": "c4d54a91276e3aed378cb360d7b7fe17fb6e1c78cb57a6e67e5fd90e83755069"
+    },
+    "observations": [
+      "Fractal QMenu visible",
+      "Fast julia mode action checked after selection; app message Enabling: Fast julia mode",
+      "outside click dismissed menu, parent remains",
+      "GUI-EXIT app=xaos kind=0 code=0 and reaped client",
+      "no USER-FAULT or PANIC"
+    ],
+    "post_menu_zoom_changed_pixels": 54
+  },
+  "ordinary_zoom_run": {
+    "serial": "09be36436e4a4baafbd5612c97c68edb3137ee713356a3aaedfc604a3cf1495a",
+    "screenshots": {
+      "before.png": "6d69499c2e237669da6cf36d7bb5eac2b00cfe9e36baa7fe24432ef92fbbfdd4",
+      "closed.png": "f1b0f1d531d9e020842b7c34c467f3bf59688781f2571e86904820ad6a4d47d0",
+      "zoom.png": "b6c95b4be58cad627d5712c05897e8d730a60daa3f71accdd6d44b818dff3243"
+    },
+    "changed_pixels": 54,
+    "required_changed_pixels": 100000,
+    "status": "FAIL UI assertion, process Exit0/reaped"
+  },
+  "diagnostic_only": {
+    "elf": "89115c5b60c0265637db554ee6b8efd8ae0c32d89b1242a4b11b367e549878ca",
+    "serial": "597f18579760c9f0d8248199a82e2d42f2eb6f80097e7a4de457ce730fd3ab98",
+    "status": "Both original FractalWidget and MainWindow press buttons=1 and release buttons=0 observed with instrumented only trace; no app behavior changed; not proposed for release"
+  }
+}

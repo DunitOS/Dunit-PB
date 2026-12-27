@@ -1,0 +1,66 @@
+{
+  "status": "PASS",
+  "profile": "Peg-E 1.3.7 relinked against exact rebuilt QtWidgets and top-level-only multi-window QPA; ordinary single-game-window acceptance, no menu/dialog/tooltip/related claim",
+  "board_probe_points": [
+    [
+      592,
+      493
+    ],
+    [
+      592,
+      455
+    ],
+    [
+      592,
+      418
+    ]
+  ],
+  "blue_states_before_move_undo": [
+    [
+      true,
+      true,
+      false
+    ],
+    [
+      false,
+      false,
+      true
+    ],
+    [
+      true,
+      true,
+      false
+    ]
+  ],
+  "undo_crop": [
+    301,
+    191,
+    699,
+    532
+  ],
+  "undo_pixel_exact": true,
+  "app_sha256": "b2b8ae0b02e0360e102ac076abe2f04a8751436a2ebd0fbc57c3ac5fa1547875",
+  "iso_sha256": "87270063b01c700436b32c7e3cfd0cb2bfde31e2d049114cfcc2e3323313f9e1",
+  "serial_sha256": "382ecee0c64e69d402a3a3c302add07a898a54dcf3125ca1dc3dde16d0fbdf92",
+  "wm_sha256": "f34c40fd88c260ce05a58a77d71f5d47e8ca5e78ee1b583a75a85688f27f7106",
+  "initrd_sha256": "d9a9f3678e95d5858dbe6da07628c6333ac8dc54a608731f9b9bc592104bfef8",
+  "kernel_sha256": "02c81e1ead9a3184876a9768026ad4ce1d95723e756122070c74288ce0f00d1f",
+  "screenshots": {
+    "after-undo.png": "e639fda2b39c1a781c69ba9b5a967d676bd5cb5ee801bf814e6d71004bf8e7dd",
+    "after-move.png": "d54ffdf9a8f86f8cd88bf2692db40cf3fa1d991c41c1622003702872bfbcfbb7",
+    "before.png": "d5b33be5e83f204ce4d6f924e737e40750ef4c8441679318e24b74c79c25a73f",
+    "after-close.png": "86c0116389bbfe89674e366f1a42edc3c4bfb59b9befd4ad0265eb977d470e15"
+  },
+  "exit": 0,
+  "reaped": true,
+  "unsupported_syscall_count": 208,
+  "scope": "real native x86 QEMU; no menu/dialog/related, all Qt, ARM, GPU, physical, security or support guarantee",
+  "upstream_revision": "8fd74569a37cda5a6593b42691e36cd4c0ad7b65",
+  "source_archive_sha256": "e38874e73b56feea6af6bf68445399480fec51a5db2774ed26a1a54a8b6a160b",
+  "multi_plugin_sha256": "bcc5479a0212bba2fa2e9efd1026a59ade1d9996fefd676f1f5fbe8ddcad94a6",
+  "multi_bridge_sha256": "161d10b62a18b307c1aa7c72b05fe59adb1014da07fcdd10fd2c6b9aa7cf0357",
+  "qtwidgets_sha256": "954810e987215849255fd92a4ab8837656c8609d70fe93eebdcb3545b74da0b7",
+  "wm_commit": "968c4fc5ab0334c08eefb100352c63e302f352aa",
+  "build_profile": "multi",
+  "sdk_revision": "efcb146091e4aee051cdca2c148c2a90a3a18ba8"
+}

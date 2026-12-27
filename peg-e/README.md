@@ -34,10 +34,52 @@ See `proofs/x86_64-native.json` for the first proof, and
 `proofs/x86_64-canonical.json` plus `proofs/canonical-link-inputs.json`
 for the final qualified candidate.
 
-Unqualified: autosave/persistence, modal dialogs/popups (QPA currently single
-top-level), complete menus/actions/themes, multiwindow, translations, ARM,
+For the legacy default profile, unqualified: autosave/persistence, modal
+dialogs/popups (single top-level), complete menus/actions/themes, multiwindow,
+translations, ARM,
 actual hardware and full Qt/POSIX compatibility. The guest explicitly logs
 known unsupported musl syscall sentinels (statx, uname, flock, brk, readlink,
 chmod/fchmod, sched_getaffinity); no fake successful result or relaxed
 privileges. This is a genuine playable upstream application candidate,
 not an installed package or full port claim.
+
+
+## Opt-in QPA profiles (x86-64)
+
+The existing default `PEGE_QPA_PROFILE=legacy` and its original build proof
+remain unchanged. The two opt-in profiles link the **same upstream application
+source and original artwork** against separately built, exact pinned native
+QPA/bridge archives; no Peg-E source changes or system installation occur.
+
+- `PEGE_QPA_PROFILE=multi` uses the [two-top-level QPA](../qtgui/qpa/multi/README.md).
+  The genuine app passed real game move, pixel-exact Undo and normal close;
+  menus/dialogs remain unqualified in this profile.
+- `PEGE_QPA_PROFILE=modal` uses the isolated stable-identity native modal
+  QPA and DunitOS SDK revision `9d918085ec4a407ab48611904bf700f1ffd8c858`
+  with Dunit-WM `1b7ffa4c77bb51de44a5d52ec7574c8b132da637`
+  (the exact Stage5 V3 production candidate). Its genuine upstream Game
+  menu opened the New Game dialog (Algorithm, Difficulty, Seed, OK, Cancel);
+  an ordinary legal peg drag beginning on the visible parent board while
+  the dialog was mapped did not change the board. Mouse Cancel restored
+  the entire board pixel-for-pixel; the same drag then succeeded, Undo
+  restored the board exactly, and red close exited with code 0 and client reap.
+  The native role was application-modal. The dialog currently displays
+  generic Window chrome instead of the upstream New Game title. No keyboard
+  menu navigation, other dialogs, tooltips, arbitrary popup hierarchy,
+  system theme, persistence, full Qt/POSIX or ARM/hardware claim.
+
+For either opt-in profile, set `PEGE_QPA_PLUGIN` and `PEGE_QPA_BRIDGE`
+to the independently built qualified archive paths in the corresponding
+QPA candidate output. Set `DUNIT_OS_ROOT` to the exact clean SDK revision
+specified in [opt-in-link-inputs.json](proofs/opt-in-link-inputs.json).
+The build verifies every common Qt static library and resource object,
+the two explicitly supplied QPA archives, every newly compiled original
+Peg-E object against the canonical source-build receipt, and the final
+ELF digest against the selected qualified profile before staging. By default
+the output directories are separate (`peg-e-multi-candidate`,
+`peg-e-modal-candidate`); an existing directory is never overwritten.
+The archive pins require exact inputs, not merely a matching Qt version.
+
+See [two-top-level native proof](proofs/x86_64-multi.json) and
+[modal V3 native proof](proofs/x86_64-modal-v3.json) for the application-specific
+scope and exact identities. Known optional musl syscall diagnostics remain.

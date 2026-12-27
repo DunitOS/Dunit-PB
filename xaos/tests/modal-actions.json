@@ -1,0 +1,185 @@
+[
+  {
+    "delay": 4
+  },
+  {
+    "motion": [
+      -2200,
+      -1200
+    ]
+  },
+  {
+    "motion": [
+      748,
+      144
+    ]
+  },
+  {
+    "button": true
+  },
+  {
+    "button": false
+  },
+  {
+    "delay": 2
+  },
+  {
+    "screenshot": "help-menu.ppm"
+  },
+  {
+    "motion": [
+      20,
+      186
+    ]
+  },
+  {
+    "button": true
+  },
+  {
+    "button": false
+  },
+  {
+    "delay": 3
+  },
+  {
+    "screenshot": "about.ppm"
+  },
+  {
+    "motion": [
+      252,
+      190
+    ]
+  },
+  {
+    "button": true
+  },
+  {
+    "delay": 2
+  },
+  {
+    "button": false
+  },
+  {
+    "delay": 2
+  },
+  {
+    "screenshot": "blocked-canvas.ppm"
+  },
+  {
+    "motion": [
+      -702,
+      -404
+    ]
+  },
+  {
+    "button": true
+  },
+  {
+    "button": false
+  },
+  {
+    "delay": 2
+  },
+  {
+    "screenshot": "blocked-close.ppm"
+  },
+  {
+    "motion": [
+      430,
+      28
+    ]
+  },
+  {
+    "button": true
+  },
+  {
+    "button": false
+  },
+  {
+    "delay": 1
+  },
+  {
+    "motion": [
+      20,
+      186
+    ]
+  },
+  {
+    "button": true
+  },
+  {
+    "button": false
+  },
+  {
+    "delay": 2
+  },
+  {
+    "screenshot": "about-reopen.ppm"
+  },
+  {
+    "motion": [
+      -78,
+      278
+    ]
+  },
+  {
+    "button": true
+  },
+  {
+    "button": false
+  },
+  {
+    "delay": 3
+  },
+  {
+    "screenshot": "accepted.ppm"
+  },
+  {
+    "motion": [
+      102,
+      -177
+    ]
+  },
+  {
+    "delay": 0.3
+  },
+  {
+    "button": true
+  },
+  {
+    "delay": 2
+  },
+  {
+    "button": false
+  },
+  {
+    "delay": 4
+  },
+  {
+    "screenshot": "zoom-after-modal.ppm"
+  },
+  {
+    "motion": [
+      -2200,
+      -1200
+    ]
+  },
+  {
+    "motion": [
+      318,
+      116
+    ]
+  },
+  {
+    "button": true
+  },
+  {
+    "button": false
+  },
+  {
+    "delay": 4
+  },
+  {
+    "screenshot": "closed.ppm"
+  }
+]

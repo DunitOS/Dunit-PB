@@ -1,0 +1,89 @@
+{
+  "status": "PASS real XaoS 4.3.2 application-modal QMessageBox on Stage5 production-identical WM; ordinary parent behavior restored after modal",
+  "sources": {
+    "revision": "85318a73f076443e234e5e41a8354b4441150c61",
+    "tree": "5aa8dfdfacfe85ff0e092fd739e4bf8958c83a28",
+    "archive": "235b01de127ea293a5f8e4609715b9a9499b6cd6ea7be1347a1ee684568a46ea",
+    "objects": "6c33452497ab17816698ec78fc227b86ed33637678218867f54a23052d6caa4c",
+    "patches": {
+      "dunit-status-title": "dc1cf194241111b33801040bd723b820c99980b1f26d05ac0ccbc6165a9dc988",
+      "fix-display-context-lifetime": "ace85c36225e35a7a65e6ea780d9e478213cddaecd8895214a3471e6f3d4835b"
+    }
+  },
+  "link": {
+    "elf": "d3b1d427b37b674d79ac6545e35366bbc6b23ea331bfd8a898a12d48a8bc37b6",
+    "bytes": 29419152,
+    "plugin": "8a3048a6461d148ea29b4d32fcde18ac00017a7bb0c8c873e040ff7134f6eee7",
+    "bridge": "755afe71e8f212dcf8a8a119dd70cd81d21df63e5f6b8aaa64a81b3d3ac8a92d",
+    "wm": "a0004470991e2e82bdefe5c00c5abbc019d00b357b84db9294519bbe0d97e0b2",
+    "kernel": "02c81e1ead9a3184876a9768026ad4ce1d95723e756122070c74288ce0f00d1f",
+    "iso": "37ba6ce00f558f09dfac79f956876a8c1e3ef5087fce77afb58400dd91bb8f96"
+  },
+  "real_upstream_route": "Help > About invokes upstream ui_about() QMessageBox::about; no new application source edits after original 2 qualified patches",
+  "test": {
+    "serial": "34dca9433fc0941cc11b04965d001454e582b9766c9eebe537a5896b4b52a2e1",
+    "commands": {
+      "command-0.json": "cc82e9b8bfe921b89b0824edb76014468121ffebb256c94a3205178c0c51b4c1",
+      "command-1.json": "6b17abe1004e872b5b5dca2247b804be9e6ed3d2dfa177e04054b64286e7bcab",
+      "command-2.json": "85cc17f49caa69d3acb4789479507cdafa0d0477d04bb66f5cffc4e9e243551a",
+      "command-3.json": "c2d19d5f36e98a2dcd267522ad7fb2c06eacbc2634ab1b8f50e985341f7fa8b5",
+      "command-4.json": "8d7d5f2317f5fdff0ec5448530f534d2c658b807b53db99dfe944339a4888412",
+      "command-5.json": "f2b0b71eee0ab3e1e8f8d4a19b6d96563f18349c710e687228b62cd10ac9e7ad",
+      "command-6.json": "d87fe4f2aa66962265b1cbfd73d34faddef541caf080e2af7b5ce01234db24fd"
+    },
+    "screenshots": {
+      "before.png": "b7daea64bd637924fcdd744fdae65a8264adbabb98023d723db19bb079a6d09d",
+      "help-menu.png": "6fb6689614baa7c72d344c9b71740d38ec570e8f32ed9828ac7506b97f0543c8",
+      "about.png": "b17071097b1032ace7c4c466672618ca3d696dba4299ebde622615721cc38d4a",
+      "blocked-canvas.png": "423832449d1937912e1de9f39d0fb2e2e495825f0e5f805bf09d194f6087f114",
+      "blocked-close.png": "5b97159fd3df36292b0c7aeb1d4f2560aeb6c0edb0e23809bf2c543e7be727bf",
+      "about-reopen.png": "c87075cd492e3a36c9de0761340fb24b0b68cc223a734c6f17e4d13656210307",
+      "accepted.png": "1354e73f31641212f93123770893788fc6ff385d6709ba10d148be2eee9e4ed8",
+      "zoom-after-modal.png": "1f21bf03a6bd5797c8e0dbeaa4bd5b538e7defdabf3fdee5fc96ef1568dd45e6",
+      "closed.png": "04bc60e1847c596835276fd1596cc5bad9b7c3b9726d343fb7bb048c52716ac1"
+    },
+    "modal_creates": [
+      [
+        "3",
+        "15",
+        "2"
+      ],
+      [
+        "5",
+        "28",
+        "2"
+      ]
+    ],
+    "parent_exposed_canvas_crops": [
+      [
+        950,
+        170,
+        1080,
+        490
+      ],
+      [
+        950,
+        555,
+        1080,
+        710
+      ]
+    ],
+    "parent_exposed_canvas_diffs_during_modal": [
+      0,
+      0
+    ],
+    "parent_close_child_first": "click owner red close dismisses only modal, preserves parent; expected WM advisory child-first close routing, confirmed by Stage5 implementation owner",
+    "reopen": "second role=4 modal with new independent Qt/native identity",
+    "accept": "actual click displayed OK button closes about, parent remains",
+    "zoom_after_modal_changed_pixels": 314506,
+    "zoom_crop_pixels": 395200,
+    "exit": "0, reaped; no USER-FAULT/PANIC"
+  },
+  "limits": [
+    "No general modal hierarchy claim; app modal About only",
+    "No filesystem dialog tested",
+    "No network, hyperlink opened, or external access",
+    "QEMU x86_64 CPU raster only",
+    "Qt native title displays Window and known unsupported size-hints/keyboard-grab/raise warnings remain; does not invalidate tested behavior"
+  ]
+}
