@@ -1,0 +1,105 @@
+--- a/src/widgets/CMakeLists.txt
++++ b/src/widgets/CMakeLists.txt
+@@ -72,6 +72,9 @@
+     ELF_LINKER_DYNAMIC_LIST
+         QtWidgets.dynlist.in
+ )
++if(DUNIT AND DUNIT_RUNTIME_MODE STREQUAL "static" AND NOT BUILD_SHARED_LIBS)
++    qt_internal_set_exceptions_flags(Widgets TRUE)
++endif()
+ 
+ qt_internal_extend_target(Widgets CONDITION APPLE
+     NO_UNITY_BUILD_SOURCES
+--- a/src/widgets/kernel/qwidget.cpp
++++ b/src/widgets/kernel/qwidget.cpp
+@@ -13143,12 +13143,24 @@
+     if (QApplication::focusWidget() == q)
+         flags += 'F';
+     if (q->isVisible()) {
++#if defined(Q_OS_DUNIT)
++        // The qualified Dunit libc++ profile deliberately has no locale/
++        // iostream support. Coordinates in this diagnostic are ASCII integers.
++        flags += '<' + std::to_string(q->width()) + 'x' + std::to_string(q->height());
++        if (q->x() >= 0)
++            flags += '+';
++        flags += std::to_string(q->x());
++        if (q->y() >= 0)
++            flags += '+';
++        flags += std::to_string(q->y()) + '>';
++#else
+         std::stringstream s;
+         s << '<'
+           << q->width() << 'x' << q->height()
+           << std::showpos << q->x() << q->y()
+           << '>';
+         flags += s.str();
++#endif
+     } else {
+         flags += 'I';
+     }
+--- a/src/widgets/widgets/qabstractspinbox.cpp
++++ b/src/widgets/widgets/qabstractspinbox.cpp
+@@ -30,6 +30,12 @@
+ 
+ #include <QtCore/qpointer.h>
+ 
++// Preserve diagnostics without embedding the build checkout location.
++#if defined(Q_OS_DUNIT)
++#  define QT_WIDGET_SOURCE_FILE __FILE_NAME__
++#else
++#  define QT_WIDGET_SOURCE_FILE __FILE__
++#endif
+ QT_BEGIN_NAMESPACE
+ 
+ using namespace Qt::StringLiterals;
+@@ -1949,7 +1955,7 @@
+     QVariant ret;
+     if (Q_UNLIKELY(arg1.userType() != arg2.userType()))
+         qWarning("QAbstractSpinBox: Internal error: Different types (%s vs %s) (%s:%d)",
+-                 arg1.typeName(), arg2.typeName(), __FILE__, __LINE__);
++                 arg1.typeName(), arg2.typeName(), QT_WIDGET_SOURCE_FILE, __LINE__);
+     switch (arg1.userType()) {
+     case QMetaType::Int: {
+         const int int1 = arg1.toInt();
+@@ -1991,7 +1997,7 @@
+     QVariant ret;
+     if (Q_UNLIKELY(arg1.userType() != arg2.userType()))
+         qWarning("QAbstractSpinBox: Internal error: Different types (%s vs %s) (%s:%d)",
+-                 arg1.typeName(), arg2.typeName(), __FILE__, __LINE__);
++                 arg1.typeName(), arg2.typeName(), QT_WIDGET_SOURCE_FILE, __LINE__);
+     switch (arg1.userType()) {
+     case QMetaType::Int: ret = QVariant(arg1.toInt() - arg2.toInt()); break;
+     case QMetaType::Double: ret = QVariant(arg1.toDouble() - arg2.toDouble()); break;
+--- a/src/widgets/widgets/qdatetimeedit.cpp
++++ b/src/widgets/widgets/qdatetimeedit.cpp
+@@ -3,6 +3,12 @@
+ // Qt-Security score:critical reason:data-parser
+ 
+ #include <private/qapplication_p.h>
++// Preserve diagnostics without embedding the build checkout location.
++#if defined(Q_OS_DUNIT)
++#  define QT_WIDGET_SOURCE_FILE __FILE_NAME__
++#else
++#  define QT_WIDGET_SOURCE_FILE __FILE__
++#endif
+ #include <private/qdatetimeedit_p.h>
+ #include <qabstractspinbox.h>
+ #include <qapplication.h>
+@@ -22,7 +28,7 @@
+ 
+ //#define QDATETIMEEDIT_QDTEDEBUG
+ #ifdef QDATETIMEEDIT_QDTEDEBUG
+-#  define QDTEDEBUG qDebug() << QString::fromLatin1("%1:%2").arg(__FILE__).arg(__LINE__)
++#  define QDTEDEBUG qDebug() << QString::fromLatin1("%1:%2").arg(QT_WIDGET_SOURCE_FILE).arg(__LINE__)
+ #  define QDTEDEBUGN qDebug
+ #else
+ #  define QDTEDEBUG if (false) qDebug()
+@@ -1831,7 +1837,7 @@
+     QString t = edit->text();
+     const int pos = sectionPos(index);
+     if (Q_UNLIKELY(pos == -1)) {
+-        qWarning("QDateTimeEdit: Internal error (%s:%d)", __FILE__, __LINE__);
++        qWarning("QDateTimeEdit: Internal error (%s:%d)", QT_WIDGET_SOURCE_FILE, __LINE__);
+         return;
+     }
+     const int size = sectionSize(index);

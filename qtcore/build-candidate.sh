@@ -1,5 +1,5 @@
 #!/bin/sh
-# Build a native static QtCore or QtGui candidate; neither is an installable Qt package.
+# Build a native static QtCore, QtGui or QtWidgets candidate; neither is an installable Qt package.
 set -eu
 : "${QTBASE_SRC:?pinned QtBase release archive}"
 : "${QT_HOST_ARCHIVE:?pinned matching host-tools archive}"
@@ -16,10 +16,12 @@ case "$CANDIDATE_DIR" in /*) ;; *) echo "absolute candidate directory required" 
 here=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
 export DUNIT_LLVM_BIN
 component=${DUNIT_QT_COMPONENT:-Core}
+widgets=OFF
 case "$component" in
     Core) set -- -DFEATURE_gui=OFF ;;
-    Gui)
+    Gui|Widgets)
         gui_here="$here/../qtgui"
+        if [ "$component" = Widgets ]; then widgets=ON; fi
         set -- -DFEATURE_gui=ON -DQT_QPA_DEFAULT_PLATFORM=dunit -DQT_QPA_PLATFORMS=dunit \
             -DINPUT_opengl=no -DFEATURE_opengl=OFF -DFEATURE_vulkan=OFF -DFEATURE_egl=OFF \
             -DFEATURE_xcb=OFF -DFEATURE_wayland=OFF -DFEATURE_xlib=OFF -DFEATURE_fontconfig=OFF \
@@ -42,8 +44,11 @@ tar xzf "$QT_HOST_ARCHIVE" -C "$work/host"
  patch -p1 < "$here/patches/0002-refuse-unattested-launch.patch"
  patch -p1 < "$here/patches/0003-reproducible-mime-gzip.patch"
  patch -p1 < "$here/patches/0004-use-native-launch-attestation.patch"
- if [ "$component" = Gui ]; then
+ if [ "$component" != Core ]; then
      patch -p1 < "$gui_here/patches/0005-dunit-gui-compiler-profile.patch"
+ fi
+ if [ "$component" = Widgets ]; then
+     patch -p1 < "$here/../qtwidgets/patches/0006-dunit-widgets-profile.patch"
  fi)
 # Stage exact approved public ABI header as a normal project input. Do not
 # mutate the frozen C++ runtime sysroot or pretend an old kernel supports it.
@@ -72,7 +77,7 @@ PY
     -DQT_HOST_PATH="$work/host/host-prefix" -DCMAKE_BUILD_TYPE=Release \
     -DCMAKE_INSTALL_PREFIX=/dunit-qtcore -DBUILD_SHARED_LIBS=OFF \
     -DQT_BUILD_TESTS=OFF -DQT_BUILD_EXAMPLES=OFF -DQT_BUILD_TOOLS_BY_DEFAULT=OFF \
-    "$@" -DFEATURE_widgets=OFF -DFEATURE_network=OFF -DFEATURE_sql=OFF \
+    "$@" "-DFEATURE_widgets=$widgets" -DFEATURE_network=OFF -DFEATURE_sql=OFF \
     -DFEATURE_dbus=OFF -DFEATURE_concurrent=OFF -DFEATURE_xml=OFF -DFEATURE_testlib=OFF \
     -DFEATURE_icu=OFF -DFEATURE_glib=OFF -DFEATURE_openssl=OFF -DFEATURE_zstd=OFF \
     -DFEATURE_system_pcre2=OFF -DFEATURE_system_zlib=OFF -DFEATURE_ltcg=OFF -DBUILD_WITH_PCH=OFF \
@@ -85,9 +90,12 @@ PY
 # Ninja may start another compile before its generated include directories
 # are created. Create only empty directories, never substitute generated files.
 mkdir -p "$work/build/src/corelib/Core_autogen/include" "$work/build/src/corelib/.rcc"
-if [ "$component" = Gui ]; then
+if [ "$component" != Core ]; then
     mkdir -p "$work/build/src/gui/Gui_autogen/include" "$work/build/src/gui/.rcc"
-    ninja -C "$work/build" -j "${JOBS:-4}" Gui
+    if [ "$component" = Widgets ]; then
+        mkdir -p "$work/build/src/widgets/Widgets_autogen/include" "$work/build/src/widgets/.rcc"
+    fi
+    ninja -C "$work/build" -j "${JOBS:-4}" "$component"
     cd "$work/build"
     cp "$gui_here/tests/qtgui_raster.cpp" .
     "$work/profile/dunit-runtime-cxx" --target=x86_64-unknown-dunit \
@@ -101,7 +109,14 @@ if [ "$component" = Gui ]; then
     sha256sum lib/libQt6Gui.a lib/libQt6Core.a lib/libQt6BundledFreetype.a \
         lib/libQt6BundledHarfbuzz.a lib/libQt6BundledLibpng.a lib/libQt6BundledPcre2.a \
         lib/libQt6BundledZLIB.a qtgui_raster > "$work/artifacts.sha256"
-    printf '%s\n' 'Experimental QtGui raster library only; native guest verification required; no QPA/GUI window or installed Qt package.'
+    if [ "$component" = Widgets ]; then
+        sha256sum lib/libQt6Widgets.a >> "$work/artifacts.sha256"
+    fi
+    if [ "$component" = Widgets ]; then
+        printf '%s\n' 'Experimental QtWidgets libraries only; build the separate native QPA and witness before qualification.'
+    else
+        printf '%s\n' 'Experimental QtGui raster library only; native guest verification required; no QPA/GUI window or installed Qt package.'
+    fi
     exit 0
 fi
 ninja -C "$work/build" -j "${JOBS:-4}" Core

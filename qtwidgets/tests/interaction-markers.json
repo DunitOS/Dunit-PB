@@ -1,0 +1,255 @@
+{
+  "description": "Actual QWidget edit + button click + close through Dunit QPA",
+  "run": {
+    "actions": [
+      {
+        "wait_marker": "[GUI-PRESENT] app=qtwidgets_fixture",
+        "timeout": 50
+      },
+      {
+        "relative_motion": {
+          "x": -127,
+          "y": -127,
+          "repeat": 18,
+          "interval": 0.04
+        }
+      },
+      {
+        "relative_motion": {
+          "x": 127,
+          "y": 127,
+          "repeat": 2,
+          "interval": 0.04
+        }
+      },
+      {
+        "relative_motion": {
+          "x": 127,
+          "y": 0,
+          "repeat": 2,
+          "interval": 0.04
+        }
+      },
+      {
+        "relative_motion": {
+          "x": 12,
+          "y": 40,
+          "repeat": 1,
+          "interval": 0.04
+        }
+      },
+      {
+        "delay_ms": 250
+      },
+      {
+        "execute": "input-send-event",
+        "arguments": {
+          "events": [
+            {
+              "type": "btn",
+              "data": {
+                "down": true,
+                "button": "left"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "delay_ms": 100
+      },
+      {
+        "execute": "input-send-event",
+        "arguments": {
+          "events": [
+            {
+              "type": "btn",
+              "data": {
+                "down": false,
+                "button": "left"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "execute": "input-send-event",
+        "arguments": {
+          "events": [
+            {
+              "type": "key",
+              "data": {
+                "down": true,
+                "key": {
+                  "type": "qcode",
+                  "data": "a"
+                }
+              }
+            }
+          ]
+        }
+      },
+      {
+        "delay_ms": 100
+      },
+      {
+        "execute": "input-send-event",
+        "arguments": {
+          "events": [
+            {
+              "type": "key",
+              "data": {
+                "down": false,
+                "key": {
+                  "type": "qcode",
+                  "data": "a"
+                }
+              }
+            }
+          ]
+        }
+      },
+      {
+        "wait_marker": "DUNIT-QTWIDGETS native input A",
+        "timeout": 15
+      },
+      {
+        "relative_motion": {
+          "x": 0,
+          "y": 32,
+          "repeat": 1,
+          "interval": 0.04
+        }
+      },
+      {
+        "delay_ms": 200
+      },
+      {
+        "execute": "input-send-event",
+        "arguments": {
+          "events": [
+            {
+              "type": "btn",
+              "data": {
+                "down": true,
+                "button": "left"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "delay_ms": 100
+      },
+      {
+        "execute": "input-send-event",
+        "arguments": {
+          "events": [
+            {
+              "type": "btn",
+              "data": {
+                "down": false,
+                "button": "left"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "wait_marker": "DUNIT-QTWIDGETS native button clicked",
+        "timeout": 15
+      },
+      {
+        "delay_ms": 400
+      },
+      {
+        "execute": "screendump",
+        "arguments": {
+          "filename": "qtwidgets-interaction.ppm"
+        }
+      },
+      {
+        "relative_motion": {
+          "x": -127,
+          "y": -127,
+          "repeat": 18,
+          "interval": 0.04
+        }
+      },
+      {
+        "relative_motion": {
+          "x": 127,
+          "y": 117,
+          "repeat": 1,
+          "interval": 0.04
+        }
+      },
+      {
+        "relative_motion": {
+          "x": 127,
+          "y": 0,
+          "repeat": 1,
+          "interval": 0.04
+        }
+      },
+      {
+        "relative_motion": {
+          "x": 64,
+          "y": 0,
+          "repeat": 1,
+          "interval": 0.04
+        }
+      },
+      {
+        "delay_ms": 200
+      },
+      {
+        "execute": "input-send-event",
+        "arguments": {
+          "events": [
+            {
+              "type": "btn",
+              "data": {
+                "down": true,
+                "button": "left"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "delay_ms": 100
+      },
+      {
+        "execute": "input-send-event",
+        "arguments": {
+          "events": [
+            {
+              "type": "btn",
+              "data": {
+                "down": false,
+                "button": "left"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "wait_marker": "[GUI-EXIT] app=qtwidgets_fixture kind=0 code=0",
+        "timeout": 20
+      }
+    ]
+  },
+  "required": [
+    "DUNIT-QTWIDGETS shown",
+    "[GUI-PRESENT] app=qtwidgets_fixture",
+    "DUNIT-QTWIDGETS native input A",
+    "DUNIT-QTWIDGETS native button clicked",
+    "[GUI-EXIT] app=qtwidgets_fixture kind=0 code=0"
+  ],
+  "forbidden": [
+    "[USER-FAULT]",
+    "[PANIC]",
+    "Dunit QPA: native operation failed"
+  ]
+}

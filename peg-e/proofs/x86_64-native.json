@@ -1,0 +1,101 @@
+{
+  "source": {
+    "version": "1.3.7",
+    "revision": "8fd74569a37cda5a6593b42691e36cd4c0ad7b65",
+    "url": "https://codeload.github.com/gottcode/peg-e/tar.gz/8fd74569a37cda5a6593b42691e36cd4c0ad7b65",
+    "sha256": "e38874e73b56feea6af6bf68445399480fec51a5db2774ed26a1a54a8b6a160b",
+    "license": "GPL-3.0-or-later"
+  },
+  "build": {
+    "qt": "6.12.1",
+    "llvm": "23.1.5",
+    "native_arch": "x86_64-unknown-dunit",
+    "two_fresh_builds_byte_identical": true,
+    "elf_sha256": "7e0ba2a7752d20d3df87b64af7d5fe7679c365603b721fb74b4f79a641647579",
+    "elf_bytes": 28443640,
+    "elf_type": "ET_EXEC static, four non-WX LOADs, GNU_STACK RW, no INTERP; checker PASS",
+    "objects_sha256": {
+      "board.o": "77153196d58e6f6e240f65d8076c90a6f8d7cbf0fd04f3e80f8a190978ab9ea0",
+      "hole.o": "0226f9749f76253a9f0d0f3455d1032063662bf9f2333bb6b32bcce9ec19f443",
+      "locale_dialog.o": "f79fec8aeed3470861d383bb453079b441165e93082849d301f755223bc1fbe0",
+      "main.o": "6756c0c3949617f7971632940e6fbe2b946bffac02df88ba80ff4eb1be17a335",
+      "moc_board.o": "38d5895804d9de1ff58be19a3050c179b52f78c88ed41bc506efe1b4a4a84017",
+      "moc_locale_dialog.o": "c417dcf6d46fc967e2e427320dddd911c4e099e2b7bb176b99bdeb4e89c337a9",
+      "moc_window.o": "c59570d61b1bd9ec0840b783ebad9506058c77153e2b3ad3b3f2205e8d07725a",
+      "movement.o": "e97c5d00184702210cdcde9e5a73b2faa3c0b3f9b7379c5c49ff1a8507b1fb8b",
+      "peg.o": "cab8306557eac035b433d1dcb73fb8c374368483f57bf6545e8714b28ae2527e",
+      "puzzle.o": "55b4b240cb38dfe0496d6bbc8012a0d6ed525607bd08d754f8ee6c9f38d3c7ed",
+      "qrc_icon.o": "de6c07cb5b75660f127760f976ed7e389c4b362c11e6588a87f2d819b047bae7",
+      "static-platform.o": "b58eb3abe26674481491595bfdf44869715c89e70e033225b0e6227f5bb64771",
+      "window.o": "d9e6debbff4308b46e9b263e4e6cf61e440ad433ef1777851d0aa96768535ec5"
+    },
+    "static_inputs_sha256": {
+      "plugins/platforms/libqdunit.a": "a9804fc9c1e3dcc6d293321af0f9d872da3119b5ad076c38d83ac68ccf26ac7a",
+      "lib/libdunit_qpa_private.a": "9b92c07b8b6216a76b10a92b25359c68f7c1583949bece3b98dd6c2c067382be",
+      "lib/libQt6BundledFreetype.a": "80867eb6db0c8063cebe245c69871e272f8ee69966ffc5eac590ba7250765f9d",
+      "lib/libQt6BundledHarfbuzz.a": "204d1e62e2a57dc2d0f635df577efa2dc8e39034e3401772710eab4aeabdbf0b",
+      "lib/libQt6BundledLibpng.a": "86d3967879b92ae7b1ca977e41a029ab1e2a3b31bb10038571c9bb38ad0dba9d",
+      "lib/libQt6BundledPcre2.a": "9383a1c63cc0639e2416db1bed8cad5ac5fd5d9c473584e39c1840d572995ec2",
+      "lib/libQt6BundledZLIB.a": "48db280c9ace64c238dabba056a3f4743a04d17a14bb916d1a89bc6cf3928538",
+      "lib/libQt6Core.a": "3047e4bc17acef9c9cbb33222472b03a9d8f78a4b329e0ccf5216384439c1d7f",
+      "lib/libQt6Gui.a": "e4f1b9185b155a12e70d835c0186df66dbdefd142c055509aab9d1e74e546605",
+      "lib/libQt6Widgets.a": "6d35dd160e7c9fa3319988c4d081da051f04e99cc3d0c046858588a924ad33c0",
+      "src/widgets/CMakeFiles/Widgets_resources_1.dir/.qt/rcc/qrc_qstyle_init.cpp.o": "e24e49a680f88de8b67d9be393e153080b7491418830b6f7091fc35fb2897a88",
+      "src/widgets/CMakeFiles/Widgets_resources_2.dir/.qt/rcc/qrc_qstyle1_init.cpp.o": "0929fd847d131fa746ede2ab64906c370f654e0937f0dc039b61af393b4ab446",
+      "src/widgets/CMakeFiles/Widgets_resources_3.dir/.qt/rcc/qrc_qstyle_fusion_init.cpp.o": "c785f35bfefdb7adadffd55a93af76c8019050a3055c3b4e37344667c943479d",
+      "src/widgets/CMakeFiles/Widgets_resources_4.dir/.qt/rcc/qrc_qmessagebox_init.cpp.o": "d72087bb11953eaa017af518733d97593185b443797f05f866c02192bcf58a2f",
+      "src/gui/CMakeFiles/Gui_resources_1.dir/.qt/rcc/qrc_qpdf_init.cpp.o": "87c86ae4c9691e4328dff07c8cca6dc543bbb3b1c36c9d350953ef8be92a0749",
+      "src/gui/CMakeFiles/Gui_resources_2.dir/.qt/rcc/qrc_gui_shaders_init.cpp.o": "bb9673eabe0f033218718fa2efbde5047ffa39bb72ecd958b1b5f0bc9e7b3824"
+    }
+  },
+  "native": {
+    "kernel_sha256": "02c81e1ead9a3184876a9768026ad4ce1d95723e756122070c74288ce0f00d1f",
+    "root_archive_sha256": "6ee573d7818443fce3d16aed16578636d640bdffa35e2aa57150256407050963",
+    "iso_sha256": "afc496be41bc5e2eb8bce8226fa73dbc42602d696e755bc784d0528599665f68",
+    "qemu": "10.0.13 BIOS TCG x86_64 2 vCPU 1024MiB no NIC",
+    "screen": [
+      1920,
+      1080
+    ],
+    "board_undo_exact_crop": [
+      301,
+      191,
+      699,
+      532
+    ],
+    "move_screen_points": [
+      [
+        415,
+        225
+      ],
+      [
+        449,
+        259
+      ],
+      [
+        483,
+        293
+      ]
+    ],
+    "clean_exit": 0,
+    "desktop_reaped": true,
+    "screenshots_sha256": {
+      "before.png": "d4a8f9265bd319d57f16cbd4f4714c4e713f5d090ea6307b9196ea0c534ba47e",
+      "after-move.png": "4fbb5a1916b35d74778f46306a42964d8660a5387d6bcd1526458cc2e4b24bd1",
+      "after-undo.png": "f2937f0eaaa27be1b7bb9c2148b795e59bf61744c053f9c14385b07627b92ed7",
+      "after-close.png": "780cc2489e16e64e5eadc2ebf88f4a3c2eb12e513e57ab2daee45b8437eaccea"
+    },
+    "serial_sha256": "44b5ef30a53c3395c0117305b6a85ea598e73c2cc9520d322934c30cdfdfa451",
+    "unsupported_sentinel_calls": {
+      "brk": 2,
+      "uname": 7,
+      "flock": 7,
+      "readlink": 2,
+      "chmod": 1,
+      "fchmod": 1,
+      "sched_getaffinity": 1,
+      "statx": 187
+    }
+  },
+  "scope": "real upstream single-top-level app game drag, undo pixel-exact, clean close; no persistence/modal-dialogs/full Qt/ARM/hardware claim"
+}

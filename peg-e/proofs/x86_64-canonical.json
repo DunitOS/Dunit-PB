@@ -1,0 +1,62 @@
+{
+  "schema": 1,
+  "upstream_revision": "8fd74569a37cda5a6593b42691e36cd4c0ad7b65",
+  "upstream_archive_sha256": "e38874e73b56feea6af6bf68445399480fec51a5db2774ed26a1a54a8b6a160b",
+  "source_date_epoch": 1784812256,
+  "elf_sha256": "cc7f12a0221a3e6b4a7dfd081de7441b5aeddff5f46fcd6ab6f1b9de0bf76ace",
+  "bytes": 28443640,
+  "independent_rebuild_exact": true,
+  "object_hashes": {
+    "moc_locale_dialog.o": "c417dcf6d46fc967e2e427320dddd911c4e099e2b7bb176b99bdeb4e89c337a9",
+    "moc_window.o": "c59570d61b1bd9ec0840b783ebad9506058c77153e2b3ad3b3f2205e8d07725a",
+    "hole.o": "0226f9749f76253a9f0d0f3455d1032063662bf9f2333bb6b32bcce9ec19f443",
+    "board.o": "77153196d58e6f6e240f65d8076c90a6f8d7cbf0fd04f3e80f8a190978ab9ea0",
+    "main.o": "6756c0c3949617f7971632940e6fbe2b946bffac02df88ba80ff4eb1be17a335",
+    "peg.o": "cab8306557eac035b433d1dcb73fb8c374368483f57bf6545e8714b28ae2527e",
+    "static-platform.o": "b58eb3abe26674481491595bfdf44869715c89e70e033225b0e6227f5bb64771",
+    "moc_board.o": "38d5895804d9de1ff58be19a3050c179b52f78c88ed41bc506efe1b4a4a84017",
+    "puzzle.o": "55b4b240cb38dfe0496d6bbc8012a0d6ed525607bd08d754f8ee6c9f38d3c7ed",
+    "locale_dialog.o": "f79fec8aeed3470861d383bb453079b441165e93082849d301f755223bc1fbe0",
+    "movement.o": "e97c5d00184702210cdcde9e5a73b2faa3c0b3f9b7379c5c49ff1a8507b1fb8b",
+    "qrc_icon.o": "70798e7489a6c61fdbd5d25a151233eeaee218e151e4e23a9f98d51615816beb",
+    "window.o": "d9e6debbff4308b46e9b263e4e6cf61e440ad433ef1777851d0aa96768535ec5"
+  },
+  "qtwidgets_proof": "../../qtwidgets/proofs/x86_64-widgets.json",
+  "native": {
+    "iso_sha256": "81f2820a258375603322a6d7c2dc8a26c004dbc0add7702d16fa00b47c2c9eb5",
+    "serial_sha256": "b421e6e4c4be84f147c1ef35d7ec8a2672699d4aa0983bf4b13597254a24b6f9",
+    "screen": [
+      1920,
+      1080
+    ],
+    "board_undo_exact_crop": [
+      301,
+      191,
+      699,
+      532
+    ],
+    "drag_screen_points": [
+      [
+        542,
+        275
+      ],
+      [
+        542,
+        318
+      ],
+      [
+        542,
+        360
+      ]
+    ],
+    "exit": 0,
+    "reaped": true,
+    "screenshots_sha256": {
+      "before.png": "f973c545f4c9661e1bf7343b79725f5991aeea0210cdae04f0f83019d81d463e",
+      "after-move.png": "473dfa70528cb989241bd60ba2c09d41b1458f8025f2cf1d2738bdc80f1a3daf",
+      "after-undo.png": "c43ffdf8108f32fb8d5ef86269754f8a73bd21aa4dc48059db09404c62c75656",
+      "after-close.png": "8da39e3c6cd47372dc0b6ab663c940fb25bd494ddf9dc8c5fb4d3fa3fe13373d"
+    }
+  },
+  "scope": "native original app gameplay move, undo, close; not persistence/dialogs/general POSIX/ARM"
+}
