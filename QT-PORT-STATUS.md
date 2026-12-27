@@ -17,6 +17,7 @@ installable PBC package, production security, AArch64, or physical hardware.
 | [QtXml](qtxml/README.md) | Trusted generated DOM parse/edit/exact serialize | No general XML or hostile-input qualification |
 | [QtPrintSupport](qtprintsupport/README.md) | Native QPrinter writes a two-page A4 PDF, independent text and raster checks | No physical printer, CUPS, print dialogs or preview |
 | [JPEG QPA-independent plugin](qtjpeg/README.md) | Generated 47×35 RGB encode/decode, Q95/Q75, measured lossy error | Explicit static plugin; no general codec/hostile input claim |
+| [WebP QtImageFormats plugin](qtwebp/README.md) | Generated RGB/RGBA lossless roundtrip, all 14,469 channel values exact | No animation, external data or general codec coverage |
 | [Peg-E](peg-e/README.md), [XaoS](xaos/MODAL.md) | Upstream Qt6 native games/visualization menu, dialogs, actual board move/Undo and actual fractal zoom | Tested application paths only, no full app conformance |
 | [QFileDialog](qtwidgets/file-dialog-witness/README.md) | Real dialog lists generated local file, keyboard selects it, exact native QFile read and remove | No broad filesystem, external mount or general chooser claim |
 

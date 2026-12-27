@@ -1,0 +1,13 @@
+--- a/src/plugins/imageformats/webp/CMakeLists.txt
++++ b/src/plugins/imageformats/webp/CMakeLists.txt
+@@ -15,6 +15,10 @@
+         Qt::Core
+         Qt::Gui
+ )
++if(DUNIT AND DUNIT_RUNTIME_MODE STREQUAL "static" AND NOT BUILD_SHARED_LIBS)
++    qt_internal_set_exceptions_flags(QWebpPlugin TRUE)
++endif()
++
+ 
+ set_target_properties(QWebpPlugin PROPERTIES UNITY_BUILD OFF)
+ 

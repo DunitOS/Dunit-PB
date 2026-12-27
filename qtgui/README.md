@@ -32,3 +32,6 @@ adds verified native rendering of a small generated benign SVG.
 
 A separately pinned [JPEG plugin candidate](../qtjpeg/README.md)
 qualifies QImageReader/Writer native JPEG encode and decode of generated pixels.
+
+A separately pinned [WebP static plugin candidate](../qtwebp/README.md)
+qualifies lossless generated RGB/RGBA native image encode/decode.
