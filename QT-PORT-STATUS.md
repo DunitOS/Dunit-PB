@@ -1,0 +1,42 @@
+# Native Qt 6.12.1 status
+
+The Dunit SDK is the native target. These are source-only, static x86_64
+candidates using the pinned LLVM 23.1.5 native C++ runtime. A successful
+QEMU witness qualifies the reported behavior, **not all of Qt**, an
+installable PBC package, production security, AArch64, or physical hardware.
+
+| Component | Native behavior witnessed | Current boundary |
+|---|---|---|
+| [QtCore](qtcore/README.md) | QCoreApplication, queued callback/timer, ordinary file/data APIs; [QThreadPool/QPromise/QFuture](qtcore/threadpool/README.md), 64 tasks on two native worker threads | [QtConcurrent](qtcore/concurrent-blocker/README.md) disabled in frozen QtBase; needs new configuration and requalification |
+| [QtGui](qtgui/README.md) | CPU raster, QPainter, generated PNG exact pixels | No native GPU/EGL/Vulkan qualification |
+| [QtWidgets + native QPA](qtgui/qpa/modal/README.md) | Two top-level windows, scoped input/resize, Qt menus, native popup, window/application-modal dialogs, stable Qt identity distinct from native IDs | Mapped role immutability, explicit parent required, no blanket Qt window-system claim |
+| [Native title QPA](qtgui/qpa/title/README.md) | Initial/update title; scoped sibling unchanged; real Peg-E New Game chrome | Only tested titlebar semantics |
+| [QtSvg](qtsvg/README.md) | Generated SVG through QSvgRenderer, QSvgWidget and static image plugin | Simple generated shapes only |
+| [QtNetwork](qtnetwork/README.md) | Numeric IPv4 TCP and actual HTTP/1.1 with isolated QEMU peer | No TLS, DNS, IPv6, UDP, proxy, server/listen, HTTP/2 or general Internet qualification |
+| [QtSql](qtsql/README.md) | QSQLITE in-memory transactions, UTF-8/blob and QSqlQueryModel | File-backed database VFS still blocked; no other drivers |
+| [QtXml](qtxml/README.md) | Trusted generated DOM parse/edit/exact serialize | No general XML or hostile-input qualification |
+| [QtPrintSupport](qtprintsupport/README.md) | Native QPrinter writes a two-page A4 PDF, independent text and raster checks | No physical printer, CUPS, print dialogs or preview |
+| [JPEG QPA-independent plugin](qtjpeg/README.md) | Generated 47×35 RGB encode/decode, Q95/Q75, measured lossy error | Explicit static plugin; no general codec/hostile input claim |
+| [Peg-E](peg-e/README.md), [XaoS](xaos/MODAL.md) | Upstream Qt6 native games/visualization menu, dialogs, actual board move/Undo and actual fractal zoom | Tested application paths only, no full app conformance |
+| [QFileDialog](qtwidgets/file-dialog-witness/README.md) | Real dialog lists generated local file, keyboard selects it, exact native QFile read and remove | No broad filesystem, external mount or general chooser claim |
+
+## Next gates
+
+- Broaden ordinary QtWidgets interoperability: clipboard,
+  input composition, additional application workflows, real resize and
+  multi-monitor/DPI checks. Use existing scoped native SDK contracts, not X11
+  or Wayland as a substitute for missing native behavior.
+- QtDeclarative/QML/QtQuick needs independent native interpreter/render-loop
+  qualification; never remove guard pages or silently enable a JIT. GPU/RHI
+  remains a separate contract and hardware qualification.
+- Complete the networking, file-backed DB and print/display prerequisites
+  transparently. Preserve fail-closed behavior whenever native functionality
+  is unavailable.
+- The PBC recipe/container format, native dynamic/shared library loading,
+  public SDK CMake exports and AArch64 builds require their own reproducible
+  artifacts and qualification. Do not mix host libraries into Dunit binaries
+  or equate a compiled archive with an installed package.
+
+Update this page only with exact source/build/native evidence and link the
+corresponding receipts. The checked-in build instructions and generated
+qualification records remain the source of truth for each candidate.

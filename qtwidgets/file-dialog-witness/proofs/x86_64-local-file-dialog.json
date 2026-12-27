@@ -1,0 +1,79 @@
+{
+  "schema": 1,
+  "profile": "native-x86_64-QtWidgets-QFileDialog-local-file",
+  "qtbase_version": "6.12.1",
+  "os_sdk_commit": "9d918085ec4a407ab48611904bf700f1ffd8c858",
+  "os_title_integration_commit": "e67be02270214a561257acc76e6bdbd4564be46b",
+  "wm_commit": "497616921c5f00e937d5b082e8cfab0154ae10da",
+  "wm_sha256": "6ee4d3013a46a743036aef69355fc42fc93d827d08d5d2a2d8a9cb7313451cf5",
+  "kernel_sha256": "02c81e1ead9a3184876a9768026ad4ce1d95723e756122070c74288ce0f00d1f",
+  "qpa_plugin_sha256": "ca79aa47fa91ce5fac59a2a4d2b5dbd635adad769809a0a98e6f8de27c456e72",
+  "qpa_bridge_sha256": "fe3d23a931f21d2fd43e862eec7ca8743dd677c80c874a42298f191aedb3712a",
+  "elf": {
+    "sha256": "6025394030430c77a464444d73e1377a7545cc090f9c6612b1ee601c724dc506",
+    "bytes": 28208912
+  },
+  "native_run": {
+    "status": "PASS",
+    "iso_sha256": "c6aa07b38f40ccaa12267d2fab2b30fcded872b7d748ad89dc8cdeade2d34061",
+    "serial_sha256": "521ced1b9fa21943a8c97d5c953df004cdc49f9e68d8cdd2f6a6b3d02d3b563d",
+    "root": [
+      300,
+      133,
+      480,
+      320
+    ],
+    "dialog": [
+      210,
+      43,
+      640,
+      420,
+      330,
+      362,
+      588,
+      362
+    ],
+    "generated_guest_path": "/tmp/qtpick",
+    "screenshots": {
+      "closed.png": "f74dd4143e2e9143c2d1b9822bc3db6688922f7be1662dd7d28c143b51482102",
+      "file-dialog.png": "61fa4c6dd5c4bb5b71f76895f3f43991e83d358822a5f188e975d455f5022d26",
+      "parent.png": "b948b3c4b9c8d029f4f99ece303d13edeffc352d6e399ae2eb506bea42b7bdf6",
+      "selected-parent.png": "965c08f6948f213dde449599c526fe9bfa42086833fa1de5b09dbda89f8ef183",
+      "typed-file.png": "65ab3eb2f068688efb5fe95d371a2e773c02d82fba4222996d45d670e22a082b"
+    }
+  },
+  "native_pid": 5,
+  "native_map": [
+    [
+      1,
+      2,
+      0,
+      0
+    ],
+    [
+      2,
+      8,
+      2,
+      4
+    ]
+  ],
+  "generated_file_path": "/tmp/qtpick",
+  "verified_bytes": 36,
+  "file_removed": true,
+  "native_exit": 0,
+  "native_reaped": true,
+  "observed_optional_enosys_decimals": {
+    "1145307140": 2,
+    "1145307204": 1,
+    "1145307445": 139,
+    "1145307262": 1,
+    "1145307261": 1,
+    "1145307319": 1,
+    "1145307186": 1,
+    "1145307196": 1,
+    "1145307206": 1,
+    "1145307205": 1
+  },
+  "scope": "actual application-modal QtWidgets QFileDialog, generated local guest file typed name/Open, exact native data, removal, no host VFS or broad compatibility/security/hardware claim",
+  "reproducibility": "Independent portable witness rebuild against exact title QPA and verified QtWidgets/resource artifacts was byte-identical to native tested ELF."
+}

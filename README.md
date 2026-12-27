@@ -6,6 +6,8 @@ pinned source, apply reviewed patches, build with the Dunit SDK or musl
 toolchain, stage the declared commands and run normal acceptance tests.
 Compiled packages are separate artifacts, not checked into this repository.
 
+See [native Qt status](QT-PORT-STATUS.md) for verified module candidates, upstream applications and remaining gates.
+
 The planned native package manager is [PBC](PBC-ROADMAP.md), including
 multi-source discovery, installation, removal, and coordinated upgrades.
 

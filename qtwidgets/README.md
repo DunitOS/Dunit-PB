@@ -28,3 +28,6 @@ installed SDK package or broad Qt compatibility claim.
 
 A separately pinned [QtPrintSupport candidate](../qtprintsupport/README.md)
 qualifies native QPrinter output of a generated two-page PDF.
+
+[Native QFileDialog local file witness](file-dialog-witness/README.md)
+qualifies actual file listing, user selection and exact QFile read/remove.
