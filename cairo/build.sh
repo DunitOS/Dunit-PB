@@ -1,9 +1,9 @@
 #!/bin/sh
-# Experimental native Cairo CPU image-surface profile.
+# Native Cairo CPU, FreeType/Fontconfig and GObject boxed types profile.
 set -eu
 : "${DUNIT_SYSROOT:?set DUNIT_SYSROOT}"
 : "${DUNIT_NATIVE_CC:?set DUNIT_NATIVE_CC}"
-: "${DUNIT_GRAPHICS_STAGE:?set DUNIT_GRAPHICS_STAGE to merged qualified Pixman, FreeType, zlib, Fontconfig and Expat DESTDIR}"
+: "${DUNIT_GRAPHICS_STAGE:?set DUNIT_GRAPHICS_STAGE to merged qualified Pixman/FreeType/zlib/Fontconfig/Expat/GLib/GObject dependencies}"
 : "${DESTDIR:?set DESTDIR}"
 DUNIT_SYSROOT=$(CDPATH= cd -- "$DUNIT_SYSROOT" && pwd)
 DUNIT_NATIVE_CC=$(realpath "$DUNIT_NATIVE_CC")
@@ -32,6 +32,9 @@ d6166f03e4ddf5fad7bad76b81985cd1e65d4870a54d9fe55cec9db9559e3202  system/include
 PIXMAN
 )
 here=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+printf '%s  %s\n' f183d7fbd4167e97367371052d25b981a6a42ed90935dd73ff5d8c8ce6297bbc "$DUNIT_SYSROOT/lib/libc.a" | sha256sum -c -
+(cd "$DUNIT_GRAPHICS_STAGE"; sha256sum -c "$here/gobject-inputs.sha256")
+export CC="$DUNIT_NATIVE_CC"
 export PKG_CONFIG_PATH=
 work=$(mktemp -d)
 trap 'rm -rf -- "$work"' EXIT HUP INT TERM
@@ -67,7 +70,7 @@ CROSS
 meson setup "$work/build" "$work/cairo-1.18.6" --cross-file "$work/cross.ini" \
     --wrap-mode=nofallback --prefix=/system --libdir=lib --buildtype=release --default-library=static \
     -Dtests=disabled -Dfontconfig=enabled -Dfreetype=enabled -Dpng=disabled \
-    -Dzlib=disabled -Dglib=disabled -Dquartz=disabled -Dxcb=disabled -Dxlib=disabled \
+    -Dzlib=disabled -Dglib=enabled -Dquartz=disabled -Dxcb=disabled -Dxlib=disabled \
     -Dxlib-xcb=disabled -Ddwrite=disabled -Dtee=disabled -Dlzo=disabled \
     -Dgtk2-utils=disabled -Dspectre=disabled -Dsymbol-lookup=disabled
 meson compile -C "$work/build" -j "${JOBS:-2}"
@@ -75,3 +78,9 @@ DESTDIR="$DESTDIR" meson install -C "$work/build" --no-rebuild
 install -d "$DESTDIR/system/share/licenses/cairo"
 install -m 644 "$work/cairo-1.18.6/COPYING" "$work/cairo-1.18.6/COPYING-LGPL-2.1" \
     "$work/cairo-1.18.6/COPYING-MPL-1.1" "$DESTDIR/system/share/licenses/cairo/"
+
+# Fail rather than silently packaging the upstream optional component disabled.
+test -f "$DESTDIR/system/include/cairo/cairo-gobject.h"
+test -f "$DESTDIR/system/lib/pkgconfig/cairo-gobject.pc"
+grep -q '^#define CAIRO_HAS_GOBJECT_FUNCTIONS 1$' "$DESTDIR/system/include/cairo/cairo-features.h"
+nm -g --defined-only "$DESTDIR/system/lib/libcairo-gobject.a" | grep -q ' T cairo_gobject_surface_get_type$'

@@ -1,11 +1,11 @@
 format = 1
 name = "cairo"
 version = "1.18.6"
-description = "Native static Cairo CPU image-surface and FreeType/Fontconfig glyph profile"
+description = "Native static Cairo CPU image-surface and FreeType/Fontconfig glyph profile and GObject types"
 license = "LGPL-2.1-only OR MPL-1.1"
 package_type = "library"
 commands = []
-artifacts = ["system/lib/libcairo.a", "system/include/cairo/cairo.h", "system/include/cairo/cairo-ft.h", "system/include/cairo/cairo-deprecated.h", "system/include/cairo/cairo-features.h", "system/include/cairo/cairo-version.h", "system/lib/pkgconfig/cairo.pc", "system/lib/pkgconfig/cairo-ft.pc", "system/lib/pkgconfig/cairo-fc.pc", "system/share/licenses/cairo/COPYING", "system/share/licenses/cairo/COPYING-LGPL-2.1", "system/share/licenses/cairo/COPYING-MPL-1.1"]
+artifacts = ["system/lib/libcairo.a", "system/lib/libcairo-gobject.a", "system/include/cairo/cairo-gobject.h", "system/lib/pkgconfig/cairo-gobject.pc", "system/include/cairo/cairo.h", "system/include/cairo/cairo-ft.h", "system/include/cairo/cairo-deprecated.h", "system/include/cairo/cairo-features.h", "system/include/cairo/cairo-version.h", "system/lib/pkgconfig/cairo.pc", "system/lib/pkgconfig/cairo-ft.pc", "system/lib/pkgconfig/cairo-fc.pc", "system/share/licenses/cairo/COPYING", "system/share/licenses/cairo/COPYING-LGPL-2.1", "system/share/licenses/cairo/COPYING-MPL-1.1"]
 
 [source]
 kind = "archive"
@@ -16,5 +16,5 @@ sha256 = "1c767308174337a74694da0f3ec069c271452163a1ef4540964c50c301f157d4"
 mode = "musl-static"
 script = "build.sh"
 host_dependencies = ["curl", "tar", "xz", "patch", "meson", "ninja", "pkg-config", "gcc", "binutils", "coreutils", "python3"]
-target_dependencies = ["pixman", "freetype", "zlib", "fontconfig", "expat"]
+target_dependencies = ["pixman", "freetype", "zlib", "fontconfig", "expat", "gobject", "glib-core", "libffi-call", "pcre2"]
 targets = ["x86_64"]

@@ -4,7 +4,8 @@
       "exec /app/cairo_witness",
       "exec /app/cairo_font_witness",
       "exec /app/freetype-witness",
-      "exec /app/cairo_fc_witness"
+      "exec /app/cairo_fc_witness",
+      "exec /app/cairo_gobject"
     ]
   },
   "required": [
@@ -16,7 +17,11 @@
     "[FT-WITNESS] native exact glyph raster receipt complete",
     "/app/freetype-witness returned code=0",
     "[CAIRO-FC] 576 exact pixels, 128 opaque; real Fontconfig pattern to original unhinted O glyph OK",
-    "/app/cairo_fc_witness returned code=0"
+    "/app/cairo_fc_witness returned code=0",
+    "[CAIRO-GOBJECT] 12 distinct real boxed GTypes registered",
+    "[CAIRO-GOBJECT] matrix and rectangle independent boxed copies; enum value exact",
+    "[CAIRO-GOBJECT] surface and pattern ownership exact; surface destructor once; 117 exact CPU pixels",
+    "/app/cairo_gobject returned code=0"
   ],
   "forbidden": [
     "[CAIRO] mismatch",
@@ -25,6 +30,8 @@
     "[CAIRO-FT] mismatch",
     "[FT-WITNESS] FAIL",
     "[CAIRO-FC] mismatch",
-    "[CAIRO-FC] face status="
+    "[CAIRO-FC] face status=",
+    "[CAIRO-GOBJECT] FAIL",
+    "[USER-FAULT]"
   ]
 }

@@ -1,51 +1,82 @@
 {
   "archive_sha256": "b5361d436234343f2edcda622dc806fb755537bfb758836c32770d2ff53f086e",
-  "initial_failure_sha256": "ff71afcfff378a79eeadec2f0ac85c424da2d721e6fd4ed09363ed68b942154b",
-  "kernel_sha256": "7fc5591e82517759f46aa880c9f95fac855e78fece2c341803afe5f0044048ed",
-  "known_initial_blocker": "Cairo upstream access(R_OK) refused by Dunit; actual O_RDONLY open and close used only for the Dunit font file preflight. Preserved initial failure log.",
-  "runs": [
+  "cpu_pixels_gobject": 117,
+  "fixture_elf_sha256": {
+    "cairo_fc_witness": "fdbaf81f2a29feb4828ea85385ea11b7ff90bf96903cedf3908ad1c7c153abdb",
+    "cairo_font_witness": "16abacd60c4f16dfaac65bcc2a8ba724a2551b51d360315deebf3cbb7b782ea4",
+    "cairo_gobject": "ab91767aa357412a70de79c19935020cf49c68ff97135ee5a5b46c7d0fedc69e",
+    "cairo_witness": "8f6caa36a525c1ae26f958333340907207e4a89bad9449a44af5a8f2c397a7f0",
+    "freetype-witness": "c757311464f997ba752303824270291a9a6e57a049cb442bca11486a10d5018d"
+  },
+  "font_sha256": "4e76431ef90f9f94287ea4480d1048227ce6b16a1f66eed228484a7e1a64697b",
+  "gobject_archive_sha256": "98408c75f6873da308299bf187700e5750d7dfca0225f72789454c2c4668990e",
+  "independent_fixture_elf_pairs_identical": true,
+  "iso_sha256": "e90eac63315f6d86339c1422072f9ad108fde1ee33bfbedc418fe97b3810479c",
+  "kernel_sha256": "4379b10c46aa89621e577db7f8b8598505640804010b56d85b671ea325149320",
+  "known_diagnostics": "Existing Dunit brk ENOSYS fallback (invalid syscall 1145307140) and compatibility-only stack entropy without hardware trusted source retained; no new API/policy, not security qualification",
+  "limits": "ordinary trusted generated CPU and boxed ownership witness only; no GUI/GL/GPU/GTK/ARM/physical hardware/broad conformance or untrusted inputs claim",
+  "native_runs": [
     {
       "exit_codes": 0,
-      "lane": "one",
-      "scope": "FC glyph 576/128",
-      "sha256": "1546711e3791348337187bace4e832e08a817a1d007dad8d14f35c3d2ea4935e",
+      "lane": "a",
+      "processes": 5,
+      "result_sha256": "ce888a5e0bf0431f6e2607d4250f96543746a1837f2282ff0f18ea14c94ee110",
+      "serial_sha256": "b320a3127166369e19b6510fabffc406ce099fb5c7007a6d7833f6f45c99088c",
       "vfs": "clean"
     },
     {
       "exit_codes": 0,
-      "lane": "two",
-      "scope": "FC glyph 576/128",
-      "sha256": "beed50c085120d1bcdbf4cb94bed35715bf9c42ce149a5a54f2f9de5f9ccc0f1",
-      "vfs": "clean"
-    },
-    {
-      "exit_codes": 0,
-      "lane": "regression",
-      "scope": "CPU 418 px, FT 576/128, FC 576/128",
-      "sha256": "7b456a90740b73fe57bf4edbee8aa6bcb76ea82bf0f7b3b70e752860b42a9eda",
+      "lane": "b",
+      "processes": 5,
+      "result_sha256": "c287104292699a7f8d4ef758d7a165843a030042884e8ae612e1810d5f7169f8",
+      "serial_sha256": "a97859c00d393005ba8725a3fd18e7b412d09b7add60a094477d56a540ae9549",
       "vfs": "clean"
     }
   ],
-  "scope": "native static Cairo CPU, FreeType and Fontconfig explicit original pattern",
+  "new_artifacts": [
+    "system/include/cairo/cairo-gobject.h",
+    "system/lib/libcairo-gobject.a",
+    "system/lib/pkgconfig/cairo-gobject.pc"
+  ],
+  "ordinary_boxed_types": 12,
+  "prior_archive_unchanged": true,
+  "prior_changed_artifacts": [
+    "system/include/cairo/cairo-features.h"
+  ],
+  "prior_existing_artifacts_identical": [
+    "system/include/cairo/cairo-deprecated.h",
+    "system/include/cairo/cairo-ft.h",
+    "system/include/cairo/cairo-version.h",
+    "system/include/cairo/cairo.h",
+    "system/lib/libcairo.a",
+    "system/lib/pkgconfig/cairo-fc.pc",
+    "system/lib/pkgconfig/cairo-ft.pc",
+    "system/lib/pkgconfig/cairo.pc",
+    "system/share/licenses/cairo/COPYING",
+    "system/share/licenses/cairo/COPYING-LGPL-2.1",
+    "system/share/licenses/cairo/COPYING-MPL-1.1"
+  ],
+  "root_archive_sha256": "43857f27493d37419ce1baff4e1377e305bccb6401f8a972027d0aee7c553228",
+  "scope": "native static Cairo CPU, original FreeType/Fontconfig glyph witnesses and upstream GObject boxed types",
+  "source_sha256": "1c767308174337a74694da0f3ec069c271452163a1ef4540964c50c301f157d4",
   "stage_sha256": {
     "system/include/cairo/cairo-deprecated.h": "873654913917ec9623c0d6f4a940f8ea638c0954cd2c01471df570046bea2bbf",
-    "system/include/cairo/cairo-features.h": "cdf42390ef93578ca7faf71549312ab75816f503743fa3380ee329d34812b026",
+    "system/include/cairo/cairo-features.h": "5441201beb4bbc91c020e58c3c15e898014391c0f9747f8acd2a8d38aea6ebdb",
     "system/include/cairo/cairo-ft.h": "12052b31eb03c101bbc05681d9a360b6f314ecb435281edddada02b7a209f48a",
+    "system/include/cairo/cairo-gobject.h": "b991fec459ac2ffee2b731a8d740649d89cce3806db837ac7eed5ba7292ac4c9",
     "system/include/cairo/cairo-version.h": "d4401074043e74de0e5f5eab572592ae3745b88ed38a1c8753a26425866a2d39",
     "system/include/cairo/cairo.h": "222b9974837a2074a6e8919dd41e8a1ea56ff985f06fc3d341aa92658c43b859",
+    "system/lib/libcairo-gobject.a": "98408c75f6873da308299bf187700e5750d7dfca0225f72789454c2c4668990e",
     "system/lib/libcairo.a": "b5361d436234343f2edcda622dc806fb755537bfb758836c32770d2ff53f086e",
     "system/lib/pkgconfig/cairo-fc.pc": "c186093cb8302b462d8c61cc18b7488e1ad0c3556bd5dcc65e8428cd138d4771",
     "system/lib/pkgconfig/cairo-ft.pc": "27731e05ee254299810d234b2f1a69bb119cb2616f72887ee4ce856d6693437b",
+    "system/lib/pkgconfig/cairo-gobject.pc": "e700a7baf846acb1384705efb562dcd60c05914683d750c9270c8ab51edac108",
     "system/lib/pkgconfig/cairo.pc": "4f090a385c3fcdad9f4adcb85dc6ebc3d9ef6a8dd2c01c366885b4762ad9720f",
     "system/share/licenses/cairo/COPYING": "67228a9f7c5f9b67c58f556f1be178f62da4d9e2e6285318d8c74d567255abdf",
     "system/share/licenses/cairo/COPYING-LGPL-2.1": "9e9e8608c4cdda51a78cc3a385f4ec9a2e4c96d5ecad74ac8bca5fca3e563b7d",
     "system/share/licenses/cairo/COPYING-MPL-1.1": "53692a2ed6c6a2c6ec9b32dd0b820dfae91e0a1fcdf625ca9ed0bdf8705fcc4f"
   },
+  "sysroot_libc_sha256": "f183d7fbd4167e97367371052d25b981a6a42ed90935dd73ff5d8c8ce6297bbc",
   "target": "x86_64",
-  "two_full_stages_identical": true,
-  "witness_sha256": {
-    "cairo_fc_witness": "3e942c7c23fe6137733f334ce3fa570f90e4f19e947664022b094f9e27f0c489",
-    "cairo_font_witness": "6e2e49f08f60d17f71562141ad67cb0dd79725ce0bd400a24ba18dd83ee30999",
-    "cairo_witness": "f84954b43c509a7af46a419c9ccbf3b511dd76ee9072697eb677182f8d6930be"
-  }
+  "two_full_stages_identical": true
 }
