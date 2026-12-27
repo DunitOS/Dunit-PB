@@ -1,0 +1,48 @@
+--- a/meson.options
++++ b/meson.options
+@@ -163,3 +163,6 @@
+ 
+ option('dunit_gobject_only', type: 'boolean', value: false,
+        description: 'Build GLib and GObject using qualified call-only libffi; defer GIO/GI')
++
++option('dunit_gio_only', type: 'boolean', value: false,
++       description: 'Build GLib, GObject, GThread, GModule, GIO without GIRepository')
+--- a/meson.build
++++ b/meson.build
+@@ -2301,8 +2301,8 @@
+ gvdb_dep = dependency('gvdb')
+ 
+ libm = cc.find_library('m', required : false)
+-if get_option('dunit_gobject_only')
+-  if host_system != 'dunit' or get_option('dunit_core_only')
++if get_option('dunit_gobject_only') or get_option('dunit_gio_only')
++  if host_system != 'dunit' or get_option('dunit_core_only') or (get_option('dunit_gobject_only') and get_option('dunit_gio_only'))
+     error('The Dunit GObject profile requires Dunit and excludes core-only mode.')
+   endif
+   libffi_dep = dependency('libffi-call', version : '>= 3.0.0', method: 'pkg-config')
+@@ -2830,10 +2830,12 @@
+     subdir('gthread')
+     subdir('gmodule')
+     subdir('gio')
+-    subdir('girepository')
+-    subdir('fuzzing')
+-    if get_option('tests')
+-      subdir('tests')
++    if not get_option('dunit_gio_only')
++      subdir('girepository')
++      subdir('fuzzing')
++      if get_option('tests')
++        subdir('tests')
++      endif
+     endif
+   endif
+ endif
+@@ -2876,7 +2878,7 @@
+ rst2html5 = find_program('rst2html5', 'rst2html5.py', required: get_option('documentation'))
+ 
+ gnome = import('gnome')
+-if not get_option('dunit_core_only') and not get_option('dunit_gobject_only')
++if not get_option('dunit_core_only') and not get_option('dunit_gobject_only') and not get_option('dunit_gio_only')
+   subdir('docs/reference')
+ endif
+ 

@@ -1,0 +1,20 @@
+format = 1
+name = "harfbuzz"
+version = "15.2.0"
+description = "Experimental native HarfBuzz and FreeType integration with exact static C++ SDK runtime"
+license = "MIT"
+package_type = "library"
+commands = []
+artifacts = ["system/lib/libharfbuzz.a", "system/include/harfbuzz", "system/lib/pkgconfig/harfbuzz.pc", "system/share/licenses/harfbuzz"]
+
+[source]
+kind = "archive"
+url = "https://github.com/harfbuzz/harfbuzz/releases/download/15.2.0/harfbuzz-15.2.0.tar.xz"
+sha256 = "e2ec49090744383cdbe7df808c1cedaafba06a97be8dc4211fe546ba585f12cb"
+
+[build]
+mode = "musl-static"
+script = "build.sh"
+host_dependencies = ["curl", "tar", "xz", "python3", "binutils", "coreutils"]
+target_dependencies = ["freetype", "zlib"]
+targets = ["x86_64"]

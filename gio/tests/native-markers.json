@@ -1,0 +1,1 @@
+{"run":{"cmd":["exec /app/gio_witness"]},"required":["[GIO] actual regular file type,size,read,EOF and exact memory stream roundtrip OK","/app/gio_witness returned code=0","VFS handles clean"],"forbidden":["[PANIC]","VFS handles leaked","[USER-FAULT]","GLib-GIO-CRITICAL"]}

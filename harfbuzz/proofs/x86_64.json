@@ -1,0 +1,355 @@
+{
+  "format": 1,
+  "package": "harfbuzz",
+  "version": "15.2.0",
+  "profile": "core+hb-ft static C++ SDK runtime",
+  "target": "x86_64",
+  "mode": "musl-static",
+  "source_sha256": "e2ec49090744383cdbe7df808c1cedaafba06a97be8dc4211fe546ba585f12cb",
+  "source_digest_matches_publisher": true,
+  "signature_verified": false,
+  "upstream_sources_modified": false,
+  "source_file": "src/harfbuzz.cc",
+  "source_sha256_file": "2dbf1ffa1228a3fcad35a369fef67a469326b847786d7fa5add6a6b7716d1e44",
+  "native_sdk_runtime": {
+    "inputs": {
+      "libcxx_headers_sha256": "1bb0f3f1d802877c82296ae1869a7bac47f8570de1a81a0f680e316d0d313a3a",
+      "llvm_headers_sha256": "76c5ffb67ac308070a8a4647dc5982741c43d7b28cc86d0b5316ad2c61537a93",
+      "musl_headers_sha256": "892870a7f0cff79466808a6904355bc29739c22c75bdcfe6353efc8e28574f9b",
+      "package_inputs": {
+        "builtins": {
+          "archive_sha256": "510e2761d5daef95e1471638cc59062e848461755715c26cb8be0c2113fb8030",
+          "receipt_sha256": "b4c9df91137e378d7fe475bf800c4dc3f3a6098a31eca1918ee59988973f2d65"
+        },
+        "libcxx": {
+          "archive_sha256": "b22910627ab854bc65ea970de2ce256d88ac1ffe366b9b3769f1f68facc88cdb",
+          "receipt_sha256": "5788e920335c70929e237e199fad28c67a9ee920a6483e9847469d68339e8efe"
+        },
+        "libcxxabi": {
+          "archive_sha256": "a889143a74082f18d566e179b2a0cc4b540550b4418a9b096012361f06c93e2f",
+          "receipt_sha256": "1f990880d0924e63e5cbcb86e3cf2c0f98a79b46abb884c155f028acd0aa41d0"
+        },
+        "libunwind": {
+          "archive_sha256": "22522e0defadcef10f2e4a506747e56e08fa8a8d4b2944dc03b13b7da534a6bf",
+          "receipt_sha256": "f2249ce4c9c06fe414f1e218b1fb8fd0c8e40991ee18d221fa598beb4a8f54b4"
+        }
+      },
+      "sysroot_inputs": {
+        "include/dunit/syscall.h": "0bdbeec4aa5a9d7028f68a2f076602ffc439c45dbd966511aa4d01f859beb03c",
+        "include/stdio.h": "f158cf8fed586a99533f0d16de2f5e0b4678a3b5bd2aac619c1d277e7bc2811b",
+        "include/string.h": "714a7724b0051be159c0fb7ec7f97c4ff9dd16c22e1be926c957f747cc6a8906",
+        "lib/crt1.o": "0bf7d10e84d9503a9790717c993f6b0a3da8e664c4b95afe1ac8b1c80288f9a1",
+        "lib/crti.o": "00741e79ec4076ba78d36f47ad34875a22d744bd587dcdf2dc40ecd898211826",
+        "lib/crtn.o": "8ed7acba3a8365b6a7290bf6d3e220185c538961dbb1118e170d7699789d832d",
+        "lib/libc.a": "f183d7fbd4167e97367371052d25b981a6a42ed90935dd73ff5d8c8ce6297bbc"
+      }
+    },
+    "llvm_version": "23.1.5",
+    "mode": "static",
+    "profile": "dunit-cxx20-runtime-project",
+    "source_sha256": "fb50b1eac93ddeb3aa8dab4cfe324dff74f4a9c2bdee6160c9e36188f8d06a6e",
+    "target": "x86_64-unknown-dunit"
+  },
+  "sdk_driver_hashes": {
+    "dunit_cxx.py": "67a30f9ed9498a6b4ec0f6370e43c1aa826fc4df0cf007bdc079da8169452a8f",
+    "dunit_cxx_runtime.py": "c4f9830a5ba66ad6ea6b7111004a553496573c7fa7b916841f1cd894ff3425fc",
+    "dunit_cxx_runtime_project.py": "afc1ec0407095c647f51878d49cd57a0754ee659ce1e539ae168b37bca924f29",
+    "dunit_cxx_runtime_shared.py": "6473b93ffbb8d126e9b37306c4d513a6e7ad46fd456f3812c219439f33c0bab5"
+  },
+  "native_compiler_sha256": "2033aa32d783adec2a3d30a5d9229b60d9a7594ad73e19e87c3fd2b5ed21a9c2",
+  "native_linker_sha256": "6f4b80ec87e2f2aca80a90564b0cbff2e223ba95cba1c8a40f288ae4e74f6337",
+  "compile_flags": [
+    "-O2",
+    "-DHAVE_PTHREAD=1",
+    "-DHAVE_ATEXIT=1",
+    "-DHB_NO_MMAP=1",
+    "-DNDEBUG",
+    "-DHAVE_FREETYPE=1",
+    "-DHAVE_FT_GET_TRANSFORM=1",
+    "-DHAVE_FT_GET_VAR_BLEND_COORDINATES=1",
+    "-DHAVE_FT_SET_VAR_BLEND_COORDINATES=1",
+    "-DHAVE_FT_DONE_MM_VAR=1"
+  ],
+  "native_pthread_backend": true,
+  "native_archive_members": 1,
+  "native_archive_type": "x86_64 ELF ET_REL",
+  "object_sha256": "48800f4f8b8568a9119b1e1b3b81e0d31fb9eac1f2a90f8f52221e63c435a992",
+  "reproducibility": {
+    "independent_clean_recipe_builds": 2,
+    "all_staged_files_identical": true,
+    "manual_initial_build_matches": true,
+    "both_compiled_witnesses_identical": true,
+    "generated_font_identical": true
+  },
+  "artifacts": {
+    "system/include/harfbuzz/hb-aat-layout.h": {
+      "bytes": 57382,
+      "sha256": "19260855effa365dabbea60543813bdb88c67835aa347b7970e416906f3ff392"
+    },
+    "system/include/harfbuzz/hb-aat.h": {
+      "bytes": 1243,
+      "sha256": "bce10093cad39cfbd5355d763368b22a04ae2bec9289ef0642e5f752bd6e79ff"
+    },
+    "system/include/harfbuzz/hb-blob.h": {
+      "bytes": 4731,
+      "sha256": "710fe0a1be3b3a344154939be9bf6cc30674f6abd4ae0fcc0d3144b9d6b9a6bd"
+    },
+    "system/include/harfbuzz/hb-buffer.h": {
+      "bytes": 32353,
+      "sha256": "6a5baa80420a7bb89e02ad575609cd3b94cc5f0dcc7a58fbb60be9af9ec2d5f0"
+    },
+    "system/include/harfbuzz/hb-common.h": {
+      "bytes": 13574,
+      "sha256": "5238d77823c4fc37ad37aff7422b1fe5157fcd10c706862db7c37dcb975e3b37"
+    },
+    "system/include/harfbuzz/hb-cplusplus.hh": {
+      "bytes": 6695,
+      "sha256": "e6aa3fee07a1384316172a4ab28ba2b710cc2710c952d2bdbfead348c7887b0e"
+    },
+    "system/include/harfbuzz/hb-deprecated.h": {
+      "bytes": 13451,
+      "sha256": "0e957a731ee97c5bc813fe9f3e01600a0e61e43af557581874a5a82079d069cb"
+    },
+    "system/include/harfbuzz/hb-draw.h": {
+      "bytes": 15245,
+      "sha256": "c121d6ffed28256074ff4ac921231d330e47f81ac51c65aff9a534a60ddf6af4"
+    },
+    "system/include/harfbuzz/hb-face.h": {
+      "bytes": 6464,
+      "sha256": "fd53fe46728fbd055f2e7232d9c38510320a879ee508147e7c1a2b1c9b5cbaba"
+    },
+    "system/include/harfbuzz/hb-features.h": {
+      "bytes": 3129,
+      "sha256": "ebe6be23af75fe84df2cb0a3a49eceb4a099990790abadc8ee0f75c42178deb6"
+    },
+    "system/include/harfbuzz/hb-font.h": {
+      "bytes": 42493,
+      "sha256": "7b969a428cbb7e5fe010f96c137ebe27b7e98e333b04aa0056055c5e9e3bd65a"
+    },
+    "system/include/harfbuzz/hb-ft.h": {
+      "bytes": 4839,
+      "sha256": "e5a128de581bad91eec64eb057a26dbb4539b60cafa6017d5ca2578cfe0de3e8"
+    },
+    "system/include/harfbuzz/hb-map.h": {
+      "bytes": 3347,
+      "sha256": "b073aa19718e43e3535caeddc0015a4e45a89032a76059cc5ab8f3f0d220bece"
+    },
+    "system/include/harfbuzz/hb-ot-color.h": {
+      "bytes": 5118,
+      "sha256": "187e95990bb37e5e124ba7fc2fa8b42975717502531759a0f298916df17d5158"
+    },
+    "system/include/harfbuzz/hb-ot-deprecated.h": {
+      "bytes": 4130,
+      "sha256": "c3a9878ac0633d5e6d7e16821114ad4555458a6924100581f0d16fef5728b1c4"
+    },
+    "system/include/harfbuzz/hb-ot-fetch.h": {
+      "bytes": 3736,
+      "sha256": "e574d686e1a00e3df6d31f2b92849b8330ba295012556bb190056fc7a5d00296"
+    },
+    "system/include/harfbuzz/hb-ot-font.h": {
+      "bytes": 1410,
+      "sha256": "e62d178aa73ef9c80b08d3c076db3e99bb8cb4e8219e978e793ef7ffe965f8f1"
+    },
+    "system/include/harfbuzz/hb-ot-layout.h": {
+      "bytes": 19539,
+      "sha256": "073f5222dba1761dccfb55ad38fedf0560259e1d63f037bf3414e9276be3bb8c"
+    },
+    "system/include/harfbuzz/hb-ot-math.h": {
+      "bytes": 13761,
+      "sha256": "4e737e5ed9dcb3db18a64534a1ff2faf638ef720dc30db0ee821324099432f90"
+    },
+    "system/include/harfbuzz/hb-ot-meta.h": {
+      "bytes": 2553,
+      "sha256": "1d38c9bcbc0d417f8b7e0e818c2f5f9b83d2abddc39f2f116cc0ae84157a572d"
+    },
+    "system/include/harfbuzz/hb-ot-metrics.h": {
+      "bytes": 6035,
+      "sha256": "788a493674bd17b8b5995b2e050cb3eedcd3ad812e79033a017487b5ae6fdbb5"
+    },
+    "system/include/harfbuzz/hb-ot-name.h": {
+      "bytes": 5536,
+      "sha256": "5be924687f71a0f98149b1987f3de3fd766ed9e84c4e144250e97048a36cb1ac"
+    },
+    "system/include/harfbuzz/hb-ot-shape.h": {
+      "bytes": 2339,
+      "sha256": "fd484f67e5c0d99cd428a2debadface7e80f7163b9c1be150cf1860fabe050c6"
+    },
+    "system/include/harfbuzz/hb-ot-var.h": {
+      "bytes": 5209,
+      "sha256": "9c438bc34f43afcc95c3f5f390b929903156af93e19473fc29daa650d98cf20e"
+    },
+    "system/include/harfbuzz/hb-ot.h": {
+      "bytes": 1527,
+      "sha256": "b1f9eb217039400ca9031f6a84a85cb879fc16fa0ca927ed453c17d2c3e05429"
+    },
+    "system/include/harfbuzz/hb-paint.h": {
+      "bytes": 54911,
+      "sha256": "ba9e2d78eebed719ef0b7c21229d4fe0d55466e891d15abcde7e1f94de17788d"
+    },
+    "system/include/harfbuzz/hb-script-list.h": {
+      "bytes": 20664,
+      "sha256": "898de25adaf9253471d9f1351a6c90e3547e1470dd2f468ab19a86561868182b"
+    },
+    "system/include/harfbuzz/hb-set.h": {
+      "bytes": 5144,
+      "sha256": "f19c6a8dea1733d749f6cebe6a7366a9ece37a0020bd1153b233f1fbb72d3440"
+    },
+    "system/include/harfbuzz/hb-shape-plan.h": {
+      "bytes": 4121,
+      "sha256": "03555c82558fa347e96549ec99698fae790c2cfb9ee795c5ea48ff4134e06224"
+    },
+    "system/include/harfbuzz/hb-shape.h": {
+      "bytes": 2344,
+      "sha256": "3adfcf510853bc118a120b7633c0e4d15134e4ac4bdf7911cb85511887e7e328"
+    },
+    "system/include/harfbuzz/hb-style.h": {
+      "bytes": 3340,
+      "sha256": "6e88aec3ae6db176b37e4d6089923f78859134a26fd12b33b40b772e91673b5a"
+    },
+    "system/include/harfbuzz/hb-unicode.h": {
+      "bytes": 22980,
+      "sha256": "6131f0eb9e411fa392101f58793f4e4347ec3bc6fe45226736b186004cea8038"
+    },
+    "system/include/harfbuzz/hb-version.h": {
+      "bytes": 2597,
+      "sha256": "ab64ea96d266921b56672d897af99852e3a9a4d4d74d5c1a797a3bcb0ae5dcd0"
+    },
+    "system/include/harfbuzz/hb.h": {
+      "bytes": 1555,
+      "sha256": "31a1b53db3ee4395916e6d4f105b2c64772b8037bbb97d0e6d1e4a905eb6c6c9"
+    },
+    "system/lib/libharfbuzz.a": {
+      "bytes": 2962058,
+      "sha256": "46620cda5a60ec3b3a33d9616d7c37478e366ba9fa30b816694d4417f5cd161d"
+    },
+    "system/lib/pkgconfig/harfbuzz.pc": {
+      "bytes": 313,
+      "sha256": "97a036010888c9284267f48b98a32362b5c74f0c0b1a100854a30aa9edd9f408"
+    },
+    "system/share/licenses/harfbuzz/COPYING": {
+      "bytes": 1971,
+      "sha256": "ba8f810f2455c2f08e2d56bb49b72f37fcf68f1f4fade38977cfd7372050ad64"
+    },
+    "system/share/licenses/harfbuzz/COPYING-ms-use": {
+      "bytes": 1141,
+      "sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383"
+    }
+  },
+  "fixture": {
+    "font": "original geometric TTF CC0-1.0; host FontTools 4.61.1",
+    "font_sha256": "e3d746cd6112a28e8f34f169a878e676e861698dc61cd9ed41fb5a06557f200d",
+    "font_bytes": 1700,
+    "font_glyph_count": 8,
+    "upem": 1000,
+    "witness_elf_sha256": "6674dd104d931fe6fd36513d098bdd4a61ee830fd477d8a70e864f0dcad44552",
+    "witness_bytes": 2953232,
+    "gsub_ligature": "AV fi -> [1,2,3,6] clusters[0,1,2,3]",
+    "gpos_kerning": "A advance 510, V600; -90 units",
+    "features_off": "[1,2,3,4,5] advances [600,600,300,320,260]",
+    "utf8_repeat32": "\u00e9A -> [7,1] clusters[0,2] advances[500,600]",
+    "nominal_and_extents": true,
+    "font_blob_memory_only": true
+  },
+  "native_runs": [
+    {
+      "kernel_sha256": "4379b10c46aa89621e577db7f8b8598505640804010b56d85b671ea325149320",
+      "iso_sha256": "23da4d7b3645bc3e5a0630da9046f10069f6d9c803e92607ef21cc13f87555c5",
+      "serial_sha256": "362908c84306805a40d63bf6199cc3b3f997f4e268a00a0685028652a30c134e",
+      "cpus_presented": 1,
+      "qemu_cpu": "qemu64",
+      "hb_ft_exit_code": 0,
+      "core_exit_code": 0,
+      "both_vfs_handles_clean": true,
+      "unsupported_brk_fallback_counts": [
+        2,
+        2
+      ]
+    },
+    {
+      "kernel_sha256": "4379b10c46aa89621e577db7f8b8598505640804010b56d85b671ea325149320",
+      "iso_sha256": "23da4d7b3645bc3e5a0630da9046f10069f6d9c803e92607ef21cc13f87555c5",
+      "serial_sha256": "64c54d995176a7fa2be849f91aaebb48bfa949bd7949fb3dc62c186a935d03d4",
+      "cpus_presented": 2,
+      "qemu_cpu": "default",
+      "hb_ft_exit_code": 0,
+      "core_exit_code": 0,
+      "both_vfs_handles_clean": true,
+      "unsupported_brk_fallback_counts": [
+        2,
+        2
+      ]
+    }
+  ],
+  "scope": "Trusted generated font and ordinary known Latin text only. No variable font or concurrent shaping, hostile input/security, all scripts, font file access, rasterization, subset, vector, GPU, WASM, dynamic loader, AArch64, Pango or Qt/GTK qualification. Known musl brk ENOSYS fallback retained.",
+  "supersedes_core_only_profile": true,
+  "dependencies": {
+    "freetype": {
+      "version": "2.15.0",
+      "archive_sha256": "918d74e5c65a700df492628c8b9c7c2a535b6b3166801ca62b232a3292383806",
+      "pkgconfig_sha256": "6d603cf93792ded201785e32aa113ed175251a61725acf11af7887025aa44413",
+      "source_recipe_proof_sha256": "fd2e070af86ad8562d9bb7421a99550ce1141b75f0af09054aba17a67da3f958"
+    },
+    "zlib": {
+      "version": "1.4",
+      "archive_sha256": "16eb40b0363fbf80da187a3a8b937e664e88a0ec345ec73c38612c8689828209",
+      "pkgconfig_sha256": "19efb0a412bc821426b6e50e94f5a2001011aa7c0ddce9b9fb3aa2ff717f4794"
+    },
+    "full_dependency_file_manifest_sha256": "2bfa9d2162d008009bf6ae67ec390a8f71ba9a5a4d3d6a244def59cc2ba90f4b"
+  },
+  "feature_compile_link_probe": {
+    "native_executable_sha256": "b4358cbe82c8d94894afc9e964ae69095dc82f3a2f0a70701889f24235db278d",
+    "real_defined_symbols": [
+      "FT_Get_Transform",
+      "FT_Get_Var_Blend_Coordinates",
+      "FT_Set_Var_Blend_Coordinates",
+      "FT_Done_MM_Var"
+    ],
+    "runtime_variation_behavior_not_tested": true,
+    "native_link_trace_has_dependency_members": true
+  },
+  "hb_ft_fixture": {
+    "witness_elf_sha256": "7ff07c37156cbcbd8dd9d1bbc27302980eb3b7b69f2aeff6553638327b3d259f",
+    "witness_bytes": 2953232,
+    "actual_font": "e3d746cd6112a28e8f34f169a878e676e861698dc61cd9ed41fb5a06557f200d",
+    "FT_New_Memory_Face": true,
+    "FT_Set_Pixel_Sizes": 100,
+    "hb_font_scale_26_6": 6400,
+    "matching_FT_and_HarfBuzz_A_advance": 3840,
+    "glyphs": [
+      1,
+      2,
+      3,
+      6
+    ],
+    "clusters": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "advances": [
+      3264,
+      3840,
+      1920,
+      3520
+    ],
+    "features_off_advances": [
+      3840,
+      3840,
+      1920,
+      2048,
+      1664
+    ],
+    "utf8_clusters": [
+      0,
+      2
+    ],
+    "utf8_advances": [
+      3200,
+      3840
+    ],
+    "caller_releases_FT_ref": true,
+    "hb_retains_FT_face_reference": true,
+    "hb_font_destroy_then_FT_Done_FreeType_ok": true
+  }
+}
