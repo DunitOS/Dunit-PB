@@ -29,3 +29,6 @@ All eight libraries/executable artifacts match a clean replay byte for byte.
 
 A separately pinned [QtSvg/QtSvgWidgets candidate](../qtsvg/README.md)
 adds verified native rendering of a small generated benign SVG.
+
+A separately pinned [JPEG plugin candidate](../qtjpeg/README.md)
+qualifies QImageReader/Writer native JPEG encode and decode of generated pixels.

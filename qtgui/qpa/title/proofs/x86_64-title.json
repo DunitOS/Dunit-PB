@@ -1,0 +1,78 @@
+{
+  "schema": 1,
+  "profile": "native-x86_64-static-qpa-modal-stable-WId-scoped-title",
+  "qtbase_version": "6.12.1",
+  "os_sdk_commit": "9d918085ec4a407ab48611904bf700f1ffd8c858",
+  "wm_commit": "497616921c5f00e937d5b082e8cfab0154ae10da",
+  "kernel_build_source": "a7603c2e329b67a14c099d9d68acbd5ec20f869c",
+  "kernel_sha256": "02c81e1ead9a3184876a9768026ad4ce1d95723e756122070c74288ce0f00d1f",
+  "wm_sha256": "6ee4d3013a46a743036aef69355fc42fc93d827d08d5d2a2d8a9cb7313451cf5",
+  "artifacts": {
+    "libqdunit_title.a": {
+      "sha256": "ca79aa47fa91ce5fac59a2a4d2b5dbd635adad769809a0a98e6f8de27c456e72",
+      "bytes": 88494
+    },
+    "libdunit_qpa_private.a": {
+      "sha256": "fe3d23a931f21d2fd43e862eec7ca8743dd677c80c874a42298f191aedb3712a",
+      "bytes": 270356
+    },
+    "qt_title_fixture": {
+      "sha256": "b6161620d26ce686d47b38f29e9e9365589308cc8a41d1501f0b42b6ce120deb",
+      "bytes": 20314848
+    }
+  },
+  "host_bridge_tests": 5,
+  "reproducibility": "Exact public SDK git-archive portable rebuild produced byte-identical plugin/bridge to native title fixture. Corrected close lifecycle fixture rebuilt against exact immutable archives and tested on exact compositor.",
+  "native_title_run": {
+    "status": "PASS",
+    "iso_sha256": "963b5a3013deb9d245bff43a08d9adcbb1eba08deafa3f3ddb74a0c8e4642a27",
+    "serial_sha256": "c47838d8afda60afffb59ce69c7cc8bc1e9e86fedb29afd2b92066969e4629a7",
+    "A_geometry": [
+      300,
+      133,
+      400,
+      280
+    ],
+    "B_geometry": [
+      131,
+      99,
+      360,
+      240
+    ],
+    "A_title_changed_pixels": 970,
+    "B_title_changed_pixels": 0,
+    "screenshots": {
+      "A-initial.png": "1ee3a39ae8f8cf03f49be56b803f898c1c8be0a2054644dce586f8df6195c8a4",
+      "A-raised.png": "99dee3f49158cd3613aba5672b9dba9a46e3b6ca121e5303c05c8e113df57031",
+      "A-revised.png": "0e8764b4bbd141c747a0fbb8eefabe8f5829c8b426e4196934a04abe6a3df4ce",
+      "A-title-initial.png": "8dd925e6052116a73b484806348a5d262e1cc8d69683d7e4acf9c76be24f7ec4",
+      "A-title-revised.png": "c5c052cf380b7acfe841b5a5e73711b0a1f7e342238e93e652148d4b3fbbf7e1",
+      "B-after-A-change.png": "6609269423fdbf2d2b521a3918b05d3056deb1ba62b63daf2f2b18bb9ad4e5d9",
+      "B-initial.png": "f23d98501a49cb69e3b787533a796d39291fa7087ce54dc36f7b78fd2c3a4d87",
+      "B-survives.png": "12b14e5f8833e47c97924c6548dcc8bf97da419d85a71d4278670c269587a9aa",
+      "B-title-after.png": "7097fa587ad307d6c0a81d2f4c9eb99a3c64412e310164fd0927ea28d7620564",
+      "B-title-initial.png": "7097fa587ad307d6c0a81d2f4c9eb99a3c64412e310164fd0927ea28d7620564",
+      "both.png": "46ef110063e69be8ad09146c7cfbf1310e602040eb5464563bde10cb9a8e77f2",
+      "closed.png": "a0b91eb69a6f6203e2fa13b28e40d99f2177c77fa22c5e6ed4d0146806ba4808"
+    }
+  },
+  "visual_title_crops": {
+    "A_initial": "Alpha Title",
+    "A_revised": "Revised Longer Title",
+    "B_stable": "Beta Sibling"
+  },
+  "native_exit": 0,
+  "native_reaped": true,
+  "peg_e_genuine_app": {
+    "sha256": "291c3b205009b64873a88baebd0a0bfbee3fd0c12ccbcc6b4ec0297be8d357ab",
+    "bytes": 3109
+  },
+  "previous_missing_native_title_binding": {
+    "wm_commit": "1b7ffa4c77bb51de44a5d52ec7574c8b132da637",
+    "wm_sha256": "d52368e8ce6a5d1b1bc5abb73244b61b6f8aa1b94fa4ee77c5d744067cec2190",
+    "serial_sha256": "ce507dfee72209b3c7c2e5c8d66a33247d38885823dd91b165502611bd16287c",
+    "observed": "valid QPA scoped title request did not update manifest-based native chrome before DWM binding"
+  },
+  "scope": "initial and subsequent real scoped Qt window titles, unchanged sibling and content pixels, clean exit; genuine Peg-E modal title checkpoint; no generic Qt, full Unicode glyph support, GPU, ARM, physical hardware or broader reliability claim.",
+  "os_title_integration_commit": "e67be02270214a561257acc76e6bdbd4564be46b"
+}

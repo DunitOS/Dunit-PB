@@ -69,3 +69,7 @@ qualifies QSQLITE in-memory transactions, query models, and UTF-8/blob data.
 
 A separately pinned [QtXml candidate](../qtxml/README.md)
 qualifies trusted generated DOM parse, edit, and exact serialization.
+
+[Native QThreadPool/QPromise/QFuture witness](threadpool/README.md) uses actual
+worker threads. [QtConcurrent remains blocked](concurrent-blocker/README.md)
+by disabled Core configuration; the fixture is not a functional port.

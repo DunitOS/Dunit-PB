@@ -1,0 +1,100 @@
+{
+  "status": "PASS",
+  "app_sha256": "0bf20d43c8cb67518d9d9366fb6931067206ef3c5770d65b48645f2d45507cff",
+  "wm_sha256": "6ee4d3013a46a743036aef69355fc42fc93d827d08d5d2a2d8a9cb7313451cf5",
+  "iso_sha256": "a5c43b950af219d49735399e4374400225d50c569618c81416c915f57fee8602",
+  "serial_sha256": "4f5d13ba534d473bf5a69a29ac49c25a1a8d2490f15fb4427fd0199dfaa0ee8a",
+  "board_box": [
+    301,
+    191,
+    699,
+    532
+  ],
+  "dialog_box": [
+    370,
+    178,
+    612,
+    376
+  ],
+  "probe_points": [
+    [
+      611,
+      474
+    ],
+    [
+      554,
+      474
+    ],
+    [
+      497,
+      474
+    ]
+  ],
+  "blue_states": {
+    "before": [
+      true,
+      true,
+      false
+    ],
+    "after-cancel": [
+      true,
+      true,
+      false
+    ],
+    "after-move": [
+      false,
+      false,
+      true
+    ],
+    "after-undo": [
+      true,
+      true,
+      false
+    ]
+  },
+  "modal_visible_probe_indices": [
+    0,
+    1,
+    2
+  ],
+  "modal_visible_probe_states": {
+    "before": [
+      true,
+      true,
+      false
+    ],
+    "new-dialog": [
+      true,
+      true,
+      false
+    ],
+    "blocked-parent": [
+      true,
+      true,
+      false
+    ]
+  },
+  "board_after_cancel_exact": true,
+  "board_after_undo_exact": true,
+  "exit": 0,
+  "reaped": true,
+  "screenshots": {
+    "after-undo.png": "ac7174ad6b70a3038b81b840d7af2a5793622e5abffcc833b7f1368528eda13c",
+    "menu-open.png": "2f2962605a92d515b7513b08b6998a93d43409421703e003c82863c9095d0a84",
+    "after-move.png": "752bdc325ec6dfb8b8ea76099f5f10aabac6b49ebf773460a595f92dac719387",
+    "after-cancel.png": "2039ee54fc474faec57e527ac468ac89df19a002bd87a79885d98d22cdb03959",
+    "blocked-parent.png": "156d6f6b7db0f3ff70efe1e0ca20e9da18bf2110d4deb5b814c05f40bba01ef6",
+    "dialog-title-evidence.png": "15b752255c70a1f5be977d39c2cef02ccbbecf09588b2e949d4cafaa45905402",
+    "before.png": "7ee070cd68d52b6cfd034623cf2fcb71c1dbb76c55905d713ec18d9a2009ecda",
+    "new-dialog.png": "cf9d69ebd0b56043b908c4ba11eeef06b975550a17b679f2cc5dc15d9a0dbf8c",
+    "after-close.png": "d800cd9b8de40c861c4ff5393b40a61f06b576a09059d50491e98b58aedc54cd",
+    "after-undo-early.png": "0118b83946c19852f559875d0ff32fb8f81cfc1e2166325cf3fa19a011e9e0e4"
+  },
+  "unsupported_syscall_count": 208,
+  "actual_dialog_title": "New Game",
+  "title_evidence_sha256": "15b752255c70a1f5be977d39c2cef02ccbbecf09588b2e949d4cafaa45905402",
+  "known_caveat": "Unsupported syscall diagnostics and raise/keyboard grab notices preserved. No other menu/dialog semantics claimed.",
+  "scope": "Ordinary upstream Peg-E Game menu, observed New Game modal, blocked parent interaction followed by actual Cancel, parent game move/undo/close; no other dialog/menu/keyboard modality or broad Qt/GPU/ARM/security claim.",
+  "after_undo_early_exact": true,
+  "prior_same_candidate_run": "First genuine title/modal/game move passed but Undo toolbar toggled while first screenshot showed previous board pixels; timing or repaint cause not established. Separate fresh board run passed both early and late full-board exact Undo. First unqualified run preserved; no general reliability claim."
+}

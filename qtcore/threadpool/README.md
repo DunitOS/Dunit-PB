@@ -1,0 +1,5 @@
+# QtCore 6.12.1 native QThreadPool/QPromise/QFuture witness (not QtConcurrent)
+
+Exact already-qualified native Core 6.12.1 static SDK library, untouched generated config and LLVM 23.1.5 profile; Core archive SHA256 3047e4bc17acef9c9cbb33222472b03a9d8f78a4b329e0ccf5216384439c1d7f. No rebuild or patch. Real normal attested DWM app on x86_64 BIOS QEMU, no networking. 64 queued callable tasks, each actual QPromise/QFuture, one result per task; two distinct non-main worker identities, kernel created native threads tid6 and tid7 and both exited code0. Independently checked submission-order results n^2+3 and sum89632, pool waitForDone and activeThreadCount=0, ordinary process exit0.
+
+This is not QtConcurrent: exact QtBase globally disabled QtConcurrent (separate blocker). No claim of race-free behavior, thread security, exception/cancellation semantics, all scheduler configurations, full upstream suite, ARM or physical hardware. Source fixture and receipt included; no installation or new Core library.

@@ -37,3 +37,6 @@ and toolchain must be present in the offline Cargo cache.
 
 The later [native modal and stable identity profile](modal/README.md)
 qualifies both modal scopes and real upstream Peg-E and XaoS interactions.
+
+The later [scoped native title profile](title/README.md) delivers actual Qt
+window title updates, with the Peg-E New Game dialog visual receipt.

@@ -1,0 +1,13 @@
+--- a/src/plugins/imageformats/jpeg/CMakeLists.txt
++++ b/src/plugins/imageformats/jpeg/CMakeLists.txt
+@@ -20,6 +20,10 @@
+         Qt::GuiPrivate
+         WrapJpeg::WrapJpeg
+ )
++if(DUNIT AND DUNIT_RUNTIME_MODE STREQUAL "static" AND NOT BUILD_SHARED_LIBS)
++    qt_internal_set_exceptions_flags(QJpegPlugin TRUE)
++endif()
++
+ 
+ # Fails to build on Windows with a static Qt, PCH enabled and
+ # the vendored libjpeg sources, due to 'boolean'
