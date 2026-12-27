@@ -1,0 +1,13 @@
+--- a/src/plugins/imageformats/tiff/CMakeLists.txt
++++ b/src/plugins/imageformats/tiff/CMakeLists.txt
+@@ -22,6 +22,10 @@
+         Qt::Core
+         Qt::Gui
+ )
++if(DUNIT AND DUNIT_RUNTIME_MODE STREQUAL "static" AND NOT BUILD_SHARED_LIBS)
++    qt_internal_set_exceptions_flags(QTiffPlugin TRUE)
++endif()
++
+ 
+ set_target_properties(QTiffPlugin PROPERTIES UNITY_BUILD OFF)
+ 

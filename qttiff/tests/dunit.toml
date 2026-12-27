@@ -1,0 +1,8 @@
+schema_version = 1
+[application]
+id = "qt_tiff_fixture"
+name = "Related Surface Witness"
+kind = "gui"
+binary = "qt_tiff_fixture"
+icon = "/assets/icons/calculator.rgba"
+capabilities = []

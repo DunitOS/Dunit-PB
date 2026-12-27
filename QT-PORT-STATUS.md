@@ -18,6 +18,7 @@ installable PBC package, production security, AArch64, or physical hardware.
 | [QtPrintSupport](qtprintsupport/README.md) | Native QPrinter writes a two-page A4 PDF, independent text and raster checks | No physical printer, CUPS, print dialogs or preview |
 | [JPEG QPA-independent plugin](qtjpeg/README.md) | Generated 47×35 RGB encode/decode, Q95/Q75, measured lossy error | Explicit static plugin; no general codec/hostile input claim |
 | [WebP QtImageFormats plugin](qtwebp/README.md) | Generated RGB/RGBA lossless roundtrip, all 14,469 channel values exact | No animation, external data or general codec coverage |
+| [TIFF QtImageFormats plugin](qttiff/README.md) | Generated RGB/RGBA uncompressed metadata and raw strip pixels exact, decoded premultiplied-alpha representation verified | No general compressed/multipage TIFF coverage |
 | [QtQml](qtqml/README.md) | QJSEngine interpreter and QQmlComponent reactive property on ordinary guarded native worker; both native exit0 | No JIT, Quick, general QML imports or main 64KiB stack support |
 | [Notepad](notepad/README.md) | Actual upstream Qt6 editor open generated local file, edit, pixel-exact Undo | No save/print/clipboard claim |
 | [Peg-E](peg-e/README.md), [XaoS](xaos/MODAL.md) | Upstream Qt6 native games/visualization menu, dialogs, actual board move/Undo and actual fractal zoom | Tested application paths only, no full app conformance |

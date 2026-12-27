@@ -35,3 +35,6 @@ qualifies QImageReader/Writer native JPEG encode and decode of generated pixels.
 
 A separately pinned [WebP static plugin candidate](../qtwebp/README.md)
 qualifies lossless generated RGB/RGBA native image encode/decode.
+
+A separately pinned [TIFF static plugin candidate](../qttiff/README.md)
+qualifies uncompressed generated RGB/RGBA native image encode/decode.
