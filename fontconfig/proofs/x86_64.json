@@ -1,0 +1,65 @@
+{
+  "format": 1,
+  "package": "fontconfig",
+  "version": "2.19.0",
+  "target": "x86_64",
+  "mode": "musl-static",
+  "source_sha256": "726aa8ef573c08ae3a721ed537dea45070bd23f531b369a5b65034f4e3553227",
+  "source_digest_matches_publisher": true,
+  "signature_verified": false,
+  "native_sysroot_libc_sha256": "f183d7fbd4167e97367371052d25b981a6a42ed90935dd73ff5d8c8ce6297bbc",
+  "dependencies": {
+    "expat": "d44cdaa6a46f52c626b8252d8d0e1883af84c536a2de2019123135253fe0ad9d",
+    "freetype": "918d74e5c65a700df492628c8b9c7c2a535b6b3166801ca62b232a3292383806",
+    "zlib": "16eb40b0363fbf80da187a3a8b937e664e88a0ec345ec73c38612c8689828209"
+  },
+  "static_archive_members": 31,
+  "artifacts": {
+    "system/include/fontconfig/fcfreetype.h": {
+      "bytes": 2384,
+      "sha256": "231f0f340f621e2917e5f7c2469a6b04f9062fe7ed44118c44d1b565d1f546ed"
+    },
+    "system/include/fontconfig/fcprivate.h": {
+      "bytes": 6227,
+      "sha256": "e3cf68857978ab36c8fdbdd54a5e5f4ed371eeaa1e083e0d5cf4a79fd1268b9d"
+    },
+    "system/include/fontconfig/fontconfig.h": {
+      "bytes": 34532,
+      "sha256": "d6166f03e4ddf5fad7bad76b81985cd1e65d4870a54d9fe55cec9db9559e3202"
+    },
+    "system/lib/libfontconfig.a": {
+      "bytes": 782538,
+      "sha256": "038eaca53db91bd2bea5e33ef178d06f9050e5b781a0b888e3299dde5f6ba912"
+    },
+    "system/lib/pkgconfig/fontconfig.pc": {
+      "bytes": 387,
+      "sha256": "13bbd25c41c2c4bca8b0b32f71023293769fd2b03e547d0f7b391c68a775e1bb"
+    },
+    "system/share/licenses/fontconfig/COPYING": {
+      "bytes": 8616,
+      "sha256": "51a51aa9823704fd90bccc616cdd17ebabb5b2b3e9cbde886ca02c7002288067"
+    }
+  },
+  "reproducibility": "first native build and final recipe stage exact archive, headers and pc; license exact source bytes",
+  "native": {
+    "kernel_sha256": "4379b10c46aa89621e577db7f8b8598505640804010b56d85b671ea325149320",
+    "iso_sha256": "88f73db25678fb6ffb9ba38da3cf018714fdd418aa443e5494659721e363cdc6",
+    "root_archive_sha256": "9684f319c47e93c1b45f110bb4769ecfd26be15ea4de5251c6ea233c634920f4",
+    "witness_elf_sha256": "246b4441e122c373bc8f997c60e8affc7ce7625a4db2622c7ae102ea22feb6c3",
+    "font_sha256": "4e76431ef90f9f94287ea4480d1048227ce6b16a1f66eed228484a7e1a64697b",
+    "serial_sha256": "3114364f2b5dc3f6b603342167f805881d60b2ed209d5b5ac7c1af9b9d6e7fcd",
+    "result_sha256": "7fa081c886933ea8d832ae918c20ad0750271ed10cc1c0f6904425374eea406f",
+    "cpus": 2,
+    "nic": null,
+    "strict_entropy": "trusted=ready source=cpu",
+    "exit": 0,
+    "vfs_clean": true,
+    "explicit_XML_alias_match": true,
+    "font_charset_and_family_match": true,
+    "fallback_diagnostics": [
+      "brk",
+      "readlink"
+    ]
+  },
+  "qualified_scope": "trusted generated explicit local configuration and matching only, no default config/cache/directory scanning, untrusted input or GTK/Pango/GPU/ARM claim"
+}

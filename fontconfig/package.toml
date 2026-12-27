@@ -1,0 +1,20 @@
+format = 1
+name = "fontconfig"
+version = "2.19.0"
+description = "Experimental native explicit local font configuration and matching"
+license = "MIT"
+package_type = "library"
+commands = []
+artifacts = ["system/lib/libfontconfig.a", "system/include/fontconfig/fontconfig.h", "system/include/fontconfig/fcfreetype.h", "system/include/fontconfig/fcprivate.h", "system/lib/pkgconfig/fontconfig.pc", "system/share/licenses/fontconfig/COPYING"]
+
+[source]
+kind = "archive"
+url = "https://gitlab.freedesktop.org/api/v4/projects/890/packages/generic/fontconfig/2.19.0/fontconfig-2.19.0.tar.xz"
+sha256 = "726aa8ef573c08ae3a721ed537dea45070bd23f531b369a5b65034f4e3553227"
+
+[build]
+mode = "musl-static"
+script = "build.sh"
+host_dependencies = ["curl", "tar", "xz", "meson", "ninja", "pkg-config", "gperf", "python3", "gcc", "binutils", "coreutils"]
+target_dependencies = ["freetype", "zlib", "expat"]
+targets = ["x86_64"]

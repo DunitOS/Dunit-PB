@@ -1,0 +1,5 @@
+{
+  "run":{"cmd":["exec /app/fontconfig_witness"]},
+  "required":["trusted=ready source=cpu","[FONTCONFIG] exact local XML substitution, original font charset and explicit font-set match OK","/app/fontconfig_witness returned code=0","VFS handles clean"],
+  "forbidden":["[PANIC]","VFS handles leaked","[USER-FAULT]"]
+}
