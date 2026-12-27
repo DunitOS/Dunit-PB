@@ -69,9 +69,14 @@
       "path": "/system/share/licenses/libpng/LICENSE",
       "sha256": "bdb0a645ea18c60507d0368379b1ac5474b92255fcc2d115e07486a7672ba526",
       "size": 5345
+    },
+    {
+      "path": "/system/lib/pkgconfig/libpng.pc",
+      "sha256": "6969bee741abacd5d5298a9e4873f01fe726ffa773c21c555739a83cd571460f",
+      "size": 245
     }
   ],
-  "combined_artifact_file_bytes": 575515,
+  "combined_artifact_file_bytes": 575760,
   "fixture": {
     "path": "/app/libpng-witness",
     "sha256": "77d94d6811e6afd1055b1a80a83afedb44ee8c270105808b5d05dc27341abedc",
@@ -121,5 +126,23 @@
     "Only actual generated RGB/RGBA 8-bit memory and file readback tested on x86_64 native QEMU. No external images or malformed hostile corpus.",
     "Upstream generic implementation and default prebuilt configuration; optional hardware acceleration disabled by upstream generic makefile, not a performance claim.",
     "No ARM runtime/general installed package launcher or full PNG specification compliance claim."
-  ]
+  ],
+  "metadata_only_update": {
+    "description": "Physical native-code archive, headers and license bytes unchanged against original receipt; added accurate static pkg-config metadata owned by this package.",
+    "unchanged_original_files": 5,
+    "added_artifact": {
+      "path": "/system/lib/pkgconfig/libpng.pc",
+      "sha256": "6969bee741abacd5d5298a9e4873f01fe726ffa773c21c555739a83cd571460f",
+      "size": 245
+    },
+    "build_script_sha256": "c88d68e79aaa13cc9b20d7014626fe263fb75a1448276ab6284f61d690adb3ba",
+    "original_native_proof_retained": true,
+    "consumer_native_proof": {
+      "package": "gdk-pixbuf",
+      "version": "2.44.8",
+      "executable_sha256": "eb3d9754313cc5550e511b09e0e769bea39296606e145bba6563be6e3a079fd9",
+      "both_native_qemu_runs_passed": true,
+      "existing_kernel_sha256": "4379b10c46aa89621e577db7f8b8598505640804010b56d85b671ea325149320"
+    }
+  }
 }

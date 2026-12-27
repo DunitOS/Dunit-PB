@@ -5,7 +5,7 @@ description = "Native static JPEG encoding and decoding library for DunitOS"
 license = "IJG AND BSD-3-Clause"
 package_type = "library"
 commands = []
-artifacts = ["system/lib/libjpeg.a", "system/include/jconfig.h", "system/include/jerror.h", "system/include/jmorecfg.h", "system/include/jpeglib.h", "system/share/licenses/libjpeg-turbo/LICENSE.md", "system/share/licenses/libjpeg-turbo/README.ijg"]
+artifacts = ["system/lib/pkgconfig/libjpeg.pc", "system/lib/libjpeg.a", "system/include/jconfig.h", "system/include/jerror.h", "system/include/jmorecfg.h", "system/include/jpeglib.h", "system/share/licenses/libjpeg-turbo/LICENSE.md", "system/share/licenses/libjpeg-turbo/README.ijg"]
 
 [source]
 kind = "archive"

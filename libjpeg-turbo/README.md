@@ -26,3 +26,5 @@ error max ≤12/24 at Q95/Q75 respectively, mean ≤2/5, measured across all
 4935 bytes against generated input; not exact input recovery. These fixture
 limits are not a general image-quality or codec-compliance guarantee.
 No external images, hostile corpus, hardware SIMD or ARM qualification.
+
+The package owns `system/lib/pkgconfig/libjpeg.pc` for this static profile. It describes the identical qualified library archive and public headers (see metadata-only update in the proof).

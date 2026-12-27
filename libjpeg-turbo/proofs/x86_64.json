@@ -58,9 +58,14 @@
       "path": "/system/share/licenses/libjpeg-turbo/README.ijg",
       "sha256": "357a81da5557c265bee5306722ca22836ce79b1e0a6486c58023873fa6ce7233",
       "size": 12806
+    },
+    {
+      "path": "/system/lib/pkgconfig/libjpeg.pc",
+      "sha256": "8ef17fdc27f8913b3f7199e44499b1e1bbe81fba65ea2d5fa5e360c18b8c32f3",
+      "size": 205
     }
   ],
-  "combined_artifact_file_bytes": 900264,
+  "combined_artifact_file_bytes": 900469,
   "archive_x86_64_relocatable_members": 101,
   "fixture": {
     "path": "/app/libjpeg-witness",
@@ -128,5 +133,23 @@
     "Classic libjpeg API only. Separate TurboJPEG API, image tools, Java, shared libraries and optional SIMD disabled.",
     "Only actual generated RGB 8-bit Q95/Q75 4:4:4 memory and file readback qualified on x86_64 native QEMU; no external images or malformed hostile corpus. JPEG is lossy; measured fixture tolerance is not a universal quality guarantee.",
     "No ARM runtime/general installed package launcher/full JPEG spec compliance/hardware acceleration claim."
-  ]
+  ],
+  "metadata_only_update": {
+    "description": "Physical native-code archive, headers and license bytes unchanged against original receipt; added accurate static pkg-config metadata owned by this package.",
+    "unchanged_original_files": 7,
+    "added_artifact": {
+      "path": "/system/lib/pkgconfig/libjpeg.pc",
+      "sha256": "8ef17fdc27f8913b3f7199e44499b1e1bbe81fba65ea2d5fa5e360c18b8c32f3",
+      "size": 205
+    },
+    "build_script_sha256": "0af01997ba71ec170325b45f1d306f5346cac589335115365bb3b61a7d1aacce",
+    "original_native_proof_retained": true,
+    "consumer_native_proof": {
+      "package": "gdk-pixbuf",
+      "version": "2.44.8",
+      "executable_sha256": "eb3d9754313cc5550e511b09e0e769bea39296606e145bba6563be6e3a079fd9",
+      "both_native_qemu_runs_passed": true,
+      "existing_kernel_sha256": "4379b10c46aa89621e577db7f8b8598505640804010b56d85b671ea325149320"
+    }
+  }
 }

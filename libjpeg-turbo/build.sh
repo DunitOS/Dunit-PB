@@ -1,6 +1,7 @@
 #!/bin/sh
 # Build upstream native static libjpeg API only, without optional acceleration.
 set -eu
+here=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
 : "${DUNIT_SYSROOT:?set DUNIT_SYSROOT}"
 : "${DUNIT_NATIVE_CC:?set DUNIT_NATIVE_CC to DunitOS tools/dunit-native-cc}"
 : "${DESTDIR:?set DESTDIR}"
@@ -48,3 +49,7 @@ install -d "$DESTDIR/system/lib" "$DESTDIR/system/include" "$DESTDIR/system/shar
 install -m 644 "$work/build/libjpeg.a" "$DESTDIR/system/lib/libjpeg.a"
 install -m 644 "$work/build/jconfig.h" "$work/src/src/jerror.h" "$work/src/src/jmorecfg.h" "$work/src/src/jpeglib.h" "$DESTDIR/system/include/"
 install -m 644 "$work/src/LICENSE.md" "$work/src/README.ijg" "$DESTDIR/system/share/licenses/libjpeg-turbo/"
+
+# Publish actual metadata for this exact native static codec.
+install -d "$DESTDIR/system/lib/pkgconfig"
+install -m 644 "$here/pkgconfig/libjpeg.pc" "$DESTDIR/system/lib/pkgconfig/"

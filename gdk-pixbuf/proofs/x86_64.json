@@ -1,0 +1,272 @@
+{
+  "format": 1,
+  "package": "gdk-pixbuf",
+  "version": "2.44.8",
+  "target": "x86_64",
+  "mode": "musl-static",
+  "source_url": "https://download.gnome.org/sources/gdk-pixbuf/2.44/gdk-pixbuf-2.44.8.tar.xz",
+  "source_sha256": "919f529512961a12e81cd4b4b466a48c3933469e7f9a310c6513cd4fb252ba3c",
+  "source_digest_matches_publisher": true,
+  "signature_verified": false,
+  "gtk4_stable_dependency_check": {
+    "source_url": "https://gitlab.gnome.org/GNOME/gtk/-/raw/4.22.5/meson.build",
+    "sha256": "75914d63333beb4d8603e62400fed7d667245915aef41f04011d6b1323accbe7",
+    "requirements": [
+      "gdk-pixbuf-2.0 >= 2.30.0",
+      "libpng",
+      "libjpeg"
+    ],
+    "upstream_default_builtin_png_jpeg_gif": true,
+    "scope": "This package builds only PNG/JPEG; GTK is not built or qualified."
+  },
+  "profile": "Native experimental static built-in PNG and JPEG, no dynamic modules, Glycin, GIO MIME database or additional loaders/tools. Upstream image code unchanged except Dunit-only smaller internal stream buffer.",
+  "patches": {
+    "0001-dunit-static-library-only.patch": "c91753a9ff697c497c0d7cab051e2f8b403247d3cd308ff80caa77ec6b5165eb",
+    "0002-dunit-bounded-stream-chunk.patch": "635cfc6705dd9ca46123218dd25317a29c08a53a2bbad3b1fcf6dd0dc3884bf2"
+  },
+  "initial_native_failure": {
+    "cause": "Upstream load_from_stream subtracts 65536 bytes from stack before g_input_stream_read; existing 64KiB user stack guard fault. Native run retired child and closed VFS.",
+    "rip": "0x404605",
+    "serial_sha256": "d90e9d569794aa1b0f84c6d9dc8b8023f0b627025e55b029f0ec5380833dfc3f",
+    "disassembly_sha256": "2c4835c2f237f9213957ae61fca0b368ccc0844e6d0b8b805b605d3b3b1b6f8c",
+    "fixed_by": "Dunit-only internal LOAD_BUFFER_SIZE 8192; no kernel/guard or decode policy modification; 26136 byte generated PNG exercises 4 reads minimum."
+  },
+  "host_generators": {
+    "glib_version": "2.90.3",
+    "mkenums_sha256": "5890616642847f75bd24f00010635f1834f3c63ba8cdc679abb28709c83ad4f1",
+    "genmarshal_sha256": "21ecb1cdc76480401e87a89fa47adfc10fde43ece8da8c46dda7a8f3cc80ee40"
+  },
+  "native_sysroot_libc_sha256": "f183d7fbd4167e97367371052d25b981a6a42ed90935dd73ff5d8c8ce6297bbc",
+  "dependency_input_manifest_sha256": "384c6877eefccc558211113fb2b65f61c11e9bcd1a0c8cb14b9f04867d323b19",
+  "dependency_archive_sha256": {
+    "libffi-call.a": "8e8368c2d9625b2bef7b27add645efeff90c48fbe746a2bd4da8322e76ca7fcf",
+    "libgio-2.0.a": "04b66a99f6d4f766ade86a7e563ce0f8f0cc88e984278eee85c011594f42287a",
+    "libglib-2.0.a": "1781852ffdd8316e5cbb65e7d57aafc68432c6c9ed6ae3caa4c611d6e63a0425",
+    "libgmodule-2.0.a": "b2ecd47370abebc7fbfbcbb0f0e2ffa643a03f289de0a23e80f9d997d0da5f3b",
+    "libgobject-2.0.a": "4bbaaedbfb4cdd11cebdf06dc6d934dc35dba4872559df7acd0986352260cf9d",
+    "libgthread-2.0.a": "54b71fb8ac9386384de778f9be4feafbfb20af06514bc4d3b8cd1bad13ef52a8",
+    "libjpeg.a": "3c6500057bc0f6532a1667235f81e721b136ecb2bdebcbae57ac833ce9f898ae",
+    "libpcre2-8.a": "79a17e764e46803b54327ebbafe2ec16eb0578d0c862e6f7daccc4128aae67ed",
+    "libpcre2-posix.a": "23e88264d31005dc1e847f94facfdae8a0554cb08fc9ea1a30e3442593ab2e2d",
+    "libpng.a": "057ffcbf162bb958365f519392acea03c0211120fa7699f346cbb2b1caf90572",
+    "libz.a": "16eb40b0363fbf80da187a3a8b937e664e88a0ec345ec73c38612c8689828209"
+  },
+  "codec_native_receipts": {
+    "libpng": {
+      "updated_proof_sha256": "019ff800502bb6cbba5addb28598714d323a4c14ea5ec22b48fa0773d9e78608",
+      "unchanged_old_artifacts": true
+    },
+    "libjpeg-turbo": {
+      "updated_proof_sha256": "6897c7c50857edca359391f4b0d65a49c8ba2d1cf04d2b68d6c5ab40cd49933a",
+      "unchanged_old_artifacts": true
+    }
+  },
+  "artifacts": [
+    {
+      "path": "/system/include/gdk-pixbuf-2.0/gdk-pixbuf/gdk-pixbuf-animation.h",
+      "size": 10294,
+      "sha256": "444fb592993112e4a86b84dc7f146a980988f788090454be301dce646fead0c4"
+    },
+    {
+      "path": "/system/include/gdk-pixbuf-2.0/gdk-pixbuf/gdk-pixbuf-core.h",
+      "size": 19327,
+      "sha256": "02ddeaacc0e00050bc816452163c2c111cfc0f5df86dc057d1a19f869b555e8d"
+    },
+    {
+      "path": "/system/include/gdk-pixbuf-2.0/gdk-pixbuf/gdk-pixbuf-enum-types.h",
+      "size": 1468,
+      "sha256": "7fcd3497d67ba6484ef675e883872b5fc4ac80b90e56a74e17999a0d3bf890f5"
+    },
+    {
+      "path": "/system/include/gdk-pixbuf-2.0/gdk-pixbuf/gdk-pixbuf-features.h",
+      "size": 3326,
+      "sha256": "eb4074f3d08a80c190cd05d226bce5c3209473f5ad94ec4abaa829f9f41656fc"
+    },
+    {
+      "path": "/system/include/gdk-pixbuf-2.0/gdk-pixbuf/gdk-pixbuf-io.h",
+      "size": 17667,
+      "sha256": "beeff53914d8876eca1dcd2acdf6405c46404c96269f86b7aed2243ab4e22a6a"
+    },
+    {
+      "path": "/system/include/gdk-pixbuf-2.0/gdk-pixbuf/gdk-pixbuf-loader.h",
+      "size": 4672,
+      "sha256": "88c06b4979625c8ca3b55bcaaf3207f47ccdb0398e128e16241941de30cce61e"
+    },
+    {
+      "path": "/system/include/gdk-pixbuf-2.0/gdk-pixbuf/gdk-pixbuf-macros.h",
+      "size": 24247,
+      "sha256": "aefc62d695827058b8fb223d6ff35b63dcf9229c674c227d6cbc7b983be0dd2b"
+    },
+    {
+      "path": "/system/include/gdk-pixbuf-2.0/gdk-pixbuf/gdk-pixbuf-marshal.h",
+      "size": 1590,
+      "sha256": "9a6a109f0116e7ad3d85c08553e7c6d44964650f15a5eff6d859c9c70d86a433"
+    },
+    {
+      "path": "/system/include/gdk-pixbuf-2.0/gdk-pixbuf/gdk-pixbuf-simple-anim.h",
+      "size": 3263,
+      "sha256": "3ec1a9622d1eefb23af8f13e3898d39300c49dc77395c45b79996dbc5d8c3067"
+    },
+    {
+      "path": "/system/include/gdk-pixbuf-2.0/gdk-pixbuf/gdk-pixbuf-transform.h",
+      "size": 6201,
+      "sha256": "65de6bd415eb358fd3038d9d156bdff6b085e4e55655ef88d3ca18c3ea3075ad"
+    },
+    {
+      "path": "/system/include/gdk-pixbuf-2.0/gdk-pixbuf/gdk-pixbuf.h",
+      "size": 1523,
+      "sha256": "d2bfd2d2af54564adb71ea9c45dc3de81e833c2dfd1ddb555e68f23b8c4d25a2"
+    },
+    {
+      "path": "/system/include/gdk-pixbuf-2.0/gdk-pixbuf/gdk-pixdata.h",
+      "size": 6034,
+      "sha256": "08310abd52245668234facbb9a97d2b5ea102011430b5c406857428220c7638d"
+    },
+    {
+      "path": "/system/lib/libgdk_pixbuf-2.0.a",
+      "size": 281826,
+      "sha256": "a4a97a0923028f717cd26856340d762eed9c95676da6275ccc67170479ae6484"
+    },
+    {
+      "path": "/system/lib/pkgconfig/gdk-pixbuf-2.0.pc",
+      "size": 540,
+      "sha256": "08f3e1aa88accb1bf42ec2f1711f965ac4fde5338a6fcdafdc0e994149b666b4"
+    },
+    {
+      "path": "/system/share/licenses/gdk-pixbuf/COPYING",
+      "size": 26530,
+      "sha256": "dc626520dcd53a22f727af3ee42c770e56c97a64fe3adb063799d8ab032fe551"
+    }
+  ],
+  "combined_artifact_file_bytes": 408508,
+  "reproducibility": {
+    "two_clean_builds": true,
+    "all_staged_artifact_bytes_identical": true,
+    "both_native_ELFs_byte_identical": true,
+    "archive_members": 15,
+    "archive_sha256": "a4a97a0923028f717cd26856340d762eed9c95676da6275ccc67170479ae6484"
+  },
+  "native_witness": {
+    "path": "/app/pixbuf_witness",
+    "size": 4845200,
+    "sha256": "eb3d9754313cc5550e511b09e0e769bea39296606e145bba6563be6e3a079fd9",
+    "strict_unmodified_elf_validator": "OK, 4 load segments, 17175 symbols"
+  },
+  "native_generated_inputs": [
+    {
+      "path": "/testdata/generated.png",
+      "size": 1649,
+      "sha256": "5406d051431b2a6a05311aab70b702b4344db02e1840862a94c3af49670abe99"
+    },
+    {
+      "path": "/testdata/generated.jpg",
+      "size": 558,
+      "sha256": "a0149adeb053a9d563016855edaa482b5b271352ae58364ca92971d993996a45"
+    },
+    {
+      "path": "/testdata/generated-large.png",
+      "size": 26136,
+      "sha256": "dcee400d73fdc7b259d67ba8bfcee7dd07ddc3b284417b2984f4ab122ac6441e"
+    }
+  ],
+  "kernel_sha256": "4379b10c46aa89621e577db7f8b8598505640804010b56d85b671ea325149320",
+  "iso_sha256": "b3ea296d819e1bc5c4204098da61c215a4b95706b985a3023e402bd23f5d0b8f",
+  "archive_sha256": "06f012c9737552446d88bf0153f79330d006539e1e73bc9761040308dc4dd5aa",
+  "iso_readback_kernel_archive_exact": true,
+  "runs": [
+    {
+      "cpu": "qemu64",
+      "vcpus": 1,
+      "machine": "q35",
+      "firmware": "BIOS",
+      "accel": "tcg",
+      "mem_mib": 512,
+      "run_json_sha256": "6fa8958eb54996fbd267b6c4a72a4c3e96b2cbf4cf09ca41ecfb66611b2edd72",
+      "serial_sha256": "16839ebb4f334ef0e6d9b1e4b914ed945222a236041f3e77fe1fbcf8dbe65518",
+      "command": "exec /app/pixbuf_witness",
+      "child_exit_code": 0,
+      "actual_marker": true,
+      "vfs_handles_clean": true,
+      "existing_brk_fallback_enosys": 2
+    },
+    {
+      "cpu": "default QEMU CPU",
+      "vcpus": 2,
+      "machine": "q35",
+      "firmware": "BIOS",
+      "accel": "tcg",
+      "mem_mib": 512,
+      "run_json_sha256": "e35e37cca938a535de0bd603d10da9148395b66b4fb1f9c135471fe5f3a7fe42",
+      "serial_sha256": "b45fdc542733097abdc46dec57a8c2c8c9bdf4ecae79eb84b8d4157d36a912ff",
+      "command": "exec /app/pixbuf_witness",
+      "child_exit_code": 0,
+      "actual_marker": true,
+      "vfs_handles_clean": true,
+      "existing_brk_fallback_enosys": 2
+    }
+  ],
+  "cases": [
+    {
+      "case": "actual built-in loader enumeration",
+      "formats": [
+        "png",
+        "jpeg"
+      ],
+      "both_writable": true
+    },
+    {
+      "case": "independent generated PNG file",
+      "width": 23,
+      "height": 17,
+      "rgba_pixels_exact": 391,
+      "copy_pixels_exact": 391,
+      "nearest_2x_pixels_exact": 1564,
+      "flip_pixels_exact": 391
+    },
+    {
+      "case": "PNG native save and GIO stream decode",
+      "rgba_pixels_exact": 391,
+      "typed_incremental_17byte_decode_pixels_exact": 391
+    },
+    {
+      "case": "independent generated large PNG GIO stream",
+      "encoded_bytes": 26136,
+      "rgba_pixels_exact": 6499,
+      "width": 97,
+      "height": 67,
+      "native_chunk_bytes": 8192
+    },
+    {
+      "case": "independent generated grayscale JPEG file",
+      "width": 37,
+      "height": 29,
+      "rgb_pixels": 1073,
+      "peak_error": 1,
+      "mean_abs_error": 0.012116,
+      "allowed_peak_error": 3,
+      "allowed_mean_abs_error": 1
+    },
+    {
+      "case": "JPEG native save quality95 and GIO decode",
+      "rgb_pixels": 1073,
+      "peak_error": 1,
+      "mean_abs_error": 0.020503,
+      "allowed_peak_error": 5,
+      "allowed_mean_abs_error": 1.5
+    },
+    {
+      "case": "ordinary missing file",
+      "result": "G_FILE_ERROR_NOENT"
+    }
+  ],
+  "not_qualified": [
+    "Glycin or any image sandbox",
+    "untrusted images/security claims",
+    "dynamic modules",
+    "other image formats",
+    "global MIME or translation databases",
+    "GDK/GTK backend or UI",
+    "ARM64 or physical hardware",
+    "GPU/display"
+  ]
+}

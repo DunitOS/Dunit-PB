@@ -1,0 +1,113 @@
+--- a/meson.build
++++ b/meson.build
+@@ -13,6 +13,8 @@
+ 
+ cc = meson.get_compiler('c')
+ host_system = host_machine.system()
++# Dunit's static package deliberately exposes built-in image loaders only.
++dunit_static = host_system == 'dunit' and get_option('default_library') == 'static'
+ 
+ # Versioning
+ gdk_pixbuf_version = meson.project_version()
+@@ -245,6 +247,9 @@
+ else
+   build_modules = subproject('glib').get_variable('g_module_impl') != '0'
+ endif
++if dunit_static
++  build_modules = false
++endif
+ gdk_pixbuf_conf.set('USE_GMODULE', build_modules)
+ 
+ # Loader dependencies
+@@ -424,15 +429,19 @@
+ gen_installed_test = find_program('build-aux/gen-installed-test.py')
+ gen_thumbnailer = find_program('build-aux/gen-thumbnailer.py')
+ 
+-# Needed by gen-resources.py
+-glib_compile_resources = find_program('glib-compile-resources')
++# Only the native upstream test suite invokes this generator.
++if not meson.is_cross_build() and get_option('tests')
++  glib_compile_resources = find_program('glib-compile-resources')
++endif
+ 
+ gnome = import('gnome')
+ 
+ subdir('gdk-pixbuf')
+ 
+-# i18n
+-subdir('po')
++# The Dunit library-only package does not install translation catalogs.
++if not dunit_static
++  subdir('po')
++endif
+ 
+ if not meson.is_cross_build()
+   if get_option('tests')
+--- a/gdk-pixbuf/meson.build
++++ b/gdk-pixbuf/meson.build
+@@ -357,6 +357,9 @@
+   endif
+ 
+   if cond and not (builtin_loaders.contains(name) or builtin_all_loaders)
++    if dunit_static
++      error('Dunit static profile requires every enabled loader to be built in')
++    endif
+     mod = shared_module('pixbufloader-@0@'.format(name),
+                         sources,
+                         gdkpixbuf_enum_h,
+@@ -398,6 +401,10 @@
+   [ 'gdk-pixbuf-pixdata' ],
+   [ 'gdk-pixbuf-query-loaders', [ 'queryloaders.c' ] ],
+ ]
++
++if dunit_static
++  gdkpixbuf_bin = []
++endif
+ 
+ foreach bin: gdkpixbuf_bin
+   bin_name = bin[0]
+@@ -434,19 +441,25 @@
+ endif
+ 
+ pkgconfig = import('pkgconfig')
++pkg_variables = [
++    'gdk_pixbuf_binary_version=@0@'.format(gdk_pixbuf_binary_version),
++    'gdk_pixbuf_binarydir=${libdir}/@0@/@1@'.format(gdk_pixbuf_api_name, gdk_pixbuf_binary_version),
++    'gdk_pixbuf_moduledir=${gdk_pixbuf_binarydir}/loaders',
++    'gdk_pixbuf_cache_file=${gdk_pixbuf_binarydir}/loaders.cache',
++  ]
++if not dunit_static
++  pkg_variables += [
++    'gdk_pixbuf_csource=${bindir}/gdk-pixbuf-csource',
++    'gdk_pixbuf_pixdata=${bindir}/gdk-pixbuf-pixdata',
++    'gdk_pixbuf_query_loaders=${bindir}/gdk-pixbuf-query-loaders',
++  ]
++endif
++
+ pkgconfig.generate(
+   gdkpixbuf,
+   name: 'GdkPixbuf',
+   description: 'Image loading and scaling',
+-  variables: [
+-    'gdk_pixbuf_binary_version=@0@'.format(gdk_pixbuf_binary_version),
+-    'gdk_pixbuf_binarydir=${libdir}/@0@/@1@'.format(gdk_pixbuf_api_name, gdk_pixbuf_binary_version),
+-    'gdk_pixbuf_moduledir=${gdk_pixbuf_binarydir}/loaders',
+-    'gdk_pixbuf_cache_file=${gdk_pixbuf_binarydir}/loaders.cache',
+-    'gdk_pixbuf_csource=${bindir}/gdk-pixbuf-csource',
+-    'gdk_pixbuf_pixdata=${bindir}/gdk-pixbuf-pixdata',
+-    'gdk_pixbuf_query_loaders=${bindir}/gdk-pixbuf-query-loaders',
+-  ],
++  variables: pkg_variables,
+   requires: 'gobject-2.0',
+   subdirs: gdk_pixbuf_api_name,
+   filebase: gdk_pixbuf_api_name,
+--- a/gdk-pixbuf/pixops/meson.build
++++ b/gdk-pixbuf/pixops/meson.build
+@@ -11,4 +11,6 @@
+   dependencies: gdk_pixbuf_deps,
+ )
+ 
+-executable('timescale', 'timescale.c', dependencies: pixops_dep)
++if not dunit_static
++  executable('timescale', 'timescale.c', dependencies: pixops_dep)
++endif

@@ -1,6 +1,7 @@
 #!/bin/sh
 # Build upstream generic static libpng with the previously qualified Dunit zlib.
 set -eu
+here=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
 : "${DUNIT_SYSROOT:?set DUNIT_SYSROOT}"
 : "${DUNIT_NATIVE_CC:?set DUNIT_NATIVE_CC to DunitOS tools/dunit-native-cc}"
 : "${DUNIT_ZLIB_PREFIX:?set DUNIT_ZLIB_PREFIX to the qualified zlib package system prefix}"
@@ -47,3 +48,7 @@ install -d "$DESTDIR/system/lib" "$DESTDIR/system/include" "$DESTDIR/system/shar
 install -m 644 "$work/src/libpng.a" "$DESTDIR/system/lib/libpng.a"
 install -m 644 "$work/src/png.h" "$work/src/pngconf.h" "$work/src/pnglibconf.h" "$DESTDIR/system/include/"
 install -m 644 "$work/src/LICENSE" "$DESTDIR/system/share/licenses/libpng/LICENSE"
+
+# Publish actual metadata for this exact native static codec.
+install -d "$DESTDIR/system/lib/pkgconfig"
+install -m 644 "$here/pkgconfig/libpng.pc" "$DESTDIR/system/lib/pkgconfig/"

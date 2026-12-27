@@ -5,7 +5,7 @@ description = "Native static PNG encoding and decoding library for DunitOS"
 license = "libpng-2.0"
 package_type = "library"
 commands = []
-artifacts = ["system/lib/libpng.a", "system/include/png.h", "system/include/pngconf.h", "system/include/pnglibconf.h", "system/share/licenses/libpng/LICENSE"]
+artifacts = ["system/lib/pkgconfig/libpng.pc", "system/lib/libpng.a", "system/include/png.h", "system/include/pngconf.h", "system/include/pnglibconf.h", "system/share/licenses/libpng/LICENSE"]
 
 [source]
 kind = "archive"
