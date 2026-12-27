@@ -1,0 +1,5 @@
+{
+  "run":{"cmd":["exec /app/cairo_witness"]},
+  "required":["[CAIRO] 418 exact pixels: clipped OVER, translated fill, allocated surface OK","/app/cairo_witness returned code=0","VFS handles clean"],
+  "forbidden":["[CAIRO] mismatch","[PANIC]","VFS handles leaked"]
+}
