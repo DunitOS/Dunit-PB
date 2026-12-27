@@ -1,26 +1,5 @@
-# Cairo 1.18.6 — native CPU image surfaces and FreeType glyphs
+# Cairo 1.18.6 — native static CPU with FreeType and Fontconfig
 
-Official 2026-09-20 release, SHA-256 verified against the publisher release
-announcement, detached signature not independently checked. LGPL/MPL
-license files retained.
+Build the real upstream Cairo CPU image backend and FreeType/Fontconfig integration using the pinned source archive and qualified Pixman, FreeType, zlib, Fontconfig and Expat. Set `DUNIT_SYSROOT`, `DUNIT_NATIVE_CC`, `DUNIT_GRAPHICS_STAGE`, `DESTDIR`, optionally `CAIRO_SRC`. The recipe verifies actual dependency archive and selected header/pkg-config digests. Native Dunit file capabilities do not supply POSIX mode-bit queries; for the Fontconfig file pattern only, the Dunit source branch checks actual `open(O_RDONLY)` plus successful close rather than claiming `access(R_OK)` succeeds. All non-Dunit source behavior remains unchanged. The resulting parser/graphics stack does not claim untrusted-font security.
 
-Static x86_64 native Dunit musl build with exact qualified Pixman 0.46.4,
-FreeType 2.15.0 and zlib 1.4 dependencies in one staging tree. Meson cross
-mode, native Dunit compiler, isolated target pkg-config and no wrap
-fallback. Fontconfig, PNG, zlib-dependent Cairo output surfaces, GLib and
-platform display backends are disabled. FreeType's external zlib remains
-enabled as its dependency. Both clean recipe builds were byte-identical.
-Compiler warnings from upstream are retained in the build logs; this is
-an experimental profile for trusted generated data, not a security claim.
-
-Three actual native QEMU BIOS x86_64 commands, two CPUs, no NIC, all Exit0
-with clean VFS. Cairo image surface compares 418 pixels, clipped OVER and
-translated fill. Cairo-FT loads original deterministic geometric test font
-(from the FreeType recipe's generate-font.py) and compares all 576 pixels of
-an unhinted O glyph against its outline, exact 128 opaque pixels. The
-existing standalone FreeType/zlib witness independently checks glyphs
-at 16/32 ppem and byte-exact font compression. All three applications
-linked using the staged pkg-config data, no host library fallback.
-Existing brk fallback diagnostics retained. Prior Pixman-only receipt is
-historical. No general font parsing, display/GPU, Fontconfig/Pango, GTK
-itself, ARM or broad conformance claim.
+Two independent clean build stages were byte-identical. Two native x86_64 QEMU runs rendered the same 576 exact pixels (128 opaque) from the generated original font via actual Fontconfig+FreeType. A further native boot recompiled and exercised the CPU 418-pixel composite and direct FreeType 576-pixel witnesses as well as the Fontconfig path. Every process exited zero with clean VFS handles. Existing Dunit brk ENOSYS fallback remains. No default Fontconfig scanning, GUI/GPU/display backend, ARM, hardware, broad Cairo conformance, Pango or GTK runtime claim. See `proofs/x86_64.json` and source tests.

@@ -3,7 +3,8 @@
     "cmd": [
       "exec /app/cairo_witness",
       "exec /app/cairo_font_witness",
-      "exec /app/freetype-witness"
+      "exec /app/freetype-witness",
+      "exec /app/cairo_fc_witness"
     ]
   },
   "required": [
@@ -13,13 +14,17 @@
     "[CAIRO-FT] 576 exact pixels, 128 opaque; original unhinted O glyph OK",
     "/app/cairo_font_witness returned code=0",
     "[FT-WITNESS] native exact glyph raster receipt complete",
-    "/app/freetype-witness returned code=0"
+    "/app/freetype-witness returned code=0",
+    "[CAIRO-FC] 576 exact pixels, 128 opaque; real Fontconfig pattern to original unhinted O glyph OK",
+    "/app/cairo_fc_witness returned code=0"
   ],
   "forbidden": [
     "[CAIRO] mismatch",
     "[PANIC]",
     "VFS handles leaked",
     "[CAIRO-FT] mismatch",
-    "[FT-WITNESS] FAIL"
+    "[FT-WITNESS] FAIL",
+    "[CAIRO-FC] mismatch",
+    "[CAIRO-FC] face status="
   ]
 }

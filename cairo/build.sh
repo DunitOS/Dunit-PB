@@ -3,7 +3,7 @@
 set -eu
 : "${DUNIT_SYSROOT:?set DUNIT_SYSROOT}"
 : "${DUNIT_NATIVE_CC:?set DUNIT_NATIVE_CC}"
-: "${DUNIT_GRAPHICS_STAGE:?set DUNIT_GRAPHICS_STAGE to the merged qualified Pixman, FreeType and zlib DESTDIR}"
+: "${DUNIT_GRAPHICS_STAGE:?set DUNIT_GRAPHICS_STAGE to merged qualified Pixman, FreeType, zlib, Fontconfig and Expat DESTDIR}"
 : "${DESTDIR:?set DESTDIR}"
 DUNIT_SYSROOT=$(CDPATH= cd -- "$DUNIT_SYSROOT" && pwd)
 DUNIT_NATIVE_CC=$(realpath "$DUNIT_NATIVE_CC")
@@ -23,9 +23,16 @@ eebbff4b66cbcc98b3ffa16c68a919d4a16dfcffb86cd1fb85faea4f07bcd76b  system/include
 19efb0a412bc821426b6e50e94f5a2001011aa7c0ddce9b9fb3aa2ff717f4794  system/lib/pkgconfig/zlib.pc
 2c404dcaa08709c2a129aea18f3dad4fb5acc5cb52ef12b6223bf8e78c195801  system/include/zlib.h
 7e5944546a1bdd0b1a447e7fea51c9b808b6db8de9aaa22787de8c09f40e8f2d  system/include/zconf.h
+038eaca53db91bd2bea5e33ef178d06f9050e5b781a0b888e3299dde5f6ba912  system/lib/libfontconfig.a
+d44cdaa6a46f52c626b8252d8d0e1883af84c536a2de2019123135253fe0ad9d  system/lib/libexpat.a
+d6166f03e4ddf5fad7bad76b81985cd1e65d4870a54d9fe55cec9db9559e3202  system/include/fontconfig/fontconfig.h
+8dfdb5b7d0392391e74cd9cdb74455fcbebfdcfa75c5d7c6ac59fb5855af31fe  system/include/expat.h
+13bbd25c41c2c4bca8b0b32f71023293769fd2b03e547d0f7b391c68a775e1bb  system/lib/pkgconfig/fontconfig.pc
+212636a5bd051ec7f9867fef292cdd778de8e56dc105a83917b0d346b39b9cc0  system/lib/pkgconfig/expat.pc
 PIXMAN
 )
-export CC="$DUNIT_NATIVE_CC" PKG_CONFIG_PATH=
+here=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+export PKG_CONFIG_PATH=
 work=$(mktemp -d)
 trap 'rm -rf -- "$work"' EXIT HUP INT TERM
 mkdir "$work/cairo-1.18.6"
@@ -38,6 +45,7 @@ else
 fi
 printf '%s  %s\n' "$sha" "$work/source.tar.xz" | sha256sum -c -
 tar -xJf "$work/source.tar.xz" --strip-components=1 -C "$work/cairo-1.18.6"
+(cd "$work/cairo-1.18.6"; patch -p1 < "$here/patches/0001-dunit-font-read-preflight.patch")
 cat > "$work/cross.ini" <<CROSS
 [binaries]
 c = '$DUNIT_SYSROOT/bin/dunit-cc'
@@ -53,10 +61,12 @@ endian = 'little'
 needs_exe_wrapper = true
 pkg_config_libdir = '$DUNIT_GRAPHICS_STAGE/system/lib/pkgconfig'
 sys_root = '$DUNIT_GRAPHICS_STAGE'
+[built-in options]
+c_args = ['-U__linux__', '-U__linux', '-Ulinux', '-U__gnu_linux__', '-D__dunit__']
 CROSS
 meson setup "$work/build" "$work/cairo-1.18.6" --cross-file "$work/cross.ini" \
     --wrap-mode=nofallback --prefix=/system --libdir=lib --buildtype=release --default-library=static \
-    -Dtests=disabled -Dfontconfig=disabled -Dfreetype=enabled -Dpng=disabled \
+    -Dtests=disabled -Dfontconfig=enabled -Dfreetype=enabled -Dpng=disabled \
     -Dzlib=disabled -Dglib=disabled -Dquartz=disabled -Dxcb=disabled -Dxlib=disabled \
     -Dxlib-xcb=disabled -Ddwrite=disabled -Dtee=disabled -Dlzo=disabled \
     -Dgtk2-utils=disabled -Dspectre=disabled -Dsymbol-lookup=disabled

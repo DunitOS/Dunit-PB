@@ -1,0 +1,28 @@
+--- a/src/cairo-ft-font.c
++++ b/src/cairo-ft-font.c
+@@ -71,6 +71,9 @@
+ 
+ #if HAVE_UNISTD_H
+ #include <unistd.h>
++#if defined(__dunit__)
++#include <fcntl.h>
++#endif
+ #elif !defined(access)
+ #define access(p, m) 0
+ #endif
+@@ -627,7 +630,15 @@
+     if (ret == FcResultOutOfMemory)
+ 	return _cairo_error (CAIRO_STATUS_NO_MEMORY);
+     if (ret == FcResultMatch) {
++#if defined(__dunit__)
++        /* Dunit does not expose POSIX permission-mode queries. Check the
++         * actual read operation instead of inventing an access result. */
++        int fd = open (filename, O_RDONLY);
++        cairo_bool_t readable = fd >= 0 && close (fd) == 0;
++        if (readable) {
++#else
+ 	if (access (filename, R_OK) == 0) {
++#endif
+ 	    /* If FC_INDEX is not set, we just use 0 */
+ 	    ret = FcPatternGetInteger (pattern, FC_INDEX, 0, &id);
+ 	    if (ret == FcResultOutOfMemory)
