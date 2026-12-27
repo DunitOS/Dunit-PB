@@ -1,0 +1,109 @@
+{
+  "status": "PASS",
+  "extent": [
+    300,
+    133,
+    320,
+    240
+  ],
+  "initial": [
+    [
+      10,
+      10,
+      [
+        32,
+        48,
+        64
+      ]
+    ],
+    [
+      80,
+      60,
+      [
+        230,
+        68,
+        102
+      ]
+    ],
+    [
+      220,
+      70,
+      [
+        39,
+        107,
+        217
+      ]
+    ],
+    [
+      160,
+      170,
+      [
+        240,
+        191,
+        56
+      ]
+    ]
+  ],
+  "clicked": [
+    [
+      10,
+      10,
+      [
+        32,
+        48,
+        64
+      ]
+    ],
+    [
+      80,
+      60,
+      [
+        230,
+        68,
+        102
+      ]
+    ],
+    [
+      220,
+      70,
+      [
+        49,
+        203,
+        120
+      ]
+    ],
+    [
+      160,
+      170,
+      [
+        240,
+        191,
+        56
+      ]
+    ]
+  ],
+  "click": [
+    485,
+    176
+  ],
+  "iso_sha256": "61a30d779288983624e3f6fb71bdc92ca08265d5203bf282220274737306a667",
+  "initial_screenshot_sha256": "1238405d7fe6a5a948d7e5076e6797c8fb0dda9e546c22c23ea8a94e7f352990",
+  "clicked_screenshot_sha256": "db1e50945b030f711648a057871022649ce9aad1cdab99e416a4ff1544deaa55",
+  "serial_sha256": "c6062f7fec116b07f17f96d6523dfe2768f9d9ded6c774b0fc8850707a683aae",
+  "profile": "QtQuick software framebuffer and owned backing-store readback candidate",
+  "fixture_sha256": "3778b2acb1a7e6a711668f99855cf5a1ab864b44973a37858e0ac85334c52bb1",
+  "qml_archive_sha256": "d1cbfd7269a59abfa4bb30afb68f4f85f9e2269f3a0230391110e5c22e3868e6",
+  "quick_archive_sha256": "9d856ba1ed6c46e32cf006e904b0ae3c007c7dc0ed9df69ec241741c849463e8",
+  "plugin_sha256": "c296b898122c4931fcf1beba97b1e13d441892650fc6474780a74e4b4024bfad",
+  "bridge_sha256": "72440cc9b7e23e23ac7d6e5d51ea56482b4f70d639ddf6cb1c00076b585b946a",
+  "wm_sha256": "de358716d30ca636146c7b1a169192433266ba19f0f6bbffaaab88b8abbffaeb",
+  "native_worker_stack_bytes": 2099832,
+  "native_worker_guard_bytes": 4096,
+  "native_readback_initial": "320x240 exact four pixels",
+  "native_readback_after_click": "320x240 exact four pixels",
+  "retained_first_image_after_update": "initial four pixels unchanged",
+  "worker_join": true,
+  "gui_exit_code": 0,
+  "client_reaped": true,
+  "first_attempt": "initial native readback exact; screenshot captured transient compositor fade, same ISO rerun 700ms host settle"
+}

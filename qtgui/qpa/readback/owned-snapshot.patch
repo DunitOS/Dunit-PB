@@ -1,0 +1,15 @@
+--- a/qdunit.cpp
++++ b/qdunit.cpp
+@@ -207,6 +207,12 @@
+ public:
+     explicit BackingStore(QWindow *window) : QPlatformBackingStore(window) {}
+     QPaintDevice *paintDevice() override { return &image_; }
++    QImage toImage() const override
++    {
++        // Own a snapshot of this raster backing store, never a screen readback.
++        // Preserve the image format, extent and device-pixel-ratio metadata.
++        return image_.copy();
++    }
+     void resize(const QSize &s, const QRegion &) override
+     {
+         if (image_.size() == s) return;

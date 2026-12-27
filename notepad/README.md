@@ -69,3 +69,6 @@ no pre-existing file overwritten and no host backing file was involved.
 This is a narrow ordinary RAM-VFS Save As and reopen result, not a byte-level
 checksum, persistence across reboot, arbitrary writable-path, general
 file permissions, overwrite safety, print or broader Qt claim.
+
+The [separate scoped clipboard witness](clipboard-witness/README.md)
+qualifies actual copy/paste between two native instances on the later QPA.

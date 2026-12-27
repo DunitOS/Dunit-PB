@@ -62,3 +62,7 @@ layout, device GPU/shader rendering, threaded renderer, screenshots API,
 ARM, physical hardware, performance, hostile input or security certification.
 Optional native unsupported syscall numbers remain diagnostic failures.
 Source candidate only; the upstream Qt license terms remain applicable.
+
+A [separate owned backing-store readback witness](readback/README.md)
+qualifies actual grabWindow before/after input and immutable prior snapshot
+using a later, separately pinned QPA profile.

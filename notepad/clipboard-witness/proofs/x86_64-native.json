@@ -1,0 +1,55 @@
+{
+  "status": "PASS",
+  "iso_sha256": "139614688f2525042b47bdbecb8d346c38435b096c597fa364054431af7d9f80",
+  "serial_sha256": "b863718c335c0d94713bba3770e575a1645dcbf2fab6fa1030cf43a82a4d97f5",
+  "sender": [
+    300,
+    132,
+    640,
+    480
+  ],
+  "receiver": [
+    402,
+    254,
+    640,
+    480
+  ],
+  "known_generated_text": "native clipboard",
+  "sender_ocr": "native clipboard",
+  "receiver_ocr": "native clipboard",
+  "owner_disconnect_ocr": "",
+  "screenshots": {
+    "both-empty.png": "e3a545c519d19e1631453752d5e2d3e436c7602dd79075d5e387c53e1f891956",
+    "closed.png": "6dd4b1fe09951e34b9db99836ec2c321f658beaa27d1dc13392fd19e733321f5",
+    "receiver-owner-disconnect-cleared-ocr-crop.png": "112abc1cec388a71b1133f1fdb01440dcec8c9d29f1d3c1167fc2c37d65ae55c",
+    "receiver-owner-disconnect-cleared.png": "41258f6ea6154b05caf4860c65f94ad704dd45f471b896371abbc41b68017410",
+    "receiver-pasted-ocr-crop.png": "a2989f99102318400d29a3cdfcfff5ea37d4b3a1f8f6f23ad5eabcd7b389af2e",
+    "receiver-pasted.png": "05672851c957dfb67c592b0d50b1ff113abf8b7b94e42d7da61c307a70255e03",
+    "receiver-survives.png": "5bff47eefad44b9e24a0758ea7f41b30c54e7d9be4082223a8a5b9646b0e51c7",
+    "sender-copied.png": "53c03b4763726c57b0c60919610aa8a24eed9163fe9f129c7fb7f776c9ec7f83",
+    "sender-raised.png": "d15fff151c6849add296e5fb3087b63e6ff27ec135d78565de76a89106755cd9",
+    "sender-typed-ocr-crop.png": "43d88a99d96bf2771f9e05086289e5d40730c0b57228d59491dd6f4c601facd1",
+    "sender-typed.png": "190a66a90449f33edf979dacbb679fa91cf4c8fbaa29cfa58acb7459d485bc4c"
+  },
+  "upstream_revision": "15756723441db956c385652f2da572a63efe70ef",
+  "source_object_pins_sha256": "9b4abe9c3b71772fd3f3104f560f2ab50f94ade4ed367aff529e0de0ab9f50f9",
+  "app_sha256": "9871374ebdf0a4b52d846a9e2a6614b9b02e90ac37a83167f132dc53e0528af1",
+  "os_revision": "d570521eab28c8109678738f56878054e30bb439",
+  "wm_revision": "c7a787762472ce8dcdf7e498dbc8509ca1b083ad",
+  "wm_elf_sha256": "de358716d30ca636146c7b1a169192433266ba19f0f6bbffaaab88b8abbffaeb",
+  "qpa_plugin_sha256": "f30ee633d37cf963ff4862999b7b666ae32988ed7af235fce3698e238d3a9f0b",
+  "qpa_bridge_sha256": "72440cc9b7e23e23ac7d6e5d51ea56482b4f70d639ddf6cb1c00076b585b946a",
+  "clean_gui_exit": [
+    {
+      "pid": 5,
+      "code": 0,
+      "reaped": true
+    },
+    {
+      "pid": 6,
+      "code": 0,
+      "reaped": true
+    }
+  ],
+  "scope": "actual upstream Notepad two distinct x86 QEMU processes; generated 16-byte ASCII plain-text copy/paste; fresh clipboard read empty after owner disappears. No save mutation, host/legacy clipboard, MIME, or ARM claim."
+}

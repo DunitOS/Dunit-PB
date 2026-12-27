@@ -43,3 +43,6 @@ window title updates, with the Peg-E New Game dialog visual receipt.
 
 The later [scoped text clipboard profile](clipboard/README.md) qualifies actual
 copy/paste between two native Qt processes, with explicit text and lifetime limits.
+
+[Owned software backing-store snapshot](readback/README.md) is a separately
+verified derivative for actual QtQuick window readback, not screen capture.

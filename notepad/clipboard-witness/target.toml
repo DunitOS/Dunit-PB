@@ -1,0 +1,8 @@
+schema_version = 1
+[application]
+id = "notepad_clipboard_target"
+name = "Notepad target"
+kind = "gui"
+binary = "notepad_clipboard_target"
+icon = "/assets/icons/notepad.png"
+capabilities = []
