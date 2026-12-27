@@ -1,0 +1,74 @@
+{
+  "description": "Native Qt QWindow resize and restore using DWM shortcut",
+  "run": {
+    "actions": [
+      {
+        "wait_marker": "[GUI-PRESENT] app=qtqpa_fixture",
+        "timeout": 50
+      },
+      {
+        "execute": "send-key",
+        "arguments": {
+          "keys": [
+            {
+              "type": "qcode",
+              "data": "meta_l"
+            },
+            {
+              "type": "qcode",
+              "data": "m"
+            }
+          ],
+          "hold-time": 80
+        }
+      },
+      {
+        "wait_marker": "DUNIT-QPA frame submitted size=1918x940",
+        "timeout": 20
+      },
+      {
+        "delay_ms": 400
+      },
+      {
+        "execute": "screendump",
+        "arguments": {
+          "filename": "qtqpa-maximized.ppm"
+        }
+      },
+      {
+        "execute": "send-key",
+        "arguments": {
+          "keys": [
+            {
+              "type": "qcode",
+              "data": "meta_l"
+            },
+            {
+              "type": "qcode",
+              "data": "m"
+            }
+          ],
+          "hold-time": 80
+        }
+      },
+      {
+        "wait_marker": "DUNIT-QPA frame submitted size=460x270",
+        "occurrences": 2,
+        "timeout": 20
+      },
+      {
+        "delay_ms": 200
+      }
+    ]
+  },
+  "required": [
+    "DUNIT-QPA platform=dunit",
+    "DUNIT-QPA frame submitted size=1918x940",
+    "DUNIT-QPA frame submitted size=460x270"
+  ],
+  "forbidden": [
+    "[USER-FAULT]",
+    "[PANIC]",
+    "Dunit QPA: native operation failed"
+  ]
+}

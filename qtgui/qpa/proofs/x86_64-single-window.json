@@ -1,0 +1,84 @@
+{
+  "schema": 1,
+  "profile": "native-x86_64-static-qpa-single-XRGB",
+  "qtbase_version": "6.12.1",
+  "os_commit": "b6dc60e45cde0da3fe4bfb00864a19410a33bb77",
+  "wm_commit": "ef95b56064812d8ef1949a02c01443715a6a807d",
+  "kernel_build_source": "a7603c2e329b67a14c099d9d68acbd5ec20f869c",
+  "kernel_sha256": "02c81e1ead9a3184876a9768026ad4ce1d95723e756122070c74288ce0f00d1f",
+  "wm_sha256": "7f2c225aa70dee82b5a39132dee87409cbe288db1e5f393234f913171251a5ff",
+  "artifacts": {
+    "plugins/platforms/libqdunit.a": {
+      "sha256": "a9804fc9c1e3dcc6d293321af0f9d872da3119b5ad076c38d83ac68ccf26ac7a",
+      "bytes": 61158
+    },
+    "lib/libdunit_qpa_private.a": {
+      "sha256": "9b92c07b8b6216a76b10a92b25359c68f7c1583949bece3b98dd6c2c067382be",
+      "bytes": 260768
+    },
+    "qtqpa_fixture": {
+      "sha256": "c01f2b9778e2225d7f7ce63f764c991268cedc211772b9990e34dda2243c3ed8",
+      "bytes": 20290880
+    }
+  },
+  "reproducibility": {
+    "plugin": "two independent QtGui builds, exact",
+    "bridge": "two clean differently named source workspaces, exact sealed and unsealed archive",
+    "linked_fixture": "same exact plugin + independently rebuilt byte-identical bridge relink, exact"
+  },
+  "native_runs": [
+    {
+      "profile": "initial QPA 2 CPU",
+      "serial_sha256": "4374dd10c75bcd0e91e629074d62a72cc84d8103496b38d900dbfdc4f3e62805",
+      "exit": 0
+    },
+    {
+      "profile": "published SDK replay 1 CPU",
+      "serial_sha256": "e232421f0227a0c9e08aea3b97c8b0ad88183f6966c0a9ea7ad89c17aa0be204",
+      "exit": 0
+    },
+    {
+      "profile": "actual maximize and restore",
+      "serial_sha256": "9605a716bb5ab67f54373b36fa1d3f7b583786ebaa240637c2fe2203db65d4d1",
+      "initial_size": [
+        460,
+        270
+      ],
+      "max_size": [
+        1918,
+        940
+      ],
+      "restored_size": [
+        460,
+        270
+      ]
+    },
+    {
+      "profile": "deterministic bridge final 2 CPU",
+      "serial_sha256": "afcb38f08c93d11876b6851196b8d261590c4c0d9b24acc11d3f352862b52555",
+      "iso_sha256": "e852451fc09c698b9a63f1fb2c551abe874165a3bdfee3d653c7ad95b4df01b8",
+      "exit": 0,
+      "reaped": true
+    }
+  ],
+  "native_screen": [
+    1920,
+    1080
+  ],
+  "work_area": [
+    1920,
+    974
+  ],
+  "native_mouse_local": [
+    230,
+    159
+  ],
+  "native_key": "A",
+  "optional_enosys": [
+    "brk",
+    "readlink",
+    "statx",
+    "sched_getaffinity"
+  ],
+  "scope": "real QWindow with QPainter and font, single top-level, no installed package, no claim of general Qt applications, all input, global cursor, multiwindow, QtWidgets, GPU, ARM or physical hardware"
+}

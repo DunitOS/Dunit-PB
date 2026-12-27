@@ -1,0 +1,248 @@
+{
+  "description": "Actual Dunit Qt platform integration mouse/key/present/close",
+  "run": {
+    "actions": [
+      {
+        "wait_marker": "[GUI-PRESENT] app=qtqpa_fixture",
+        "timeout": 50
+      },
+      {
+        "relative_motion": {
+          "x": -127,
+          "y": -127,
+          "repeat": 18,
+          "interval": 0.04
+        }
+      },
+      {
+        "delay_ms": 200
+      },
+      {
+        "relative_motion": {
+          "x": 127,
+          "y": 127,
+          "repeat": 2,
+          "interval": 0.04
+        }
+      },
+      {
+        "relative_motion": {
+          "x": 127,
+          "y": 0,
+          "repeat": 2,
+          "interval": 0.04
+        }
+      },
+      {
+        "relative_motion": {
+          "x": 22,
+          "y": 38,
+          "repeat": 1,
+          "interval": 0.04
+        }
+      },
+      {
+        "delay_ms": 300
+      },
+      {
+        "execute": "input-send-event",
+        "arguments": {
+          "events": [
+            {
+              "type": "btn",
+              "data": {
+                "down": true,
+                "button": "left"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "delay_ms": 100
+      },
+      {
+        "execute": "input-send-event",
+        "arguments": {
+          "events": [
+            {
+              "type": "btn",
+              "data": {
+                "down": false,
+                "button": "left"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "wait_marker": "DUNIT-QPA native mouse press local=",
+        "timeout": 15
+      },
+      {
+        "execute": "input-send-event",
+        "arguments": {
+          "events": [
+            {
+              "type": "key",
+              "data": {
+                "down": true,
+                "key": {
+                  "type": "qcode",
+                  "data": "a"
+                }
+              }
+            }
+          ]
+        }
+      },
+      {
+        "delay_ms": 100
+      },
+      {
+        "execute": "input-send-event",
+        "arguments": {
+          "events": [
+            {
+              "type": "key",
+              "data": {
+                "down": false,
+                "key": {
+                  "type": "qcode",
+                  "data": "a"
+                }
+              }
+            }
+          ]
+        }
+      },
+      {
+        "wait_marker": "DUNIT-QPA native A key",
+        "timeout": 15
+      },
+      {
+        "wait_marker": "pressed=1",
+        "timeout": 15
+      },
+      {
+        "delay_ms": 500
+      },
+      {
+        "execute": "screendump",
+        "arguments": {
+          "filename": "qtqpa-interaction.ppm"
+        }
+      },
+      {
+        "relative_motion": {
+          "x": -127,
+          "y": -127,
+          "repeat": 18,
+          "interval": 0.04
+        }
+      },
+      {
+        "relative_motion": {
+          "x": 127,
+          "y": 117,
+          "repeat": 1,
+          "interval": 0.04
+        }
+      },
+      {
+        "relative_motion": {
+          "x": 127,
+          "y": 0,
+          "repeat": 1,
+          "interval": 0.04
+        }
+      },
+      {
+        "relative_motion": {
+          "x": 64,
+          "y": 0,
+          "repeat": 1,
+          "interval": 0.04
+        }
+      },
+      {
+        "delay_ms": 300
+      },
+      {
+        "execute": "input-send-event",
+        "arguments": {
+          "events": [
+            {
+              "type": "btn",
+              "data": {
+                "down": true,
+                "button": "left"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "delay_ms": 100
+      },
+      {
+        "execute": "input-send-event",
+        "arguments": {
+          "events": [
+            {
+              "type": "btn",
+              "data": {
+                "down": false,
+                "button": "left"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "wait_marker": "[GUI-EXIT]",
+        "timeout": 20
+      }
+    ]
+  },
+  "required": [
+    {
+      "marker": "DUNIT-QPA platform=dunit",
+      "claim": "Observed native fixture"
+    },
+    {
+      "marker": "[GUI-PRESENT] app=qtqpa_fixture",
+      "claim": "Observed native fixture"
+    },
+    {
+      "marker": "DUNIT-QPA native mouse press local=",
+      "claim": "Observed native fixture"
+    },
+    {
+      "marker": "DUNIT-QPA native A key",
+      "claim": "Observed native fixture"
+    },
+    {
+      "marker": "pressed=1",
+      "claim": "Observed native fixture"
+    },
+    {
+      "marker": "[GUI-EXIT]",
+      "claim": "Observed native fixture"
+    },
+    {
+      "marker": "code=0",
+      "claim": "Observed native fixture"
+    }
+  ],
+  "forbidden": [
+    {
+      "marker": "[USER-FAULT]",
+      "claim": "No user fault"
+    },
+    {
+      "marker": "[PANIC]",
+      "claim": "No kernel panic"
+    }
+  ]
+}
