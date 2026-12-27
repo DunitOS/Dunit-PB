@@ -1,0 +1,175 @@
+{
+  "format": 1,
+  "package": "fribidi",
+  "version": "1.0.18",
+  "target": "x86_64",
+  "mode": "musl-static",
+  "source_sha256": "1de5e8073d035388b71d0b2d452b1da1f8caeea8a7702997b401fe1b6250727f",
+  "source_digest_matches_publisher": true,
+  "signature_verified": false,
+  "native_sysroot_libc_sha256": "f183d7fbd4167e97367371052d25b981a6a42ed90935dd73ff5d8c8ce6297bbc",
+  "source_adjustment": "remove exactly seven stale generated Unicode14 table/cache files in private extraction; genuine upstream Meson host generators regenerate from included pinned Unicode18 data",
+  "unicode_runtime_version": "18.0.0",
+  "initial_native_mismatch": {
+    "original_header_version": "18.0.0",
+    "original_binary_version": "14.0.0",
+    "witness_failed_before_layout": true,
+    "serial_sha256": "8500eb75e2092bde9ee5e6b1f63a30911c5d47635ebe76c1e5ec35f116b4e5bd"
+  },
+  "reproducibility": {
+    "independent_clean_recipe_builds": 2,
+    "all_artifacts_identical": true,
+    "witness_elf_identical": true
+  },
+  "native_archive_members": 18,
+  "artifacts": {
+    "system/include/fribidi/fribidi-arabic.h": {
+      "bytes": 2752,
+      "sha256": "e585515fc7eb12ff40f5de7a8fd51e5d08fda60842ceeb90f23b67f59074b2a6"
+    },
+    "system/include/fribidi/fribidi-begindecls.h": {
+      "bytes": 80,
+      "sha256": "7a8cd3e05e46dee19f658d67e485fca4acd06b96b4773bbf4607530564f3117f"
+    },
+    "system/include/fribidi/fribidi-bidi-types-list.h": {
+      "bytes": 3773,
+      "sha256": "f8bbfd157de60bd62b2f565488c22630dda9315e50af7002856de557c0a1daa3"
+    },
+    "system/include/fribidi/fribidi-bidi-types.h": {
+      "bytes": 15307,
+      "sha256": "ae1eb83d1ed0f56e529d9a782de0341072fb33ba9a040c07bb59ba4bd1a017f1"
+    },
+    "system/include/fribidi/fribidi-bidi.h": {
+      "bytes": 6253,
+      "sha256": "819ec96d0a479a8516260b1a3b3993a244214ad6c0586d304249a691e1b5b274"
+    },
+    "system/include/fribidi/fribidi-brackets.h": {
+      "bytes": 3179,
+      "sha256": "3845c380802acbcaac78b2f1aad115ed6c28636b06e35137911dcda841929dbb"
+    },
+    "system/include/fribidi/fribidi-char-sets-list.h": {
+      "bytes": 2266,
+      "sha256": "93aec7f29320d82933f5a4f18bf5bed4a4be8bb9a16cc0b7ad6452f4647840ef"
+    },
+    "system/include/fribidi/fribidi-char-sets.h": {
+      "bytes": 3320,
+      "sha256": "2da2d45bda8a31bfe057f09a61acc1a644ac389d4ac47caa189af22b6d33d2a5"
+    },
+    "system/include/fribidi/fribidi-common.h": {
+      "bytes": 4788,
+      "sha256": "7e0f4a124344941c40a3c3244ff30d0e9df8968b6287fc1f3a7a6495c7093e7b"
+    },
+    "system/include/fribidi/fribidi-config.h": {
+      "bytes": 673,
+      "sha256": "6ecabc7ad2d28f820f3fc1a98a9f25df7d493639afd38f710c56420bb15434fb"
+    },
+    "system/include/fribidi/fribidi-deprecated.h": {
+      "bytes": 6049,
+      "sha256": "8839fbc0faaa654dc2f166862962d74ec2c29932373eed1e35809b35eaa352f3"
+    },
+    "system/include/fribidi/fribidi-enddecls.h": {
+      "bytes": 74,
+      "sha256": "5d140c2e49a3d4d0b5d9519df860e56ebeabbbf991fec37bde9ce7d868d12236"
+    },
+    "system/include/fribidi/fribidi-flags.h": {
+      "bytes": 2038,
+      "sha256": "819bf2e462e20a3f79a9f959be173550aa609f12eeecbf62e87109b8034dfb20"
+    },
+    "system/include/fribidi/fribidi-joining-types-list.h": {
+      "bytes": 1697,
+      "sha256": "00b499c280d1331d802c5c778b66d4c2f80fb894c94dbdcb162c05fe8cfe4f8e"
+    },
+    "system/include/fribidi/fribidi-joining-types.h": {
+      "bytes": 8178,
+      "sha256": "34a2e6435670f3c66edf3f39a7f2d1c0d7d4dcd746982b7576c2873a00db219b"
+    },
+    "system/include/fribidi/fribidi-joining.h": {
+      "bytes": 2868,
+      "sha256": "c9bbe87f5c5ce2ce99cd8568a0a79fc715c216de9f677973e711a798085099a1"
+    },
+    "system/include/fribidi/fribidi-mirroring.h": {
+      "bytes": 3028,
+      "sha256": "cc531e106e7b42748a997459464c8a08cc38cef4273d41afdbf2aa1bc36393f3"
+    },
+    "system/include/fribidi/fribidi-shape.h": {
+      "bytes": 2670,
+      "sha256": "4c57bf3ed59c8f425990ca5df1a696a98f87075db00e0f1b6c99b8de0c2588d7"
+    },
+    "system/include/fribidi/fribidi-types.h": {
+      "bytes": 2428,
+      "sha256": "c959bf5f15c0fc405205136cc0ed9c03aa63a9fc285696444dc594b0d6f4845f"
+    },
+    "system/include/fribidi/fribidi-unicode-version.h": {
+      "bytes": 327,
+      "sha256": "16901200023d58893e0047587555ce5368cc44a6f0771fe44fd06be002e1838b"
+    },
+    "system/include/fribidi/fribidi-unicode.h": {
+      "bytes": 3352,
+      "sha256": "21ee4bf3f7a6dd19e5b35566cdf10a2cdf22b52d01aa3fe467d2da8f11cec2fe"
+    },
+    "system/include/fribidi/fribidi.h": {
+      "bytes": 4829,
+      "sha256": "f6773db72a15f8b1ba0aecc489cf92151219d0b691e4a2be91a3eaccdc9e7709"
+    },
+    "system/lib/libfribidi.a": {
+      "bytes": 164722,
+      "sha256": "c93c5e3b40ffed7d87454f7c011bd1d3fceefa06c93e1127e94e0abe12da8cb9"
+    },
+    "system/lib/pkgconfig/fribidi.pc": {
+      "bytes": 213,
+      "sha256": "9d093bb9f3f45ed01771f516c7acc157e447f99bc1ddb9dd1798661b7db7efd2"
+    },
+    "system/share/licenses/fribidi/COPYING": {
+      "bytes": 26419,
+      "sha256": "20e50fe7aae3e56378ebf0417d9de904f55a0e61e4df315333e632a4d3555d95"
+    },
+    "system/share/licenses/fribidi/Unicode-ReadMe.txt": {
+      "bytes": 729,
+      "sha256": "b0ea442f29dee90584aacd3665a6e1ce87ffc917a4d31f34e1916d2d6f7f9205"
+    }
+  },
+  "witness": {
+    "elf_sha256": "06aadea2793e080155707940499e3a28afdc76aee80c3e7e79084db921a7f091",
+    "bytes": 178144,
+    "expected_mixed_levels": "00001111222",
+    "expected_mixed_map": [
+      0,
+      1,
+      2,
+      3,
+      8,
+      9,
+      10,
+      7,
+      6,
+      5,
+      4
+    ],
+    "all_expected_visual_utf8_bytes": true,
+    "ltr_and_rtl_only": true,
+    "ordinary_bracket_mirroring": true
+  },
+  "native_runs": [
+    {
+      "cpus_presented": 1,
+      "qemu_cpu": "qemu64",
+      "kernel_sha256": "4379b10c46aa89621e577db7f8b8598505640804010b56d85b671ea325149320",
+      "iso_sha256": "fe0583ed75664f82aaf329d344896cbefc8e61d1a82384259c5a0996df52ff0a",
+      "serial_sha256": "768b6ffd8224604ceb7d24220127ed333d46e071de4f5dbac6b237f74162123d",
+      "exit_code": 0,
+      "vfs_handles_clean": true,
+      "unsupported_brk_fallback": 2
+    },
+    {
+      "cpus_presented": 2,
+      "qemu_cpu": "default",
+      "kernel_sha256": "4379b10c46aa89621e577db7f8b8598505640804010b56d85b671ea325149320",
+      "iso_sha256": "fe0583ed75664f82aaf329d344896cbefc8e61d1a82384259c5a0996df52ff0a",
+      "serial_sha256": "63363402cdd2414b94bf0b7f8b77af9914faefcc42a2ef87a90e3b6a4e4c6e50",
+      "exit_code": 0,
+      "vfs_handles_clean": true,
+      "unsupported_brk_fallback": 2
+    }
+  ],
+  "scope": "Trusted fixed ordinary local text and simple Unicode BiDi run/position maps only; no hostile-input/security/all-script, Arabic shaping, broader conformance, CLI, AArch64, Pango or toolkit qualification."
+}
