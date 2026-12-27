@@ -1,0 +1,144 @@
+{
+  "format": 1,
+  "package": "graphene",
+  "version": "1.10.8",
+  "target": "x86_64",
+  "mode": "musl-static",
+  "source_commit": "4e2578450809c2099400cf85caf18eafcd7100aa",
+  "upstream_tag": "1.10.8",
+  "tag_object": "9fd2befb14eb8e59c17fc7f758ca470283c6d514",
+  "signature_verified": false,
+  "native_sysroot_libc_sha256": "f183d7fbd4167e97367371052d25b981a6a42ed90935dd73ff5d8c8ce6297bbc",
+  "static_archive_members": 18,
+  "artifacts": {
+    "system/include/graphene-1.0/graphene-box.h": {
+      "bytes": 7944,
+      "sha256": "ba91738c89c3f7b3d9b1f1cac2699ead36cbe39d88727f826c1c8bdce7862e80"
+    },
+    "system/include/graphene-1.0/graphene-euler.h": {
+      "bytes": 11368,
+      "sha256": "c1c5c924b5ac871dcac509b145929d25e413af638a92cbdaeb531b7e5c5c1a1a"
+    },
+    "system/include/graphene-1.0/graphene-frustum.h": {
+      "bytes": 4174,
+      "sha256": "94ef2f0ec58919db630e6a0d041ebe31804f26f43a95133f4b174349529ca25c"
+    },
+    "system/include/graphene-1.0/graphene-macros.h": {
+      "bytes": 3902,
+      "sha256": "f04db4e99077dfdc40c827fb75cad996945eb41f7d5a8dca8bfe8a8b9bca56b7"
+    },
+    "system/include/graphene-1.0/graphene-matrix.h": {
+      "bytes": 20905,
+      "sha256": "5bfeed71ca523c5da44cfdaf078b47aedb81edb65d0907f61b10eea0ad57e58a"
+    },
+    "system/include/graphene-1.0/graphene-plane.h": {
+      "bytes": 5108,
+      "sha256": "63312be173b52599336fc689cd8288751f116026775401fc6e6db21536669f22"
+    },
+    "system/include/graphene-1.0/graphene-point.h": {
+      "bytes": 4755,
+      "sha256": "81cfc5e2b80fa9709db05375cbf30728c84f97f1498090ed254a26f35449fa75"
+    },
+    "system/include/graphene-1.0/graphene-point3d.h": {
+      "bytes": 6804,
+      "sha256": "f7ae0c11bf3ae2e019e14a4a5227aa8f996bb69cf78f54041b6e3374a20be62a"
+    },
+    "system/include/graphene-1.0/graphene-quad.h": {
+      "bytes": 3252,
+      "sha256": "0872151142d2e51db60202413ddca9846366b933213c285dc783704de58f0bef"
+    },
+    "system/include/graphene-1.0/graphene-quaternion.h": {
+      "bytes": 9146,
+      "sha256": "f990265755cd5ef4e31fa490ca9c2aa5b2b52a165efaa1028a874727c7df8b9f"
+    },
+    "system/include/graphene-1.0/graphene-ray.h": {
+      "bytes": 6943,
+      "sha256": "632d98a418664a293043ab3b44cc3e96aeeb21769b39b9d89d088bca0d4a42f8"
+    },
+    "system/include/graphene-1.0/graphene-rect.h": {
+      "bytes": 9979,
+      "sha256": "3551597daf61c5c2d8bd73870ac76b6a4457bc2be7996c443f642dde7eef8443"
+    },
+    "system/include/graphene-1.0/graphene-simd4f.h": {
+      "bytes": 71188,
+      "sha256": "7458e2c2b4cccb76cc479109651850002e514035ef28e100a15d51aa848b96a7"
+    },
+    "system/include/graphene-1.0/graphene-simd4x4f.h": {
+      "bytes": 41590,
+      "sha256": "fce74b8d9cb90bd7d4c9d93324d092d171f8c88df8685fcb24ac1ad64837f19a"
+    },
+    "system/include/graphene-1.0/graphene-size.h": {
+      "bytes": 3870,
+      "sha256": "f6ef495232141b1b6e9aa93d5af3b3ce4f3b3308ea7eaa258a3626f5018ce008"
+    },
+    "system/include/graphene-1.0/graphene-sphere.h": {
+      "bytes": 4696,
+      "sha256": "fd46ba30bf248f8b3a5ef8a1b8d871ae6b1b34a49c156034dfe401be79d66c32"
+    },
+    "system/include/graphene-1.0/graphene-triangle.h": {
+      "bytes": 6292,
+      "sha256": "2c198e628926664db5ba10288fecf80751ed9ac874c16c79c8646597c4ad0d36"
+    },
+    "system/include/graphene-1.0/graphene-types.h": {
+      "bytes": 4099,
+      "sha256": "3d5610e716699fbe4f4327212d6146ca5d0cefa58aa6283d544514df4b5f3812"
+    },
+    "system/include/graphene-1.0/graphene-vec2.h": {
+      "bytes": 6876,
+      "sha256": "8def36d00644e79bd5190d2a640ccc89793c03a45be05341467e87adf3e9b4b3"
+    },
+    "system/include/graphene-1.0/graphene-vec3.h": {
+      "bytes": 8501,
+      "sha256": "f7d00b28e3c006bb33416f2b5c0075fad8f0dd1d01ac914aeb3d0a985410d6c6"
+    },
+    "system/include/graphene-1.0/graphene-vec4.h": {
+      "bytes": 8445,
+      "sha256": "ce312b4f48ecd91d2420cf2ca5f114a1ba2bd187b37fab44f3608b9e708c728b"
+    },
+    "system/include/graphene-1.0/graphene-version-macros.h": {
+      "bytes": 8375,
+      "sha256": "ca6d282fba25afaa50206551726db6910af20ba5d0257c1c8fbbf9a4502e1854"
+    },
+    "system/include/graphene-1.0/graphene-version.h": {
+      "bytes": 2106,
+      "sha256": "09caf1abae205abdb604cb63d2ef780fea14e7f288fa62eb080b3c84303e776f"
+    },
+    "system/include/graphene-1.0/graphene.h": {
+      "bytes": 1992,
+      "sha256": "82afc8b97a1d252e9c629589057ecbab455f21e265d814e7465ec54ae74d9fc6"
+    },
+    "system/lib/graphene-1.0/include/graphene-config.h": {
+      "bytes": 2509,
+      "sha256": "a030e02fea911987b1ecf08125bb92a3097772dab6ea3714419b255e9e78167c"
+    },
+    "system/lib/libgraphene-1.0.a": {
+      "bytes": 235634,
+      "sha256": "1123e8dac4005eb6aa1b1253d3b52b9c56089f56f8412ae78a8a1f03401e2de7"
+    },
+    "system/lib/pkgconfig/graphene-1.0.pc": {
+      "bytes": 391,
+      "sha256": "69b1ef867dd29a2f67e3fee2f5692a192334c64df64c857068d73fdd28adc58f"
+    },
+    "system/share/licenses/graphene/LICENSE.txt": {
+      "bytes": 1077,
+      "sha256": "cfd9fd7b2be592d2c0910d32dc1d8910c08dc0670b1d9ce417a82fa9eb788df9"
+    }
+  },
+  "reproducibility": "native first stage and final recipe stage exact archive, headers and pc; license exact source bytes",
+  "native": {
+    "kernel_sha256": "7fc5591e82517759f46aa880c9f95fac855e78fece2c341803afe5f0044048ed",
+    "iso_sha256": "45be9e5e7fefbc663569e1a22827a9737949f700d3a6f72742d3925688db6489",
+    "root_archive_sha256": "cc1cf6dde60243c1a5fb2ca165a78373f711890aef2c354b279ebaa4497f2559",
+    "witness_elf_sha256": "fa2a4701185b255c2cdeb7b70d27d16f972d9b51bef8a2899b9dc06a8a19e034",
+    "serial_sha256": "8ad4016e1b1ab0dea533ae8ab011443186d73ae5fc818fe399ac35e87badf6ef",
+    "result_sha256": "e97a85d8090e088ccbe4f1512f084d0e8a89f08f1975ff12a3de5908ad9ca5f8",
+    "cpus": 2,
+    "nic": null,
+    "exit": 0,
+    "vfs_clean": true,
+    "vector_dot_cross": true,
+    "rectangle_intersection": true,
+    "matrix_inverse_roundtrip": true
+  },
+  "qualified_scope": "ordinary scalar geometry and matrix fixture only; no GObject, rendering/backend/GPU/ARM/SIMD or broad numerical conformance claim"
+}

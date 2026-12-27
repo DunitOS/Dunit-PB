@@ -9,7 +9,20 @@
   "tag_object": "9fd2befb14eb8e59c17fc7f758ca470283c6d514",
   "signature_verified": false,
   "native_sysroot_libc_sha256": "f183d7fbd4167e97367371052d25b981a6a42ed90935dd73ff5d8c8ce6297bbc",
-  "static_archive_members": 18,
+  "native_kernel_sha256": "4379b10c46aa89621e577db7f8b8598505640804010b56d85b671ea325149320",
+  "pb_base_commit": "1ea62691a6fe9f9e54e38b5bf07c44db43ed3fc2",
+  "profile": "real upstream scalar Graphene and GObject boxed types, no introspection or SIMD",
+  "dependency_inputs_sha256": "9edc05876cfe7300e7deeaae0fb4016f73de9bbe195f6945a9937448a26176c5",
+  "dependency_archive_sha256": {
+    "libglib-2.0.a": "1781852ffdd8316e5cbb65e7d57aafc68432c6c9ed6ae3caa4c611d6e63a0425",
+    "libgobject-2.0.a": "4bbaaedbfb4cdd11cebdf06dc6d934dc35dba4872559df7acd0986352260cf9d",
+    "libffi-call.a": "8e8368c2d9625b2bef7b27add645efeff90c48fbe746a2bd4da8322e76ca7fcf",
+    "libpcre2-8.a": "79a17e764e46803b54327ebbafe2ec16eb0578d0c862e6f7daccc4128aae67ed",
+    "libz.a": "16eb40b0363fbf80da187a3a8b937e664e88a0ec345ec73c38612c8689828209"
+  },
+  "static_archive_members": 19,
+  "prior_scalar_archive_sha256": "1123e8dac4005eb6aa1b1253d3b52b9c56089f56f8412ae78a8a1f03401e2de7",
+  "prior_math_members_byte_equal": 18,
   "artifacts": {
     "system/include/graphene-1.0/graphene-box.h": {
       "bytes": 7944,
@@ -22,6 +35,10 @@
     "system/include/graphene-1.0/graphene-frustum.h": {
       "bytes": 4174,
       "sha256": "94ef2f0ec58919db630e6a0d041ebe31804f26f43a95133f4b174349529ca25c"
+    },
+    "system/include/graphene-1.0/graphene-gobject.h": {
+      "bytes": 3589,
+      "sha256": "cab3948cf8d2e5645fcb6d39d56814447a1ffd4b019d685c4252db7dafb29cf3"
     },
     "system/include/graphene-1.0/graphene-macros.h": {
       "bytes": 3902,
@@ -112,33 +129,97 @@
       "sha256": "a030e02fea911987b1ecf08125bb92a3097772dab6ea3714419b255e9e78167c"
     },
     "system/lib/libgraphene-1.0.a": {
-      "bytes": 235634,
-      "sha256": "1123e8dac4005eb6aa1b1253d3b52b9c56089f56f8412ae78a8a1f03401e2de7"
+      "bytes": 250132,
+      "sha256": "2650654fcf86c36c31d8608238d0a0fc1823c2e9314e340acab20de70617e0e5"
     },
     "system/lib/pkgconfig/graphene-1.0.pc": {
-      "bytes": 391,
-      "sha256": "69b1ef867dd29a2f67e3fee2f5692a192334c64df64c857068d73fdd28adc58f"
+      "bytes": 424,
+      "sha256": "41f739fb7e02fac2d3839d5dc911821d75409aedfad3778ec1cf73978e2400a7"
+    },
+    "system/lib/pkgconfig/graphene-gobject-1.0.pc": {
+      "bytes": 279,
+      "sha256": "cac1e026f399a187a8a3f0f45d20ff5c9a0045ad0aaff0fae2750d8002cbf2dc"
     },
     "system/share/licenses/graphene/LICENSE.txt": {
       "bytes": 1077,
       "sha256": "cfd9fd7b2be592d2c0910d32dc1d8910c08dc0670b1d9ce417a82fa9eb788df9"
     }
   },
-  "reproducibility": "native first stage and final recipe stage exact archive, headers and pc; license exact source bytes",
-  "native": {
-    "kernel_sha256": "7fc5591e82517759f46aa880c9f95fac855e78fece2c341803afe5f0044048ed",
-    "iso_sha256": "45be9e5e7fefbc663569e1a22827a9737949f700d3a6f72742d3925688db6489",
-    "root_archive_sha256": "cc1cf6dde60243c1a5fb2ca165a78373f711890aef2c354b279ebaa4497f2559",
-    "witness_elf_sha256": "fa2a4701185b255c2cdeb7b70d27d16f972d9b51bef8a2899b9dc06a8a19e034",
-    "serial_sha256": "8ad4016e1b1ab0dea533ae8ab011443186d73ae5fc818fe399ac35e87badf6ef",
-    "result_sha256": "e97a85d8090e088ccbe4f1512f084d0e8a89f08f1975ff12a3de5908ad9ca5f8",
-    "cpus": 2,
-    "nic": null,
-    "exit": 0,
-    "vfs_clean": true,
-    "vector_dot_cross": true,
-    "rectangle_intersection": true,
-    "matrix_inverse_roundtrip": true
+  "reproducibility": {
+    "clean_stage_count": 2,
+    "all_stage_files_byte_equal": true,
+    "both_app_ELF_pairs_byte_equal": true,
+    "negative_dependency_digest_refused": true
   },
-  "qualified_scope": "ordinary scalar geometry and matrix fixture only; no GObject, rendering/backend/GPU/ARM/SIMD or broad numerical conformance claim"
+  "native": {
+    "kernel_sha256": "4379b10c46aa89621e577db7f8b8598505640804010b56d85b671ea325149320",
+    "iso_sha256": "d866fc738280977cf10c09207740ed520dad5193139f6a259dd9455d13afe5e1",
+    "root_archive_sha256": "bb0e2286496c712ca1aedf6491a94c84c84a716327843fd290e02fd58d00b101",
+    "witness_elf_sha256": "fa2a4701185b255c2cdeb7b70d27d16f972d9b51bef8a2899b9dc06a8a19e034",
+    "gobject_witness_elf_sha256": "eff3056e6c9bc291053e21e74a1671c9b6adf661eebacbb6ff5ca0da2101cde4",
+    "runs": [
+      {
+        "lane": "a",
+        "cpus": 2,
+        "nic": null,
+        "ok": true,
+        "result_sha256": "95c6000d830cecd3358b41ed8783c64bfdc717996bc049f61cffd1fb889907f2",
+        "serial_sha256": "1bcd0570cdfb6c4969f5eaa6c49f2e8de01e9f52034841fd4460ee9e129d33c6",
+        "runs": [
+          {
+            "app": "graphene_witness",
+            "exit": 0,
+            "vfs_clean": true,
+            "invalid_syscalls": [],
+            "initial_stack_compatibility_only": true,
+            "stdout_markers_verified": true
+          },
+          {
+            "app": "graphene_gobject",
+            "exit": 0,
+            "vfs_clean": true,
+            "invalid_syscalls": [
+              "[SYSCALL] invalid syscall number: 1145307140",
+              "[SYSCALL] invalid syscall number: 1145307140"
+            ],
+            "initial_stack_compatibility_only": false,
+            "stdout_markers_verified": true
+          }
+        ]
+      },
+      {
+        "lane": "b",
+        "cpus": 2,
+        "nic": null,
+        "ok": true,
+        "result_sha256": "dd5fbe0cb428829b9d34eca66aed539cb18657a5648d4121c3255ac9cdb9b069",
+        "serial_sha256": "1bcd0570cdfb6c4969f5eaa6c49f2e8de01e9f52034841fd4460ee9e129d33c6",
+        "runs": [
+          {
+            "app": "graphene_witness",
+            "exit": 0,
+            "vfs_clean": true,
+            "invalid_syscalls": [],
+            "initial_stack_compatibility_only": true,
+            "stdout_markers_verified": true
+          },
+          {
+            "app": "graphene_gobject",
+            "exit": 0,
+            "vfs_clean": true,
+            "invalid_syscalls": [
+              "[SYSCALL] invalid syscall number: 1145307140",
+              "[SYSCALL] invalid syscall number: 1145307140"
+            ],
+            "initial_stack_compatibility_only": false,
+            "stdout_markers_verified": true
+          }
+        ]
+      }
+    ],
+    "boxed_type_count": 17,
+    "point_rect_matrix_copy_free_verified": true,
+    "scalar_prior_witness_unchanged": true
+  },
+  "scope": "Trusted local ordinary registration and boxed lifetime only. No GTK application, security or entropy guarantee, introspection, dynamic libraries, SIMD, ARM or physical hardware claim."
 }
