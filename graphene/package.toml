@@ -1,0 +1,20 @@
+format = 1
+name = "graphene"
+version = "1.10.8"
+description = "Native static Graphene scalar math classes for graphics"
+license = "MIT"
+package_type = "library"
+commands = []
+artifacts = ["system/lib/libgraphene-1.0.a", "system/include/graphene-1.0", "system/lib/graphene-1.0/include/graphene-config.h", "system/lib/pkgconfig/graphene-1.0.pc", "system/share/licenses/graphene/LICENSE.txt"]
+
+[source]
+kind = "git"
+url = "https://github.com/ebassi/graphene.git"
+commit = "4e2578450809c2099400cf85caf18eafcd7100aa"
+
+[build]
+mode = "musl-static"
+script = "build.sh"
+host_dependencies = ["git", "tar", "meson", "ninja", "pkg-config", "python3", "gcc", "binutils", "coreutils"]
+target_dependencies = []
+targets = ["x86_64"]

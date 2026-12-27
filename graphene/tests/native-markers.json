@@ -1,0 +1,1 @@
+{"run":{"cmd":["exec /app/graphene_witness"]},"required":["[GRAPHENE] vector dot/cross, rectangle intersection, matrix translation/inverse OK","/app/graphene_witness returned code=0","VFS handles clean"],"forbidden":["[PANIC]","VFS handles leaked","[USER-FAULT]"]}
