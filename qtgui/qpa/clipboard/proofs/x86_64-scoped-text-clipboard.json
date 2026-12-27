@@ -1,0 +1,85 @@
+{
+  "schema": 1,
+  "profile": "native-x86_64-static-qpa-optional-scoped-text-clipboard",
+  "qtbase_version": "6.12.1",
+  "os_commit": "d570521eab28c8109678738f56878054e30bb439",
+  "wm_commit": "c7a787762472ce8dcdf7e498dbc8509ca1b083ad",
+  "kernel_build_source": "a7603c2e329b67a14c099d9d68acbd5ec20f869c",
+  "kernel_sha256": "02c81e1ead9a3184876a9768026ad4ce1d95723e756122070c74288ce0f00d1f",
+  "wm_sha256": "de358716d30ca636146c7b1a169192433266ba19f0f6bbffaaab88b8abbffaeb",
+  "artifacts": {
+    "libqdunit_clipboard.a": {
+      "sha256": "f30ee633d37cf963ff4862999b7b666ae32988ed7af235fce3698e238d3a9f0b",
+      "bytes": 98560
+    },
+    "libdunit_qpa_private.a": {
+      "sha256": "72440cc9b7e23e23ac7d6e5d51ea56482b4f70d639ddf6cb1c00076b585b946a",
+      "bytes": 279838
+    },
+    "qt_clipboard_fixture": {
+      "sha256": "db0f876011610fb087272ce9b10c66c643256cee732fd88348b1af40db3cb55e",
+      "bytes": 28220848
+    }
+  },
+  "host_bridge_tests": 5,
+  "reproducibility": "Exact public SDK git-archive portable rebuild yielded byte-identical plugin, sealed bridge and linked QtWidgets fixture to native tested production-identical WM bytes. Verified all library and six Qt resource init hashes.",
+  "native_run": {
+    "status": "PASS",
+    "iso_sha256": "ad9afe46e19ae0f1dc487547d6f85aa350476b8aa2f0bf1b4fc64aedf7490b3c",
+    "serial_sha256": "f6449fd2f40f8d0d918d03b0d043c81aa594b5007b163d3859b4011888cd3743",
+    "distinct_pids": {
+      "S": 5,
+      "R": 6
+    },
+    "sender": [
+      300,
+      133,
+      480,
+      240
+    ],
+    "receiver": [
+      402,
+      255,
+      480,
+      240
+    ],
+    "screenshots": {
+      "both.png": "c740c5702230cb6122054154ea8c9868e9f5ecb4f97a78ab4198525951376d64",
+      "closed.png": "eefafb2736889b4763177e9dbc3449a7cc2388f9b52f2ac15cc14d460a764c1c",
+      "owner-disconnect-cleared.png": "0da9db3a1099d6e48170d7fcfe5cb5f7d77a5a14aee193bab9b9227b5a2db72d",
+      "receiver-pasted.png": "9ef5807420ce841428fb7d3076aabe82aa4f9addd440654d22c536fda5cb6129",
+      "receiver-survives.png": "1065a64e2d5bf383bddd6ff04b9cebfd8b39d3500d1bfd4b651663e9f1c4ce8d",
+      "sender-copied.png": "8f2c03539f728b8b3dba81e77abe0ded3523fb60a18e4a17af30850e3f8cbceb",
+      "sender-raised.png": "2f1030726d362d32254279c02764814ec64e812bbd6530f4d334ea5642c489d6"
+    }
+  },
+  "native_ids": {
+    "sender": {
+      "pid": 5,
+      "qt_wid": 1,
+      "native_surface": 2
+    },
+    "receiver": {
+      "pid": 6,
+      "qt_wid": 1,
+      "native_surface": 2
+    }
+  },
+  "copied_text": "Dunit Qt clipboard: \u043f\u0440\u0438\u0432\u0435\u0442",
+  "utf8_bytes": 32,
+  "owner_disconnect_clears": true,
+  "native_exit": [
+    0,
+    0
+  ],
+  "native_reaped": [
+    true,
+    true
+  ],
+  "optional_enosys_decimals": {
+    "1145307140": 4,
+    "1145307204": 2,
+    "1145307445": 6
+  },
+  "scope": "ordinary Ctrl+C/Ctrl+V between two distinct native Qt QLineEdit processes, exact bounded UTF8 text; fresh empty read after owner disconnect; no legacy XFR1 interop, global fallback, owner query/broadcast, selection/find/custom MIME/DnD, persistent clipboard, arbitrary text sizes, other sessions, broad Qt or hardware/ARM claim."
+}

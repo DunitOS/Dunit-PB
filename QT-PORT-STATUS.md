@@ -10,6 +10,7 @@ installable PBC package, production security, AArch64, or physical hardware.
 | [QtCore](qtcore/README.md) | QCoreApplication, queued callback/timer, ordinary file/data APIs; [QThreadPool/QPromise/QFuture](qtcore/threadpool/README.md), 64 tasks on two native worker threads | [QtConcurrent](qtcore/concurrent-blocker/README.md) disabled in frozen QtBase; needs new configuration and requalification |
 | [QtGui](qtgui/README.md) | CPU raster, QPainter, generated PNG exact pixels | No native GPU/EGL/Vulkan qualification |
 | [QtWidgets + native QPA](qtgui/qpa/modal/README.md) | Two top-level windows, scoped input/resize, Qt menus, native popup, window/application-modal dialogs, stable Qt identity distinct from native IDs | Mapped role immutability, explicit parent required, no blanket Qt window-system claim |
+| [Scoped clipboard QPA](qtgui/qpa/clipboard/README.md) | Real Qt Ctrl+C/V across two ordinary opted-in native processes, exact UTF-8, owner exit clears | Text only, 192-byte cap, no legacy interop or background clipboard claim |
 | [Native title QPA](qtgui/qpa/title/README.md) | Initial/update title; scoped sibling unchanged; real Peg-E New Game chrome | Only tested titlebar semantics |
 | [QtSvg](qtsvg/README.md) | Generated SVG through QSvgRenderer, QSvgWidget and static image plugin | Simple generated shapes only |
 | [QtNetwork](qtnetwork/README.md) | Numeric IPv4 TCP and actual HTTP/1.1 with isolated QEMU peer | No TLS, DNS, IPv6, UDP, proxy, server/listen, HTTP/2 or general Internet qualification |
@@ -26,7 +27,7 @@ installable PBC package, production security, AArch64, or physical hardware.
 
 ## Next gates
 
-- Broaden ordinary QtWidgets interoperability: clipboard,
+- Broaden ordinary QtWidgets interoperability: larger typed clipboard,
   input composition, additional application workflows, real resize and
   multi-monitor/DPI checks. Use existing scoped native SDK contracts, not X11
   or Wayland as a substitute for missing native behavior.

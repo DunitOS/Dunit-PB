@@ -40,3 +40,6 @@ qualifies both modal scopes and real upstream Peg-E and XaoS interactions.
 
 The later [scoped native title profile](title/README.md) delivers actual Qt
 window title updates, with the Peg-E New Game dialog visual receipt.
+
+The later [scoped text clipboard profile](clipboard/README.md) qualifies actual
+copy/paste between two native Qt processes, with explicit text and lifetime limits.
