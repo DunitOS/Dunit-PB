@@ -50,6 +50,22 @@ and original OCR. Red close exited with code 0 and client reap.
 See the exact [native receipt](proofs/x86_64-native.json) and
 [link input pins](proofs/link-inputs.json). The optional musl syscall
 diagnostics and QPA warning about unsupported size-hint propagation remain.
-No file write/save, printing, clipboard, persistence, complex formatting,
+No general writable paths, file permission or metadata guarantees, printing,
+clipboard, persistence, complex formatting,
 arbitrary QFileDialog/permissions behavior, full POSIX or Qt, network,
 GPU, ARM or physical hardware claim.
+
+
+A [separate native Save As/reopen witness](proofs/x86_64-save-reopen.json)
+uses the exact same executable and boot image. Real keyboard input created
+the 22-byte ASCII text `native save witness 73`. The app's ordinary Save As
+dialog wrote it to the fresh volatile path `/tmp/notepad-proof-out.txt`,
+showing the File saved status. The actual New action cleared the document.
+The real Open dialog's /tmp listing displayed the new file as 22 bytes,
+text/plain. Selecting that file reopened the exact rendered text (OCR
+matched, saved/reopened text pixels matched excluding the one-pixel caret).
+The app exited with code 0 and client reap. No permissions were relaxed,
+no pre-existing file overwritten and no host backing file was involved.
+This is a narrow ordinary RAM-VFS Save As and reopen result, not a byte-level
+checksum, persistence across reboot, arbitrary writable-path, general
+file permissions, overwrite safety, print or broader Qt claim.
