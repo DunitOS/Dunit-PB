@@ -1,0 +1,46 @@
+--- a/src/svg/CMakeLists.txt
++++ b/src/svg/CMakeLists.txt
+@@ -49,6 +49,10 @@
+         Qt::CorePrivate
+         Qt::GuiPrivate
+ )
++if(DUNIT AND DUNIT_RUNTIME_MODE STREQUAL "static" AND NOT BUILD_SHARED_LIBS)
++    qt_internal_set_exceptions_flags(Svg TRUE)
++endif()
++
+ 
+ ## Scopes:
+ #####################################################################
+--- a/src/svgwidgets/CMakeLists.txt
++++ b/src/svgwidgets/CMakeLists.txt
+@@ -23,6 +23,10 @@
+         Qt::Svg
+         Qt::Widgets
+ )
++if(DUNIT AND DUNIT_RUNTIME_MODE STREQUAL "static" AND NOT BUILD_SHARED_LIBS)
++    qt_internal_set_exceptions_flags(SvgWidgets TRUE)
++endif()
++
+ 
+ qt_internal_extend_target(SvgWidgets CONDITION QT_FEATURE_graphicsview
+     SOURCES
+--- a/src/plugins/imageformats/svg/CMakeLists.txt
++++ b/src/plugins/imageformats/svg/CMakeLists.txt
+@@ -16,3 +16,7 @@
+         Qt::Gui
+         Qt::SvgPrivate
+ )
++if(DUNIT AND DUNIT_RUNTIME_MODE STREQUAL "static" AND NOT BUILD_SHARED_LIBS)
++    qt_internal_set_exceptions_flags(QSvgPlugin TRUE)
++endif()
++
+--- a/src/plugins/iconengines/svgiconengine/CMakeLists.txt
++++ b/src/plugins/iconengines/svgiconengine/CMakeLists.txt
+@@ -18,3 +18,7 @@
+         Qt::GuiPrivate
+         Qt::Svg
+ )
++if(DUNIT AND DUNIT_RUNTIME_MODE STREQUAL "static" AND NOT BUILD_SHARED_LIBS)
++    qt_internal_set_exceptions_flags(QSvgIconPlugin TRUE)
++endif()
++

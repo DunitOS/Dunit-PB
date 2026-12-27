@@ -1,0 +1,10 @@
+# QtSvg 6.12.1 Dunit x86 static candidate
+
+Upstream: https://download.qt.io/official_releases/qt/6.12/6.12.1/submodules/qtsvg-everywhere-src-6.12.1.tar.xz
+Official adjacent .sha256: 6a7157a9a0556a129ae6582c7fbe57a0d6c0b83083cfcbd38d5d4a93b30c46e1. Supply the unmodified upstream archive in `QT_SVG_SRC`; the build verifies this digest before extracting.
+
+Build profile: exact existing Dunit QtBase 6.12.1 native Core/Gui/Widgets archives and six resource initializers; LLVM 23.1.5 pinned runtime profile, bundled zlib. Module build isolated beneath the candidate root. Explicit imported Qt package directories retain cross-build root restrictions; CMAKE_NO_SYSTEM_FROM_IMPORTED permits project headers as -I. Four Dunit static-target-only exception compiler flags match the established QtBase native SDK compiler profile; no ABI, kernel, parser logic or host compatibility change. No QtBase rebuild. Configure/build and fixture recipes included; standalone rebuild in a differently named directory was not tested.
+
+Result: native static Svg, SvgWidgets, qsvg and qsvgicon libraries compiled. Actual generated benign SVG (rectangle/circle) passed real QSvgRenderer, QImage::fromData through statically imported QSvgPlugin, QWidget grab through QSvgWidget and exact four colors in actual QEMU framebuffer; mapped native 320×240 window, exit 0 and client reap. The image plugin is qualified in this narrow fixture; icon engine archive and QGraphicsSvgItem are compile-only. QEMU BIOS x86_64, no networking. Existing optional GUI syscall invalid-number diagnostics are present; no kernel panic or user fault.
+
+Not claims: full SVG conformance, hostile SVG/security, performance, ARM, GPU, physical devices, font/animation/text/complex SVG, complete Qt modules or shipped package. Upstream license terms are retained in the official source archive. This is a source-only candidate; `proofs/tested-artifacts.sha256` records the tested compiled artifacts rather than distributing binaries. The source path is parameterized in this repository; a clean replay using that path was not independently tested.

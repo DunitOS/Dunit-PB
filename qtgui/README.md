@@ -26,3 +26,6 @@ or impersonated to facilitate the witness. The result qualifies only the
 observed raster operations, not general filesystem semantics.
 
 All eight libraries/executable artifacts match a clean replay byte for byte.
+
+A separately pinned [QtSvg/QtSvgWidgets candidate](../qtsvg/README.md)
+adds verified native rendering of a small generated benign SVG.
