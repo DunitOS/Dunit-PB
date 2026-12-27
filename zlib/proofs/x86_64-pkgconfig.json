@@ -1,0 +1,13 @@
+{
+  "format": 1,
+  "package": "zlib",
+  "target": "x86_64",
+  "artifact_archive_sha256": "16eb40b0363fbf80da187a3a8b937e664e88a0ec345ec73c38612c8689828209",
+  "metadata_path": "system/lib/pkgconfig/zlib.pc",
+  "metadata_bytes": 267,
+  "metadata_sha256": "19efb0a412bc821426b6e50e94f5a2001011aa7c0ddce9b9fb3aa2ff717f4794",
+  "native_witness_elf_sha256": "c2ea3f78ecedc826bae6a6ab9322ae3c0bb9038f0a2348a91e1db946573f4224",
+  "native_serial_sha256": "bfd0147ea6198c736b3007d746fe497292741355e7b22a27cf8c81de179fd253",
+  "native_result_sha256": "21c084a9f0ecaeb24afb43064d19ea256079a71ae488d3305a264725d35a934c",
+  "scope": "upstream generated portable pkg-config metadata linked native FreeType/zlib witness; original archive and stage byte-identical"
+}

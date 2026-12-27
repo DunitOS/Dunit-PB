@@ -1,21 +1,26 @@
-# Cairo 1.18.6 — native CPU image-surface profile
+# Cairo 1.18.6 — native CPU image surfaces and FreeType glyphs
 
-Official 2026-09-20 release, SHA-256 verified against the publisher's
-release announcement. Detached signature not independently checked.
-The upstream LGPL/MPL license files are retained.
+Official 2026-09-20 release, SHA-256 verified against the publisher release
+announcement, detached signature not independently checked. LGPL/MPL
+license files retained.
 
-Static x86_64 native Dunit musl build with exact qualified Pixman
-0.46.4 archive and headers. Meson uses cross mode, native Dunit compiler,
-a single target pkg-config directory and disabled wrap fallback. Fontconfig,
-FreeType, PNG, zlib, GLib and platform display/output backends are disabled.
-This is the ordinary CPU raster stage for future native GTK, not yet
-a GTK-ready full Cairo profile.
+Static x86_64 native Dunit musl build with exact qualified Pixman 0.46.4,
+FreeType 2.15.0 and zlib 1.4 dependencies in one staging tree. Meson cross
+mode, native Dunit compiler, isolated target pkg-config and no wrap
+fallback. Fontconfig, PNG, zlib-dependent Cairo output surfaces, GLib and
+platform display backends are disabled. FreeType's external zlib remains
+enabled as its dependency. Both clean recipe builds were byte-identical.
+Compiler warnings from upstream are retained in the build logs; this is
+an experimental profile for trusted generated data, not a security claim.
 
-Native x86_64 QEMU BIOS, two CPUs, no NIC: independently linked test compared
-209 memory pixels after clipped premultiplied-alpha OVER and another 209
-after translated rectangular fill, and tested an allocated image surface.
-All 418 pixels matched the integer oracle, process Exit 0 and clean VFS.
-Native unsupported brk fallback diagnostics remain in the serial receipt.
-Two clean builds including the actual recipe yielded identical library,
-public headers and pkg-config data. No display, font, acceleration, ARM or
-general Cairo conformance claim.
+Three actual native QEMU BIOS x86_64 commands, two CPUs, no NIC, all Exit0
+with clean VFS. Cairo image surface compares 418 pixels, clipped OVER and
+translated fill. Cairo-FT loads original deterministic geometric test font
+(from the FreeType recipe's generate-font.py) and compares all 576 pixels of
+an unhinted O glyph against its outline, exact 128 opaque pixels. The
+existing standalone FreeType/zlib witness independently checks glyphs
+at 16/32 ppem and byte-exact font compression. All three applications
+linked using the staged pkg-config data, no host library fallback.
+Existing brk fallback diagnostics retained. Prior Pixman-only receipt is
+historical. No general font parsing, display/GPU, Fontconfig/Pango, GTK
+itself, ARM or broad conformance claim.

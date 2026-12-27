@@ -1,0 +1,72 @@
+{
+  "format": 1,
+  "package": "cairo",
+  "version": "1.18.6",
+  "target": "x86_64",
+  "mode": "musl-static",
+  "source_sha256": "1c767308174337a74694da0f3ec069c271452163a1ef4540964c50c301f157d4",
+  "source_digest_matches_publisher": true,
+  "signature_verified": false,
+  "native_sysroot_libc_sha256": "f183d7fbd4167e97367371052d25b981a6a42ed90935dd73ff5d8c8ce6297bbc",
+  "dependencies": {
+    "pixman": "fddd0a8203dd053073f1f31c72b2ad72f6041e9a507d2a186afdf7a9e78fe334"
+  },
+  "static_archive_members": 117,
+  "artifacts": {
+    "system/include/cairo/cairo-deprecated.h": {
+      "bytes": 8698,
+      "sha256": "873654913917ec9623c0d6f4a940f8ea638c0954cd2c01471df570046bea2bbf"
+    },
+    "system/include/cairo/cairo-features.h": {
+      "bytes": 312,
+      "sha256": "e209735655abceeed07f3cbc218898d2ee259a678da3c7e18c5aaeb345b50b28"
+    },
+    "system/include/cairo/cairo-version.h": {
+      "bytes": 148,
+      "sha256": "d4401074043e74de0e5f5eab572592ae3745b88ed38a1c8753a26425866a2d39"
+    },
+    "system/include/cairo/cairo.h": {
+      "bytes": 118306,
+      "sha256": "222b9974837a2074a6e8919dd41e8a1ea56ff985f06fc3d341aa92658c43b859"
+    },
+    "system/lib/libcairo.a": {
+      "bytes": 1347148,
+      "sha256": "a76eba7165e74637121e28c9f012dab04b96cc7fe1b31f572dcabc4ec6e9643c"
+    },
+    "system/lib/pkgconfig/cairo.pc": {
+      "bytes": 237,
+      "sha256": "6eec5bb07f0d75112949a136751e518c50b5f12dd72e7f2edb90fa538d119454"
+    },
+    "system/share/licenses/cairo/COPYING": {
+      "bytes": 1576,
+      "sha256": "67228a9f7c5f9b67c58f556f1be178f62da4d9e2e6285318d8c74d567255abdf"
+    },
+    "system/share/licenses/cairo/COPYING-LGPL-2.1": {
+      "bytes": 26533,
+      "sha256": "9e9e8608c4cdda51a78cc3a385f4ec9a2e4c96d5ecad74ac8bca5fca3e563b7d"
+    },
+    "system/share/licenses/cairo/COPYING-MPL-1.1": {
+      "bytes": 25755,
+      "sha256": "53692a2ed6c6a2c6ec9b32dd0b820dfae91e0a1fcdf625ca9ed0bdf8705fcc4f"
+    }
+  },
+  "reproducibility": "native first stage and final recipe stage exact archive, headers and pc; licenses exact source bytes.",
+  "native": {
+    "kernel_sha256": "7fc5591e82517759f46aa880c9f95fac855e78fece2c341803afe5f0044048ed",
+    "iso_sha256": "b9fb19daa6b5bcc17d0ff05e33eea3145da7007a4df3192a3b625c43d92da7be",
+    "root_archive_sha256": "0c153e04501e2b15f4ed4c33c4019b7232d691ef8497450b0fb2727db208a79e",
+    "witness_elf_sha256": "62363881e04e4ddacc6b136c531e4fe2e9a598db0c8266f6720a4eea97642b09",
+    "serial_sha256": "7b19b91ee837d533f0040991a757bb67f38ebdba40e18aa818fbb94422ba7c50",
+    "result_sha256": "29c8681365e45a2daf40b228a6509e58ad623020348c3077cc389054a201ac4d",
+    "cpus": 2,
+    "nic": null,
+    "exit": 0,
+    "vfs_clean": true,
+    "exact_pixels": 418,
+    "allocated_image_surface": true,
+    "fallback_diagnostics": [
+      "brk"
+    ]
+  },
+  "qualified_scope": "trusted generated CPU-memory image surface only, no font/output/backend/GPU/ARM or broad conformance claim"
+}

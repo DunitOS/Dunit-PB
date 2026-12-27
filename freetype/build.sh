@@ -52,11 +52,19 @@ if grep -E '^#define FT_CONFIG_OPTION_USE_(BZIP2|PNG|HARFBUZZ|HARFBUZZ_DYNAMIC|B
     echo 'Unexpected optional host dependency' >&2; exit 1
 fi
 echo 'Generated FreeType config: external verified zlib, no optional shaping/PNG/Brotli/bzip2'
-install -d "$DESTDIR/system/lib" "$DESTDIR/system/include/freetype2/freetype/config" "$DESTDIR/system/share/licenses/freetype"
+install -d "$DESTDIR/system/lib" "$DESTDIR/system/include/freetype2/freetype/config" "$DESTDIR/system/share/licenses/freetype" "$DESTDIR/system/lib/pkgconfig"
 install -m 644 "$work/install/system/lib/libfreetype.a" "$DESTDIR/system/lib/"
 install -m 644 "$work/install/system/include/freetype2/ft2build.h" "$DESTDIR/system/include/freetype2/"
 install -m 644 "$work/install/system/include/freetype2/freetype/"*.h "$DESTDIR/system/include/freetype2/freetype/"
 install -m 644 "$work/install/system/include/freetype2/freetype/config/"*.h "$DESTDIR/system/include/freetype2/freetype/config/"
+# Retain the upstream generated pkg-config version and API flags. The
+# build's explicit absolute zlib archive is only a staging input; installed
+# consumers use the declared target zlib package at the common prefix.
+sed "s|$DUNIT_ZLIB_PREFIX/lib/libz.a|-lz|g; s|-L$DUNIT_ZLIB_PREFIX/lib|-L\${libdir}|g; s|-I$DUNIT_ZLIB_PREFIX/include|-I\${includedir}|g" \
+  "$work/install/system/lib/pkgconfig/freetype2.pc" > "$DESTDIR/system/lib/pkgconfig/freetype2.pc"
+if grep -F "$DUNIT_ZLIB_PREFIX" "$DESTDIR/system/lib/pkgconfig/freetype2.pc"; then
+    echo 'Staging path remains in freetype2.pc' >&2; exit 1
+fi
 licenses="$DESTDIR/system/share/licenses/freetype"
 install -m 644 "$work/src/LICENSE.TXT" "$work/src/docs/FTL.TXT" "$work/src/docs/GPLv2.TXT" "$licenses/"
 install -m 644 "$work/src/src/bdf/README" "$licenses/BDF-README"

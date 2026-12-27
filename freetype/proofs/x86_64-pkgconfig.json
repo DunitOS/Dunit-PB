@@ -1,0 +1,13 @@
+{
+  "format": 1,
+  "package": "freetype",
+  "target": "x86_64",
+  "artifact_archive_sha256": "918d74e5c65a700df492628c8b9c7c2a535b6b3166801ca62b232a3292383806",
+  "metadata_path": "system/lib/pkgconfig/freetype2.pc",
+  "metadata_bytes": 317,
+  "metadata_sha256": "6d603cf93792ded201785e32aa113ed175251a61725acf11af7887025aa44413",
+  "native_witness_elf_sha256": "c2ea3f78ecedc826bae6a6ab9322ae3c0bb9038f0a2348a91e1db946573f4224",
+  "native_serial_sha256": "bfd0147ea6198c736b3007d746fe497292741355e7b22a27cf8c81de179fd253",
+  "native_result_sha256": "21c084a9f0ecaeb24afb43064d19ea256079a71ae488d3305a264725d35a934c",
+  "scope": "upstream generated portable pkg-config metadata linked native FreeType/zlib witness; original archive and stage byte-identical"
+}

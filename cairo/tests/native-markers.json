@@ -1,5 +1,25 @@
 {
-  "run":{"cmd":["exec /app/cairo_witness"]},
-  "required":["[CAIRO] 418 exact pixels: clipped OVER, translated fill, allocated surface OK","/app/cairo_witness returned code=0","VFS handles clean"],
-  "forbidden":["[CAIRO] mismatch","[PANIC]","VFS handles leaked"]
+  "run": {
+    "cmd": [
+      "exec /app/cairo_witness",
+      "exec /app/cairo_font_witness",
+      "exec /app/freetype-witness"
+    ]
+  },
+  "required": [
+    "[CAIRO] 418 exact pixels: clipped OVER, translated fill, allocated surface OK",
+    "/app/cairo_witness returned code=0",
+    "VFS handles clean",
+    "[CAIRO-FT] 576 exact pixels, 128 opaque; original unhinted O glyph OK",
+    "/app/cairo_font_witness returned code=0",
+    "[FT-WITNESS] native exact glyph raster receipt complete",
+    "/app/freetype-witness returned code=0"
+  ],
+  "forbidden": [
+    "[CAIRO] mismatch",
+    "[PANIC]",
+    "VFS handles leaked",
+    "[CAIRO-FT] mismatch",
+    "[FT-WITNESS] FAIL"
+  ]
 }

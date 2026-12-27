@@ -9,17 +9,23 @@
   "signature_verified": false,
   "native_sysroot_libc_sha256": "f183d7fbd4167e97367371052d25b981a6a42ed90935dd73ff5d8c8ce6297bbc",
   "dependencies": {
-    "pixman": "fddd0a8203dd053073f1f31c72b2ad72f6041e9a507d2a186afdf7a9e78fe334"
+    "pixman": "fddd0a8203dd053073f1f31c72b2ad72f6041e9a507d2a186afdf7a9e78fe334",
+    "freetype": "918d74e5c65a700df492628c8b9c7c2a535b6b3166801ca62b232a3292383806",
+    "zlib": "16eb40b0363fbf80da187a3a8b937e664e88a0ec345ec73c38612c8689828209"
   },
-  "static_archive_members": 117,
+  "static_archive_members": 120,
   "artifacts": {
     "system/include/cairo/cairo-deprecated.h": {
       "bytes": 8698,
       "sha256": "873654913917ec9623c0d6f4a940f8ea638c0954cd2c01471df570046bea2bbf"
     },
     "system/include/cairo/cairo-features.h": {
-      "bytes": 312,
-      "sha256": "e209735655abceeed07f3cbc218898d2ee259a678da3c7e18c5aaeb345b50b28"
+      "bytes": 341,
+      "sha256": "dbfeea41b326e10e0adad500793fd8a7334d3799649f9080e49ee6ff1a4d9f43"
+    },
+    "system/include/cairo/cairo-ft.h": {
+      "bytes": 3721,
+      "sha256": "12052b31eb03c101bbc05681d9a360b6f314ecb435281edddada02b7a209f48a"
     },
     "system/include/cairo/cairo-version.h": {
       "bytes": 148,
@@ -30,12 +36,16 @@
       "sha256": "222b9974837a2074a6e8919dd41e8a1ea56ff985f06fc3d341aa92658c43b859"
     },
     "system/lib/libcairo.a": {
-      "bytes": 1347148,
-      "sha256": "a76eba7165e74637121e28c9f012dab04b96cc7fe1b31f572dcabc4ec6e9643c"
+      "bytes": 1426004,
+      "sha256": "a9540bbb8a7c09cb1dea0b2c8347f93b85aaa1177c61e3627397043e410b32bb"
+    },
+    "system/lib/pkgconfig/cairo-ft.pc": {
+      "bytes": 201,
+      "sha256": "27731e05ee254299810d234b2f1a69bb119cb2616f72887ee4ce856d6693437b"
     },
     "system/lib/pkgconfig/cairo.pc": {
-      "bytes": 237,
-      "sha256": "6eec5bb07f0d75112949a136751e518c50b5f12dd72e7f2edb90fa538d119454"
+      "bytes": 260,
+      "sha256": "7f8f3641231ad65c7142a5cf089a8908a201d7f30e056dea3741aa67f5e3037f"
     },
     "system/share/licenses/cairo/COPYING": {
       "bytes": 1576,
@@ -50,23 +60,31 @@
       "sha256": "53692a2ed6c6a2c6ec9b32dd0b820dfae91e0a1fcdf625ca9ed0bdf8705fcc4f"
     }
   },
-  "reproducibility": "native first stage and final recipe stage exact archive, headers and pc; licenses exact source bytes.",
+  "reproducibility": "two clean recipe builds all staged files exact",
+  "upstream_compiler_warnings": "retained in build logs, no security claim",
   "native": {
     "kernel_sha256": "7fc5591e82517759f46aa880c9f95fac855e78fece2c341803afe5f0044048ed",
-    "iso_sha256": "b9fb19daa6b5bcc17d0ff05e33eea3145da7007a4df3192a3b625c43d92da7be",
-    "root_archive_sha256": "0c153e04501e2b15f4ed4c33c4019b7232d691ef8497450b0fb2727db208a79e",
-    "witness_elf_sha256": "62363881e04e4ddacc6b136c531e4fe2e9a598db0c8266f6720a4eea97642b09",
-    "serial_sha256": "7b19b91ee837d533f0040991a757bb67f38ebdba40e18aa818fbb94422ba7c50",
-    "result_sha256": "29c8681365e45a2daf40b228a6509e58ad623020348c3077cc389054a201ac4d",
+    "iso_sha256": "876982d44eb840187679a0d3cff3c3c2d1ae13d2212e162cce88daafd1808c05",
+    "root_archive_sha256": "9c673073cd0706463d543da4e99289d6a037505a04d00e5c54c15ade22b09a5e",
+    "witness_elf_sha256": {
+      "cairo_witness": "641018199a8234c66dc529b030f883294a8383f56165cf34f321e2ce0a1a7214",
+      "cairo_font_witness": "be270c42639bf78d27758c9f350ba3ce92572c52a949aa61c9c0d8505632569d",
+      "freetype-witness": "c2ea3f78ecedc826bae6a6ab9322ae3c0bb9038f0a2348a91e1db946573f4224"
+    },
+    "font_sha256": "4e76431ef90f9f94287ea4480d1048227ce6b16a1f66eed228484a7e1a64697b",
+    "serial_sha256": "bfd0147ea6198c736b3007d746fe497292741355e7b22a27cf8c81de179fd253",
+    "result_sha256": "21c084a9f0ecaeb24afb43064d19ea256079a71ae488d3305a264725d35a934c",
     "cpus": 2,
     "nic": null,
-    "exit": 0,
-    "vfs_clean": true,
-    "exact_pixels": 418,
-    "allocated_image_surface": true,
+    "commands_passed": 3,
+    "vfs_clean_processes": 3,
+    "exact_image_pixels": 418,
+    "exact_font_pixels": 576,
+    "opaque_glyph_pixels": 128,
+    "standalone_FT_zlib_witness": true,
     "fallback_diagnostics": [
       "brk"
     ]
   },
-  "qualified_scope": "trusted generated CPU-memory image surface only, no font/output/backend/GPU/ARM or broad conformance claim"
+  "qualified_scope": "trusted generated CPU-memory image surface and original geometric FreeType font only; no Fontconfig/Pango/GTK, general inputs, output backends/GPU/ARM or broad conformance claim"
 }

@@ -5,7 +5,7 @@ description = "Native static zlib compression library for DunitOS package builds
 license = "Zlib"
 package_type = "library"
 commands = []
-artifacts = ["system/lib/libz.a", "system/include/zlib.h", "system/include/zconf.h", "system/share/licenses/zlib/LICENSE"]
+artifacts = ["system/lib/libz.a", "system/include/zlib.h", "system/include/zconf.h", "system/share/licenses/zlib/LICENSE", "system/lib/pkgconfig/zlib.pc"]
 
 [source]
 kind = "git"

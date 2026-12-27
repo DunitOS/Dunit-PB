@@ -3,18 +3,26 @@
 set -eu
 : "${DUNIT_SYSROOT:?set DUNIT_SYSROOT}"
 : "${DUNIT_NATIVE_CC:?set DUNIT_NATIVE_CC}"
-: "${DUNIT_PIXMAN_STAGE:?set DUNIT_PIXMAN_STAGE to the qualified Pixman DESTDIR}"
+: "${DUNIT_GRAPHICS_STAGE:?set DUNIT_GRAPHICS_STAGE to the merged qualified Pixman, FreeType and zlib DESTDIR}"
 : "${DESTDIR:?set DESTDIR}"
 DUNIT_SYSROOT=$(CDPATH= cd -- "$DUNIT_SYSROOT" && pwd)
 DUNIT_NATIVE_CC=$(realpath "$DUNIT_NATIVE_CC")
-DUNIT_PIXMAN_STAGE=$(CDPATH= cd -- "$DUNIT_PIXMAN_STAGE" && pwd)
+DUNIT_GRAPHICS_STAGE=$(CDPATH= cd -- "$DUNIT_GRAPHICS_STAGE" && pwd)
 DESTDIR=$(realpath -m "$DESTDIR")
 [ -x "$DUNIT_SYSROOT/bin/dunit-cc" ] && [ -x "$DUNIT_NATIVE_CC" ]
-(cd "$DUNIT_PIXMAN_STAGE"; sha256sum -c - <<'PIXMAN'
+(cd "$DUNIT_GRAPHICS_STAGE"; sha256sum -c - <<'PIXMAN'
 fddd0a8203dd053073f1f31c72b2ad72f6041e9a507d2a186afdf7a9e78fe334  system/lib/libpixman-1.a
 af49363cee8b2340a215e1ea477761c2c867905c17abe129e5778bfc65033f53  system/include/pixman-1/pixman.h
 eebbff4b66cbcc98b3ffa16c68a919d4a16dfcffb86cd1fb85faea4f07bcd76b  system/include/pixman-1/pixman-version.h
 28f483ddf0b87d5519c5619c589192658691fa9c9313ef390a740bdf7bfb59b0  system/lib/pkgconfig/pixman-1.pc
+918d74e5c65a700df492628c8b9c7c2a535b6b3166801ca62b232a3292383806  system/lib/libfreetype.a
+16eb40b0363fbf80da187a3a8b937e664e88a0ec345ec73c38612c8689828209  system/lib/libz.a
+1e8028d455a85db4dd19b2019a721d56409f802c2223e78ab5199c22f8b33397  system/include/freetype2/ft2build.h
+7a343a0240598631b53adea94284d376979f42cf215e6ad7cfe932d96762497b  system/include/freetype2/freetype/freetype.h
+6d603cf93792ded201785e32aa113ed175251a61725acf11af7887025aa44413  system/lib/pkgconfig/freetype2.pc
+19efb0a412bc821426b6e50e94f5a2001011aa7c0ddce9b9fb3aa2ff717f4794  system/lib/pkgconfig/zlib.pc
+2c404dcaa08709c2a129aea18f3dad4fb5acc5cb52ef12b6223bf8e78c195801  system/include/zlib.h
+7e5944546a1bdd0b1a447e7fea51c9b808b6db8de9aaa22787de8c09f40e8f2d  system/include/zconf.h
 PIXMAN
 )
 export CC="$DUNIT_NATIVE_CC" PKG_CONFIG_PATH=
@@ -43,12 +51,12 @@ cpu = 'x86_64'
 endian = 'little'
 [properties]
 needs_exe_wrapper = true
-pkg_config_libdir = '$DUNIT_PIXMAN_STAGE/system/lib/pkgconfig'
-sys_root = '$DUNIT_PIXMAN_STAGE'
+pkg_config_libdir = '$DUNIT_GRAPHICS_STAGE/system/lib/pkgconfig'
+sys_root = '$DUNIT_GRAPHICS_STAGE'
 CROSS
 meson setup "$work/build" "$work/cairo-1.18.6" --cross-file "$work/cross.ini" \
     --wrap-mode=nofallback --prefix=/system --libdir=lib --buildtype=release --default-library=static \
-    -Dtests=disabled -Dfontconfig=disabled -Dfreetype=disabled -Dpng=disabled \
+    -Dtests=disabled -Dfontconfig=disabled -Dfreetype=enabled -Dpng=disabled \
     -Dzlib=disabled -Dglib=disabled -Dquartz=disabled -Dxcb=disabled -Dxlib=disabled \
     -Dxlib-xcb=disabled -Ddwrite=disabled -Dtee=disabled -Dlzo=disabled \
     -Dgtk2-utils=disabled -Dspectre=disabled -Dsymbol-lookup=disabled

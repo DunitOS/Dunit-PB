@@ -7,6 +7,7 @@ package_type = "library"
 commands = []
 artifacts = [
     "system/lib/libfreetype.a",
+    "system/lib/pkgconfig/freetype2.pc",
     "system/include/freetype2/ft2build.h",
     "system/include/freetype2/freetype/freetype.h",
     "system/include/freetype2/freetype/ftadvanc.h",

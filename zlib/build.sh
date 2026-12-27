@@ -23,7 +23,8 @@ exec env CC="$DUNIT_NATIVE_CC" "$DUNIT_SYSROOT/bin/dunit-cc" "$@"
 WRAPPER
 chmod 755 "$work/target-cc"
 (cd "$work/src"; CHOST=x86_64-dunit CC="$work/target-cc" AR="$DUNIT_SYSROOT/bin/x86_64-dunit-ar" RANLIB=ranlib CFLAGS='-O2 -ffunction-sections -fdata-sections' ./configure --static --prefix=/system; make -j"${JOBS:-2}" libz.a)
-install -d "$DESTDIR/system/lib" "$DESTDIR/system/include" "$DESTDIR/system/share/licenses/zlib"
+install -d "$DESTDIR/system/lib" "$DESTDIR/system/include" "$DESTDIR/system/share/licenses/zlib" "$DESTDIR/system/lib/pkgconfig"
 install -m 644 "$work/src/libz.a" "$DESTDIR/system/lib/libz.a"
 install -m 644 "$work/src/zlib.h" "$work/src/zconf.h" "$DESTDIR/system/include/"
+install -m 644 "$work/src/zlib.pc" "$DESTDIR/system/lib/pkgconfig/"
 install -m 644 "$work/src/LICENSE" "$DESTDIR/system/share/licenses/zlib/LICENSE"
