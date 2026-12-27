@@ -1,0 +1,103 @@
+{
+  "artifacts": {
+    "data.bin": {
+      "sha256": "c726e6771a977690a61a545ccc62e3c57be5e1bb30304ce1c24f8de34d714430",
+      "size": 3072
+    },
+    "expected.txt": {
+      "sha256": "22660a02d5af9dd86890dab4d315fc28d5d5a2eebe9ac14ebfee28ab83fc64c9",
+      "size": 416
+    },
+    "libxxhash.a": {
+      "sha256": "71bc971c4cae684bd7b75e930dbe5c395f7c45da82680d1921ee812fc920a711",
+      "size": 3670
+    },
+    "root-archive.bin": {
+      "sha256": "bde29db099e138e28faf4711b830d5f3022c5bcaa7f9235acda878dfdd163ceb",
+      "size": 5987
+    },
+    "xxhash_arm.elf": {
+      "sha256": "66f3132d03155384b9ec928ae0efeba0c5770e0cfee4a68cf9810c1d8750034d",
+      "size": 2840
+    }
+  },
+  "excluded": [
+    "ARM musl/CRT/CLI",
+    "XXH3 and streaming ARM",
+    "physical hardware",
+    "production scheduler or default ARM user session",
+    "benchmark or security assurance"
+  ],
+  "format": 1,
+  "kernel": {
+    "base": "9368680670df34825367f2204b028a5467e92516",
+    "prior_diagnostic_patch": {
+      "sha256": "0c8bbb6f40c28d4a94446330da1e5cb37195422ddd89ce1dcc2d150c31ace20b",
+      "size": 31321
+    },
+    "private_fixture_elf": {
+      "sha256": "546738ebce4ef11fa66fba7b7446bf6b76bc9923f3f2586603fb59808b945fb6",
+      "size": 655512
+    }
+  },
+  "native_runs": {
+    "gic2": {
+      "actual_stdout": {
+        "sha256": "22660a02d5af9dd86890dab4d315fc28d5d5a2eebe9ac14ebfee28ab83fc64c9",
+        "size": 416
+      },
+      "exit_code": 0,
+      "mapping_count": 1,
+      "resource_reclaim": true,
+      "serial": {
+        "sha256": "b0d749bdeeeca91eded17bfb9e262f54d61fb108886e386aff8c48545e4327ef",
+        "size": 12857
+      },
+      "stdout_bytes": 416,
+      "stream_reads": 1,
+      "stream_writes": 1,
+      "unsupported_calls": 0,
+      "vectors": 32
+    },
+    "gic3": {
+      "actual_stdout": {
+        "sha256": "22660a02d5af9dd86890dab4d315fc28d5d5a2eebe9ac14ebfee28ab83fc64c9",
+        "size": 416
+      },
+      "exit_code": 0,
+      "mapping_count": 1,
+      "resource_reclaim": true,
+      "serial": {
+        "sha256": "e91d90e257ac66e7a47d50be3251f5ddaaf100077121d052b5931f2912503bca",
+        "size": 12859
+      },
+      "stdout_bytes": 416,
+      "stream_reads": 1,
+      "stream_writes": 1,
+      "unsupported_calls": 0,
+      "vectors": 32
+    }
+  },
+  "reproducible": {
+    "independent_archive_and_elf_identical": true,
+    "strict_elf_validation": "passed; static ET_EXEC AArch64, one RX LOAD, non-executable stack, no undefined symbols"
+  },
+  "scope": "Private freestanding AArch64 one-shot XXH32/XXH64 only; not production musl or CLI, not cryptographic.",
+  "source": {
+    "archive": {
+      "sha256": "ed9fa05b338a5b308eca0c25e93fe4ba8e3adfaa6f94bedf1f39b0a0d1010751",
+      "size": 1167704
+    },
+    "commit": "c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0",
+    "version": "0.8.4"
+  },
+  "tools": {
+    "compiler": "AArch64 GCC Debian 14.2.0-19",
+    "limine": "aad3edd370955449717a334f0289dee10e2c5f01",
+    "loader": {
+      "sha256": "48a56e92d5edc184278d6023289f499e452b28ab37679f4795d444ea6f6b469f",
+      "size": 225280
+    },
+    "qemu": "10.0.13"
+  }
+}
