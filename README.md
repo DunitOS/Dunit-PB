@@ -6,6 +6,9 @@ pinned source, apply reviewed patches, build with the Dunit SDK or musl
 toolchain, stage the declared commands and run normal acceptance tests.
 Compiled packages are separate artifacts, not checked into this repository.
 
+The planned native package manager is [PBC](PBC-ROADMAP.md), including
+multi-source discovery, installation, removal, and coordinated upgrades.
+
 Git and cURL are the initial network/development priorities, alongside a
 small basic CLI set. FFmpeg and GUI applications are planned by dependency
 families. A successful build alone is not a verified DunitOS port.

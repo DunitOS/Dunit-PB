@@ -46,6 +46,10 @@ metadata and recipe file presence; it does not fetch sources, execute build
 scripts, install packages, authenticate publishers or establish security
 properties.
 
+The [PBC design](PBC-ROADMAP.md) proposes optional English-only `keywords`
+for catalog search; this is planned metadata, not yet validated by the
+current format checker or an implemented search command.
+
 A recipe is not a test result. Each architecture/mode must be qualified
 separately. A native acceptance receipt identifies source, toolchain,
 artifact hashes/sizes, ELF target and actual guest exit/output/test evidence.
