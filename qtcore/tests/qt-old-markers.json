@@ -1,0 +1,10 @@
+{
+  "description": "Older Dunit kernel lacks launch attestation; ordinary musl child must not start Qt application",
+  "run": {
+    "ready_marker": "[TERM-007] Starting main loop",
+    "cmd": ["exec /app/qtcore_old_launch"],
+    "command_actions":{"exec /app/qtcore_old_launch":[{"wait_marker":"[EXEC] /app/qtcore_old_launch returned code=0","timeout":50},{"wait_marker":"[PROCESS-RUN] VFS handles clean","timeout":30}]}
+  },
+  "required": ["[QTCORE-OLD] launch contract unavailable ENOSYS","Dunit: ordinary native application launch not attested.","[QTCORE-OLD] ordinary child refused on old kernel","[EXEC] /app/qtcore_old_launch returned code=0","[PROCESS-RUN] VFS handles clean"],
+  "forbidden": ["[PANIC]","[USER-FAULT]","[QTCORE-NATIVE] Qt=6.12.1","1145307217","1145307222"]
+}

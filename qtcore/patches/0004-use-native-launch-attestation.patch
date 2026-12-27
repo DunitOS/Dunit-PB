@@ -1,0 +1,32 @@
+--- a/src/corelib/kernel/qcoreapplication.cpp
++++ b/src/corelib/kernel/qcoreapplication.cpp
+@@ -87,6 +87,10 @@
+ #endif
+ 
+ #include <stdlib.h>
++
++#if defined(Q_OS_DUNIT)
++#  include <dunit/abi_query.h>
++#endif
+ 
+ #ifdef Q_OS_UNIX
+ #  include <locale.h>
+@@ -490,10 +494,14 @@
+     QCoreApplicationPrivate::is_app_closing = false;
+ 
+ #  if defined(Q_OS_DUNIT)
+-    // Neither synthetic POSIX IDs nor AT_SECURE=0 attest a Dunit launch.
+-    // Until the native launch contract is supported, Core data types are
+-    // usable independently but application startup must fail closed.
+-    qFatal("Dunit: native application launch attestation is unavailable.");
++    // The Dunit kernel attests the current process owner, not POSIX
++    // credentials. A missing/unsupported contract, or a privileged process,
++    // is not an ordinary launch. setuidAllowed does not override this check.
++    const long launch = ::syscall(SYS_ABI_QUERY,
++                                  static_cast<long>(DUNIT_ABI_QUERY_PROCESS_LAUNCH),
++                                  static_cast<long>(DUNIT_PROCESS_LAUNCH_VERSION_V1));
++    if (Q_UNLIKELY(launch != DUNIT_PROCESS_LAUNCH_ORDINARY))
++        qFatal("Dunit: ordinary native application launch not attested.");
+ #  elif defined(Q_OS_UNIX)
+     if (Q_UNLIKELY(!setuidAllowed && (geteuid() != getuid())))
+         qFatal("FATAL: The application binary appears to be running setuid, this is a security hole.");

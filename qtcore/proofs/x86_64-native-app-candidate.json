@@ -1,0 +1,95 @@
+{
+  "artifacts": {
+    "lib/libQt6BundledPcre2.a": {
+      "bytes": 564498,
+      "sha256": "9383a1c63cc0639e2416db1bed8cad5ac5fd5d9c473584e39c1840d572995ec2"
+    },
+    "lib/libQt6BundledZLIB.a": {
+      "bytes": 140088,
+      "sha256": "48db280c9ace64c238dabba056a3f4743a04d17a14bb916d1a89bc6cf3928538"
+    },
+    "lib/libQt6Core.a": {
+      "bytes": 20304436,
+      "sha256": "3047e4bc17acef9c9cbb33222472b03a9d8f78a4b329e0ccf5216384439c1d7f"
+    },
+    "qtcore_app": {
+      "bytes": 10418152,
+      "sha256": "e6a55ed3dba31cf527e68d4dc05540c3ad0bafc864c1b296905aa0df4a765f20"
+    },
+    "qtcore_launch_refusal": {
+      "bytes": 10412928,
+      "sha256": "ec384d8398630dab549d156b72ccd0cf78bcd4c6f15befe520be5608109158d7"
+    },
+    "qtcore_library": {
+      "bytes": 10417144,
+      "sha256": "69b0662ef83182c7768d3dac095236360183aaf12574637eaba6034724d3a01c"
+    },
+    "qtcore_old_launch": {
+      "bytes": 33360,
+      "sha256": "9fb9f2b0e2087d4fb4c6d059a8b46ce896439ae72e8e616538a0aca81f26726e"
+    }
+  },
+  "independent_adapter_artifacts_bit_identical": 7,
+  "launch_abi_header_sha256": "8967c169b198c67bba96782b0bee12d33ebba0f07295588241ec98fea06a176c",
+  "launch_os_commit": "a7603c2e329b67a14c099d9d68acbd5ec20f869c",
+  "limitations": [
+    "no QtGui/Widgets/QPA",
+    "no installed Qt SDK",
+    "x86 QEMU only",
+    "adapted musl brk fallback remains"
+  ],
+  "native_kernel_sha256": "988a410d9d72cefca28ab63412d8ddd65b819303a54a4250da1523b15cba63ff",
+  "new_iso_sha256": "dae4aebdc05da5945b8b7ac3f18820090da114eb6b6cb7b3ac9b2d3b784fc394",
+  "old_iso_sha256": "3870e7b780749614daa3af9537f2cf2f20cd512dc5d0728d07ce0d04da87ffea",
+  "old_kernel_sha256": "7fc5591e82517759f46aa880c9f95fac855e78fece2c341803afe5f0044048ed",
+  "ordinary_native_qcoreapp": {
+    "absent_contract_refusal": true,
+    "exit": 0,
+    "privileged_refusal": true,
+    "queued_callback": 1,
+    "timer": 1
+  },
+  "patches": {
+    "0001-dunit-native-core.patch": "5657bd6e37bcaa3478a28da76263ec456c79d82bdafbf5063415ae023bcbd2a0",
+    "0002-refuse-unattested-launch.patch": "7d9555d4ed6a0828b3207b3f0c603a8b4fb8ede027fa44c7e5e22904d46b6c9b",
+    "0003-reproducible-mime-gzip.patch": "999286fb1b2fb1a63628d71b696ca8676d28fcb3a2eeb028ff3ab16295221e45",
+    "0004-use-native-launch-attestation.patch": "f3e64ead5ecc1b8af66ab77deaa9034fe4ad31a54cfb5eb2c48ac38c97d34034"
+  },
+  "qt_version": "6.12.1",
+  "runs": [
+    {
+      "cpus": 1,
+      "forbidden_hits": [],
+      "kind": "new kernel",
+      "missing_markers": [],
+      "qemu": "10.0.13 offline BIOS q35 TCG",
+      "required_markers": true,
+      "result": "pass",
+      "sha256": "9afa966fa97e60f571179999dde01e8475f733537e94e09aea5d87f4cc4058ad"
+    },
+    {
+      "cpus": 2,
+      "forbidden_hits": [],
+      "kind": "new kernel",
+      "missing_markers": [],
+      "qemu": "10.0.13 offline BIOS q35 TCG",
+      "required_markers": true,
+      "result": "pass",
+      "sha256": "31d0b662c900486bba7fdda9e8eddfef8c600c58f73cbd399dd38e544b618382"
+    },
+    {
+      "cpus": 1,
+      "forbidden_hits": [],
+      "kind": "old kernel",
+      "missing_markers": [],
+      "qemu": "10.0.13 offline BIOS q35 TCG",
+      "required_markers": true,
+      "result": "pass",
+      "sha256": "23ab200770e928085ccc08391d449f2e7c01fd26d696321b89daf7584167a8f8"
+    }
+  ],
+  "sdk_os_commit": "a9b3bab915564b52389acdbe79a6e641aaf5d7df",
+  "source_sha256": "cd837bb9fd631e20439a04eaa0c2f252f19ad92fdf5adf10229d0fbc2fab2d53",
+  "status": "experimental native QtCore ordinary application candidate; no installed Qt SDK or GUI",
+  "target": "x86_64-unknown-dunit"
+}

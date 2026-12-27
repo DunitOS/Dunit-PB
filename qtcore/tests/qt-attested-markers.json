@@ -1,0 +1,27 @@
+{
+  "description": "Native launch-state ABI and QtCore actual ordinary application event loop",
+  "run": {
+    "ready_marker": "[TERM-007] Starting main loop",
+    "cmd": ["exec /app/abi_test", "exec /app/abi_test --launch-state", "exec /app/abi_test --launch-external /app/qtcore_app", "exec /app/qtcore_launch_refusal_attested"],
+    "command_actions": {
+      "exec /app/abi_test": [{"wait_marker":"[ABI-QUERY-TEST] OK","timeout":50}],
+      "exec /app/abi_test --launch-state": [{"wait_marker":"[LAUNCH-STATE] OK","timeout":50}],
+      "exec /app/abi_test --launch-external /app/qtcore_app": [{"wait_marker":"[LAUNCH-STATE] ordinary external child Exit0","timeout":70}],
+      "exec /app/qtcore_launch_refusal_attested": [{"wait_marker":"[EXEC] /app/qtcore_launch_refusal_attested killed by signal","timeout":45}]
+    }
+  },
+  "required": [
+    "[ABI-QUERY-TEST] OK",
+    "[LAUNCH-STATE] privileged owner and thread denied",
+    "[LAUNCH-STATE] ordinary child and thread admitted",
+    "[LAUNCH-STATE] exec retained ordinary state",
+    "[LAUNCH-STATE] OK",
+    "[QTCORE-NATIVE] Qt=6.12.1",
+    "[QTCORE-NATIVE] QCoreApplication actual queued callback=1 timer=1 event loop exit=0",
+    "[LAUNCH-STATE] ordinary external child Exit0",
+    "Dunit: ordinary native application launch not attested.",
+    "[EXEC] /app/qtcore_launch_refusal_attested killed by signal",
+    "[PROCESS-RUN] VFS handles clean"
+  ],
+  "forbidden": ["[PANIC]","[USER-FAULT]","[LAUNCH-STATE] FAIL","[QTCORE-LAUNCH] ERROR","1145307217","1145307222"]
+}

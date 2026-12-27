@@ -20,7 +20,7 @@
     "[QTCORE-LIBRARY] QCoreApplication not constructed",
     "[EXEC] /app/qtcore_library returned code=0",
     "[QTCORE-LAUNCH] before application initialization",
-    "Dunit: native application launch attestation is unavailable.",
+    "Dunit: ordinary native application launch not attested.",
     "[EXEC] /app/qtcore_launch_refusal killed by signal",
     "[PROCESS-RUN] VFS handles clean"
   ],

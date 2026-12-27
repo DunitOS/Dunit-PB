@@ -1,9 +1,10 @@
 #!/bin/sh
-# Build the library-only experimental profile. Never install or advertise Qt apps.
+# Build the native static QtCore candidate; this is not an installable Qt package.
 set -eu
 : "${QTBASE_SRC:?pinned QtBase release archive}"
 : "${QT_HOST_ARCHIVE:?pinned matching host-tools archive}"
 : "${DUNIT_CXX_SDK:?Dunit tools/sdk with opt-in native CMake profile}"
+: "${DUNIT_ABI_INCLUDE:?Dunit ABI include directory containing approved launch-state header}"
 : "${DUNIT_SYSROOT:?qualified Dunit musl sysroot}"
 : "${DUNIT_CXX_RUNTIME_ROOT:?qualified static runtime packages}"
 : "${DUNIT_LLVM_BIN:?LLVM 23.1.5 bin}"
@@ -24,7 +25,13 @@ tar xzf "$QT_HOST_ARCHIVE" -C "$work/host"
 (cd "$work/source"
  patch -p1 < "$here/patches/0001-dunit-native-core.patch"
  patch -p1 < "$here/patches/0002-refuse-unattested-launch.patch"
- patch -p1 < "$here/patches/0003-reproducible-mime-gzip.patch")
+ patch -p1 < "$here/patches/0003-reproducible-mime-gzip.patch"
+ patch -p1 < "$here/patches/0004-use-native-launch-attestation.patch")
+# Stage exact approved public ABI header as a normal project input. Do not
+# mutate the frozen C++ runtime sysroot or pretend an old kernel supports it.
+printf '%s  %s\n' 8967c169b198c67bba96782b0bee12d33ebba0f07295588241ec98fea06a176c "$DUNIT_ABI_INCLUDE/dunit/abi_query.h" | sha256sum -c -
+mkdir "$work/source/src/corelib/dunit"
+cp "$DUNIT_ABI_INCLUDE/dunit/abi_query.h" "$work/source/src/corelib/dunit/abi_query.h"
 python3 "$DUNIT_CXX_SDK/dunit_cxx_runtime_project.py" --mode static \
     --cmake-static-native --cmake-abi-modules "$CMAKE_ABI_MODULES" \
     --sysroot "$DUNIT_SYSROOT" --source-root "$work/source" --llvm-bin "$DUNIT_LLVM_BIN" \
@@ -62,15 +69,18 @@ PY
 mkdir -p "$work/build/src/corelib/Core_autogen/include" "$work/build/src/corelib/.rcc"
 ninja -C "$work/build" -j "${JOBS:-4}" Core
 cd "$work/build"
-for name in qtcore_library qtcore_launch_refusal; do
+for name in qtcore_library qtcore_launch_refusal qtcore_app; do
     cp "$here/tests/$name.cpp" .
     "$work/profile/dunit-runtime-cxx" --target=x86_64-unknown-dunit \
         -D__dunit__=1 -D_GNU_SOURCE=1 -DQT_CORE_LIB -DQT_NO_DEBUG \
-        -Iinclude -Iinclude/QtCore -I../source/mkspecs/dunit-clang \
+        -Iinclude -Iinclude/QtCore -I../source/mkspecs/dunit-clang -I../source/src/3rdparty/double-conversion \
         -std=c++20 -O2 -Wall -Wextra -c "$name.cpp" -o "$name.o"
     "$work/profile/dunit-runtime-cxx" "$name.o" lib/libQt6Core.a \
         lib/libQt6BundledPcre2.a lib/libQt6BundledZLIB.a -Wl,--no-undefined -o "$name"
 done
+cp "$here/tests/qtcore_old_launch.c" .
+"$work/profile/dunit-runtime-cc" --target=x86_64-unknown-dunit -I../source/src/corelib -std=c17 -O2 -Wall -Wextra -Werror -c qtcore_old_launch.c -o qtcore_old_launch.o
+"$work/profile/dunit-runtime-cc" qtcore_old_launch.o -Wl,--no-undefined -o qtcore_old_launch
 sha256sum lib/libQt6Core.a lib/libQt6BundledPcre2.a lib/libQt6BundledZLIB.a \
-    qtcore_library qtcore_launch_refusal > "$work/artifacts.sha256"
+    qtcore_library qtcore_launch_refusal qtcore_app qtcore_old_launch > "$work/artifacts.sha256"
 printf '%s\n' 'Experimental QtCore build only; native guest verification required; no installed Qt package.'
