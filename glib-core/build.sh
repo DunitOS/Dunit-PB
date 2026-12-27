@@ -33,6 +33,7 @@ fi
 printf '%s  %s\n' "$sha" "$work/source.tar.xz" | sha256sum -c -
 tar -xJf "$work/source.tar.xz" --strip-components=1 -C "$work/glib-2.90.3"
 (cd "$work/glib-2.90.3"; patch -p1 < "$here/patches/0001-explicit-core-only-profile.patch")
+(cd "$work/glib-2.90.3"; patch -p1 < "$here/patches/0004-dunit-static-optional-lsan.patch")
 # Cross properties are the actual x86_64 Dunit witness results, not Linux assumptions.
 cat > "$work/cross.ini" <<CROSS
 [binaries]
@@ -57,7 +58,7 @@ va_val_copy = false
 growing_stack = false
 have_proc_self_cmdline = false
 [built-in options]
-c_args = ['-U__linux__', '-U__linux', '-Ulinux', '-D__dunit__']
+c_args = ['-U__linux__', '-U__linux', '-Ulinux', '-D__dunit__', '-DG_DUNIT_STATIC_NO_RUNTIME_LSAN=1']
 CROSS
 meson setup "$work/build" "$work/glib-2.90.3" --cross-file "$work/cross.ini" \
     --wrap-mode=nofallback --prefix=/system --libdir=lib --buildtype=release --default-library=static \

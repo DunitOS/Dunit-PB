@@ -371,8 +371,8 @@
       "sha256": "39efa8f024f86921c3fc37d857a2d7d892f2f4386076776b3a7c67f055a4c113"
     },
     "system/lib/libglib-2.0.a": {
-      "bytes": 2395374,
-      "sha256": "27b7667547a6a2fa07555c55adfe69bce5b8ed9bcdc37c1431dfc3e7425e5def"
+      "bytes": 2393502,
+      "sha256": "1781852ffdd8316e5cbb65e7d57aafc68432c6c9ed6ae3caa4c611d6e63a0425"
     },
     "system/lib/pkgconfig/glib-2.0.pc": {
       "bytes": 267,
@@ -427,26 +427,162 @@
       "sha256": "6214f8b1300bb9f37b16ebc146f8f61af0187e0025042ff95c8b3030744a8795"
     }
   },
-  "reproducibility": "first corrected build and clean actual recipe stage exact archive, public headers and pkg-config. Licenses copied from pinned source.",
+  "reproducibility": {
+    "canonical_recipe_rebuilt": true,
+    "underlying_core_reproduced_by_gobject_and_two_gio_recipe_builds": true,
+    "gobject_archive_reproduced_by_two_gio_recipe_builds": true,
+    "gio_two_independent_full_stages_identical": true
+  },
   "native": {
     "kernel_sha256": "4379b10c46aa89621e577db7f8b8598505640804010b56d85b671ea325149320",
-    "iso_sha256": "228e19b98aa714cc862d86855ca87100dd8a855f5398abe809672fd9afaea2a6",
-    "root_archive_sha256": "869dcd3db17b23178eb1de14570e1f6f737c8dbb0203a542d8dd6f12cb6db9c7",
-    "witness_elf_sha256": "9d8bb5ccfe4ed24ce91fdbf277604cc3ef68df359ef40679ce4ef925385c9b3d",
-    "serial_sha256": "7588b2ab17e9830ca420bef6a4bdac2975bbc66926c3d9d7d4d721ad741df625",
-    "result_sha256": "ed9c73b754d325101e7aea7816e5349e9a8d3b0c24044c591ae08e26816d9ded",
-    "cross_probe_result_sha256": "17931fdd4aebd16c244d86e96392a7405d4135c08687eb0e30a0bb5c603f0497",
-    "va_list_compile_refusal_sha256": "cb7e1226933174d8d42dd19b48cf5d113a21e40b1b4389db70ede9676aa3d948",
-    "cpus": 2,
-    "nic": null,
-    "exit": 0,
-    "vfs_clean": true,
-    "ordinary_pipe_readiness": true,
-    "timed_main_context_callback": true,
-    "fd_path_unsupported": true,
-    "fallback_diagnostics": [
-      "brk"
-    ]
+    "iso_sha256": "d80062387ca33eee7886f03bdb9e466abf388722834d86a61983717dc2323409",
+    "root_archive_sha256": "443986de9db21a4be186c7dd1a115a80def37eeb0243ce315d48e0ee4c83c614",
+    "witness_elf_sha256": "0c5358e23ebe1a738763f5c04eee66face9ca8405cd77bcebc9a68ce2ca1649a",
+    "serial_sha256": "900da9c8b3671a780b65e4961e353b43be6e43812f0c441c46ed2724d7debcf9",
+    "result_sha256": "2d1c996af9757700a58dc532986710b6f7769155c9b3b7ad7152c5d7a3377fb0",
+    "cpus_presented": 1,
+    "qemu_cpu": "qemu64",
+    "exit_code": 0,
+    "vfs_handles_clean": true,
+    "known_unsupported_fallback_counts": {
+      "brk": 2,
+      "prctl_thread_name": 0,
+      "statx": 0
+    },
+    "marker": "[GLIB-CORE] string array hash regex UTF-8 pipe readiness main-context timer and explicit fd path unsupported OK"
   },
-  "qualified_scope": "trusted generated utility and one pipe/timer event loop case only; no GObject/GIO/GModule/GThread/GI, GTK, ARM, arbitrary inputs or broad conformance claim"
+  "qualified_scope": "Trusted generated utility, pipe/timer event loop, and one actual GThread/GMutex/GCond/GAsyncQueue worker/join case. No general GThread or GObject/GIO/GModule/GI/GTK/ARM/arbitrary-input or broad conformance claim.",
+  "native_static_port_adjustment": {
+    "macro": "G_DUNIT_STATIC_NO_RUNTIME_LSAN=1 only in Dunit static non-instrumented recipes",
+    "patch_sha256": "30c3f067b00affba97a363f812130a6ee864fde4abab644cdfb3d01ddbe8a456",
+    "actual_ASAN_branch_and_other_targets_unchanged": true,
+    "optional_dynamic_weak_LSan_hooks_absent": true,
+    "elf_validator_unchanged": true,
+    "native_sdk_link_profile": "dunit-cxx20-runtime-project static exact LLVM23.1.5",
+    "native_sdk_profile_inputs": {
+      "libcxx_headers_sha256": "1bb0f3f1d802877c82296ae1869a7bac47f8570de1a81a0f680e316d0d313a3a",
+      "llvm_headers_sha256": "76c5ffb67ac308070a8a4647dc5982741c43d7b28cc86d0b5316ad2c61537a93",
+      "musl_headers_sha256": "892870a7f0cff79466808a6904355bc29739c22c75bdcfe6353efc8e28574f9b",
+      "package_inputs": {
+        "builtins": {
+          "archive_sha256": "510e2761d5daef95e1471638cc59062e848461755715c26cb8be0c2113fb8030",
+          "receipt_sha256": "b4c9df91137e378d7fe475bf800c4dc3f3a6098a31eca1918ee59988973f2d65"
+        },
+        "libcxx": {
+          "archive_sha256": "b22910627ab854bc65ea970de2ce256d88ac1ffe366b9b3769f1f68facc88cdb",
+          "receipt_sha256": "5788e920335c70929e237e199fad28c67a9ee920a6483e9847469d68339e8efe"
+        },
+        "libcxxabi": {
+          "archive_sha256": "a889143a74082f18d566e179b2a0cc4b540550b4418a9b096012361f06c93e2f",
+          "receipt_sha256": "1f990880d0924e63e5cbcb86e3cf2c0f98a79b46abb884c155f028acd0aa41d0"
+        },
+        "libunwind": {
+          "archive_sha256": "22522e0defadcef10f2e4a506747e56e08fa8a8d4b2944dc03b13b7da534a6bf",
+          "receipt_sha256": "f2249ce4c9c06fe414f1e218b1fb8fd0c8e40991ee18d221fa598beb4a8f54b4"
+        }
+      },
+      "sysroot_inputs": {
+        "include/dunit/syscall.h": "0bdbeec4aa5a9d7028f68a2f076602ffc439c45dbd966511aa4d01f859beb03c",
+        "include/stdio.h": "f158cf8fed586a99533f0d16de2f5e0b4678a3b5bd2aac619c1d277e7bc2811b",
+        "include/string.h": "714a7724b0051be159c0fb7ec7f97c4ff9dd16c22e1be926c957f747cc6a8906",
+        "lib/crt1.o": "0bf7d10e84d9503a9790717c993f6b0a3da8e664c4b95afe1ac8b1c80288f9a1",
+        "lib/crti.o": "00741e79ec4076ba78d36f47ad34875a22d744bd587dcdf2dc40ecd898211826",
+        "lib/crtn.o": "8ed7acba3a8365b6a7290bf6d3e220185c538961dbb1118e170d7699789d832d",
+        "lib/libc.a": "f183d7fbd4167e97367371052d25b981a6a42ed90935dd73ff5d8c8ce6297bbc"
+      }
+    },
+    "ordered_archive_member_equivalence": {
+      "libglib-2.0.a": {
+        "member_count": 96,
+        "changed_members": [
+          "gcharset.c.o",
+          "gdatetime.c.o",
+          "gquark.c.o",
+          "gtestutils.c.o",
+          "gthread.c.o",
+          "gthreadpool.c.o",
+          "gutils.c.o",
+          "gvarianttypeinfo.c.o"
+        ],
+        "old_sha256": "27b7667547a6a2fa07555c55adfe69bce5b8ed9bcdc37c1431dfc3e7425e5def",
+        "new_sha256": "1781852ffdd8316e5cbb65e7d57aafc68432c6c9ed6ae3caa4c611d6e63a0425"
+      }
+    }
+  },
+  "native_runs": [
+    {
+      "kernel_sha256": "4379b10c46aa89621e577db7f8b8598505640804010b56d85b671ea325149320",
+      "iso_sha256": "d80062387ca33eee7886f03bdb9e466abf388722834d86a61983717dc2323409",
+      "root_archive_sha256": "443986de9db21a4be186c7dd1a115a80def37eeb0243ce315d48e0ee4c83c614",
+      "witness_elf_sha256": "0c5358e23ebe1a738763f5c04eee66face9ca8405cd77bcebc9a68ce2ca1649a",
+      "serial_sha256": "900da9c8b3671a780b65e4961e353b43be6e43812f0c441c46ed2724d7debcf9",
+      "result_sha256": "2d1c996af9757700a58dc532986710b6f7769155c9b3b7ad7152c5d7a3377fb0",
+      "cpus_presented": 1,
+      "qemu_cpu": "qemu64",
+      "exit_code": 0,
+      "vfs_handles_clean": true,
+      "known_unsupported_fallback_counts": {
+        "brk": 2,
+        "prctl_thread_name": 0,
+        "statx": 0
+      },
+      "marker": "[GLIB-CORE] string array hash regex UTF-8 pipe readiness main-context timer and explicit fd path unsupported OK"
+    },
+    {
+      "kernel_sha256": "4379b10c46aa89621e577db7f8b8598505640804010b56d85b671ea325149320",
+      "iso_sha256": "d80062387ca33eee7886f03bdb9e466abf388722834d86a61983717dc2323409",
+      "root_archive_sha256": "443986de9db21a4be186c7dd1a115a80def37eeb0243ce315d48e0ee4c83c614",
+      "witness_elf_sha256": "0c5358e23ebe1a738763f5c04eee66face9ca8405cd77bcebc9a68ce2ca1649a",
+      "serial_sha256": "66c13066686c9249c09cfe0f32e49ef095295dac2fc3a41fb508a458e1f381ee",
+      "result_sha256": "bee7db590cee30fc2f44a23827c06ff34dca6cbfd5b3e9f0b7c959e6d3936c36",
+      "cpus_presented": 2,
+      "qemu_cpu": "default",
+      "exit_code": 0,
+      "vfs_handles_clean": true,
+      "known_unsupported_fallback_counts": {
+        "brk": 2,
+        "prctl_thread_name": 0,
+        "statx": 0
+      },
+      "marker": "[GLIB-CORE] string array hash regex UTF-8 pipe readiness main-context timer and explicit fd path unsupported OK"
+    }
+  ],
+  "thread_primitive_preflight_native_runs": [
+    {
+      "kernel_sha256": "4379b10c46aa89621e577db7f8b8598505640804010b56d85b671ea325149320",
+      "iso_sha256": "d80062387ca33eee7886f03bdb9e466abf388722834d86a61983717dc2323409",
+      "root_archive_sha256": "443986de9db21a4be186c7dd1a115a80def37eeb0243ce315d48e0ee4c83c614",
+      "witness_elf_sha256": "83a0800e5523c198223a3b711c41df7feb24564709920e55b947d575648d993b",
+      "serial_sha256": "900da9c8b3671a780b65e4961e353b43be6e43812f0c441c46ed2724d7debcf9",
+      "result_sha256": "2d1c996af9757700a58dc532986710b6f7769155c9b3b7ad7152c5d7a3377fb0",
+      "cpus_presented": 1,
+      "qemu_cpu": "qemu64",
+      "exit_code": 0,
+      "vfs_handles_clean": true,
+      "known_unsupported_fallback_counts": {
+        "brk": 2,
+        "prctl_thread_name": 1,
+        "statx": 0
+      },
+      "marker": "[PANGO-PREFLIGHT] genuine GThread GCond GMutex async queues 21->28 join42 OK"
+    },
+    {
+      "kernel_sha256": "4379b10c46aa89621e577db7f8b8598505640804010b56d85b671ea325149320",
+      "iso_sha256": "d80062387ca33eee7886f03bdb9e466abf388722834d86a61983717dc2323409",
+      "root_archive_sha256": "443986de9db21a4be186c7dd1a115a80def37eeb0243ce315d48e0ee4c83c614",
+      "witness_elf_sha256": "83a0800e5523c198223a3b711c41df7feb24564709920e55b947d575648d993b",
+      "serial_sha256": "66c13066686c9249c09cfe0f32e49ef095295dac2fc3a41fb508a458e1f381ee",
+      "result_sha256": "bee7db590cee30fc2f44a23827c06ff34dca6cbfd5b3e9f0b7c959e6d3936c36",
+      "cpus_presented": 2,
+      "qemu_cpu": "default",
+      "exit_code": 0,
+      "vfs_handles_clean": true,
+      "known_unsupported_fallback_counts": {
+        "brk": 2,
+        "prctl_thread_name": 1,
+        "statx": 0
+      },
+      "marker": "[PANGO-PREFLIGHT] genuine GThread GCond GMutex async queues 21->28 join42 OK"
+    }
+  ]
 }

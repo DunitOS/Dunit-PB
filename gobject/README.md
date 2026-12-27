@@ -18,3 +18,6 @@ explicit GValue emission, disconnects, and verifies weak-pointer clearing
 after object unref. Process exit0, clean VFS. Existing brk fallback
 diagnostics retained. No language-binding closure allocation, full
 GObject conformance, GIO/GTK itself, ARM or security claim.
+
+## Current Dunit static non-instrumented compatibility revision
+The explicit static Dunit build now sets G_DUNIT_STATIC_NO_RUNTIME_LSAN. The private upstream header excludes only optional dynamic discovery of LeakSanitizer weak hooks in this Dunit-specific non-instrumented profile. Actual ASAN-instrumented builds and other targets retain upstream behavior. No C++ runtime, ELF checker, loader, kernel, or permission policy changes and no fake symbols. The change removes the weak unresolved LSan symbols from native SDK-linked applications; exact canonical archives and updated dependency hashes are recorded in the current receipt. The previous ordinary native fixture was rebuilt through the genuine matching LLVM static C++ project linker and passes the unchanged ELF validator, then runs on two genuine x86 QEMU boots with Exit0/VFS clean. This supersedes older artifact hashes/proof IDs above. Any sanitizer qualification remains separate and untested.

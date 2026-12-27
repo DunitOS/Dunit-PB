@@ -1,0 +1,337 @@
+{
+  "format": 1,
+  "package": "pango",
+  "version": "1.58.3",
+  "target": "x86_64",
+  "mode": "musl-static",
+  "source_sha256": "bab2411e28bfa926997be9846761ca67f6eb333f57d3bd6ef27fc576f9a38aac",
+  "source_digest_matches_publisher": true,
+  "signature_verified": false,
+  "profile": "native library-only core+FT2+Fontconfig+Cairo, static, preserve upstream cast checks; no non-Dunit C++ compiler, no optional viewers/tools",
+  "build_patch_sha256": "c63a57868ce64130486b3e295204a614311b2ddccc1b1a611262e18f9029bacb",
+  "host_glib_mkenums_version": "2.90.3",
+  "host_glib_mkenums_sha256": "5890616642847f75bd24f00010635f1834f3c63ba8cdc679abb28709c83ad4f1",
+  "native_sysroot_libc_sha256": "f183d7fbd4167e97367371052d25b981a6a42ed90935dd73ff5d8c8ce6297bbc",
+  "native_sdk_runtime": {
+    "libcxx_headers_sha256": "1bb0f3f1d802877c82296ae1869a7bac47f8570de1a81a0f680e316d0d313a3a",
+    "llvm_headers_sha256": "76c5ffb67ac308070a8a4647dc5982741c43d7b28cc86d0b5316ad2c61537a93",
+    "musl_headers_sha256": "892870a7f0cff79466808a6904355bc29739c22c75bdcfe6353efc8e28574f9b",
+    "package_inputs": {
+      "builtins": {
+        "archive_sha256": "510e2761d5daef95e1471638cc59062e848461755715c26cb8be0c2113fb8030",
+        "receipt_sha256": "b4c9df91137e378d7fe475bf800c4dc3f3a6098a31eca1918ee59988973f2d65"
+      },
+      "libcxx": {
+        "archive_sha256": "b22910627ab854bc65ea970de2ce256d88ac1ffe366b9b3769f1f68facc88cdb",
+        "receipt_sha256": "5788e920335c70929e237e199fad28c67a9ee920a6483e9847469d68339e8efe"
+      },
+      "libcxxabi": {
+        "archive_sha256": "a889143a74082f18d566e179b2a0cc4b540550b4418a9b096012361f06c93e2f",
+        "receipt_sha256": "1f990880d0924e63e5cbcb86e3cf2c0f98a79b46abb884c155f028acd0aa41d0"
+      },
+      "libunwind": {
+        "archive_sha256": "22522e0defadcef10f2e4a506747e56e08fa8a8d4b2944dc03b13b7da534a6bf",
+        "receipt_sha256": "f2249ce4c9c06fe414f1e218b1fb8fd0c8e40991ee18d221fa598beb4a8f54b4"
+      }
+    },
+    "sysroot_inputs": {
+      "include/dunit/syscall.h": "0bdbeec4aa5a9d7028f68a2f076602ffc439c45dbd966511aa4d01f859beb03c",
+      "include/stdio.h": "f158cf8fed586a99533f0d16de2f5e0b4678a3b5bd2aac619c1d277e7bc2811b",
+      "include/string.h": "714a7724b0051be159c0fb7ec7f97c4ff9dd16c22e1be926c957f747cc6a8906",
+      "lib/crt1.o": "0bf7d10e84d9503a9790717c993f6b0a3da8e664c4b95afe1ac8b1c80288f9a1",
+      "lib/crti.o": "00741e79ec4076ba78d36f47ad34875a22d744bd587dcdf2dc40ecd898211826",
+      "lib/crtn.o": "8ed7acba3a8365b6a7290bf6d3e220185c538961dbb1118e170d7699789d832d",
+      "lib/libc.a": "f183d7fbd4167e97367371052d25b981a6a42ed90935dd73ff5d8c8ce6297bbc"
+    }
+  },
+  "dependency_archive_sha256": {
+    "libcairo.a": "b5361d436234343f2edcda622dc806fb755537bfb758836c32770d2ff53f086e",
+    "libglib-2.0.a": "1781852ffdd8316e5cbb65e7d57aafc68432c6c9ed6ae3caa4c611d6e63a0425",
+    "libgobject-2.0.a": "4bbaaedbfb4cdd11cebdf06dc6d934dc35dba4872559df7acd0986352260cf9d",
+    "libgio-2.0.a": "04b66a99f6d4f766ade86a7e563ce0f8f0cc88e984278eee85c011594f42287a",
+    "libgmodule-2.0.a": "b2ecd47370abebc7fbfbcbb0f0e2ffa643a03f289de0a23e80f9d997d0da5f3b",
+    "libgthread-2.0.a": "54b71fb8ac9386384de778f9be4feafbfb20af06514bc4d3b8cd1bad13ef52a8",
+    "libffi-call.a": "8e8368c2d9625b2bef7b27add645efeff90c48fbe746a2bd4da8322e76ca7fcf",
+    "libpcre2-8.a": "79a17e764e46803b54327ebbafe2ec16eb0578d0c862e6f7daccc4128aae67ed",
+    "libharfbuzz.a": "46620cda5a60ec3b3a33d9616d7c37478e366ba9fa30b816694d4417f5cd161d",
+    "libfribidi.a": "c93c5e3b40ffed7d87454f7c011bd1d3fceefa06c93e1127e94e0abe12da8cb9",
+    "libfontconfig.a": "038eaca53db91bd2bea5e33ef178d06f9050e5b781a0b888e3299dde5f6ba912",
+    "libfreetype.a": "918d74e5c65a700df492628c8b9c7c2a535b6b3166801ca62b232a3292383806",
+    "libpixman-1.a": "fddd0a8203dd053073f1f31c72b2ad72f6041e9a507d2a186afdf7a9e78fe334",
+    "libexpat.a": "d44cdaa6a46f52c626b8252d8d0e1883af84c536a2de2019123135253fe0ad9d",
+    "libz.a": "16eb40b0363fbf80da187a3a8b937e664e88a0ec345ec73c38612c8689828209"
+  },
+  "dependency_manifest_sha256": "cb015d40cd37711293b9c9a3dc5a1e37b7afd8f8c220b10413f168024c0298c2",
+  "static_archive_members": {
+    "libpango-1.0.a": 33,
+    "libpangocairo-1.0.a": 6,
+    "libpangoft2-1.0.a": 11
+  },
+  "artifacts": {
+    "system/include/pango-1.0/pango/pango-attributes.h": {
+      "bytes": 32576,
+      "sha256": "e3076eef95eb1732f90a805c6d29056d3d0ba8a1f08e75a0af0e5c873891e70d"
+    },
+    "system/include/pango-1.0/pango/pango-bidi-type.h": {
+      "bytes": 3633,
+      "sha256": "f068849d55d733440bfd29ce4bc8d5c52922024bcf72968fe6a7dad7b563db02"
+    },
+    "system/include/pango-1.0/pango/pango-break.h": {
+      "bytes": 6787,
+      "sha256": "799f2069b0f1cb4d3605efe096c4941669a1fa49ed407867b029f59ca5f98e91"
+    },
+    "system/include/pango-1.0/pango/pango-color.h": {
+      "bytes": 2188,
+      "sha256": "8ff0eec994cb4a96fe1c4f8b50b3ad6865aac32002935d1b0e8cecd5eea53cc8"
+    },
+    "system/include/pango-1.0/pango/pango-context.h": {
+      "bytes": 6560,
+      "sha256": "253040ce10928e4b402ef77adda307601fdeb55004ef57bb8c8ab9d9a0808cb0"
+    },
+    "system/include/pango-1.0/pango/pango-coverage.h": {
+      "bytes": 3800,
+      "sha256": "2ecad53fda1562d53fe09114a0bed3a14e9114fc346755fed30c2a027c868c59"
+    },
+    "system/include/pango-1.0/pango/pango-direction.h": {
+      "bytes": 2658,
+      "sha256": "5f674c7c001b07a5963aa32e67d92d9f410047b4a880557297ef7e308099b9f3"
+    },
+    "system/include/pango-1.0/pango/pango-engine.h": {
+      "bytes": 15243,
+      "sha256": "2d4cd65ba12545604204e38a348f61ee75075e66a0c23fed8c19041edf1ce4e5"
+    },
+    "system/include/pango-1.0/pango/pango-enum-types.h": {
+      "bytes": 4717,
+      "sha256": "1a2db486a4319aa48b9dba6326efa5342db1eb44c36ec818101ce5ae337e8d7f"
+    },
+    "system/include/pango-1.0/pango/pango-features.h": {
+      "bytes": 212,
+      "sha256": "518a5e53cb689a4ba6adfaa9626c293d855d1698bb95b805f34bda2968850377"
+    },
+    "system/include/pango-1.0/pango/pango-font.h": {
+      "bytes": 30940,
+      "sha256": "303860f4df71020abe519758597ff1d88e007e559ee5c2091836e6b4e6b6e922"
+    },
+    "system/include/pango-1.0/pango/pango-fontmap.h": {
+      "bytes": 6106,
+      "sha256": "f3178e415425720d3e1c470ae6d1474a6c481a993354b657a193f5395db93964"
+    },
+    "system/include/pango-1.0/pango/pango-fontset-simple.h": {
+      "bytes": 2353,
+      "sha256": "fdb3c340f96ffd08c1d1539037d065a49aa5b151ff40643caf0dc3191aa14373"
+    },
+    "system/include/pango-1.0/pango/pango-fontset.h": {
+      "bytes": 4899,
+      "sha256": "8384efafe85091ccc242fd1383a5f12bca74d1f4f6946eb1e115f8ddc06a18eb"
+    },
+    "system/include/pango-1.0/pango/pango-glyph-item.h": {
+      "bytes": 6190,
+      "sha256": "b0df8b941f87519f2496f8e11602d40fbb6d40d05b356d044ae5c8f1297730d9"
+    },
+    "system/include/pango-1.0/pango/pango-glyph.h": {
+      "bytes": 12000,
+      "sha256": "3957c56c8221a8e32447fb2c3c17f2ad9d30fe98237e625f333b525b224d0b20"
+    },
+    "system/include/pango-1.0/pango/pango-gravity.h": {
+      "bytes": 4692,
+      "sha256": "2c878a426ba431e10230b4442ddf48c74e5a6f7a9aa6af0338b03a51741a2e1c"
+    },
+    "system/include/pango-1.0/pango/pango-item.h": {
+      "bytes": 5421,
+      "sha256": "06b713b2c44b0326412b486323f38aae1974b2d45914b926159dfe5952f20ff5"
+    },
+    "system/include/pango-1.0/pango/pango-language.h": {
+      "bytes": 2638,
+      "sha256": "c6dcd1d43127c9f99bc7ae0e2011e18c0579a2eb72ae35063f8fca6b22846ff9"
+    },
+    "system/include/pango-1.0/pango/pango-layout.h": {
+      "bytes": 21748,
+      "sha256": "c7e974ef08a6a62ddf179ffa64e0827fee274b8538fe20a75a512b2d6e77a302"
+    },
+    "system/include/pango-1.0/pango/pango-markup.h": {
+      "bytes": 2156,
+      "sha256": "9c4c3fad4b84ccc1f39960710884c186da954e9c23d204d830aeafbfbd8acc82"
+    },
+    "system/include/pango-1.0/pango/pango-matrix.h": {
+      "bytes": 3825,
+      "sha256": "6fb23bd08ff9b0b013385ca105c49a35dd6fac23b56f7ccc0a84fcbaf6ff6735"
+    },
+    "system/include/pango-1.0/pango/pango-modules.h": {
+      "bytes": 2646,
+      "sha256": "fa00a4b3ceb9429ba8102a54f384e6e2994064fab2ac7f1c1cddadcb51401815"
+    },
+    "system/include/pango-1.0/pango/pango-ot.h": {
+      "bytes": 15800,
+      "sha256": "b2a3a60485ed04be62865d9618f5abe5c89049e14c897812ecfc9cac5cd91871"
+    },
+    "system/include/pango-1.0/pango/pango-renderer.h": {
+      "bytes": 14059,
+      "sha256": "7cd6d2705249aaa194d2535fb6936ac8323ef16f56adb0f181c36a721dfdb867"
+    },
+    "system/include/pango-1.0/pango/pango-script.h": {
+      "bytes": 15247,
+      "sha256": "0a0de65561ff7de36b463c61c58caaa0e5b338d45c57a1bbdce8f7177feb6e04"
+    },
+    "system/include/pango-1.0/pango/pango-tabs.h": {
+      "bytes": 4521,
+      "sha256": "f175e12370187c6be23b7e770cf1c5f66559a8ec536005bd09a464234c8fc15f"
+    },
+    "system/include/pango-1.0/pango/pango-types.h": {
+      "bytes": 6683,
+      "sha256": "411c230b883ad744ca8f5471a5e528e68c3e6540007b8511ba4f020da5558d98"
+    },
+    "system/include/pango-1.0/pango/pango-utils.h": {
+      "bytes": 5964,
+      "sha256": "02a392c8b95c07cd8f2c58832656b3926bcf1f08db1eec77f54d656919defa61"
+    },
+    "system/include/pango-1.0/pango/pango-version-macros.h": {
+      "bytes": 28801,
+      "sha256": "a33f64a1af2601fe0d11373a8a20751c08262338011b95fae75765bf6f2c483b"
+    },
+    "system/include/pango-1.0/pango/pango.h": {
+      "bytes": 1810,
+      "sha256": "0a1d2ff88aea4f6a49773f1eb4ccec995bdbdb9c84b4c8e928facb0bab238a7c"
+    },
+    "system/include/pango-1.0/pango/pangocairo.h": {
+      "bytes": 8289,
+      "sha256": "031ae3469032c442549aeada277f97701bb8715a52e7272beeed9835b8551b0e"
+    },
+    "system/include/pango-1.0/pango/pangofc-decoder.h": {
+      "bytes": 4725,
+      "sha256": "2580982bd0524ad7469426ddde27c583505676774b7f61732e05424afc64a4a2"
+    },
+    "system/include/pango-1.0/pango/pangofc-font.h": {
+      "bytes": 4304,
+      "sha256": "09d5b7d639e45c9ae11eb22f6dc19ca01d2ce400c05c400a1ce3c31b6ab77907"
+    },
+    "system/include/pango-1.0/pango/pangofc-fontmap.h": {
+      "bytes": 7920,
+      "sha256": "d9fd0df39138ef28fde5a15303c931dcb718b625483793760a542fbaeaedf533"
+    },
+    "system/include/pango-1.0/pango/pangoft2.h": {
+      "bytes": 5713,
+      "sha256": "94f2e9d25294c663b81730359e2acc999e773363294b9e3e4899409b1f2cae92"
+    },
+    "system/lib/libpango-1.0.a": {
+      "bytes": 730626,
+      "sha256": "e6314f2a4f91c1e0e5f293a35bbf58e99ead2bd8200b36fd73d7a16366629eeb"
+    },
+    "system/lib/libpangocairo-1.0.a": {
+      "bytes": 98192,
+      "sha256": "8d18c86bbc988a4d39f2d47098b286b4619609dbf3cdf4e13d91f799e6d52a32"
+    },
+    "system/lib/libpangoft2-1.0.a": {
+      "bytes": 149570,
+      "sha256": "df1ad54d6afaa5f9d0d997de99da81402db0913ba1ec869d6f3565db7b416d94"
+    },
+    "system/lib/pkgconfig/pango.pc": {
+      "bytes": 367,
+      "sha256": "927f2eb4ae77d679a2a1644d319073af7c04056ad30b2537c0f4f9f580baef14"
+    },
+    "system/lib/pkgconfig/pangocairo.pc": {
+      "bytes": 397,
+      "sha256": "fd9511816370ec4193a078f6f8992390a423a51156d7628fbc03debeaccfc2d3"
+    },
+    "system/lib/pkgconfig/pangofc.pc": {
+      "bytes": 171,
+      "sha256": "fd7bbd83b0e17c07060bd62eff2edca76af49f91ae565b7de713824fd19c1dd4"
+    },
+    "system/lib/pkgconfig/pangoft2.pc": {
+      "bytes": 413,
+      "sha256": "8f1f81aacf1fa415b23dec9f7275e4db862691016825a0601fb1323f8d51b793"
+    },
+    "system/lib/pkgconfig/pangoot.pc": {
+      "bytes": 187,
+      "sha256": "8f6ac22a6039884366295f6a0f6f8968ab38df579f8cc243fd8ad431a249ec50"
+    },
+    "system/share/licenses/pango/COPYING": {
+      "bytes": 25292,
+      "sha256": "d245807f90032872d1438d741ed21e2490e1175dc8aa3afa5ddb6c8e529b58e5"
+    }
+  },
+  "reproducibility": {
+    "independent_clean_recipe_builds": 2,
+    "all_staged_files_identical": true,
+    "witness_elf_identical": true,
+    "font_identical": true
+  },
+  "native_witness": {
+    "elf_sha256": "01950a8ee67b2aaedda8a20c87d7836fd4fc56e9bd1053912abe567c39ec0995",
+    "bytes": 7927528,
+    "elf_validator_unchanged": true,
+    "font_sha256": "e3d746cd6112a28e8f34f169a878e676e861698dc61cd9ed41fb5a06557f200d",
+    "font_source": "original CC0 generated geometric TTF, FontTools4.61.1",
+    "glyph_liga_kern_width_px": 166,
+    "glyph_liga_kern": [
+      1,
+      2,
+      6
+    ],
+    "glyph_features_off_width_px": 178,
+    "glyph_features_off": [
+      1,
+      2,
+      4,
+      5
+    ],
+    "utf8_width_px": 110,
+    "utf8_clusters": [
+      0,
+      2
+    ],
+    "wrap_lines": 4,
+    "wrap_width_pango_units": 61440,
+    "cairo_surface_dimensions": [
+      256,
+      180
+    ],
+    "rendered_alpha_nonzero_pixels": 4831,
+    "explicit_app_owned_fontconfig_and_actual_pango_font_file": true,
+    "pango_font_family_matches_fixture": true
+  },
+  "native_runs": [
+    {
+      "kernel_sha256": "4379b10c46aa89621e577db7f8b8598505640804010b56d85b671ea325149320",
+      "iso_sha256": "4263e16c477d2ef801631a524dc2398944bca121d100a0b4aea5d980af4af1dd",
+      "root_archive_sha256": "e3701ae546325a3fc0bb9d3849af05f44b5b2fc7e56f53f2cf0246dcc813a71a",
+      "serial_sha256": "465484abb46f65adcbb17183b134a36e8f0eecc7a8a59ad8f4f04a04d3147d36",
+      "cpus_presented": 1,
+      "qemu_cpu": "qemu64",
+      "exit_code": 0,
+      "vfs_handles_clean": true,
+      "native_worker_starts": 2,
+      "process_retired_fds": 1,
+      "known_unsupported_fallback_counts": {
+        "brk": 2,
+        "prctl_thread_name": 2,
+        "readlink": 1
+      }
+    },
+    {
+      "kernel_sha256": "4379b10c46aa89621e577db7f8b8598505640804010b56d85b671ea325149320",
+      "iso_sha256": "4263e16c477d2ef801631a524dc2398944bca121d100a0b4aea5d980af4af1dd",
+      "root_archive_sha256": "e3701ae546325a3fc0bb9d3849af05f44b5b2fc7e56f53f2cf0246dcc813a71a",
+      "serial_sha256": "1d959f95b721bb48390ac7bedda1777ace2661c08543df5b0f0ff09e8a51bac3",
+      "cpus_presented": 2,
+      "qemu_cpu": "default",
+      "exit_code": 0,
+      "vfs_handles_clean": true,
+      "native_worker_starts": 2,
+      "process_retired_fds": 1,
+      "known_unsupported_fallback_counts": {
+        "brk": 2,
+        "prctl_thread_name": 2,
+        "readlink": 1
+      }
+    }
+  ],
+  "earlier_blocker_resolution": {
+    "initial_static_CXX_ELF_weak_undefined_symbol": "__lsan_ignore_object, __lsan_enable (GLib/GIO optional dynamically discovered LeakSanitizer)",
+    "approved_static_glib_profile_patch_sha256": "30c3f067b00affba97a363f812130a6ee864fde4abab644cdfb3d01ddbe8a456",
+    "actual_ASAN_branch_and_other_targets_unchanged": true,
+    "elf_validator_unchanged": true,
+    "initial_Cairo_FC_missing_symbol_corrected_by_real_root_dependency": true,
+    "final_Cairo_FC_read_preflight_corrected_by_real_native_open_close": true
+  },
+  "scope": "Only original local generated TTF and known Latin text layout measurement/GSUB/GPOS/UTF-8/wrap, CPU image paint native x86 QEMU; no global font scan/cache/fontconfig system config, hostile text/font, broad scripts, GTK/Qt app, display/GPU, dynamic runtime, hardware or ARM claim. Known native ENOSYS brk/prctl/readlink fallbacks retained; process retirement reclaims its residual fd and worker resources."
+}

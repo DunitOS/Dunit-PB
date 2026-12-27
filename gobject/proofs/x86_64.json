@@ -9,7 +9,7 @@
   "signature_verified": false,
   "native_sysroot_libc_sha256": "f183d7fbd4167e97367371052d25b981a6a42ed90935dd73ff5d8c8ce6297bbc",
   "dependencies": {
-    "glib-core": "27b7667547a6a2fa07555c55adfe69bce5b8ed9bcdc37c1431dfc3e7425e5def",
+    "glib-core": "1781852ffdd8316e5cbb65e7d57aafc68432c6c9ed6ae3caa4c611d6e63a0425",
     "libffi-call": "8e8368c2d9625b2bef7b27add645efeff90c48fbe746a2bd4da8322e76ca7fcf",
     "pcre2": "79a17e764e46803b54327ebbafe2ec16eb0578d0c862e6f7daccc4128aae67ed",
     "zlib": "16eb40b0363fbf80da187a3a8b937e664e88a0ec345ec73c38612c8689828209"
@@ -173,24 +173,115 @@
       "sha256": "6214f8b1300bb9f37b16ebc146f8f61af0187e0025042ff95c8b3030744a8795"
     }
   },
-  "reproducibility": "native first stage and final recipe stage exact archive, public headers, pkg-config; independently reproduced core matches published glib-core",
+  "reproducibility": {
+    "canonical_recipe_rebuilt": true,
+    "underlying_core_reproduced_by_gobject_and_two_gio_recipe_builds": true,
+    "gobject_archive_reproduced_by_two_gio_recipe_builds": true,
+    "gio_two_independent_full_stages_identical": true
+  },
   "native": {
     "kernel_sha256": "4379b10c46aa89621e577db7f8b8598505640804010b56d85b671ea325149320",
-    "iso_sha256": "4b65f4c87a657012c6f0286f343aaebb7add787563a95c82a6c6959013198740",
-    "root_archive_sha256": "eebd9e4ef46829d44727366df6dd19c63d77610e61d75c4b3e125db15e4d86d0",
-    "witness_elf_sha256": "4a089bb7b9a3e52f763fcd6a9ee110430d3aa70126522f251403a7969dad5bff",
-    "serial_sha256": "27efe090a45bf99e1c6b8febab9d9601f4a9c1b409d3cbfcb94186a846a091e4",
-    "result_sha256": "49d0432f2ab39e3019ee01e97e497734ee3786cefd6f98ae391d17ea9137d24d",
-    "cpus": 2,
-    "nic": null,
-    "exit": 0,
-    "vfs_clean": true,
-    "ordinary_object_property": true,
-    "fixed_C_generic_marshaller_two_calls": true,
-    "weak_lifetime": true,
-    "fallback_diagnostics": [
-      "brk"
-    ]
+    "iso_sha256": "d80062387ca33eee7886f03bdb9e466abf388722834d86a61983717dc2323409",
+    "root_archive_sha256": "443986de9db21a4be186c7dd1a115a80def37eeb0243ce315d48e0ee4c83c614",
+    "witness_elf_sha256": "18373041f0f129ee408224f4ad29d9c6222133742e17dffb3e936498b541150f",
+    "serial_sha256": "900da9c8b3671a780b65e4961e353b43be6e43812f0c441c46ed2724d7debcf9",
+    "result_sha256": "2d1c996af9757700a58dc532986710b6f7769155c9b3b7ad7152c5d7a3377fb0",
+    "cpus_presented": 1,
+    "qemu_cpu": "qemu64",
+    "exit_code": 0,
+    "vfs_handles_clean": true,
+    "known_unsupported_fallback_counts": {
+      "brk": 2,
+      "prctl_thread_name": 0,
+      "statx": 0
+    },
+    "marker": "[GOBJECT] property, generic fixed C callback int/double, emitv and weak lifetime OK"
   },
-  "qualified_scope": "trusted generated ordinary object/property and generic known fixed C callback int/double; no runtime closures, GIO/GI, GTK, ARM or general conformance claim"
+  "qualified_scope": "trusted generated ordinary object/property and generic known fixed C callback int/double; no runtime closures, GIO/GI, GTK, ARM or general conformance claim",
+  "native_static_port_adjustment": {
+    "macro": "G_DUNIT_STATIC_NO_RUNTIME_LSAN=1 only in Dunit static non-instrumented recipes",
+    "patch_sha256": "30c3f067b00affba97a363f812130a6ee864fde4abab644cdfb3d01ddbe8a456",
+    "actual_ASAN_branch_and_other_targets_unchanged": true,
+    "optional_dynamic_weak_LSan_hooks_absent": true,
+    "elf_validator_unchanged": true,
+    "native_sdk_link_profile": "dunit-cxx20-runtime-project static exact LLVM23.1.5",
+    "native_sdk_profile_inputs": {
+      "libcxx_headers_sha256": "1bb0f3f1d802877c82296ae1869a7bac47f8570de1a81a0f680e316d0d313a3a",
+      "llvm_headers_sha256": "76c5ffb67ac308070a8a4647dc5982741c43d7b28cc86d0b5316ad2c61537a93",
+      "musl_headers_sha256": "892870a7f0cff79466808a6904355bc29739c22c75bdcfe6353efc8e28574f9b",
+      "package_inputs": {
+        "builtins": {
+          "archive_sha256": "510e2761d5daef95e1471638cc59062e848461755715c26cb8be0c2113fb8030",
+          "receipt_sha256": "b4c9df91137e378d7fe475bf800c4dc3f3a6098a31eca1918ee59988973f2d65"
+        },
+        "libcxx": {
+          "archive_sha256": "b22910627ab854bc65ea970de2ce256d88ac1ffe366b9b3769f1f68facc88cdb",
+          "receipt_sha256": "5788e920335c70929e237e199fad28c67a9ee920a6483e9847469d68339e8efe"
+        },
+        "libcxxabi": {
+          "archive_sha256": "a889143a74082f18d566e179b2a0cc4b540550b4418a9b096012361f06c93e2f",
+          "receipt_sha256": "1f990880d0924e63e5cbcb86e3cf2c0f98a79b46abb884c155f028acd0aa41d0"
+        },
+        "libunwind": {
+          "archive_sha256": "22522e0defadcef10f2e4a506747e56e08fa8a8d4b2944dc03b13b7da534a6bf",
+          "receipt_sha256": "f2249ce4c9c06fe414f1e218b1fb8fd0c8e40991ee18d221fa598beb4a8f54b4"
+        }
+      },
+      "sysroot_inputs": {
+        "include/dunit/syscall.h": "0bdbeec4aa5a9d7028f68a2f076602ffc439c45dbd966511aa4d01f859beb03c",
+        "include/stdio.h": "f158cf8fed586a99533f0d16de2f5e0b4678a3b5bd2aac619c1d277e7bc2811b",
+        "include/string.h": "714a7724b0051be159c0fb7ec7f97c4ff9dd16c22e1be926c957f747cc6a8906",
+        "lib/crt1.o": "0bf7d10e84d9503a9790717c993f6b0a3da8e664c4b95afe1ac8b1c80288f9a1",
+        "lib/crti.o": "00741e79ec4076ba78d36f47ad34875a22d744bd587dcdf2dc40ecd898211826",
+        "lib/crtn.o": "8ed7acba3a8365b6a7290bf6d3e220185c538961dbb1118e170d7699789d832d",
+        "lib/libc.a": "f183d7fbd4167e97367371052d25b981a6a42ed90935dd73ff5d8c8ce6297bbc"
+      }
+    },
+    "ordered_archive_member_equivalence": {
+      "libgobject-2.0.a": {
+        "member_count": 21,
+        "changed_members": [],
+        "old_sha256": "4bbaaedbfb4cdd11cebdf06dc6d934dc35dba4872559df7acd0986352260cf9d",
+        "new_sha256": "4bbaaedbfb4cdd11cebdf06dc6d934dc35dba4872559df7acd0986352260cf9d"
+      }
+    }
+  },
+  "native_runs": [
+    {
+      "kernel_sha256": "4379b10c46aa89621e577db7f8b8598505640804010b56d85b671ea325149320",
+      "iso_sha256": "d80062387ca33eee7886f03bdb9e466abf388722834d86a61983717dc2323409",
+      "root_archive_sha256": "443986de9db21a4be186c7dd1a115a80def37eeb0243ce315d48e0ee4c83c614",
+      "witness_elf_sha256": "18373041f0f129ee408224f4ad29d9c6222133742e17dffb3e936498b541150f",
+      "serial_sha256": "900da9c8b3671a780b65e4961e353b43be6e43812f0c441c46ed2724d7debcf9",
+      "result_sha256": "2d1c996af9757700a58dc532986710b6f7769155c9b3b7ad7152c5d7a3377fb0",
+      "cpus_presented": 1,
+      "qemu_cpu": "qemu64",
+      "exit_code": 0,
+      "vfs_handles_clean": true,
+      "known_unsupported_fallback_counts": {
+        "brk": 2,
+        "prctl_thread_name": 0,
+        "statx": 0
+      },
+      "marker": "[GOBJECT] property, generic fixed C callback int/double, emitv and weak lifetime OK"
+    },
+    {
+      "kernel_sha256": "4379b10c46aa89621e577db7f8b8598505640804010b56d85b671ea325149320",
+      "iso_sha256": "d80062387ca33eee7886f03bdb9e466abf388722834d86a61983717dc2323409",
+      "root_archive_sha256": "443986de9db21a4be186c7dd1a115a80def37eeb0243ce315d48e0ee4c83c614",
+      "witness_elf_sha256": "18373041f0f129ee408224f4ad29d9c6222133742e17dffb3e936498b541150f",
+      "serial_sha256": "66c13066686c9249c09cfe0f32e49ef095295dac2fc3a41fb508a458e1f381ee",
+      "result_sha256": "bee7db590cee30fc2f44a23827c06ff34dca6cbfd5b3e9f0b7c959e6d3936c36",
+      "cpus_presented": 2,
+      "qemu_cpu": "default",
+      "exit_code": 0,
+      "vfs_handles_clean": true,
+      "known_unsupported_fallback_counts": {
+        "brk": 2,
+        "prctl_thread_name": 0,
+        "statx": 0
+      },
+      "marker": "[GOBJECT] property, generic fixed C callback int/double, emitv and weak lifetime OK"
+    }
+  ]
 }

@@ -1,0 +1,20 @@
+format = 1
+name = "pango"
+version = "1.58.3"
+description = "Experimental native static Pango text layout with FreeType, Fontconfig and Cairo"
+license = "LGPL-2.1-or-later"
+package_type = "library"
+commands = []
+artifacts = ["system/lib/libpango-1.0.a", "system/lib/libpangoft2-1.0.a", "system/lib/libpangocairo-1.0.a", "system/include/pango-1.0/pango", "system/lib/pkgconfig/pango.pc", "system/lib/pkgconfig/pangoft2.pc", "system/lib/pkgconfig/pangocairo.pc", "system/lib/pkgconfig/pangofc.pc", "system/lib/pkgconfig/pangoot.pc", "system/share/licenses/pango"]
+
+[source]
+kind = "archive"
+url = "https://download.gnome.org/sources/pango/1.58/pango-1.58.3.tar.xz"
+sha256 = "bab2411e28bfa926997be9846761ca67f6eb333f57d3bd6ef27fc576f9a38aac"
+
+[build]
+mode = "musl-static"
+script = "build.sh"
+host_dependencies = ["curl", "tar", "xz", "patch", "meson", "ninja", "gcc", "binutils", "coreutils", "python3", "pkg-config", "glib-mkenums"]
+target_dependencies = ["glib-core", "gobject", "gio", "fribidi", "harfbuzz", "fontconfig", "freetype", "cairo"]
+targets = ["x86_64"]

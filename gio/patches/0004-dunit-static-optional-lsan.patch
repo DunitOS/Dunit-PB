@@ -1,0 +1,16 @@
+diff --git a/glib/glib-private.h b/glib/glib-private.h
+index ac97142..eb29f24 100644
+--- a/glib/glib-private.h
++++ b/glib/glib-private.h
+@@ -64,7 +64,11 @@
+  * as we'd like: https://stackoverflow.com/a/11529277/210151 and
+  * https://devblogs.microsoft.com/oldnewthing/20200731-00/?p=104024
+  */
++/* Static non-instrumented Dunit applications do not dynamically discover
++ * a loaded LeakSanitizer runtime. Keep actual sanitizer builds and the
++ * default behavior on all other targets unchanged. */
+ #elif defined (G_OS_UNIX) && !defined (__APPLE__) && !defined(__CYGWIN__) && !defined(_AIX) && \
++      !(defined (__dunit__) && defined (G_DUNIT_STATIC_NO_RUNTIME_LSAN)) && \
+       g_macro__has_attribute (weak)
+ 
+ #define HAS_DYNAMIC_ASAN_LOADING

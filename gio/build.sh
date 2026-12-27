@@ -37,6 +37,7 @@ fi
 printf '%s  %s\n' "$sha" "$work/source.tar.xz" | sha256sum -c -
 tar -xJf "$work/source.tar.xz" --strip-components=1 -C "$work/glib-2.90.3"
 (cd "$work/glib-2.90.3"; patch -p1 < "$here/patches/0001-explicit-core-only-profile.patch"; patch -p1 < "$here/patches/0002-explicit-gobject-call-profile.patch"; patch -p1 < "$here/patches/0003-explicit-gio-profile.patch")
+(cd "$work/glib-2.90.3"; patch -p1 < "$here/patches/0004-dunit-static-optional-lsan.patch")
 # Cross properties are the actual x86_64 Dunit witness results, not Linux assumptions.
 cat > "$work/cross.ini" <<CROSS
 [binaries]
@@ -61,7 +62,7 @@ va_val_copy = false
 growing_stack = false
 have_proc_self_cmdline = false
 [built-in options]
-c_args = ['-U__linux__', '-U__linux', '-Ulinux', '-D__dunit__']
+c_args = ['-U__linux__', '-U__linux', '-Ulinux', '-D__dunit__', '-DG_DUNIT_STATIC_NO_RUNTIME_LSAN=1']
 CROSS
 meson setup "$work/build" "$work/glib-2.90.3" --cross-file "$work/cross.ini" \
     --wrap-mode=nofallback --prefix=/system --libdir=lib --buildtype=release --default-library=static \
@@ -73,7 +74,7 @@ meson compile -C "$work/build" glib-2.0 gobject-2.0 gio-2.0 gmodule-2.0 gthread-
 DESTDIR="$work/install" meson install -C "$work/build" --no-rebuild --tags devel
 # Existing GLib and GObject artifacts must match the published versions.
 # Only stage the new GIO and compatibility libraries; no CLI is advertised.
-printf '%s  %s\n' 27b7667547a6a2fa07555c55adfe69bce5b8ed9bcdc37c1431dfc3e7425e5def "$work/install/system/lib/libglib-2.0.a" | sha256sum -c -
+printf '%s  %s\n' 1781852ffdd8316e5cbb65e7d57aafc68432c6c9ed6ae3caa4c611d6e63a0425 "$work/install/system/lib/libglib-2.0.a" | sha256sum -c -
 printf '%s  %s\n' 4bbaaedbfb4cdd11cebdf06dc6d934dc35dba4872559df7acd0986352260cf9d "$work/install/system/lib/libgobject-2.0.a" | sha256sum -c -
 install -d "$DESTDIR/system/lib/pkgconfig" "$DESTDIR/system/include/glib-2.0" "$DESTDIR/system/include/gio-unix-2.0" "$DESTDIR/system/share/licenses/gio/LICENSES"
 for name in gio gmodule gthread; do
