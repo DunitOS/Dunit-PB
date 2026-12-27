@@ -1,0 +1,171 @@
+{
+  "schema": 1,
+  "profile": "native-x86_64-static-qpa-related-XRGB",
+  "qtbase_version": "6.12.1",
+  "os_commit": "4b6924a931de68aa70dfdf3aea0b607005b75429",
+  "wm_commit": "968c4fc5ab0334c08eefb100352c63e302f352aa",
+  "kernel_build_source": "a7603c2e329b67a14c099d9d68acbd5ec20f869c",
+  "kernel_sha256": "02c81e1ead9a3184876a9768026ad4ce1d95723e756122070c74288ce0f00d1f",
+  "wm_sha256": "f34c40fd88c260ce05a58a77d71f5d47e8ca5e78ee1b583a75a85688f27f7106",
+  "artifacts": {
+    "libqdunit_related.a": {
+      "sha256": "6d2082fcc0054699660552e35b555ed5bb42308e49602bcfec23380c838a9704",
+      "bytes": 81822
+    },
+    "libdunit_qpa_private.a": {
+      "sha256": "00264e58c73ec1ac04742e0c6a0eb39995d7c92d874fbdaa594bc6887691f547",
+      "bytes": 267644
+    },
+    "qt_related_fixture": {
+      "sha256": "b54f2660feea9ea01ddcade8bc84da0b4be92cbf3141f190f31b262600c3f4aa",
+      "bytes": 28199896
+    }
+  },
+  "host_bridge_tests": 5,
+  "reproducibility": "Independent exact clean SDK git-archive rebuild of plugin, sealed bridge and linked ELF byte-identical to native fixture artifacts; all six Qt resource init objects verified.",
+  "native_qmenu_run": {
+    "status": "PASS",
+    "iso_sha256": "bd7b96999d47c59dd07559274cc655f18145f27c2291ffa225875c66e3b2aee0",
+    "serial_sha256": "a6e9a4a010341357aa2e403108b0854dac494948c5c0f4dad23a15e6708706e9",
+    "root": [
+      2,
+      300,
+      133,
+      480,
+      320
+    ],
+    "popup": [
+      7,
+      324,
+      213,
+      170,
+      94,
+      84,
+      23
+    ],
+    "reopened": [
+      16,
+      324,
+      213,
+      170,
+      94,
+      84,
+      23
+    ],
+    "screenshots": {
+      "action.png": "effecb5caade12997baea3831f1417a0ed833f446a5b791c01bb119c8009b4e7",
+      "closed.png": "29c16eb3b456257f493c08b6c32d8e80e19c73135b541af3c2dfa57f984c21a9",
+      "dismissed.png": "f0a1ac47fe6d32fdb868f3d782699f919740e89d7c1896d746fc6bacd0c44f7b",
+      "parent.png": "d8c43658785891d3819805fae4478ce96bcc14d9f52ef6894149e272f8d4f2f2",
+      "popup-reopened.png": "6b79291e386225fcc28e524e70deda501b3b5d1492480320c70ae942061cc74a",
+      "popup.png": "e8abb9e531c8537ec124e27043c21b6a923a4eae1eb855c36fed96d2af8cba0a"
+    }
+  },
+  "native_multi_regression": {
+    "status": "PASS",
+    "iso_sha256": "7b2b131f0cf04ef4d1e0ded684d361a070a9a2f00fe23512fd6d41637e3ac70e",
+    "serial_sha256": "40eedbed8b5255227e7665eed84f9d201828a4972683e9ca087f24439374bac2",
+    "initial_a": [
+      300,
+      133,
+      400,
+      280
+    ],
+    "initial_b": [
+      131,
+      99,
+      360,
+      240
+    ],
+    "resized_a": [
+      300,
+      133,
+      464,
+      328
+    ],
+    "actions": [
+      [
+        "click",
+        "A",
+        [
+          504,
+          193
+        ]
+      ],
+      [
+        "click",
+        "B",
+        [
+          143,
+          159
+        ]
+      ],
+      [
+        "raise",
+        "A",
+        [
+          504,
+          193
+        ]
+      ],
+      [
+        "resize",
+        "A",
+        [
+          698,
+          411
+        ],
+        [
+          64,
+          48
+        ]
+      ],
+      [
+        "close",
+        "A",
+        [
+          318,
+          116
+        ]
+      ],
+      [
+        "close",
+        "B",
+        [
+          148,
+          82
+        ]
+      ]
+    ],
+    "screenshots": {
+      "a-input.png": "bc200b291a8363a08e7533dab9ca5aa73f230089008b9b7780a9626c6b290fe8",
+      "a-resized.png": "0dba0641b91b2764556381b4322dfbed60de2de6b58a4758db9f14420939ae38",
+      "b-after-close-input.png": "bf25721d8e2a34dd2b117e9f952f1ba3be0448aeb226dd652b00ad2c21eb6caa",
+      "b-input.png": "744455df594d4495714fc02c9eb4948931feebd8593879948f52fa268d019765",
+      "b-survives.png": "c312dfbe67dfe54df84f32561ac90981af27d7adeb83e4cabc741a52beb58279",
+      "both.png": "99157bb1d7e193215fdf023e9806dafcc38bd04295da507d359454c1eb009cf6",
+      "closed.png": "e4ea344c3f88dbaedd8031c2e815c562a998a44a2011df2b9ab6e5e2ffc43ba3"
+    }
+  },
+  "native_regression_elf": {
+    "sha256": "3a7dd790ae4494ae5180781fc2c65e1fb09acedf5c3d3d4eb7b391cc1c74878a",
+    "bytes": 20309792
+  },
+  "native_pid": 5,
+  "exit": 0,
+  "reaped": true,
+  "refused_parentless_programmatic_popup": {
+    "feature": "negotiated bit6",
+    "parent": false,
+    "mapped_parent": false,
+    "serial_sha256": "dac31a3b41475b1de23f3cab2a74a8845d69430893c08ebb1269faedd92a9086",
+    "scope": "correct explicit refusal, no inferred parent"
+  },
+  "optional_enosys_sentinels": [
+    "0x44440004",
+    "0x44440044",
+    "0x44440135",
+    "0x444400b7"
+  ],
+  "scope": "real QtWidgets QMenu QAction and outside dismissal; two QWindow regression; Qt nonmodal dialog route not separately qualified; no modality, IME, GL, ARM, complete Qt application or physical hardware claim"
+}

@@ -1,0 +1,24 @@
+{
+  "status": "PARTIAL",
+  "menu_visible": "PASS visible genuine upstream Peg-E Game menu, click via QMP",
+  "modal": "BLOCKED genuine upstream New Game dialog selected from menu; QPA explicit Dunit related QPA: modal window refused, dialog absent; process thread exit logged, no clean app exit/reap observed before intentional QEMU quit",
+  "app_sha256": "4f47162da01c9017a842b34c989822a9ff6b4abadae5b29e8d13ac08409d104a",
+  "wm_sha256": "f34c40fd88c260ce05a58a77d71f5d47e8ca5e78ee1b583a75a85688f27f7106",
+  "iso_sha256": "0da0d4c49083fba2bed6785f70f69e17ba0a749332e28c42e9ab73e6f77a3ea2",
+  "serial_sha256": "a3c949f797cdef79713d3b2ddaa54093ae57074e73b92e20d1fedf796e377931",
+  "initrd_sha256": "f37ed24df5020621a644a15075bac1bb1585dbd6053438aed52430c0a52b6541",
+  "kernel_sha256": "02c81e1ead9a3184876a9768026ad4ce1d95723e756122070c74288ce0f00d1f",
+  "screenshots": {
+    "after-modal-refusal.png": "6cd461a6476fc9cc067a0d2b901b2ed0688403056ed9ee96ee1116f37cad2944",
+    "menu-open.png": "7dbc25dd26390b1acc1ccc21f6b93a0e38d590c3b1efc5e58e6650d5dfcceea9",
+    "before.png": "6adb13885e77a81eb487e8851a3634cdd05f8e596d16966d40444abbb8ffc2e1",
+    "new-dialog.png": "31d920cc10f3bee27cffd7ef83908e84f266e21def1d32ebed1fea843f0f544e"
+  },
+  "scope": "real native x86 QEMU; visible Game QMenu only; no modal, dialog, parent recovery after modal refusal, full Qt/GPU/ARM or security claim",
+  "upstream_revision": "8fd74569a37cda5a6593b42691e36cd4c0ad7b65",
+  "source_archive_sha256": "e38874e73b56feea6af6bf68445399480fec51a5db2774ed26a1a54a8b6a160b",
+  "related_plugin_sha256": "6d2082fcc0054699660552e35b555ed5bb42308e49602bcfec23380c838a9704",
+  "related_bridge_sha256": "00264e58c73ec1ac04742e0c6a0eb39995d7c92d874fbdaa594bc6887691f547",
+  "qtwidgets_sha256": "954810e987215849255fd92a4ab8837656c8609d70fe93eebdcb3545b74da0b7",
+  "wm_commit": "968c4fc5ab0334c08eefb100352c63e302f352aa"
+}
