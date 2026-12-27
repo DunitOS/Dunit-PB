@@ -1,0 +1,20 @@
+--- a/src/corelib/kernel/qcoreapplication.cpp
++++ b/src/corelib/kernel/qcoreapplication.cpp
+@@ -489,10 +489,15 @@
+ #ifndef QT_NO_QOBJECT
+     QCoreApplicationPrivate::is_app_closing = false;
+ 
+-#  if defined(Q_OS_UNIX)
++#  if defined(Q_OS_DUNIT)
++    // Neither synthetic POSIX IDs nor AT_SECURE=0 attest a Dunit launch.
++    // Until the native launch contract is supported, Core data types are
++    // usable independently but application startup must fail closed.
++    qFatal("Dunit: native application launch attestation is unavailable.");
++#  elif defined(Q_OS_UNIX)
+     if (Q_UNLIKELY(!setuidAllowed && (geteuid() != getuid())))
+         qFatal("FATAL: The application binary appears to be running setuid, this is a security hole.");
+-#  endif // Q_OS_UNIX
++#  endif // Q_OS_DUNIT / Q_OS_UNIX
+ 
+     QThread *cur = QThread::currentThread(); // note: this may end up setting theMainThread!
+     if (cur != theMainThread.loadAcquire())

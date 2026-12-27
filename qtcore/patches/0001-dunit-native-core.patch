@@ -1,0 +1,315 @@
+--- a/src/corelib/global/qsystemdetection.h
++++ b/src/corelib/global/qsystemdetection.h
+@@ -25,6 +25,7 @@
+      CYGWIN   - Cygwin
+      SOLARIS  - Sun Solaris
+      HPUX     - HP-UX
++     DUNIT    - DunitOS (native Dunit SDK / POSIX libc interface)
+      LINUX    - Linux [has variants]
+      FREEBSD  - FreeBSD [has variants]
+      NETBSD   - NetBSD
+@@ -51,7 +52,12 @@
+               - Q_OS_FREEBSD_KERNEL is always defined on FreeBSD, even if the userland is from GNU
+ */
+ 
+-#if defined(__APPLE__) && (defined(__GNUC__) || defined(__xlC__) || defined(__xlc__))
++#if defined(__dunit__)
++#  if defined(__linux__) || defined(__linux) || defined(__APPLE__) || defined(_WIN32)
++#    error "Dunit SDK target must not impersonate another operating system"
++#  endif
++#  define Q_OS_DUNIT
++#elif defined(__APPLE__) && (defined(__GNUC__) || defined(__xlC__) || defined(__xlc__))
+ #  include <TargetConditionals.h>
+ #  define Q_OS_APPLE
+ #  if defined(TARGET_OS_MAC) && TARGET_OS_MAC
+--- a/cmake/QtPlatformSupport.cmake
++++ b/cmake/QtPlatformSupport.cmake
+@@ -5,6 +5,12 @@
+     set(LINUX 1)
+ else()
+     set(LINUX 0)
++endif()
++
++if(CMAKE_SYSTEM_NAME STREQUAL "Dunit")
++    set(DUNIT 1)
++else()
++    set(DUNIT 0)
+ endif()
+ 
+ if(CMAKE_SYSTEM_NAME STREQUAL "HPUX")
+--- a/cmake/QtMkspecHelpers.cmake
++++ b/cmake/QtMkspecHelpers.cmake
+@@ -50,6 +50,13 @@
+         # Platform/HarmonyOS-Initialize.cmake), which would otherwise shadow this.
+         list(APPEND QT_DEFAULT_PLATFORM_DEFINITIONS OHOS_PLATFORM=OHOS)
+         set(QT_DEFAULT_MKSPEC ohos-clang)
++    elseif(DUNIT)
++        if(CLANG AND CMAKE_CXX_COMPILER_TARGET MATCHES "-dunit$")
++            set(QT_DEFAULT_MKSPEC dunit-clang)
++            list(APPEND QT_DEFAULT_PLATFORM_DEFINITIONS __dunit__=1 _GNU_SOURCE=1)
++        else()
++            message(FATAL_ERROR "Dunit Qt requires the native Dunit Clang SDK target")
++        endif()
+     elseif(LINUX)
+         if(GCC)
+             set(QT_DEFAULT_MKSPEC linux-g++)
+--- /dev/null
++++ b/mkspecs/dunit-clang/qmake.conf
+@@ -0,0 +1,14 @@
++# SPDX-License-Identifier: BSD-3-Clause
++# Native Dunit SDK metadata. The currently qualified producer is CMake + the
++# Dunit static runtime profile; qmake application builds are not qualified.
++MAKEFILE_GENERATOR = UNIX
++QMAKE_PLATFORM = dunit
++include(../common/unix.conf)
++QMAKE_COMPILER = clang llvm gcc
++QMAKE_DEFINES += __dunit__=1 _GNU_SOURCE=1
++QMAKE_CC = dunit-runtime-cc
++QMAKE_CXX = dunit-runtime-cxx
++QMAKE_LINK_C = $$QMAKE_CC
++QMAKE_LINK = $$QMAKE_CXX
++QMAKE_AR = dunit-runtime-ar csr
++load(qt_config)
+--- /dev/null
++++ b/mkspecs/dunit-clang/qplatformdefs.h
+@@ -0,0 +1,36 @@
++// SPDX-License-Identifier: LicenseRef-Qt-Commercial OR LGPL-3.0-only OR GPL-2.0-only OR GPL-3.0-only
++#ifndef QPLATFORMDEFS_H
++#define QPLATFORMDEFS_H
++
++#include "qglobal.h"
++#if !defined(Q_OS_DUNIT) || defined(Q_OS_LINUX)
++#  error "This mkspec requires a native Dunit SDK translation unit"
++#endif
++
++// Dunit's POSIX interface is supplied by its adapted musl. Headers and
++// ordinary POSIX names are used without claiming Linux-specific syscalls.
++#include <unistd.h>
++#include <stdio.h>
++#include <pthread.h>
++#include <dirent.h>
++#include <fcntl.h>
++#include <grp.h>
++#include <pwd.h>
++#include <signal.h>
++#include <dlfcn.h>
++#include <sys/types.h>
++#include <sys/ioctl.h>
++#include <sys/ipc.h>
++#include <sys/time.h>
++#include <sys/shm.h>
++#include <sys/socket.h>
++#include <sys/stat.h>
++#include <sys/wait.h>
++#include <netinet/in.h>
++
++// Native 64-bit off_t does not require the glibc-specific *64 spellings.
++#include "../common/posix/qplatformdefs.h"
++#define QT_SNPRINTF ::snprintf
++#define QT_VSNPRINTF ::vsnprintf
++
++#endif // QPLATFORMDEFS_H
+--- a/cmake/QtBuildHelpers.cmake
++++ b/cmake/QtBuildHelpers.cmake
+@@ -62,7 +62,32 @@
+ 
+ macro(qt_internal_setup_position_independent_code)
+     ## Position independent code:
+-    set(CMAKE_POSITION_INDEPENDENT_CODE ON)
++    if(CMAKE_SYSTEM_NAME STREQUAL "Dunit" AND DUNIT_RUNTIME_MODE STREQUAL "static"
++            AND NOT BUILD_SHARED_LIBS)
++        # Dunit's verified static SDK supports -fPIC object code, not PIE
++        # executables. Keep executable capability probes actual ET_EXEC links.
++        # _qt_internal_add_library explicitly enables PIC on static/object libraries.
++        set(CMAKE_POSITION_INDEPENDENT_CODE OFF)
++        # AUTOMOC otherwise runs its compiler predefines command from the
++        # Core subdirectory while including generated headers from the CMake
++        # build root. Use the same actual owned build root as normal Ninja
++        # compiler commands. This preserves project source/include isolation.
++        if(CMAKE_CXX_COMPILER_PREDEFINES_COMMAND)
++            # CMake inserts its chosen language standard directly after the
++            # first executable of this list, so it must remain a compiler
++            # launcher, rather than a cmake -E chdir argument list.
++            set(dunit_predefs_launcher "${CMAKE_BINARY_DIR}/dunit-moc-predefs")
++            string(REPLACE "'" "'\"'\"'" dunit_predefs_compiler "${CMAKE_CXX_COMPILER}")
++            file(WRITE "${dunit_predefs_launcher}"
++                "#!/bin/sh\ncd \"$(dirname \"$0\")\" || exit 1\nexec '${dunit_predefs_compiler}' \"$@\"\n")
++            file(CHMOD "${dunit_predefs_launcher}" PERMISSIONS
++                OWNER_READ OWNER_WRITE OWNER_EXECUTE GROUP_READ GROUP_EXECUTE WORLD_READ WORLD_EXECUTE)
++            list(REMOVE_AT CMAKE_CXX_COMPILER_PREDEFINES_COMMAND 0)
++            list(PREPEND CMAKE_CXX_COMPILER_PREDEFINES_COMMAND "${dunit_predefs_launcher}")
++        endif()
++    else()
++        set(CMAKE_POSITION_INDEPENDENT_CODE ON)
++    endif()
+ 
+     # Does the linker support position independent code?
+     include(CheckPIESupported)
+--- a/src/corelib/Qt6CoreMacros.cmake
++++ b/src/corelib/Qt6CoreMacros.cmake
+@@ -3050,6 +3050,11 @@
+     add_library(${target} ${type_to_create} ${arg_UNPARSED_ARGUMENTS})
+     cmake_policy(POP)
+ 
++    if(CMAKE_SYSTEM_NAME STREQUAL "Dunit" AND DUNIT_RUNTIME_MODE STREQUAL "static"
++            AND (type_to_create STREQUAL "STATIC" OR type_to_create STREQUAL "OBJECT"))
++        set_target_properties(${target} PROPERTIES POSITION_INDEPENDENT_CODE ON)
++    endif()
++
+     _qt_internal_disable_autorcc_zstd_when_not_supported("${target}")
+     _qt_internal_link_to_platform_example_internal("${target}")
+     _qt_internal_setup_warnings_are_errors_for_example_target("${target}")
+--- a/configure.cmake
++++ b/configure.cmake
+@@ -1541,7 +1541,16 @@
+     CONDITION QT_FEATURE_sanitize_fuzzer_no_link AND NOT CLANG
+ )
+ if (TEST_architecture_arch STREQUAL x86_64 OR TEST_architecture_arch STREQUAL i386)
+-    if ((TEST_architecture_arch STREQUAL i386) OR QNX OR WASM)
++    if (DUNIT AND DUNIT_RUNTIME_MODE STREQUAL "static" AND NOT BUILD_SHARED_LIBS
++            AND DUNIT_QT_SCALAR_X86)
++        # The generic Dunit static SDK intentionally does not qualify
++        # optional Cannon Lake/AVX512/RDRAND intrinsics. Preserve the existing
++        # scalar paths and report this explicitly, not fake TEST_x86intrin.
++        qt_configure_add_report_entry(
++            TYPE WARNING CONDITION (NOT QT_FEATURE_x86intrin)
++            MESSAGE "Dunit static scalar x86 profile: optional intrinsics disabled. No SIMD dispatch qualification."
++        )
++    elseif ((TEST_architecture_arch STREQUAL i386) OR QNX OR WASM)
+         # Warn only
+         qt_configure_add_report_entry(
+             TYPE WARNING
+--- a/src/3rdparty/pcre2/CMakeLists.txt
++++ b/src/3rdparty/pcre2/CMakeLists.txt
+@@ -57,7 +57,9 @@
+ ## Scopes:
+ #####################################################################
+ 
+-qt_internal_extend_target(BundledPcre2 CONDITION QNX OR UIKIT
++# Dunit static profile uses the interpreter and does not request executable
++# memory or JIT rights. This is the existing upstream PCRE2 no-JIT path.
++qt_internal_extend_target(BundledPcre2 CONDITION QNX OR UIKIT OR DUNIT
+     DEFINES
+         PCRE2_DISABLE_JIT
+ )
+--- a/cmake/FindWrapRt.cmake
++++ b/cmake/FindWrapRt.cmake
+@@ -13,7 +13,14 @@
+ include(CheckCXXSourceCompiles)
+ include(CMakePushCheckState)
+ 
+-find_library(LIBRT rt)
++if(CMAKE_SYSTEM_NAME STREQUAL "Dunit" AND DUNIT_RUNTIME_MODE STREQUAL "static")
++    # Dunit adapted musl has an empty compatibility librt.a; its real
++    # clock/shm API symbols are in the pinned native libc.a already linked
++    # by the SDK. Keep both actual compiler/linker probes below.
++    set(LIBRT "")
++else()
++    find_library(LIBRT rt)
++endif()
+ 
+ cmake_push_check_state()
+ if(LIBRT)
+--- a/src/corelib/kernel/qeventdispatcher_unix.cpp
++++ b/src/corelib/kernel/qeventdispatcher_unix.cpp
+@@ -21,7 +21,7 @@
+ #include <stdio.h>
+ #include <stdlib.h>
+ 
+-#if __has_include(<sys/eventfd.h>)
++#if __has_include(<sys/eventfd.h>) && !defined(Q_OS_DUNIT)
+ #  include <sys/eventfd.h>
+ static constexpr bool UsingEventfd = true;
+ #else
+--- a/src/corelib/kernel/qcore_unix_p.h
++++ b/src/corelib/kernel/qcore_unix_p.h
+@@ -204,8 +204,10 @@
+ {
+     Q_ASSERT((flags & ~O_NONBLOCK) == 0);
+ 
+-#ifdef QT_THREADSAFE_CLOEXEC
+-    // use pipe2
++#if defined(QT_THREADSAFE_CLOEXEC) || defined(Q_OS_DUNIT)
++    // Dunit's adapted libc pipe2 is the real atomic CLOEXEC/nonblocking
++    // native adapter. Its older pipe() and unrelated Linux fd APIs are not
++    // the qualified interface, so do not emulate flags after creation.
+     flags |= O_CLOEXEC;
+     return ::pipe2(pipefd, flags); // pipe2 is documented not to return EINTR
+ #else
+--- a/src/corelib/configure.cmake
++++ b/src/corelib/configure.cmake
+@@ -103,6 +103,15 @@
+ }
+ ")
+ 
++# Some qualified libc++ profiles intentionally disable wide characters.
++# QString's native UTF representation remains available independently.
++qt_config_compile_test(std_wstring
++    LABEL "C++ std::wstring"
++    CODE
++"#include <string>
++int main() { std::wstring s(L\"a\"); return s.size() != 1; }"
++)
++
+ # clock-monotonic
+ qt_config_compile_test(clock_monotonic
+     LABEL "POSIX monotonic clock"
+@@ -813,6 +822,10 @@
+ qt_feature("cxx17_filesystem" PUBLIC
+     LABEL "C++17 <filesystem>"
+     CONDITION TEST_cxx17_filesystem
++)
++qt_feature("std_wstring" PUBLIC
++    LABEL "QString std::wstring conversion overloads"
++    CONDITION TEST_std_wstring
+ )
+ qt_feature("broken-threadlocal-dtors" PRIVATE
+     LABEL "Broken execution of thread_local destructors at exit() time"
+--- a/src/corelib/text/qstring.h
++++ b/src/corelib/text/qstring.h
+@@ -1111,8 +1111,10 @@
+ 
+     static inline QString fromStdString(const std::string &s);
+     std::string toStdString() const;
++#if defined(QT_BOOTSTRAPPED) || QT_CONFIG(std_wstring)
+     static inline QString fromStdWString(const std::wstring &s);
+     inline std::wstring toStdWString() const;
++#endif
+ 
+     static inline QString fromStdU16String(const std::u16string &s);
+     inline std::u16string toStdU16String() const;
+@@ -1600,6 +1602,7 @@
+ QString QString::fromStdString(const std::string &s)
+ { return fromUtf8(s.data(), qsizetype(s.size())); }
+ 
++#if defined(QT_BOOTSTRAPPED) || QT_CONFIG(std_wstring)
+ std::wstring QString::toStdWString() const
+ {
+     std::wstring str;
+@@ -1610,6 +1613,7 @@
+ 
+ QString QString::fromStdWString(const std::wstring &s)
+ { return fromWCharArray(s.data(), qsizetype(s.size())); }
++#endif
+ 
+ QString QString::fromStdU16String(const std::u16string &s)
+ { return fromUtf16(s.data(), qsizetype(s.size())); }
+--- a/src/3rdparty/double-conversion/double-conversion/string-to-double.cc
++++ b/src/3rdparty/double-conversion/double-conversion/string-to-double.cc
+@@ -52,9 +52,16 @@
+ namespace {
+ 
+ inline char ToLower(char ch) {
++#if defined(_LIBCPP_HAS_LOCALIZATION) && !_LIBCPP_HAS_LOCALIZATION
++  // The classic C locale folds only ASCII upper-case letters. Retain the
++  // special-number parser's locale-independent behavior when the native
++  // static libc++ profile deliberately has no std::locale implementation.
++  return ch >= 'A' && ch <= 'Z' ? static_cast<char>(ch - 'A' + 'a') : ch;
++#else
+   static const std::ctype<char>& cType =
+       std::use_facet<std::ctype<char> >(std::locale::classic());
+   return cType.tolower(ch);
++#endif
+ }
+ 
+ inline char Pass(char ch) {

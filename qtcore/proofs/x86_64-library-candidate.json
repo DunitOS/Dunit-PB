@@ -1,0 +1,84 @@
+{
+  "artifacts": {
+    "libQt6BundledPcre2.a": {
+      "bytes": 564498,
+      "sha256": "9383a1c63cc0639e2416db1bed8cad5ac5fd5d9c473584e39c1840d572995ec2"
+    },
+    "libQt6BundledZLIB.a": {
+      "bytes": 140088,
+      "sha256": "48db280c9ace64c238dabba056a3f4743a04d17a14bb916d1a89bc6cf3928538"
+    },
+    "libQt6Core.a": {
+      "bytes": 20303242,
+      "sha256": "ae4ca73bc21cc70c30474e515918b103c3e9babfadbdbb2e06e4a5a752c7f337"
+    },
+    "qtcore_launch_refusal": {
+      "bytes": 10412808,
+      "sha256": "600157d5fa36040eb0f7c5059d31cfdee848773d40e2c234df17aafbfcda8000"
+    },
+    "qtcore_library": {
+      "bytes": 10412928,
+      "sha256": "4b0ea2964d8da4a72be8cb9c211a882253b021209c0b5b67a9b1da6a77b8dc86"
+    }
+  },
+  "five_artifacts_bit_identical": true,
+  "guest_runs": [
+    {
+      "cpus": 1,
+      "forbidden_hits": [],
+      "launch_refusal": "expected fatal signal",
+      "library_exit": 0,
+      "missing_markers": [],
+      "qemu": "10.0.13 x86 q35 TCG BIOS offline",
+      "receipt_sha256": "e56e3b6ab68e2324b597ec7e4aecadca7560b0d444a335d4e6f3f463d97238a3",
+      "serial_sha256": "3c63f3e4c51a42f060d4a5a12c97dd3cedca7d9891c69e53d932771f5f17a911",
+      "vfs_cleanup": 2
+    },
+    {
+      "cpus": 2,
+      "forbidden_hits": [],
+      "launch_refusal": "expected fatal signal",
+      "library_exit": 0,
+      "missing_markers": [],
+      "qemu": "10.0.13 x86 q35 TCG BIOS offline",
+      "receipt_sha256": "6d4c17435af8c18c2b4deefd969f824136d74ef02675d52e33f266c490823cd0",
+      "serial_sha256": "0b5a4c326f0f62e7ae729e553e14bdb4a95cc45d8b2563e92e6cb16b5ef2ab07",
+      "vfs_cleanup": 2
+    }
+  ],
+  "independent_builds": 2,
+  "kernel": {
+    "final_root_sha256": "75a7bc69618d43b916817b2389defba1ce49cdd77ba9f4db978ceb8102dcb085",
+    "iso_sha256": "5e273c92fc9f712afde2be5c58a99b9691265f356800cda7f8238d2d4594e416",
+    "sha256": "7fc5591e82517759f46aa880c9f95fac855e78fece2c341803afe5f0044048ed",
+    "stock_root_sha256": "e521d109e000e9642795a9dc9df2e40b6e5891153586894ebdc450334e4f157f"
+  },
+  "limitations": [
+    "no production Qt package",
+    "no QCoreApplication application startup",
+    "no QtGui/QtWidgets/QPA",
+    "no ARM/physical/dynamic/network",
+    "adapted musl brk unavailable; fallback retained"
+  ],
+  "mime_payload_sha256": "58ada2813536ab2b8c69dd8f4579c1113326cc1cd3e39485d5d26ca117611a6c",
+  "sdk": {
+    "cmake": "3.31.6",
+    "host_qt_archive_sha256": "5899353ecfe8ba14012e776914b6d21f539c1cdba3a1710ee6f7d370b2c92581",
+    "host_tests": 90,
+    "llvm": "23.1.5",
+    "musl_commit": "3e98ba4e37c6c00854d00fa7a041c9c17851bac4",
+    "os_commit": "a9b3bab915564b52389acdbe79a6e641aaf5d7df",
+    "runtime_inputs_sha256": "711f8e780f6bf1c663eefec1f100630cf2809dd9daa36e7604e983715a644335"
+  },
+  "source": {
+    "archive_sha256": "cd837bb9fd631e20439a04eaa0c2f252f19ad92fdf5adf10229d0fbc2fab2d53",
+    "patches": {
+      "0001-dunit-native-core.patch": "5657bd6e37bcaa3478a28da76263ec456c79d82bdafbf5063415ae023bcbd2a0",
+      "0002-refuse-unattested-launch.patch": "7d9555d4ed6a0828b3207b3f0c603a8b4fb8ede027fa44c7e5e22904d46b6c9b",
+      "0003-reproducible-mime-gzip.patch": "999286fb1b2fb1a63628d71b696ca8676d28fcb3a2eeb028ff3ab16295221e45"
+    },
+    "version": "6.12.1"
+  },
+  "status": "experimental library-only; QCoreApplication startup blocked; not installable",
+  "target": "x86_64-unknown-dunit"
+}

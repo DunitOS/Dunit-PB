@@ -1,0 +1,28 @@
+{
+  "description": "Native static QtCore library-only candidate: ordinary data types work; unqualified application startup refuses",
+  "run": {
+    "ready_marker": "[TERM-007] Starting main loop",
+    "cmd": ["exec /app/qtcore_library", "exec /app/qtcore_launch_refusal"],
+    "command_actions": {
+      "exec /app/qtcore_library": [
+        {"wait_marker": "[EXEC] /app/qtcore_library returned code=0", "timeout": 40},
+        {"wait_marker": "[PROCESS-RUN] VFS handles clean", "timeout": 30}
+      ],
+      "exec /app/qtcore_launch_refusal": [
+        {"wait_marker": "[EXEC] /app/qtcore_launch_refusal killed by signal", "timeout": 40},
+        {"wait_marker": "[PROCESS-RUN] VFS handles clean", "timeout": 30}
+      ]
+    }
+  },
+  "required": [
+    "[QTCORE-LIBRARY] Qt=6.12.1 UTF16=16 UCS4=15 binary=6",
+    "[QTCORE-LIBRARY] JSON array sum=6 regex Dunit:42 leap-date exact",
+    "[QTCORE-LIBRARY] QCoreApplication not constructed",
+    "[EXEC] /app/qtcore_library returned code=0",
+    "[QTCORE-LAUNCH] before application initialization",
+    "Dunit: native application launch attestation is unavailable.",
+    "[EXEC] /app/qtcore_launch_refusal killed by signal",
+    "[PROCESS-RUN] VFS handles clean"
+  ],
+  "forbidden": ["[PANIC]", "[USER-FAULT]", "[QTCORE-LAUNCH] ERROR", "invalid syscall number: 1145307222", "invalid syscall number: 1145307217"]
+}

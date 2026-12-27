@@ -1,0 +1,17 @@
+--- a/src/corelib/QtCompressMimeDatabase.cmake
++++ b/src/corelib/QtCompressMimeDatabase.cmake
+@@ -124,6 +124,14 @@
+     endif()
+ endif()
+ file(READ "${qmimeprovider_db_data_file}" qmime_db_data HEX)
++# GZip MTIME is metadata, not content. CMake's raw GZip writer inserts
++# a wall-clock timestamp. Canonicalize it only for the ordinary header
++# (no optional fields/header CRC); the compressed data and CRC are unchanged.
++if(COMPRESSION_TYPE STREQUAL "gzip" AND qmime_db_data MATCHES "^1f8b0800")
++    string(SUBSTRING "${qmime_db_data}" 16 -1 qmime_db_gzip_tail)
++    set(qmime_db_data "1f8b080000000000${qmime_db_gzip_tail}")
++    unset(qmime_db_gzip_tail)
++endif()
+ file(SIZE "${qmimeprovider_db_data_file}" qmime_db_data_size)
+ if(NOT qmimeprovider_db_data_file STREQUAL INPUT_FILE)
+     file(SIZE "${INPUT_FILE}" qmime_db_resource_size)
