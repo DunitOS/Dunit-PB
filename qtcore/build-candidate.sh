@@ -1,5 +1,5 @@
 #!/bin/sh
-# Build the native static QtCore candidate; this is not an installable Qt package.
+# Build a native static QtCore or QtGui candidate; neither is an installable Qt package.
 set -eu
 : "${QTBASE_SRC:?pinned QtBase release archive}"
 : "${QT_HOST_ARCHIVE:?pinned matching host-tools archive}"
@@ -15,6 +15,21 @@ case "$CANDIDATE_DIR" in /*) ;; *) echo "absolute candidate directory required" 
 [ ! -e "$CANDIDATE_DIR" ] || { echo "candidate directory already exists" >&2; exit 1; }
 here=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
 export DUNIT_LLVM_BIN
+component=${DUNIT_QT_COMPONENT:-Core}
+case "$component" in
+    Core) set -- -DFEATURE_gui=OFF ;;
+    Gui)
+        gui_here="$here/../qtgui"
+        set -- -DFEATURE_gui=ON -DQT_QPA_DEFAULT_PLATFORM=dunit -DQT_QPA_PLATFORMS=dunit \
+            -DINPUT_opengl=no -DFEATURE_opengl=OFF -DFEATURE_vulkan=OFF -DFEATURE_egl=OFF \
+            -DFEATURE_xcb=OFF -DFEATURE_wayland=OFF -DFEATURE_xlib=OFF -DFEATURE_fontconfig=OFF \
+            -DFEATURE_freetype=ON -DFEATURE_system_freetype=OFF -DFEATURE_harfbuzz=ON \
+            -DFEATURE_system_harfbuzz=OFF -DFEATURE_png=ON -DFEATURE_system_png=OFF \
+            -DFEATURE_jpeg=OFF -DFEATURE_gif=OFF -DFEATURE_libinput=OFF -DFEATURE_evdev=OFF \
+            -DFEATURE_xkbcommon=OFF -DFEATURE_linuxfb=OFF -DFEATURE_vnc=OFF \
+            -DFEATURE_sessionmanager=OFF -DFEATURE_accessibility=ON ;;
+    *) echo "unsupported Qt component: $component" >&2; exit 1 ;;
+esac
 printf '%s  %s\n' cd837bb9fd631e20439a04eaa0c2f252f19ad92fdf5adf10229d0fbc2fab2d53 "$QTBASE_SRC" \
     5899353ecfe8ba14012e776914b6d21f539c1cdba3a1710ee6f7d370b2c92581 "$QT_HOST_ARCHIVE" | sha256sum -c -
 [ "$("$CMAKE" --version | head -n1)" = 'cmake version 3.31.6' ]
@@ -26,7 +41,10 @@ tar xzf "$QT_HOST_ARCHIVE" -C "$work/host"
  patch -p1 < "$here/patches/0001-dunit-native-core.patch"
  patch -p1 < "$here/patches/0002-refuse-unattested-launch.patch"
  patch -p1 < "$here/patches/0003-reproducible-mime-gzip.patch"
- patch -p1 < "$here/patches/0004-use-native-launch-attestation.patch")
+ patch -p1 < "$here/patches/0004-use-native-launch-attestation.patch"
+ if [ "$component" = Gui ]; then
+     patch -p1 < "$gui_here/patches/0005-dunit-gui-compiler-profile.patch"
+ fi)
 # Stage exact approved public ABI header as a normal project input. Do not
 # mutate the frozen C++ runtime sysroot or pretend an old kernel supports it.
 printf '%s  %s\n' 8967c169b198c67bba96782b0bee12d33ebba0f07295588241ec98fea06a176c "$DUNIT_ABI_INCLUDE/dunit/abi_query.h" | sha256sum -c -
@@ -54,7 +72,7 @@ PY
     -DQT_HOST_PATH="$work/host/host-prefix" -DCMAKE_BUILD_TYPE=Release \
     -DCMAKE_INSTALL_PREFIX=/dunit-qtcore -DBUILD_SHARED_LIBS=OFF \
     -DQT_BUILD_TESTS=OFF -DQT_BUILD_EXAMPLES=OFF -DQT_BUILD_TOOLS_BY_DEFAULT=OFF \
-    -DFEATURE_gui=OFF -DFEATURE_widgets=OFF -DFEATURE_network=OFF -DFEATURE_sql=OFF \
+    "$@" -DFEATURE_widgets=OFF -DFEATURE_network=OFF -DFEATURE_sql=OFF \
     -DFEATURE_dbus=OFF -DFEATURE_concurrent=OFF -DFEATURE_xml=OFF -DFEATURE_testlib=OFF \
     -DFEATURE_icu=OFF -DFEATURE_glib=OFF -DFEATURE_openssl=OFF -DFEATURE_zstd=OFF \
     -DFEATURE_system_pcre2=OFF -DFEATURE_system_zlib=OFF -DFEATURE_ltcg=OFF -DBUILD_WITH_PCH=OFF \
@@ -67,6 +85,25 @@ PY
 # Ninja may start another compile before its generated include directories
 # are created. Create only empty directories, never substitute generated files.
 mkdir -p "$work/build/src/corelib/Core_autogen/include" "$work/build/src/corelib/.rcc"
+if [ "$component" = Gui ]; then
+    mkdir -p "$work/build/src/gui/Gui_autogen/include" "$work/build/src/gui/.rcc"
+    ninja -C "$work/build" -j "${JOBS:-4}" Gui
+    cd "$work/build"
+    cp "$gui_here/tests/qtgui_raster.cpp" .
+    "$work/profile/dunit-runtime-cxx" --target=x86_64-unknown-dunit \
+        -D__dunit__=1 -D_GNU_SOURCE=1 -DQT_CORE_LIB -DQT_GUI_LIB -DQT_NO_DEBUG \
+        -Iinclude -Iinclude/QtGui -Iinclude/QtCore -I../source/mkspecs/dunit-clang \
+        -std=c++20 -O2 -Wall -Wextra -Werror -c qtgui_raster.cpp -o qtgui_raster.o
+    "$work/profile/dunit-runtime-cxx" qtgui_raster.o -Wl,--start-group \
+        lib/libQt6Gui.a lib/libQt6Core.a lib/libQt6BundledFreetype.a lib/libQt6BundledHarfbuzz.a \
+        lib/libQt6BundledLibpng.a lib/libQt6BundledPcre2.a lib/libQt6BundledZLIB.a \
+        -Wl,--end-group -Wl,--no-undefined -o qtgui_raster
+    sha256sum lib/libQt6Gui.a lib/libQt6Core.a lib/libQt6BundledFreetype.a \
+        lib/libQt6BundledHarfbuzz.a lib/libQt6BundledLibpng.a lib/libQt6BundledPcre2.a \
+        lib/libQt6BundledZLIB.a qtgui_raster > "$work/artifacts.sha256"
+    printf '%s\n' 'Experimental QtGui raster library only; native guest verification required; no QPA/GUI window or installed Qt package.'
+    exit 0
+fi
 ninja -C "$work/build" -j "${JOBS:-4}" Core
 cd "$work/build"
 for name in qtcore_library qtcore_launch_refusal qtcore_app; do

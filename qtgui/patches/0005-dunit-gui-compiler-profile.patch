@@ -1,0 +1,30 @@
+--- a/src/3rdparty/harfbuzz-ng/CMakeLists.txt
++++ b/src/3rdparty/harfbuzz-ng/CMakeLists.txt
+@@ -103,7 +103,13 @@
+     target_compile_definitions(BundledHarfbuzz PRIVATE __restrict=)
+ endif()
+ 
+-qt_disable_warnings(BundledHarfbuzz)
++if(DUNIT AND DUNIT_RUNTIME_MODE STREQUAL "static" AND NOT BUILD_SHARED_LIBS)
++    # The qualified C++ SDK requires exception-capable code and retains
++    # compiler diagnostics. This target contains C++ sources only.
++    qt_internal_set_exceptions_flags(BundledHarfbuzz TRUE)
++else()
++    qt_disable_warnings(BundledHarfbuzz)
++endif()
+ qt_set_symbol_visibility_hidden(BundledHarfbuzz)
+ 
+ ## Scopes:
+--- a/src/gui/CMakeLists.txt
++++ b/src/gui/CMakeLists.txt
+@@ -318,6 +318,10 @@
+     ELF_LINKER_DYNAMIC_LIST
+         QtGui.dynlist.in
+ )
++if(DUNIT AND DUNIT_RUNTIME_MODE STREQUAL "static" AND NOT BUILD_SHARED_LIBS)
++    # Match the already-qualified Dunit QtCore exception-capable SDK profile.
++    qt_internal_set_exceptions_flags(Gui TRUE)
++endif()
+ 
+ # Resources:
+ if(QT_FEATURE_pdf)

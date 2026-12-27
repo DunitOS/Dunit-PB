@@ -1,0 +1,92 @@
+{
+  "schema": 1,
+  "profile": "native-static-raster-x86_64",
+  "qtbase_version": "6.12.1",
+  "source_sha256": "cd837bb9fd631e20439a04eaa0c2f252f19ad92fdf5adf10229d0fbc2fab2d53",
+  "kernel_source_commit": "a7603c2e329b67a14c099d9d68acbd5ec20f869c",
+  "kernel_sha256": "02c81e1ead9a3184876a9768026ad4ce1d95723e756122070c74288ce0f00d1f",
+  "iso_sha256": "25ae1c26e3e13506f1348380113fab120fd7a769b3dc3ea39a32a71972b88300",
+  "witness": {
+    "source_sha256": "a978aa6ea23022909f01c80f6fff18e222b4dfbb73dab5f8c565999c099000d2",
+    "pixels_exact": 2881,
+    "png_bytes": 262,
+    "ordinary_process_exit": 0,
+    "qpa": false
+  },
+  "artifacts": {
+    "lib/libQt6BundledFreetype.a": {
+      "sha256": "80867eb6db0c8063cebe245c69871e272f8ee69966ffc5eac590ba7250765f9d",
+      "bytes": 1402814
+    },
+    "lib/libQt6BundledHarfbuzz.a": {
+      "sha256": "204d1e62e2a57dc2d0f635df577efa2dc8e39034e3401772710eab4aeabdbf0b",
+      "bytes": 12709910
+    },
+    "lib/libQt6BundledLibpng.a": {
+      "sha256": "86d3967879b92ae7b1ca977e41a029ab1e2a3b31bb10038571c9bb38ad0dba9d",
+      "bytes": 423454
+    },
+    "lib/libQt6BundledPcre2.a": {
+      "sha256": "9383a1c63cc0639e2416db1bed8cad5ac5fd5d9c473584e39c1840d572995ec2",
+      "bytes": 564498
+    },
+    "lib/libQt6BundledZLIB.a": {
+      "sha256": "48db280c9ace64c238dabba056a3f4743a04d17a14bb916d1a89bc6cf3928538",
+      "bytes": 140088
+    },
+    "lib/libQt6Core.a": {
+      "sha256": "3047e4bc17acef9c9cbb33222472b03a9d8f78a4b329e0ccf5216384439c1d7f",
+      "bytes": 20304436
+    },
+    "lib/libQt6Gui.a": {
+      "sha256": "e4f1b9185b155a12e70d835c0186df66dbdefd142c055509aab9d1e74e546605",
+      "bytes": 20842632
+    },
+    "qtgui_raster": {
+      "sha256": "9d7fe5dfa7ec2a13a21bbb19f7b967d30c908aeafed5e17525ede42c07634df5",
+      "bytes": 19093080
+    }
+  },
+  "native_runs": [
+    {
+      "cpus": 1,
+      "qemu": "10.0.13 BIOS TCG",
+      "serial_sha256": "f990ef21871ef8836d73bc66bcfecfe9d9de11629ed3764ffed109a3ff15dbf5",
+      "exit": 0,
+      "vfs_clean": true,
+      "optional_enosys": [
+        "brk",
+        "readlink",
+        "statx"
+      ]
+    },
+    {
+      "cpus": 2,
+      "qemu": "10.0.13 BIOS TCG",
+      "serial_sha256": "637639d5f9b58cf77c35e81c1cc3c51db6c14ef0b4c84835a66b56623a6ae9b0",
+      "exit": 0,
+      "vfs_clean": true,
+      "optional_enosys": [
+        "brk",
+        "readlink",
+        "statx"
+      ]
+    }
+  ],
+  "initial_run": {
+    "status": "failed",
+    "reason": "shell command not delivered; no process markers",
+    "serial_sha256": "30c47017aac2626701d67084f3c017f785adbfe57f5e8ba9bf5da9e2cf0a2dd7"
+  },
+  "limits": [
+    "no QPA",
+    "no QtWidgets",
+    "no GUI window",
+    "no GPU",
+    "no font shaping witness",
+    "no broad filesystem claim",
+    "no installed package",
+    "no ARM or physical hardware"
+  ],
+  "replay": "8/8 byte-identical across independent source builds"
+}
