@@ -1,0 +1,106 @@
+--- a/src/CMakeLists.txt
++++ b/src/CMakeLists.txt
+@@ -5,3 +5,10 @@
+ add_subdirectory(qmlmodels)
+ add_subdirectory(qmlmeta)
+ add_subdirectory(quick)
++# Original source QML remains a resource, evaluated by the native no-JIT runtime.
++# Scope only the added modules: do not regenerate earlier Qml/Quick targets.
++set(QT_QML_NO_CACHEGEN ON)
++add_subdirectory(quicklayouts)
++add_subdirectory(quicktemplates)
++add_subdirectory(quickcontrolsimpl)
++add_subdirectory(quickcontrols)
+--- a/src/quicklayouts/CMakeLists.txt
++++ b/src/quicklayouts/CMakeLists.txt
+@@ -27,6 +27,11 @@
+         Qt::Qml
+     )
+ 
++if(DUNIT AND DUNIT_RUNTIME_MODE STREQUAL "static" AND NOT BUILD_SHARED_LIBS)
++    qt_internal_set_exceptions_flags(QuickLayouts TRUE)
++    qt_internal_set_exceptions_flags(qquicklayoutsplugin TRUE)
++endif()
++
+ qt_internal_extend_target(QuickLayouts CONDITION NOT INTEGRITY
+     INCLUDE_DIRECTORIES
+         ${CMAKE_CURRENT_SOURCE_DIR}/../3rdparty
+--- a/src/quicktemplates/CMakeLists.txt
++++ b/src/quicktemplates/CMakeLists.txt
+@@ -138,6 +138,11 @@
+         Qt::Quick
+     )
+ 
++if(DUNIT AND DUNIT_RUNTIME_MODE STREQUAL "static" AND NOT BUILD_SHARED_LIBS)
++    qt_internal_set_exceptions_flags(QuickTemplates2 TRUE)
++    qt_internal_set_exceptions_flags(qtquicktemplates2plugin TRUE)
++endif()
++
+ qt_internal_extend_target(QuickTemplates2 CONDITION TARGET Qt::QmlModels
+     LIBRARIES
+         Qt::QmlModelsPrivate
+--- a/src/quickcontrolsimpl/CMakeLists.txt
++++ b/src/quickcontrolsimpl/CMakeLists.txt
+@@ -81,6 +81,11 @@
+         Qt::Quick
+     )
+ 
++if(DUNIT AND DUNIT_RUNTIME_MODE STREQUAL "static" AND NOT BUILD_SHARED_LIBS)
++    qt_internal_set_exceptions_flags(QuickControls2Impl TRUE)
++    qt_internal_set_exceptions_flags(qtquickcontrols2implplugin TRUE)
++endif()
++
+ qt_internal_extend_target(QuickControls2Impl CONDITION QT_FEATURE_quick_listview AND QT_FEATURE_quick_pathview
+     SOURCES
+         qquicktumblerview.cpp qquicktumblerview_p.h
+--- a/src/quickcontrols/CMakeLists.txt
++++ b/src/quickcontrols/CMakeLists.txt
+@@ -71,6 +71,11 @@
+         Qt::Quick
+ )
+ 
++if(DUNIT AND DUNIT_RUNTIME_MODE STREQUAL "static" AND NOT BUILD_SHARED_LIBS)
++    qt_internal_set_exceptions_flags(QuickControls2 TRUE)
++    qt_internal_set_exceptions_flags(qtquickcontrols2plugin TRUE)
++endif()
++
+ qt_internal_extend_target(qtquickcontrols2plugin
+     SOURCES
+         qtquickcontrols2plugin.cpp
+--- a/src/quickcontrols/basic/CMakeLists.txt
++++ b/src/quickcontrols/basic/CMakeLists.txt
+@@ -204,6 +204,11 @@
+         Qt::QuickTemplates2Private
+ )
+ 
++if(DUNIT AND DUNIT_RUNTIME_MODE STREQUAL "static" AND NOT BUILD_SHARED_LIBS)
++    qt_internal_set_exceptions_flags(QuickControls2Basic TRUE)
++    qt_internal_set_exceptions_flags(qtquickcontrols2basicstyleplugin TRUE)
++endif()
++
+ target_sources(qtquickcontrols2basicstyleplugin
+     PRIVATE
+         qtquickcontrols2basicstyleplugin.cpp
+--- a/src/quickcontrols/basic/impl/CMakeLists.txt
++++ b/src/quickcontrols/basic/impl/CMakeLists.txt
+@@ -33,3 +33,8 @@
+         Qt::QuickPrivate
+         Qt::QuickTemplates2Private
+ )
++
++if(DUNIT AND DUNIT_RUNTIME_MODE STREQUAL "static" AND NOT BUILD_SHARED_LIBS)
++    qt_internal_set_exceptions_flags(QuickControls2BasicStyleImpl TRUE)
++    qt_internal_set_exceptions_flags(qtquickcontrols2basicstyleimplplugin TRUE)
++endif()
+--- a/src/quickcontrols/native/CMakeLists.txt
++++ b/src/quickcontrols/native/CMakeLists.txt
+@@ -43,4 +43,9 @@
+         ${native_library}
+ )
+ 
++if(DUNIT AND DUNIT_RUNTIME_MODE STREQUAL "static" AND NOT BUILD_SHARED_LIBS)
++    qt_internal_set_exceptions_flags(QuickControls2Native TRUE)
++    qt_internal_set_exceptions_flags(qtquickcontrols2nativestyleplugin TRUE)
++endif()
++
+ _qt_internal_add_qml_static_plugin_dependency(qtquickcontrols2nativestyleplugin ${native_plugin})

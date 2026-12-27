@@ -1,0 +1,30 @@
+{
+  "status": "PASS",
+  "iso_sha256": "7fe1b99c5df9b9b991d990e353f6a2d03c9826a7aadfa480a6767de1c6cdebda",
+  "serial_sha256": "b039ef02794716759d92f93896f1cdaed34c8bd43d6d8b8d4e341602e9bb08d5",
+  "distinct_pids": {
+    "S": 5,
+    "R": 6
+  },
+  "sender": [
+    300,
+    133,
+    480,
+    240
+  ],
+  "receiver": [
+    402,
+    255,
+    480,
+    240
+  ],
+  "screenshots": {
+    "both.png": "6d898c5631c696cf2a021ed67d5c81f963e9873bccd812fe902184753b3061d7",
+    "closed.png": "eefafb2736889b4763177e9dbc3449a7cc2388f9b52f2ac15cc14d460a764c1c",
+    "owner-disconnect-cleared.png": "c9628a4a232005f40eb1ae7fa37480dea8ca5b1dd170bc36eaa7d44aab748717",
+    "receiver-pasted.png": "01018b739d9f8af712ddc0d5b4ec778efcc9a77fda3c9f0d42863291bea9377a",
+    "receiver-survives.png": "1345378c070422384493ab2034a03779f1f139576c8b21088a98c80caee2949f",
+    "sender-copied.png": "dfac6ee6d8f2dda12d97b66e735904a0cd4a43f5abaf704b9ae557aa366b4c50",
+    "sender-raised.png": "2f1030726d362d32254279c02764814ec64e812bbd6530f4d334ea5642c489d6"
+  }
+}

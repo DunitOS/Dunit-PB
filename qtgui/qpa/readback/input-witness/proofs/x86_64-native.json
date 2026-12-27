@@ -1,0 +1,71 @@
+{
+  "status": "PASS",
+  "iso_sha256": "aaad55dc41707ee67cde43a6210f4a52a1f8d1236c4b47981d4974eda204ffe6",
+  "serial_sha256": "afe3771abfc59d3110d3f18e2cb86e403081bb2c1bd9d083e1147ca8bfd7e7cb",
+  "root": [
+    300,
+    133,
+    480,
+    360
+  ],
+  "wheel": [
+    [
+      -120,
+      0,
+      3,
+      0,
+      0
+    ],
+    [
+      120,
+      3,
+      0,
+      0,
+      0
+    ]
+  ],
+  "menu": [
+    480,
+    283,
+    217,
+    27,
+    108,
+    13
+  ],
+  "screenshots": {
+    "closed.png": "0d81a5ac16fe1ddee55389e29343582142514de74ff1cb752c6c134523346c37",
+    "context-dismissed.png": "ae35e4a41cc1c16a45bb80fce528ed55cac33be84ad5d7684886598a4f4d027a",
+    "context-menu.png": "d8e26b247e3a3f228f70b6bddced87ca530a811c3b2d957ed88d29aaa122ffaa",
+    "initial.png": "d9a4c26c35e72924716d94f82a6d2fb814d7af07f2eb6a61ce9c3aa6266bf0fa",
+    "shift-selection.png": "6e6dcaec4133d5999604de6f09cb6f2ebcbe45361a15e1195e9183a2aa1d0bc7",
+    "wheel-down.png": "51f75ef444b799887b2ae5fdf786dc1d8fe187429809ef4277b15c6df48d6c55",
+    "wheel-up.png": "16a95c52b3e95340931b797434764d61a91fde56bca9b85d892306a48309d412"
+  },
+  "os_revision": "d570521eab28c8109678738f56878054e30bb439",
+  "wm_revision": "c7a787762472ce8dcdf7e498dbc8509ca1b083ad",
+  "wm_elf_sha256": "de358716d30ca636146c7b1a169192433266ba19f0f6bbffaaab88b8abbffaeb",
+  "qpa_plugin_sha256": "c296b898122c4931fcf1beba97b1e13d441892650fc6474780a74e4b4024bfad",
+  "qpa_bridge_sha256": "72440cc9b7e23e23ac7d6e5d51ea56482b4f70d639ddf6cb1c00076b585b946a",
+  "fixture_elf_sha256": "adf3ed0c6d57910f67835c8fc42e4f34302b569207510eda44815ec0c5b6449d",
+  "shift_selected_items": 5,
+  "ctrl_l_actual_shortcut": true,
+  "right_click_native_popup": {
+    "native_surface": 13,
+    "parent": 2,
+    "role": 1,
+    "action_triggered": true
+  },
+  "clean_exit": {
+    "pid": 5,
+    "code": 0,
+    "reaped": true
+  },
+  "wheel_fields": [
+    "angleDelta.y",
+    "scrollbar before",
+    "scrollbar after",
+    "modifiers",
+    "inverted"
+  ],
+  "scope": "ordinary QEMU PS/2 vertical wheel both directions, actual Qt list selection/shortcut and mouse context menu; no QPA source changes, horizontal wheel/high-resolution scrolling/IME/physical hardware/keyboard popup navigation not qualified"
+}

@@ -1,0 +1,8 @@
+schema_version = 1
+[application]
+id = "qt_physical_input"
+name = "Qt physical input witness"
+kind = "gui"
+binary = "qt_physical_input"
+icon = "/assets/icons/monitor.rgba"
+capabilities = []

@@ -66,3 +66,6 @@ Source candidate only; the upstream Qt license terms remain applicable.
 A [separate owned backing-store readback witness](readback/README.md)
 qualifies actual grabWindow before/after input and immutable prior snapshot
 using a later, separately pinned QPA profile.
+
+A separately qualified [QtQuick Controls Basic and Layouts candidate](../qtquickcontrols/README.md)
+uses the real original Button and RowLayout on the native software renderer.
