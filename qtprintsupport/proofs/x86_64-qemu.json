@@ -1,0 +1,44 @@
+{
+  "status": "PASS",
+  "pdf_size": 10866,
+  "pdf_sha256": "18be80447fb3b0c871223bb39ad8bd61870a77d690aed0d5c2fb78423ea941ec",
+  "page_count": 2,
+  "pages": [
+    {
+      "page": 1,
+      "text": "DUNIT PRINT PAGE ONE",
+      "pixel": [
+        180,
+        140
+      ],
+      "rgb": [
+        215,
+        39,
+        48
+      ],
+      "raster_extent": [
+        595,
+        842
+      ]
+    },
+    {
+      "page": 2,
+      "text": "DUNIT PRINT PAGE TWO",
+      "pixel": [
+        180,
+        140
+      ],
+      "rgb": [
+        32,
+        87,
+        211
+      ],
+      "raster_extent": [
+        595,
+        842
+      ]
+    }
+  ],
+  "iso_sha256": "9f6ab2b3695a2d2c8143b161d8fca770bf196749255056f9dcaa5fcb2dc795ae",
+  "serial_sha256": "622c894b5576884686b5aa86d97dc6592c0ce7bd71143ad1d4106d2e929cf685"
+}

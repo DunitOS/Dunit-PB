@@ -1,0 +1,26 @@
+--- a/src/sql/CMakeLists.txt
++++ b/src/sql/CMakeLists.txt
+@@ -38,6 +38,10 @@
+     PRECOMPILED_HEADER
+         "../corelib/global/qt_pch.h"
+ )
++if(DUNIT AND DUNIT_RUNTIME_MODE STREQUAL "static" AND NOT BUILD_SHARED_LIBS)
++    qt_internal_set_exceptions_flags(Sql TRUE)
++endif()
++
+ 
+ ## Scopes:
+ #####################################################################
+--- a/src/plugins/sqldrivers/sqlite/CMakeLists.txt
++++ b/src/plugins/sqldrivers/sqlite/CMakeLists.txt
+@@ -21,6 +21,10 @@
+         Qt::CorePrivate
+         Qt::SqlPrivate
+ )
++if(DUNIT AND DUNIT_RUNTIME_MODE STREQUAL "static" AND NOT BUILD_SHARED_LIBS)
++    qt_internal_set_exceptions_flags(QSQLiteDriverPlugin TRUE)
++endif()
++
+ 
+ ## Scopes:
+ #####################################################################

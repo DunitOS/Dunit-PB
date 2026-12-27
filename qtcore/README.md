@@ -63,3 +63,6 @@ exports and staged headers/archives still need their own qualification.
 
 A separately pinned [QtNetwork candidate](../qtnetwork/README.md)
 qualifies direct numeric IPv4 TCP and a local HTTP/1.1 fixture.
+
+A separately pinned [QtSql candidate](../qtsql/README.md)
+qualifies QSQLITE in-memory transactions, query models, and UTF-8/blob data.

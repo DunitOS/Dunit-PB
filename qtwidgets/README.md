@@ -25,3 +25,6 @@ The Dunit QPA remains intentionally single native top-level; multi-window,
 modal dialogs, popups, clipboard, system theme sync, full POSIX, network,
 GPU, ARM and physical hardware are not qualified by this stage. No
 installed SDK package or broad Qt compatibility claim.
+
+A separately pinned [QtPrintSupport candidate](../qtprintsupport/README.md)
+qualifies native QPrinter output of a generated two-page PDF.

@@ -1,0 +1,13 @@
+--- a/src/printsupport/CMakeLists.txt
++++ b/src/printsupport/CMakeLists.txt
+@@ -43,6 +43,10 @@
+         "(^|/)qplatform.+\\.h$"
+ )
+ 
++if(DUNIT AND DUNIT_RUNTIME_MODE STREQUAL "static" AND NOT BUILD_SHARED_LIBS)
++    qt_internal_set_exceptions_flags(PrintSupport TRUE)
++endif()
++
+ if(WIN32) # Static plugin link errors
+     set_target_properties(PrintSupport PROPERTIES UNITY_BUILD OFF)
+ endif()

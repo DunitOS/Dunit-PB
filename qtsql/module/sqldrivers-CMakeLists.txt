@@ -1,0 +1,6 @@
+qt_feature_module_begin(NO_MODULE PUBLIC_FILE "qtsqldrivers-config.h" PRIVATE_FILE "qtsqldrivers-config_p.h")
+include(configure.cmake)
+qt_feature_module_end(NO_MODULE)
+if(QT_FEATURE_sql_sqlite)
+    add_subdirectory(sqlite)
+endif()
