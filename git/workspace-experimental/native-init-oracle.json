@@ -1,0 +1,170 @@
+{
+  "native_export": {
+    "directories": [
+      "bare",
+      "bare/objects",
+      "bare/objects/info",
+      "bare/objects/pack",
+      "bare/refs",
+      "bare/refs/heads",
+      "bare/refs/tags",
+      "work",
+      "work/.git",
+      "work/.git/objects",
+      "work/.git/objects/info",
+      "work/.git/objects/pack",
+      "work/.git/refs",
+      "work/.git/refs/heads",
+      "work/.git/refs/tags"
+    ],
+    "files": {
+      "work/.git/config": {
+        "size": 111,
+        "sha256": "ff399a979951677457048a4112441f7262fbe8b69eb344592ff160259c44dd62"
+      },
+      "work/.git/HEAD": {
+        "size": 28,
+        "sha256": "cc20addf040b828b338903d6d38fb147ff47f7beae6017bd4db4fde9e1f917cb"
+      },
+      "bare/config": {
+        "size": 85,
+        "sha256": "68613e60204e34fb56b1f6e0e99a8e3c90dc48e98e3887280ac9c224baf756b5"
+      },
+      "bare/HEAD": {
+        "size": 21,
+        "sha256": "28d25bf82af4c0e2b72f50959b2beb859e3e60b9630a5e8c603dad4ddb2b6e80"
+      }
+    }
+  },
+  "checks": [
+    {
+      "repo": "work",
+      "arg": [
+        "rev-parse",
+        "--is-inside-work-tree"
+      ],
+      "stdout": "true",
+      "stderr": "",
+      "exit": 0
+    },
+    {
+      "repo": "work",
+      "arg": [
+        "rev-parse",
+        "--is-bare-repository"
+      ],
+      "stdout": "false",
+      "stderr": "",
+      "exit": 0
+    },
+    {
+      "repo": "work",
+      "arg": [
+        "symbolic-ref",
+        "HEAD"
+      ],
+      "stdout": "refs/heads/dev/example",
+      "stderr": "",
+      "exit": 0
+    },
+    {
+      "repo": "work",
+      "arg": [
+        "config",
+        "--local",
+        "--get",
+        "core.filemode"
+      ],
+      "stdout": "false",
+      "stderr": "",
+      "exit": 0
+    },
+    {
+      "repo": "work",
+      "arg": [
+        "config",
+        "--local",
+        "--get",
+        "core.symlinks"
+      ],
+      "stdout": "false",
+      "stderr": "",
+      "exit": 0
+    },
+    {
+      "repo": "work",
+      "arg": [
+        "status",
+        "--porcelain"
+      ],
+      "stdout": "",
+      "stderr": "",
+      "exit": 0
+    },
+    {
+      "repo": "work",
+      "arg": [
+        "fsck",
+        "--full"
+      ],
+      "stdout": "",
+      "stderr": "notice: No default references",
+      "exit": 0
+    },
+    {
+      "repo": "bare",
+      "arg": [
+        "rev-parse",
+        "--is-bare-repository"
+      ],
+      "stdout": "true",
+      "stderr": "",
+      "exit": 0
+    },
+    {
+      "repo": "bare",
+      "arg": [
+        "symbolic-ref",
+        "HEAD"
+      ],
+      "stdout": "refs/heads/main",
+      "stderr": "",
+      "exit": 0
+    },
+    {
+      "repo": "bare",
+      "arg": [
+        "config",
+        "--local",
+        "--get",
+        "core.filemode"
+      ],
+      "stdout": "false",
+      "stderr": "",
+      "exit": 0
+    },
+    {
+      "repo": "bare",
+      "arg": [
+        "config",
+        "--local",
+        "--get",
+        "core.symlinks"
+      ],
+      "stdout": "false",
+      "stderr": "",
+      "exit": 0
+    },
+    {
+      "repo": "bare",
+      "arg": [
+        "fsck",
+        "--full"
+      ],
+      "stdout": "",
+      "stderr": "notice: No default references",
+      "exit": 0
+    }
+  ],
+  "independent_oracle": "git version 2.56.1"
+}

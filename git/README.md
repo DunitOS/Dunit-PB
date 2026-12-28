@@ -38,3 +38,8 @@ A separate [experimental direct HTTPS helper](https-experimental/README.md)
 has passed native controlled-peer TLS 1.3 ref-listing, unrelated-CA refusal,
 and refusal of explicitly disabled verification. It is not the ordinary
 Git executable's managed child transport, nor a working clone/fetch/push.
+
+A [private workspace candidate](workspace-experimental/README.md) additionally
+qualifies new ordinary and bare repositories using actual native ownership
+and atomic file operations, on an isolated candidate kernel. This is not a
+stock installable Git recipe or a complete local Git workflow.

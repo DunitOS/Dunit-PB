@@ -1,0 +1,33 @@
+--- a/builtin/init-db.c
++++ b/builtin/init-db.c
+@@ -4,6 +4,7 @@
+  * Copyright (C) Linus Torvalds, 2005
+  */
+ #define USE_THE_REPOSITORY_VARIABLE
++#define DUNIT_NATIVE_PRIVATE_INIT 1
+ #include "builtin.h"
+ #include "abspath.h"
+ #include "environment.h"
+@@ -13,6 +14,9 @@
+ #include "refs.h"
+ #include "setup.h"
+ #include "strbuf.h"
++#ifdef DUNIT_NATIVE_PRIVATE_INIT
++#include "dunit-private-init.h"
++#endif
+ 
+ static int guess_repository_type(const char *git_dir)
+ {
+@@ -119,6 +123,12 @@
+ 	int reinit;
+ 
+ 	argc = parse_options(argc, argv, prefix, init_db_options, init_db_usage, 0);
++#ifdef DUNIT_NATIVE_PRIVATE_INIT
++	if (argc == 1 && dunit_private_workspace_requested(argv[0]))
++		return dunit_private_init(argv[0], bare, quiet, initial_branch, template_dir,
++					  real_git_dir, object_format, ref_storage_format_uri,
++					  object_storage_format_uri, init_shared_repository);
++#endif
+ 
+ 	if (real_git_dir && bare == 1)
+ 		die(_("options '%s' and '%s' cannot be used together"), "--separate-git-dir", "--bare");

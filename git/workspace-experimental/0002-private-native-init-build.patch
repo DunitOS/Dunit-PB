@@ -1,0 +1,12 @@
+--- a/Makefile
++++ b/Makefile
+@@ -1304,6 +1304,9 @@
+ LIB_OBJS += serve.o
+ LIB_OBJS += server-info.o
+ LIB_OBJS += setup.o
++LIB_OBJS += dunit-private-init.o
++LIB_OBJS += dunit-workspace-adapter.o
++LIB_OBJS += dunit-workspace-path.o
+ LIB_OBJS += shallow.o
+ LIB_OBJS += sideband.o
+ LIB_OBJS += sigchain.o
