@@ -1,0 +1,26 @@
+--- a/pkt-line.c
++++ b/pkt-line.c
+@@ -577,7 +577,13 @@
+ 
+ int recv_sideband(const char *me, int in_stream, int out)
+ {
++#ifdef DUNIT_NATIVE_PORT
++	/* The initial native C stack is deliberately bounded. Keep the actual
++	 * upstream sideband parser but put its 64KiB packet buffer on the heap. */
++	char *buf = xmalloc(LARGE_PACKET_MAX + 1);
++#else
+ 	char buf[LARGE_PACKET_MAX + 1];
++#endif
+ 	int len;
+ 	struct strbuf scratch = STRBUF_INIT;
+ 	enum sideband_type sideband_type;
+@@ -598,6 +604,9 @@
+ 			if (scratch.len > 0)
+ 				BUG("unhandled incomplete sideband: '%s'",
+ 				    scratch.buf);
++			#ifdef DUNIT_NATIVE_PORT
++			free(buf);
++			#endif
+ 			return sideband_type;
+ 		}
+ 	}

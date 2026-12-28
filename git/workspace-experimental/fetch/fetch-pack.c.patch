@@ -1,0 +1,223 @@
+--- a/fetch-pack.c
++++ b/fetch-pack.c
+@@ -2,6 +2,7 @@
+ #define DISABLE_SIGN_COMPARE_WARNINGS
+ 
+ #include "git-compat-util.h"
++#include "builtin.h"
+ #include "repository.h"
+ #include "config.h"
+ #include "date.h"
+@@ -37,6 +38,21 @@
+ #include "mergesort.h"
+ #include "prio-queue.h"
+ #include "promisor-remote.h"
++#include "dunit-private-init.h"
++#include "dunit-private-fetch.h"
++#include "dunit-private-storage.h"
++#include "tree-walk.h"
++#include <spawn.h>
++#include <sys/wait.h>
++
++static int private_fetch;
++static struct dunit_ws_scope private_fetch_scope;
++static char private_fetch_path[DUNIT_WS_SCOPED_PATH_MAX];
++
++int dunit_private_fetch_requested(void)
++{
++	return dunit_private_workspace_requested(getenv("DUNIT_PRIVATE_FETCH_WORKSPACE"));
++}
+ 
+ static int transfer_unpack_limit = -1;
+ static int fetch_unpack_limit = -1;
+@@ -364,7 +380,7 @@
+ 	struct oidset negotiation_include_oids = OIDSET_INIT;
+ 	int advertise_sid = 0;
+ 
+-	repo_config_get_bool(the_repository, "transfer.advertisesid", &advertise_sid);
++	if (!private_fetch) repo_config_get_bool(the_repository, "transfer.advertisesid", &advertise_sid);
+ 
+ 	if (args->stateless_rpc && multi_ack == 1)
+ 		die(_("the option '%s' requires '%s'"), "--stateless-rpc", "multi_ack_detailed");
+@@ -373,8 +389,10 @@
+ 			   PACKET_READ_CHOMP_NEWLINE |
+ 			   PACKET_READ_DIE_ON_ERR_PACKET);
+ 
+-	mark_tips(negotiator, args->negotiation_restrict_tips);
+-	for_each_cached_alternate(negotiator, insert_one_alternate_object);
++	if (!private_fetch) {
++		mark_tips(negotiator, args->negotiation_restrict_tips);
++		for_each_cached_alternate(negotiator, insert_one_alternate_object);
++	}
+ 
+ 	fetching = 0;
+ 	for ( ; refs ; refs = refs->next) {
+@@ -433,7 +451,7 @@
+ 		return 1;
+ 	}
+ 
+-	if (is_repository_shallow(the_repository))
++	if (!private_fetch && is_repository_shallow(the_repository))
+ 		write_shallow_commits(&req_buf, 1, NULL);
+ 	if (args->depth > 0)
+ 		packet_buf_write(&req_buf, "deepen %d", args->depth);
+@@ -494,7 +512,7 @@
+ 	retval = -1;
+ 
+ 	/* Send unconditional haves from --negotiation-include */
+-	add_oids_to_set(args->negotiation_include_tips,
++	if (!private_fetch) add_oids_to_set(args->negotiation_include_tips,
+ 			&negotiation_include_oids);
+ 	if (oidset_size(&negotiation_include_oids)) {
+ 		struct oidset_iter iter;
+@@ -957,6 +975,66 @@
+  * The strings to pass as the --index-pack-arg arguments to http-fetch will be
+  * stored there. (It must be freed by the caller.)
+  */
++
++static void private_fetch_verify_root(const struct object_id *oid)
++{
++	size_t len;unsigned char *commit=dunit_private_read_object(&private_fetch_scope,oid,OBJ_COMMIT,&len);
++	struct object_id tree;
++	if (len<47 || memchr(commit,0,len) || memcmp(commit,"tree ",5) || commit[45]!='\n' ||
++	    get_oid_hex((char*)commit+5,&tree)<0 || strncmp((char*)commit+46,"author ",7))
++		die("private initial fetch requires actual root commit");
++	free(commit);
++	unsigned char *tree_data=dunit_private_read_object(&private_fetch_scope,&tree,OBJ_TREE,&len);
++	struct tree_desc desc;struct name_entry entry;unsigned count=0;
++	init_tree_desc(&desc,&tree,tree_data,len);
++	while (tree_entry(&desc,&entry)) {
++		if (++count>16 || entry.mode!=0100644 || !entry.pathlen || entry.pathlen>64 || strchr(entry.path,'/'))
++			die("private initial fetch requires small flat regular tree");
++		unsigned char *blob=dunit_private_read_object(&private_fetch_scope,&entry.oid,OBJ_BLOB,&len);free(blob);
++	}
++	free(tree_data);
++}
++
++static int private_fetch_capture(int fd, struct ref **sought, int nr_sought)
++{
++	const char *pack_rel=".git/objects/pack/incoming.pack", *idx_rel=".git/objects/pack/incoming.idx";
++	if (nr_sought!=1 || !use_sideband) die("private fetch requires one actual sideband stream");
++	int out=dunit_ws_scope_open(&private_fetch_scope,pack_rel,O_WRONLY|O_CREAT|O_EXCL|O_CLOEXEC,0600);
++	if (out<0) die_errno("cannot open incoming private pack");
++	if (recv_sideband("fetch-pack",fd,out) || close(out)<0) die_errno("private sideband receive failed");
++	char pack[DUNIT_WS_SCOPED_PATH_MAX],idx[DUNIT_WS_SCOPED_PATH_MAX],materialize[DUNIT_WS_SCOPED_PATH_MAX+40];
++	xsnprintf(pack,sizeof pack,"%s/%s",private_fetch_path,pack_rel);
++	xsnprintf(idx,sizeof idx,"%s/%s",private_fetch_path,idx_rel);
++	xsnprintf(materialize,sizeof materialize,"DUNIT_PRIVATE_FETCH_MATERIALIZE=%s",private_fetch_path);
++	char *argv[]={"/app/git","index-pack","--object-format=sha1","--threads=1","--no-rev-index","-o",idx,pack,NULL};
++	char *env[]={"HOME=/nonexistent-git-home","GIT_CONFIG_NOSYSTEM=1","GIT_CONFIG_GLOBAL=/dev/null","LANG=C",materialize,NULL};
++	int p[2];if(pipe2(p,O_CLOEXEC)<0)die_errno("private index output pipe");
++	posix_spawn_file_actions_t act;pid_t pid;int status;
++	if(posix_spawn_file_actions_init(&act)||posix_spawn_file_actions_adddup2(&act,p[1],1)||
++	   posix_spawn_file_actions_addclose(&act,p[0])||posix_spawn_file_actions_addclose(&act,p[1])||
++	   posix_spawn(&pid,argv[0],&act,NULL,argv,env))die("cannot start ordinary private index-pack worker");
++	posix_spawn_file_actions_destroy(&act);close(p[1]);
++	char hash[42]={0};size_t off=0;ssize_t n;
++	while((n=read(p[0],hash+off,sizeof hash-off))>0){off+=(size_t)n;if(off>=sizeof hash)die("unexpected private index-pack output");}
++	close(p[0]);if(n<0||waitpid(pid,&status,0)!=pid||!WIFEXITED(status)||WEXITSTATUS(status)||off!=41||hash[40]!='\n')
++		die("private index-pack worker failed");
++	hash[40]=0;struct object_id pack_oid; if(get_oid_hex(hash,&pack_oid)<0)die("invalid private pack hash");
++	private_fetch_verify_root(&sought[0]->old_oid);
++	char verified_pack[128],verified_idx[128];
++	xsnprintf(verified_pack,sizeof verified_pack,".git/objects/pack/pack-%s.pack",hash);
++	xsnprintf(verified_idx,sizeof verified_idx,".git/objects/pack/pack-%s.idx",hash);
++	if(dunit_ws_scope_publish(&private_fetch_scope,pack_rel,verified_pack)<0||
++	   dunit_ws_scope_publish(&private_fetch_scope,idx_rel,verified_idx)<0)die_errno("private verified pack publication failed");
++	int ref=dunit_ws_scope_open(&private_fetch_scope,".git/refs/heads/main.lock",O_WRONLY|O_CREAT|O_EXCL|O_CLOEXEC,0600);
++	if(ref<0)die_errno("private fetched ref lock");
++	char line[42];xsnprintf(line,sizeof line,"%s\n",oid_to_hex(&sought[0]->old_oid));
++	if(write_in_full(ref,line,41)<0) die_errno("private fetched ref write");
++	if(close(ref)<0) die_errno("private fetched ref close");
++	if(dunit_ws_scope_publish(&private_fetch_scope,".git/refs/heads/main.lock",".git/refs/heads/main")<0)
++		die_errno("private fetched ref publish");
++	fprintf(stderr,"[DUNIT-PRIVATE-FETCH] actual pack %s, ref %s\n",hash,oid_to_hex(&sought[0]->old_oid));
++	return 0;
++}
+ static int get_pack(struct fetch_pack_args *args,
+ 		    int xd[2], struct string_list *pack_lockfiles,
+ 		    struct strvec *index_pack_args,
+@@ -972,6 +1050,7 @@
+ 	int fsck_objects = 0;
+ 	int ret;
+ 
++	if (private_fetch) return private_fetch_capture(xd[0],sought,nr_sought);
+ 	memset(&demux, 0, sizeof(demux));
+ 	if (use_sideband) {
+ 		/* xd[] is talking with upload-pack; subprocess reads from
+@@ -1164,7 +1243,7 @@
+ 
+ 	if (server_supports("shallow"))
+ 		print_verbose(args, _("Server supports %s"), "shallow");
+-	else if (args->depth > 0 || is_repository_shallow(r))
++	else if (args->depth > 0 || (!private_fetch && is_repository_shallow(r)))
+ 		die(_("Server does not support shallow clients"));
+ 	if (args->depth > 0 || args->deepen_since || args->deepen_not)
+ 		args->deepen = 1;
+@@ -1240,6 +1319,9 @@
+ 
+ 	mark_complete_and_common_ref(negotiator, args, &ref);
+ 	filter_refs(args, &ref, sought, nr_sought);
++	if (private_fetch && (nr_sought!=1 || !ref || ref->next || strcmp(ref->name,"refs/heads/main") ||
++	    strcmp(sought[0]->name,ref->name) || !oideq(&sought[0]->old_oid,&ref->old_oid) || !use_sideband))
++		die("private initial fetch requires one exact advertised main ref and sideband");
+ 	if (!args->refetch && everything_local(args, &ref)) {
+ 		packet_flush(fd[1]);
+ 		goto all_done;
+@@ -1998,6 +2080,7 @@
+ 	static int did_setup;
+ 	if (did_setup)
+ 		return;
++	if (private_fetch) { did_setup=1; return; }
+ 	fetch_pack_config();
+ 	if (0 <= fetch_unpack_limit)
+ 		unpack_limit = fetch_unpack_limit;
+@@ -2159,6 +2242,14 @@
+ 	struct oid_array shallows_scratch = OID_ARRAY_INIT;
+ 
+ 	fetch_pack_setup();
++	if (private_fetch) {
++		if (version!=protocol_v0 || shallow->nr || nr_sought!=1 || !args->stateless_rpc || args->use_thin_pack ||
++		    args->depth || args->deepen_since || args->deepen_not || args->filter_options.choice)
++			die("private fetch only supports a full protocol-v0 non-thin unshallow transfer");
++		memset(&si,0,sizeof si);
++		args->refetch=1; /* actual checked empty workspace: no local haves */
++		return do_fetch_pack(args,fd,ref,sought,nr_sought,&si,pack_lockfiles);
++	}
+ 	if (nr_sought)
+ 		nr_sought = remove_duplicates_in_refs(sought, nr_sought);
+ 
+@@ -2353,3 +2444,33 @@
+ 	}
+ 	return ret;
+ }
++
++int dunit_private_fetch_worker(int argc,const char **argv)
++{
++	/* Only exact stateless helper invocation; never a direct network client. */
++	if (argc!=6 || strcmp(argv[1],"--stateless-rpc") || strcmp(argv[2],"--stdin") ||
++	    strcmp(argv[3],"--lock-pack") || strcmp(argv[4],"--no-progress") || !starts_with(argv[5],"https://"))
++		die("unsupported private fetch-pack worker arguments");
++	const char *path=getenv("DUNIT_PRIVATE_FETCH_WORKSPACE");
++	if (!dunit_private_fetch_requested()||dunit_ws_scope_start(&private_fetch_scope)<0 ||
++	    dunit_ws_scope_realpath(&private_fetch_scope,path,0,private_fetch_path,sizeof private_fetch_path)<0 ||
++	    dunit_ws_scope_chdir(&private_fetch_scope,path)<0 || dunit_ws_scope_owner(&private_fetch_scope,".")!=1)
++		die("cannot open owned private fetch workspace");
++	dunit_private_validate_repo_config(&private_fetch_scope);
++	size_t head_len;unsigned char *head=dunit_private_read_bytes(&private_fetch_scope,".git/HEAD",128,&head_len);
++	if(head_len!=21 || memcmp(head,"ref: refs/heads/main\n",21)) die("private fetch requires initial main HEAD");
++	free(head);
++	/* Only actual empty native objects and refs; no fabricated local haves. */
++	struct dunit_ws_dirent entries[8];
++	if(dunit_ws_scope_list(&private_fetch_scope,".git/refs/heads",entries,8)!=0 ||
++	   dunit_ws_scope_list(&private_fetch_scope,".git/refs/tags",entries,8)!=0 ||
++	   dunit_ws_scope_list(&private_fetch_scope,".git/objects/info",entries,8)!=0 ||
++	   dunit_ws_scope_list(&private_fetch_scope,".git/objects/pack",entries,8)!=0 ||
++	   dunit_ws_scope_list(&private_fetch_scope,".git/objects",entries,8)!=2 ||
++	   !dunit_private_missing(&private_fetch_scope,".git/shallow") || !dunit_private_missing(&private_fetch_scope,".git/packed-refs"))
++		die("initial private fetch requires genuinely empty repository");
++	if (!the_repository->initialized) initialize_repository(the_repository);
++	repo_set_hash_algo(the_repository,GIT_HASH_SHA1);
++	private_fetch=1;
++	return cmd_fetch_pack(argc,argv,NULL,the_repository);
++}

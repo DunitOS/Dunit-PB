@@ -1,0 +1,49 @@
+{
+  "status": "PASS",
+  "expect": "success",
+  "expected_ref": "0db2ca3b2cc54db7f1e6b820c69a5ce2a124fc9c",
+  "iso_sha256": "4cd4e85f0d48793aa99c84c109b1503866b4b7bc07d50ebd7e70760ceec5863a",
+  "serial_sha256": "1003d76f39721630ca1cde18c15061e5374c9a3c880077bbd39e9fde46e18b40",
+  "wire": {
+    "ok": true,
+    "packets": 21,
+    "bytes": 2383,
+    "responses": 11,
+    "errors": [],
+    "transport": "localhost-tcp-qemu-socket",
+    "protocols": [
+      "ARP",
+      "UDP",
+      "DNS",
+      "TCP",
+      "TLS 1.3 (OpenSSL)",
+      "HTTP/1.1"
+    ],
+    "stages": [
+      "dns_resolved",
+      "git_advertisement_sent",
+      "git_upload_pack_result_sent",
+      "tls_handshake_ok"
+    ],
+    "requests": [
+      {
+        "method": "GET",
+        "path": "/repository.git/info/refs?service=git-upload-pack",
+        "request_bytes": 0,
+        "response_bytes": 372,
+        "response_sha256": "20a5e7cd4a64137668d2eb69f8a9b3f1e5d1a7c521ce4724bfed907989bc6bbe"
+      },
+      {
+        "method": "POST",
+        "path": "/repository.git/git-upload-pack",
+        "request_bytes": 225,
+        "response_bytes": 266,
+        "response_sha256": "f91c9ff11ea4800755e0d8b05b5be13269975c677586489c27c2bcf0d0364077"
+      }
+    ],
+    "upstream_trace": [
+      "built-in: git upload-pack --http-backend-info-refs .",
+      "built-in: git upload-pack --stateless-rpc ."
+    ]
+  }
+}

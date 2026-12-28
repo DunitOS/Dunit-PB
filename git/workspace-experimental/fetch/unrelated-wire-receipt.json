@@ -1,0 +1,28 @@
+{
+  "status": "PASS",
+  "expect": "refusal",
+  "expected_ref": "0db2ca3b2cc54db7f1e6b820c69a5ce2a124fc9c",
+  "iso_sha256": "866298d1f5746bd73eb77b0821eb34b6c4f0423cf9a1efeccfefe67c8361b518",
+  "serial_sha256": "87662b346f2a9eea60037c61f1a1d208a5735f995d82ddbd6d382821b39b089f",
+  "wire": {
+    "ok": true,
+    "packets": 14,
+    "bytes": 1168,
+    "responses": 7,
+    "errors": [],
+    "transport": "localhost-tcp-qemu-socket",
+    "protocols": [
+      "ARP",
+      "UDP",
+      "DNS",
+      "TCP",
+      "TLS 1.3 (OpenSSL)",
+      "HTTP/1.1"
+    ],
+    "stages": [
+      "dns_resolved"
+    ],
+    "requests": [],
+    "upstream_trace": []
+  }
+}

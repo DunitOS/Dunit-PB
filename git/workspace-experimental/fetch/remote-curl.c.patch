@@ -1,0 +1,156 @@
+--- a/remote-curl.c
++++ b/remote-curl.c
+@@ -2,6 +2,10 @@
+ #define DISABLE_SIGN_COMPARE_WARNINGS
+ 
+ #include "git-compat-util.h"
++#include "dunit-private-init.h"
++#include "dunit-workspace-path.h"
++#include <spawn.h>
++#include <sys/wait.h>
+ #include "git-curl-compat.h"
+ #ifdef DUNIT_NATIVE_HTTPS_HELPER
+ #include "dunit_net_bootstrap.h"
+@@ -31,6 +35,7 @@
+ #include "write-or-die.h"
+ 
+ static struct remote *remote;
++static int private_fetch_helper;
+ /* always ends with a trailing slash */
+ static struct strbuf url = STRBUF_INIT;
+ 
+@@ -485,7 +490,7 @@
+ 	struct discovery *last = last_discovery;
+ 	int http_ret, maybe_smart = 0;
+ 	struct http_get_options http_options;
+-	enum protocol_version version = get_protocol_version_config();
++	enum protocol_version version = private_fetch_helper ? protocol_v0 : get_protocol_version_config();
+ 
+ 	if (last && !strcmp(service, last->service))
+ 		return last;
+@@ -1110,6 +1115,45 @@
+ 	return err;
+ }
+ 
++
++/* Explicit ordinary same-lineage worker; no managed action or network grant
++ * is transferred. Only the exact native Git fetch-pack executable/args. */
++static int start_private_fetch_worker(struct child_process *client)
++{
++	if (client->args.nr!=6 || strcmp(client->args.v[0],"fetch-pack") ||
++	    strcmp(client->args.v[1],"--stateless-rpc") || strcmp(client->args.v[2],"--stdin") ||
++	    strcmp(client->args.v[3],"--lock-pack") || strcmp(client->args.v[4],"--no-progress") ||
++	    !starts_with(client->args.v[5],"https://")) { errno=EOPNOTSUPP;return -1; }
++	char scope[DUNIT_WS_SCOPED_PATH_MAX+40];
++	xsnprintf(scope,sizeof scope,"DUNIT_PRIVATE_FETCH_WORKSPACE=%s",getenv("DUNIT_PRIVATE_FETCH_WORKSPACE"));
++	char *env[]={"HOME=/nonexistent-git-home","GIT_CONFIG_NOSYSTEM=1","GIT_CONFIG_GLOBAL=/dev/null","LANG=C",scope,NULL};
++	char *argv[]={"/app/git","fetch-pack","--stateless-rpc","--stdin","--lock-pack","--no-progress",(char*)client->args.v[5],NULL};
++	int in[2]={-1,-1},out[2]={-1,-1},error;
++	if(pipe2(in,O_CLOEXEC)<0||pipe2(out,O_CLOEXEC)<0)goto fail;
++	posix_spawn_file_actions_t act;
++	error=posix_spawn_file_actions_init(&act);if(error){errno=error;goto fail;}
++	if((error=posix_spawn_file_actions_adddup2(&act,in[0],0))||
++	   (error=posix_spawn_file_actions_adddup2(&act,out[1],1))||
++	   (error=posix_spawn_file_actions_addclose(&act,in[0]))||
++	   (error=posix_spawn_file_actions_addclose(&act,in[1]))||
++	   (error=posix_spawn_file_actions_addclose(&act,out[0]))||
++	   (error=posix_spawn_file_actions_addclose(&act,out[1]))||
++	   (error=posix_spawn(&client->pid,argv[0],&act,NULL,argv,env))) {
++		posix_spawn_file_actions_destroy(&act);errno=error;goto fail;
++	}
++	posix_spawn_file_actions_destroy(&act);close(in[0]);close(out[1]);
++	client->in=in[1];client->out=out[0];return 0;
++fail:
++	error=errno;for(unsigned i=0;i<2;i++){if(in[i]>=0)close(in[i]);if(out[i]>=0)close(out[i]);}errno=error;return -1;
++}
++
++static int finish_private_fetch_worker(struct child_process *client)
++{
++	int status;pid_t got;
++	do {got=waitpid(client->pid,&status,0);} while(got<0&&errno==EINTR);
++	child_process_clear(client);
++	return got<0||!WIFEXITED(status)||WEXITSTATUS(status)!=0;
++}
+ static int rpc_service(struct rpc_state *rpc, struct discovery *heads,
+ 		       const char **client_argv, const struct strbuf *preamble,
+ 		       struct strbuf *rpc_result)
+@@ -1123,8 +1167,8 @@
+ 	client.out = -1;
+ 	client.git_cmd = 1;
+ 	strvec_pushv(&client.args, client_argv);
+-	if (start_command(&client))
+-		exit(1);
++	if (private_fetch_helper ? start_private_fetch_worker(&client) : start_command(&client))
++		die_errno("cannot start fetch RPC child");
+ 	write_or_die(client.in, preamble->buf, preamble->len);
+ 	if (heads)
+ 		write_or_die(client.in, heads->buf, heads->len);
+@@ -1173,7 +1217,7 @@
+ 	close(client.out);
+ 	client.out = -1;
+ 
+-	err |= finish_command(&client);
++	err |= private_fetch_helper ? finish_private_fetch_worker(&client) : finish_command(&client);
+ 	free(rpc->service_url);
+ 	free(rpc->hdr_content_type);
+ 	free(rpc->hdr_accept);
+@@ -1279,6 +1323,8 @@
+ 	struct discovery *d = discover_refs("git-upload-pack", 0);
+ 	if (d->proto_git)
+ 		return fetch_git(d, nr_heads, to_fetch);
++	else if (private_fetch_helper)
++		die("private fetch requires actual smart HTTP");
+ 	else
+ 		return fetch_dumb(nr_heads, to_fetch);
+ }
+@@ -1578,6 +1624,15 @@
+ #endif
+ 
+ 	setup_git_directory_gently(the_repository, &nongit);
++	const char *private_scope_path=getenv("DUNIT_PRIVATE_FETCH_WORKSPACE");
++	if (private_scope_path) {
++		struct dunit_ws_scope scope;
++		if (!dunit_private_workspace_requested(private_scope_path) ||
++		    dunit_ws_scope_start(&scope)<0 || dunit_ws_scope_chdir(&scope,private_scope_path)<0 ||
++		    dunit_ws_scope_owner(&scope,".")!=1)
++			die("cannot open owned private fetch workspace");
++		private_fetch_helper=1;
++	}
+ 	if (argc < 2) {
+ 		error(_("remote-curl: usage: git remote-curl <remote> [<url>]"));
+ 		goto cleanup;
+@@ -1592,7 +1647,8 @@
+ 
+ 	options.verbosity = 1;
+ 	options.progress = !!isatty(2);
+-	options.thin = 1;
++	options.thin = private_fetch_helper ? 0 : 1;
++	if (private_fetch_helper) options.progress=0;
+ 	string_list_init_dup(&options.deepen_not);
+ 	string_list_init_dup(&options.push_options);
+ 
+@@ -1635,7 +1691,7 @@
+ 		if (buf.len == 0)
+ 			break;
+ 		if (starts_with(buf.buf, "fetch ")) {
+-			if (nongit) {
++			if (nongit && !private_fetch_helper) {
+ 				setup_git_directory_gently(the_repository, &nongit);
+ 				if (nongit)
+ 					die(_("remote-curl: fetch attempted without a local repo"));
+@@ -1647,6 +1703,7 @@
+ 			output_refs(get_refs(for_push));
+ 
+ 		} else if (starts_with(buf.buf, "push ")) {
++			if (private_fetch_helper) die("private fetch helper does not support push");
+ 			parse_push(&buf);
+ 
+ 		} else if (skip_prefix(buf.buf, "option ", &arg)) {
+@@ -1683,6 +1740,7 @@
+ 			printf("\n");
+ 			fflush(stdout);
+ 		} else if (skip_prefix(buf.buf, "stateless-connect ", &arg)) {
++			if (private_fetch_helper) die("private fetch helper does not support stateless-connect");
+ 			if (!stateless_connect(arg))
+ 				break;
+ 		} else {

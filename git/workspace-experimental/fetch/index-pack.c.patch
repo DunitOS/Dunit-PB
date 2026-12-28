@@ -1,0 +1,71 @@
+--- a/builtin/index-pack.c
++++ b/builtin/index-pack.c
+@@ -4,6 +4,7 @@
+ #include "dunit-private-init.h"
+ #include "dunit-private-pack.h"
+ #include "dunit-workspace-path.h"
++#include "dunit-private-storage.h"
+ #include <dunit/abi_query.h>
+ #include <dunit/workspace.h>
+ 
+@@ -168,6 +169,8 @@
+ static struct dunit_ws_scope private_scope;
+ static uint64_t private_pack_size;
+ static char private_index_lock[DUNIT_WS_SCOPED_PATH_MAX + 6];
++static int private_materialize;
++static struct dunit_ws_scope materialize_scope;
+ static ssize_t private_pread(int fd, void *buf, size_t count, off_t off)
+ {
+ 	if (off < 0 || count > 65536) { errno = EINVAL; return -1; }
+@@ -602,7 +605,7 @@
+ 		shift += 7;
+ 	}
+ 	obj->size = size;
+-	if (private_pack && (size > DUNIT_PACK_OBJECT_MAX || obj->type == OBJ_REF_DELTA))
++	if (private_pack && (size > DUNIT_PACK_OBJECT_MAX || obj->type == OBJ_REF_DELTA || (private_materialize && obj->type == OBJ_OFS_DELTA)))
+ 		die("private pack supports bounded non-thin offset-delta objects only");
+ 
+ 	switch (obj->type) {
+@@ -2158,6 +2161,19 @@
+ 		write_in_full(2, "\0", 1);
+ 	resolve_deltas(&opts);
+ 	conclude_pack(fix_thin_pack, curr_pack, pack_hash);
++	if (private_materialize) {
++		/* For this initial full non-delta fetch only: materialize actual
++		 * hash-verified objects to private loose storage until the packed
++		 * object reader is available. No host substitution. */
++		for (i=0;i<nr_objects;i++) {
++			struct object_id actual;
++			void *data = get_data_from_pack(&objects[i]);
++			dunit_private_publish_object(&materialize_scope, objects[i].type,
++				data, objects[i].size, &actual);
++			free(data);
++			if (!oideq(&actual,&objects[i].idx.oid)) die("private materialized object hash mismatch");
++		}
++	}
+ 	free(ofs_deltas);
+ 	free(ref_deltas);
+ 	if (strict)
+@@ -2260,6 +2276,22 @@
+ 		die("private pack index must be new");
+ 	if (snprintf(private_index_lock,sizeof private_index_lock,"%s.lock",argv[5]) >= (int)sizeof private_index_lock)
+ 		die("private pack index path too long");
++	const char *materialize=getenv("DUNIT_PRIVATE_FETCH_MATERIALIZE");
++	if (materialize) {
++		char native[DUNIT_WS_NATIVE_PATH_MAX+1], expected_pack[DUNIT_WS_SCOPED_PATH_MAX], expected_idx[DUNIT_WS_SCOPED_PATH_MAX];
++		if (!dunit_private_workspace_requested(materialize) ||
++		    dunit_ws_scope_resolve(&private_scope,materialize,0,native)<0 || !*native || strchr(native,'/'))
++			die("invalid private fetch materialize scope");
++		xsnprintf(expected_pack,sizeof expected_pack,"%s/.git/objects/pack/incoming.pack",materialize);
++		xsnprintf(expected_idx,sizeof expected_idx,"%s/.git/objects/pack/incoming.idx",materialize);
++		if (strcmp(argv[6],expected_pack)||strcmp(argv[5],expected_idx))
++			die("private materialize paths do not match exact scope");
++		materialize_scope=private_scope;
++		if (dunit_ws_scope_chdir(&materialize_scope,materialize)<0 || dunit_ws_scope_owner(&materialize_scope,".")!=1)
++			die("private materialize workspace not owned");
++		dunit_private_validate_repo_config(&materialize_scope);
++		private_materialize=1;
++	}
+ 	if (!the_repository->initialized) initialize_repository(the_repository);
+ 	private_pack=1; max_input_size=DUNIT_PACK_MAX;
+ 	return cmd_index_pack(argc,argv,NULL,NULL);

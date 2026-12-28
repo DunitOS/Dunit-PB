@@ -1,0 +1,49 @@
+{
+  "pack_bytes": 244,
+  "index_bytes": 1156,
+  "pack_sha1": "4e66dd80b34eebba6d224432a6eb7f3d51ee859e",
+  "pack_sha256": "e319facde732bf6e9eb3fedee1241cf9b3db21ebc43a5cdacf693e6e9cc5ad58",
+  "index_sha256": "8051ba2c98bf2fddfad0b6fabb217c9889a0142d5c12ed5d3052bf26cdb08d5c",
+  "objects": [
+    "08b4a8fcfd773c542bdf8e6e4c1fa415e779b670",
+    "0db2ca3b2cc54db7f1e6b820c69a5ce2a124fc9c",
+    "c31a84a8de67dac9e9c4f9bcb643a6f3a742cae9"
+  ],
+  "commit": "0db2ca3b2cc54db7f1e6b820c69a5ce2a124fc9c",
+  "checks": [
+    {
+      "independent_index_pack": "native idx byte-exact"
+    },
+    {
+      "actual_fetched_object": "08b4a8fcfd773c542bdf8e6e4c1fa415e779b670",
+      "type": "tree",
+      "bytes": 38,
+      "sha256": "2a5fc9976b9cee77a41ddbab6f2973022c2ca7d314136b95b179faea69aad3e9"
+    },
+    {
+      "actual_fetched_object": "0db2ca3b2cc54db7f1e6b820c69a5ce2a124fc9c",
+      "type": "commit",
+      "bytes": 192,
+      "sha256": "937568b7989f46783e292ece4c7805087cf37ec1d8472ec1b00620a75691be24"
+    },
+    {
+      "actual_fetched_object": "c31a84a8de67dac9e9c4f9bcb643a6f3a742cae9",
+      "type": "blob",
+      "bytes": 30,
+      "sha256": "551e9662af2a60448163bac83fa3c4e99bcc0b7cb3ac46e2c8fcdc35af2496be"
+    },
+    {
+      "packed_only_fsck": 0
+    },
+    {
+      "packed_only_head": "0db2ca3b2cc54db7f1e6b820c69a5ce2a124fc9c"
+    }
+  ],
+  "independent_oracle": "git version 2.56.1",
+  "verify_pack": [
+    "0db2ca3b2cc54db7f1e6b820c69a5ce2a124fc9c commit 192 123 12",
+    "08b4a8fcfd773c542bdf8e6e4c1fa415e779b670 tree 38 51 135",
+    "c31a84a8de67dac9e9c4f9bcb643a6f3a742cae9 blob 30 38 186",
+    "actual fetched pack: ok"
+  ]
+}

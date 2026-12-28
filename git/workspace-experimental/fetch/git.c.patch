@@ -1,0 +1,19 @@
+--- a/git.c
++++ b/git.c
+@@ -20,6 +20,7 @@
+ #include "dunit-private-add.h"
+ #include "dunit-private-commit.h"
+ #include "dunit-private-pack.h"
++#include "dunit-private-fetch.h"
+ 
+ #define RUN_SETUP		(1<<0)
+ #define RUN_SETUP_GENTLY	(1<<1)
+@@ -479,6 +480,8 @@
+ 	int run_setup = (p->option & (RUN_SETUP | RUN_SETUP_GENTLY));
+ 
+ 	/* This explicit private scope is not an ambient POSIX repository. */
++	if (!strcmp(p->cmd,"fetch-pack") && dunit_private_fetch_requested())
++		return dunit_private_fetch_worker(argc,argv);
+ 	if (!strcmp(p->cmd, "index-pack") && dunit_private_index_pack_requested(argc, argv))
+ 		return dunit_private_index_pack(argc, argv);
+ 	if (!strcmp(p->cmd, "add") && dunit_private_add_requested(argc, argv))

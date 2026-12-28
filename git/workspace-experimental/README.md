@@ -17,3 +17,5 @@ Qualified Git ELF SHA-256: `250ef26e0be59ec442c3554197741f6d1e8bc94459818fe93973
 Subsequent scoped candidates: [initial index/add](add/README.md) and [first commit/log](commit/README.md), both validated against independently built upstream Git using exact native exported repository bytes. They remain experimental, not the ordinary recipe.
 
 The [native index-pack](index-pack/README.md) and [pack-objects roundtrip](pack-objects/README.md) candidates have real local pack/index qualification; no remote transport claim yet.
+
+The [managed helper first fetch](fetch/README.md) receives real objects from a local authorized HTTPS Git server, validates and materializes them, and publishes the first ref. Ordinary top-level fetch/clone/push remain separate work.
