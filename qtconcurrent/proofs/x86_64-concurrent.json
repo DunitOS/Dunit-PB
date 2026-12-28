@@ -1,0 +1,10 @@
+{
+  "status": "PASS",
+  "lane": "concurrent",
+  "native_markers": [
+    "[QT-CONCURRENT] PASS actual two native workers, 64 mapped and ordered-reduced values sum=14432, run=151, pool joined",
+    "[GUI-EXIT] app=qt_concurrent_fixture kind=0 code=0"
+  ],
+  "iso_sha256": "6a8e395d16749577b727179b4edc51ccbd1be198d0d5211a849908206fd333ef",
+  "serial_sha256": "58f3f54395314df2fcf256178123a88e3f3ac1b66d81b1572d22efda9e54e43a"
+}

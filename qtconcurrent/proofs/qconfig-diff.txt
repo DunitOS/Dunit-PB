@@ -1,0 +1,19 @@
+--- /workspace/scratch/b5abb912a60c/QtGuiCandidate/build/src/corelib/global/qconfig.h	2026-12-27 23:27:02.000000000 +0100
++++ /workspace/scratch/b5abb912a60c/QtConcurrentNative/build/src/corelib/global/qconfig.h	2026-12-28 01:13:27.274227307 +0100
+@@ -49,7 +49,7 @@
+ 
+ #define QT_FEATURE_future 1
+ 
+-#define QT_FEATURE_concurrent -1
++#define QT_FEATURE_concurrent 1
+ 
+ #define QT_FEATURE_dbus -1
+ 
+@@ -85,7 +85,6 @@
+ #endif
+ #define QT_LARGEFILE_SUPPORT 64
+ #define QT_VISIBILITY_AVAILABLE
+-#define QT_NO_CONCURRENT 1
+ #define QT_NO_DBUS 1
+ #define QT_NO_OPENSSL
+ #define QT_GUI_TEST 1

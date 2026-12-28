@@ -7,7 +7,8 @@ installable PBC package, production security, AArch64, or physical hardware.
 
 | Component | Native behavior witnessed | Current boundary |
 |---|---|---|
-| [QtCore](qtcore/README.md) | QCoreApplication, queued callback/timer, ordinary file/data APIs; [QThreadPool/QPromise/QFuture](qtcore/threadpool/README.md), 64 tasks on two native worker threads | [QtConcurrent](qtcore/concurrent-blocker/README.md) disabled in frozen QtBase; needs new configuration and requalification |
+| [QtCore](qtcore/README.md) | QCoreApplication, queued callback/timer, ordinary file/data APIs; [QThreadPool/QPromise/QFuture](qtcore/threadpool/README.md), 64 tasks on two native worker threads | Frozen profile keeps its original feature set; separate QtConcurrent candidate below |
+| [QtConcurrent](qtconcurrent/README.md) | Real fresh configuration, ordered 64-value mapped/reduce + run, two native workers and unchanged Core regression | New configuration only; Gui/Widgets requalification needed |
 | [QtGui](qtgui/README.md) | CPU raster, QPainter, generated PNG exact pixels | No native GPU/EGL/Vulkan qualification |
 | [QtWidgets CMake consumer](qtwidgets/cmake-consumer/README.md) | Official generated find_package/targets, native static QPA, actual AUTOMOC/AUTORCC and generated slot in QEMU | Exact completed build tree only, no installed/relocatable SDK or broad third-party ABI claim |
 | [QtWidgets + native QPA](qtgui/qpa/modal/README.md) | Two top-level windows, scoped input/resize, Qt menus, native popup, window/application-modal dialogs, stable Qt identity distinct from native IDs | Mapped role immutability, explicit parent required, no blanket Qt window-system claim |

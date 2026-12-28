@@ -71,5 +71,5 @@ A separately pinned [QtXml candidate](../qtxml/README.md)
 qualifies trusted generated DOM parse, edit, and exact serialization.
 
 [Native QThreadPool/QPromise/QFuture witness](threadpool/README.md) uses actual
-worker threads. [QtConcurrent remains blocked](concurrent-blocker/README.md)
-by disabled Core configuration; the fixture is not a functional port.
+worker threads. [The original QtConcurrent blocker](concurrent-blocker/README.md)
+was resolved in a [separate native configuration](../qtconcurrent/README.md); the fixture is not a functional port.

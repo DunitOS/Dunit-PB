@@ -1,0 +1,13 @@
+{
+  "status": "PASS",
+  "lane": "core",
+  "native_markers": [
+    "[QTCORE-NATIVE] Qt=6.12.1",
+    "UTF8=24 UTF16=16 UCS4=15; QString uppercase/UTF roundtrip and binary QByteArray exact",
+    "[QTCORE-NATIVE] QString decimal=1.25 and bundled classic ASCII number tokens exact",
+    "[QTCORE-NATIVE] QCoreApplication actual queued callback=1 timer=1 event loop exit=0",
+    "[GUI-EXIT] app=qtcore_app kind=0 code=0"
+  ],
+  "iso_sha256": "2563cfc31faa7f328e2e7e1d4caa8e8c4cdd76d5d755d47f8bbaf38acfd58c8e",
+  "serial_sha256": "288e04f6bbc31b24f80bf8bb8871e8d28e8d39cde45f13998dffc344480f0791"
+}

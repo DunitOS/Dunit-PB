@@ -1,0 +1,8 @@
+schema_version=1
+[application]
+id="qtcore_app"
+name="Qt Core regression"
+kind="gui"
+binary="qtcore_app"
+icon="/assets/icons/monitor.rgba"
+capabilities=[]

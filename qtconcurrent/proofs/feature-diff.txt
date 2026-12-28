@@ -1,0 +1,11 @@
+--- /workspace/scratch/b5abb912a60c/QtConcurrentNative/features.old	2026-12-28 01:14:35.546579383 +0100
++++ /workspace/scratch/b5abb912a60c/QtConcurrentNative/features.new	2026-12-28 01:14:35.542579285 +0100
+@@ -46,7 +46,7 @@
+ FEATURE_commandlinkbutton:BOOL=ON
+ FEATURE_completer:BOOL=ON
+ FEATURE_concatenatetablesproxymodel:BOOL=ON
+-FEATURE_concurrent:BOOL=OFF
++FEATURE_concurrent:BOOL=ON
+ FEATURE_contextmenu:BOOL=ON
+ FEATURE_copy_file_range:BOOL=OFF
+ FEATURE_coverage:BOOL=OFF
