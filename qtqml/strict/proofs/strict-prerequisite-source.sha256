@@ -1,0 +1,4 @@
+416cc77c774ceada909a975690ba639f8de8c34e55eb126a222d8ab96e28c264  0001-strict-os-main-stack-v1.patch
+524ecd4b7802c83d5361ce2c98e091af7bb66704e78e48dd1f6d1e76c1375ec7  0002-exact-3e98-musl-main-stack-v1.patch
+3f1b1b91fd452d722429e033ff182fe5eb58b169655b865b00e53d89bf007c4e  strict-static-guard-candidate.patch
+d535cdf8f482d62d16141ce69df3ecbd1ad90492332cdee3a197dbdf69f14468  fresh-4c-libc-receipt.json

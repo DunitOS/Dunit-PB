@@ -1,0 +1,8 @@
+schema_version = 1
+[application]
+id = "qml_strict_main"
+name = "QtQml strict initial thread"
+kind = "gui"
+binary = "qml_strict_main"
+icon = "/assets/icons/monitor.rgba"
+capabilities = []

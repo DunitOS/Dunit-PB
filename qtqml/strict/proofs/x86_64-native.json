@@ -1,0 +1,77 @@
+{
+  "status": "PASS fresh strict interpreter-only QtQml ordinary initial-thread x86",
+  "qtdeclarative_source_sha256": "91853e52d7ba958bfd85ea46b5efcf4a3b28b02e7bcd0e7c97a7b797ed6d1ecc",
+  "strict_runtime_profile_sha256": "743d9de93645b6a70bfdbfab9eec8d7fdee05de041f7383239cfcc8ae1556593",
+  "strict_libc_sha256": "4c018503f82c25b84898206260c2347ff4b5e54f61a284d550953e2e30b3a138",
+  "strict_kernel_sha256": "eb598f1407338a7b0af5baf4ee99339a3a4be8af415016709d263c9080368e93",
+  "wm_sha256": "144394bcf72b9283959d65eb7a918889ea890a38971a03f080ac16a4247dc99a",
+  "native_app_sha256": "5d7b26a4afb9b02b55b62dd631825460e4a784106d0d12cff623d6007a293d96",
+  "fresh_qml_archive_sha256": "0c40a9f3c58734dbe1820f68fbaee01f9caa32aafc8a2cda987fde608a5d67f3",
+  "qml_resource_sha256": "5dc10f9cb815cd1e0af413f33454ff2d6229a02758c42d42fa97e97b764166da",
+  "fresh_core_archive_sha256": "3047e4bc17acef9c9cbb33222472b03a9d8f78a4b329e0ccf5216384439c1d7f",
+  "fresh_bundled_pcre2_sha256": "9383a1c63cc0639e2416db1bed8cad5ac5fd5d9c473584e39c1840d572995ec2",
+  "fresh_bundled_zlib_sha256": "48db280c9ace64c238dabba056a3f4743a04d17a14bb916d1a89bc6cf3928538",
+  "host_qmltyperegistrar_sha256": "cf73a4d7e1a8e3db13a221fbff841d70b87946b6e4020f28a42e7885dec85a74",
+  "features": {
+    "qml_jit": false,
+    "qml_network": false,
+    "qml_debug": false,
+    "qml_type_loader_thread": false,
+    "qml_worker_script": false
+  },
+  "gui_widgets_targets": false,
+  "known_jit_symbols_present": false,
+  "actual_archive_nm_sha256": "d16c203e2e8bfa0102367c129fd21d1f22f88a59c70f43860a0b67d42fd3b803",
+  "stack_note": "DUNIT v1 request1048576 guard4096 actual auxv/pthread metadata, no helper thread",
+  "initial_qthread_main": true,
+  "reactive_binding": [
+    52,
+    84
+  ],
+  "trusted_generated_objects": 4096,
+  "lanes": [
+    {
+      "status": "PASS ordinary initial-thread strict interpreter-only QtQml",
+      "trusted_entropy_lane": false,
+      "entropy": "trusted=not-ready source=none",
+      "requested_stack": 1048576,
+      "guard": 4096,
+      "native_exit": 0,
+      "actual_reactive_binding": [
+        52,
+        84
+      ],
+      "initial_qthread_main": true,
+      "trusted_generated_objects": 4096,
+      "iso_sha256": "ce8eed39609e32ccd566eff13a8a0214ba09194a47db6f610712cfb0e836315e",
+      "serial_sha256": "50c33ef164715d49418aaa80943b0ad867dc1f8246b07905f4468268628d8978",
+      "invalid_syscall_diagnostics": [
+        "1145307140",
+        "1145307204",
+        "1145307445"
+      ]
+    },
+    {
+      "status": "PASS ordinary initial-thread strict interpreter-only QtQml",
+      "trusted_entropy_lane": true,
+      "entropy": "trusted=ready source=virtio",
+      "requested_stack": 1048576,
+      "guard": 4096,
+      "native_exit": 0,
+      "actual_reactive_binding": [
+        52,
+        84
+      ],
+      "initial_qthread_main": true,
+      "trusted_generated_objects": 4096,
+      "iso_sha256": "ce8eed39609e32ccd566eff13a8a0214ba09194a47db6f610712cfb0e836315e",
+      "serial_sha256": "8908b6d685d21cbcc576392c87eae6601b98899d859a959522fd942ae2c66145",
+      "invalid_syscall_diagnostics": [
+        "1145307140",
+        "1145307204",
+        "1145307445"
+      ]
+    }
+  ],
+  "scope": "ordinary x86 QEMU BIOS exact static native nonvisual QtQml interpreter only, QThread::isMainThread and initial pthread 1MiB stack; no general QML, graphical widgets/Gui/QPA/Quick, complete JS conformance, network, JIT, ARM, dynamic runtime, physical hardware or broad security/entropy claims."
+}

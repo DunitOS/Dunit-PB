@@ -1,0 +1,34 @@
+--- a/DunitQtPlatform.cmake
++++ b/DunitQtPlatform.cmake
+@@ -34,8 +34,8 @@
+ dunit_qt_check_import(Qt6::BundledLibpng "${_qt}/lib/libQt6BundledLibpng.a" "86d3967879b92ae7b1ca977e41a029ab1e2a3b31bb10038571c9bb38ad0dba9d" IMPORTED_LOCATION_RELEASE)
+ dunit_qt_check_import(Qt6::BundledPcre2 "${_qt}/lib/libQt6BundledPcre2.a" "9383a1c63cc0639e2416db1bed8cad5ac5fd5d9c473584e39c1840d572995ec2" IMPORTED_LOCATION_RELEASE)
+ dunit_qt_check_import(Qt6::BundledZLIB "${_qt}/lib/libQt6BundledZLIB.a" "48db280c9ace64c238dabba056a3f4743a04d17a14bb916d1a89bc6cf3928538" IMPORTED_LOCATION_RELEASE)
+-dunit_qt_check_import(Qt6::Core "${_qt}/lib/libQt6Core.a" "3047e4bc17acef9c9cbb33222472b03a9d8f78a4b329e0ccf5216384439c1d7f" IMPORTED_LOCATION_RELEASE)
+-dunit_qt_check_import(Qt6::Gui "${_qt}/lib/libQt6Gui.a" "e4f1b9185b155a12e70d835c0186df66dbdefd142c055509aab9d1e74e546605" IMPORTED_LOCATION_RELEASE)
++dunit_qt_check_import(Qt6::Core "${_qt}/lib/libQt6Core.a" "e9e39f83ae3b71c076ce9acb4b50327b0683805dea0bb09fe144fe54beec36eb" IMPORTED_LOCATION_RELEASE)
++dunit_qt_check_import(Qt6::Gui "${_qt}/lib/libQt6Gui.a" "629681d279b2b85b08ebddeacbf9192899e286af6da1a034e4aebad60070f5ed" IMPORTED_LOCATION_RELEASE)
+ dunit_qt_check_import(Qt6::Widgets "${_qt}/lib/libQt6Widgets.a" "954810e987215849255fd92a4ab8837656c8609d70fe93eebdcb3545b74da0b7" IMPORTED_LOCATION_RELEASE)
+ dunit_qt_check_import(Qt6::Widgets_resources_1 "${_qt}/src/widgets/CMakeFiles/Widgets_resources_1.dir/.qt/rcc/qrc_qstyle_init.cpp.o" "e24e49a680f88de8b67d9be393e153080b7491418830b6f7091fc35fb2897a88" IMPORTED_OBJECTS_RELEASE)
+ dunit_qt_check_import(Qt6::Widgets_resources_2 "${_qt}/src/widgets/CMakeFiles/Widgets_resources_2.dir/.qt/rcc/qrc_qstyle1_init.cpp.o" "0929fd847d131fa746ede2ab64906c370f654e0937f0dc039b61af393b4ab446" IMPORTED_OBJECTS_RELEASE)
+--- a/prepare.sh
++++ b/prepare.sh
+@@ -5,6 +5,7 @@
+ here=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+ c=$(realpath "$CANDIDATE_DIR"); src=$(realpath "$1"); out=$(realpath -m "$2")
+ [ -d "$src" ] && [ -f "$src/CMakeLists.txt" ] && [ ! -e "$out" ]
++grep -Fxq '#define QT_FEATURE_process 1' "$c/build/src/corelib/qtcore-config.h"
+ case "$out/" in "$c/"*|"$src/"*) echo 'consumer build must be outside frozen Qt and input app source' >&2; exit 2;; esac
+ [ -z "$(find "$src" ! -type d ! -type f -print -quit)" ]
+ [ "$(sha256sum "$READBACK_PLUGIN" |cut -d' ' -f1)" = c296b898122c4931fcf1beba97b1e13d441892650fc6474780a74e4b4024bfad ]
+--- a/tests/stage.sh
++++ b/tests/stage.sh
+@@ -5,7 +5,7 @@
+ : "${DUNIT_OS_ROOT:?source for initrd packer}" "${DUNIT_NATIVE_BASE:?native base build}" "${DUNIT_TEMPLATE:?verified reconstructed boot template}"
+ [ "$#" -eq 2 ]; here=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+ elf=$(realpath "$1"); manifest="$here/app.toml"; out=$(realpath -m "$2"); [ ! -e "$out" ]
+-[ "$(sha256sum "$elf"|cut -d' ' -f1)" = d0731930d6caa19c92b4a836415aa9aba6d0ea18e7c886419556de389ccb1a9e ]
++[ "$(sha256sum "$elf"|cut -d' ' -f1)" = 549a02861ec672d267a29dd8626232586c9606de45b437523dd77034c83e0359 ]
+ [ "$(sha256sum "$DUNIT_TEMPLATE/template.sha256"|cut -d' ' -f1)" = 0ceeba6fa70b6bb1bf37efddaacce1c49241ebf519ee2e2036d25ee6a15cf549 ]
+ python3 "$DUNIT_OS_ROOT/tools/check_userspace_elf.py" "$elf"
+ (cd "$DUNIT_TEMPLATE"; sha256sum --quiet -c template.sha256)

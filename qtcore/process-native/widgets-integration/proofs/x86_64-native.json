@@ -1,0 +1,28 @@
+{
+  "status": "PASS",
+  "iso_sha256": "f208950b3e2423615c9d012ac296c7dc4adc1cba8a6170dfe2dec3bb93491916",
+  "serial_sha256": "3db3f1775c97bc2ef59bac37927a92bc4f183f638ad511762adaa42079400878",
+  "root": [
+    300,
+    134,
+    420,
+    220
+  ],
+  "changed_label_pixels": 1703,
+  "screenshots": {
+    "clicked.png": "f7577d348f421cc6ae26d20f7cd3f23e2018dee7c90206cb84766e5a297ec8f1",
+    "closed.png": "4014e32275dc4f9f18673bc56e55874226cddd7ed53715581d1cf931662e9846",
+    "initial.png": "84b2e2df062ac5eb1d1d523b5d6e17ea2f64e133ba55ce562c86a211e5f81b1a"
+  },
+  "serial_at_acceptance_sha256": "3db3f1775c97bc2ef59bac37927a92bc4f183f638ad511762adaa42079400878",
+  "serial_bytes": 8827,
+  "app_sha256": "549a02861ec672d267a29dd8626232586c9606de45b437523dd77034c83e0359",
+  "qpa_sha256": "c296b898122c4931fcf1beba97b1e13d441892650fc6474780a74e4b4024bfad",
+  "bridge_sha256": "72440cc9b7e23e23ac7d6e5d51ea56482b4f70d639ddf6cb1c00076b585b946a",
+  "core_sha256": "e9e39f83ae3b71c076ce9acb4b50327b0683805dea0bb09fe144fe54beec36eb",
+  "gui_sha256": "629681d279b2b85b08ebddeacbf9192899e286af6da1a034e4aebad60070f5ed",
+  "widgets_sha256": "954810e987215849255fd92a4ab8837656c8609d70fe93eebdcb3545b74da0b7",
+  "kernel_sha256": "57a3ac6da3f25ae32a587a102063f6df7c90619218d0376cd90d216f417c6f89",
+  "wm_sha256": "144394bcf72b9283959d65eb7a918889ea890a38971a03f080ac16a4247dc99a",
+  "scope": "Independent fresh QProcess V2 Core archive exact repeat; actual fresh combined Gui/Widgets and resources, rebuilt exact QPA, ordinary CMake consumer click/resource/close only. No desktop services, all Qt, physical or ARM claim."
+}

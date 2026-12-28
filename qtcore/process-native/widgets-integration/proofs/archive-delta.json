@@ -1,0 +1,16 @@
+{
+  "gui_members": 227,
+  "identical_members": 226,
+  "changed": [
+    {
+      "member": "qdesktopunixservices.cpp.o",
+      "before_sha256": "efd160cd37093e768c21142141df40a86ded0263b5df5fac18a42941c68a9be8",
+      "after_sha256": "c1c16b66e9b07fe1c5b253643f75a93b759d31b2e1398c723d73bb565284d990",
+      "before_bytes": 17312,
+      "after_bytes": 25888
+    }
+  ],
+  "fresh_V2_core_independent_rebuild": true,
+  "copy_file_range_feature": 1,
+  "copy_file_range_runtime_qualification": false
+}

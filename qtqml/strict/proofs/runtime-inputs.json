@@ -1,0 +1,55 @@
+{
+  "cmake_abi_modules": "../../../../QtRestore/host-python/cmake/data/share/cmake-3.31/Modules",
+  "cmake_abi_source_sha256": {
+    "CMakeCCompilerABI.c": "cbfd8e8ad2a4c80ff299ecda953808e35d3bca562e22adfe332314728e5140eb",
+    "CMakeCXXCompilerABI.cpp": "c0a7473f0caf0da9735e708af9157bb8e686ce4df91d9ff2d1aeaabe797c2c32",
+    "CMakeCompilerABI.h": "62b46f92fc9761d644af763910c29b2ccbfbbfbbefcbc125eed7585d036f5345"
+  },
+  "cmake_abi_version": "3.31.6",
+  "inputs": {
+    "libcxx_headers_sha256": "1bb0f3f1d802877c82296ae1869a7bac47f8570de1a81a0f680e316d0d313a3a",
+    "llvm_headers_sha256": "76c5ffb67ac308070a8a4647dc5982741c43d7b28cc86d0b5316ad2c61537a93",
+    "musl_headers_sha256": "cf5c187a1eacfe73e2f62cd429125da29de91bce580267d77172c1a78f6625d8",
+    "package_inputs": {
+      "builtins": {
+        "archive_sha256": "510e2761d5daef95e1471638cc59062e848461755715c26cb8be0c2113fb8030",
+        "receipt_sha256": "b4c9df91137e378d7fe475bf800c4dc3f3a6098a31eca1918ee59988973f2d65"
+      },
+      "libcxx": {
+        "archive_sha256": "b22910627ab854bc65ea970de2ce256d88ac1ffe366b9b3769f1f68facc88cdb",
+        "receipt_sha256": "66cf18bcbc57648b2a98f1bb256b0d1e11dc1417986a4ab20e76c8a25dc7c72b"
+      },
+      "libcxxabi": {
+        "archive_sha256": "a889143a74082f18d566e179b2a0cc4b540550b4418a9b096012361f06c93e2f",
+        "receipt_sha256": "1eb107d5959d9a1da87d477e365213889cf459faaa3d436cd67ab93661f901b3"
+      },
+      "libunwind": {
+        "archive_sha256": "22522e0defadcef10f2e4a506747e56e08fa8a8d4b2944dc03b13b7da534a6bf",
+        "receipt_sha256": "ba96a69ad075b8b5a4f7dfa6d7f1c6d735c254203d8db952c2bc634d444f50d3"
+      }
+    },
+    "sysroot_inputs": {
+      "include/dunit/syscall.h": "0bdbeec4aa5a9d7028f68a2f076602ffc439c45dbd966511aa4d01f859beb03c",
+      "include/stdio.h": "f158cf8fed586a99533f0d16de2f5e0b4678a3b5bd2aac619c1d277e7bc2811b",
+      "include/string.h": "714a7724b0051be159c0fb7ec7f97c4ff9dd16c22e1be926c957f747cc6a8906",
+      "lib/crt1.o": "0bf7d10e84d9503a9790717c993f6b0a3da8e664c4b95afe1ac8b1c80288f9a1",
+      "lib/crti.o": "00741e79ec4076ba78d36f47ad34875a22d744bd587dcdf2dc40ecd898211826",
+      "lib/crtn.o": "8ed7acba3a8365b6a7290bf6d3e220185c538961dbb1118e170d7699789d832d",
+      "lib/libc.a": "4c018503f82c25b84898206260c2347ff4b5e54f61a284d550953e2e30b3a138"
+    }
+  },
+  "llvm_version": "23.1.5",
+  "mode": "static",
+  "packages": {
+    "builtins": "../../../runtime-packages/builtins",
+    "libcxx": "../../../runtime-packages/libcxx",
+    "libcxxabi": "../../../runtime-packages/libcxxabi",
+    "libunwind": "../../../runtime-packages/libunwind"
+  },
+  "profile": "dunit-cxx20-runtime-cmake-static-native",
+  "project_source": "../../..",
+  "schema_version": 1,
+  "source_sha256": "fb50b1eac93ddeb3aa8dab4cfe324dff74f4a9c2bdee6160c9e36188f8d06a6e",
+  "sysroot": "../../../../StrictRuntimeRecovery/sdk-sysroot-static",
+  "target": "x86_64-unknown-dunit"
+}
