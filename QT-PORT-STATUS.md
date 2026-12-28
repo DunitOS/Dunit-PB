@@ -8,6 +8,7 @@ installable PBC package, production security, AArch64, or physical hardware.
 | Component | Native behavior witnessed | Current boundary |
 |---|---|---|
 | [QtCore](qtcore/README.md) | QCoreApplication, queued callback/timer, ordinary file/data APIs; [QThreadPool/QPromise/QFuture](qtcore/threadpool/README.md), 64 tasks on two native worker threads | Frozen profile keeps its original feature set; separate QtConcurrent candidate below |
+| [Native QProcess opt-in](qtcore/process-native/README.md) | Actual feature-on QtCore; managed direct child, exact async and synchronous stdio/EOF, timeout, immediate exit, same-object restart, native/Qt exit translation and missing executable | Separate Core profile only; no detached processes, shell, redirects, process pipes, arbitrary wait/reentrancy, new Gui/Widgets or general app compatibility |
 | [QtConcurrent](qtconcurrent/README.md) | Real fresh configuration, ordered 64-value mapped/reduce + run, two native workers and unchanged Core regression | Fresh Core/Gui/Widgets and resources byte-identical; CMake consumer replay passed, individual applications still need qualification |
 | [QtGui](qtgui/README.md) | CPU raster, QPainter, generated PNG exact pixels | No native GPU/EGL/Vulkan qualification |
 | [QtWidgets CMake consumer](qtwidgets/cmake-consumer/README.md) | Official generated find_package/targets, native static QPA, actual AUTOMOC/AUTORCC and generated slot in QEMU | Exact completed build tree only, no installed/relocatable SDK or broad third-party ABI claim |
@@ -33,7 +34,7 @@ installable PBC package, production security, AArch64, or physical hardware.
 
 ## Next gates
 
-- [Native QProcess blockers](qtcore/QPROCESS-BLOCKERS.md): [Managed-child transport](qtcore/managed-child-witness/README.md) passed actual Qt notifiers, exact stdio/EOF and owned exit/reap; Qt QProcess itself remains disabled, detached launch and Linux desktop services are separate.
+- [Native QProcess blockers](qtcore/QPROCESS-BLOCKERS.md): [Managed-child transport](qtcore/managed-child-witness/README.md) and [opt-in native QProcess](qtcore/process-native/README.md) passed ordinary direct-child workflows; detached launch, additional process modes, and Linux desktop services remain separate.
 - [Native cursor position blockers](qtgui/qpa/CURSOR-BLOCKERS.md): real screen geometry exists, but an authenticated initial cursor snapshot is not yet available.
 - Broaden ordinary QtWidgets interoperability: larger typed clipboard,
   input composition, additional application workflows, real resize and

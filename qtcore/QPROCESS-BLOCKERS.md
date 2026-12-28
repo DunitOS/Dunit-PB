@@ -1,6 +1,6 @@
 # Native Qt QProcess: managed-child feasibility and unresolved contracts
 
-Read-only audit of upstream Qt 6.12.1, Dunit native x86 static SDK, and current musl fork 3e98ba4e37c6c00854d00fa7a041c9c17851bac4. `qtcore/build-candidate.sh` explicitly configures `FEATURE_process=OFF`, leaving `QProcessEnvironment` enabled. No Qt feature change or QProcess native qualification was performed.
+Read-only audit of upstream Qt 6.12.1, Dunit native x86 static SDK, and current musl fork 3e98ba4e37c6c00854d00fa7a041c9c17851bac4. `qtcore/build-candidate.sh` explicitly configures `FEATURE_process=OFF`, leaving `QProcessEnvironment` enabled. The frozen baseline remains unchanged. This audit predates the separate opt-in [native QProcess candidate](process-native/README.md), which has since passed the narrow actual managed-child fixture in native x86 QEMU; all broader contracts below remain unqualified.
 
 ## Existing ordinary native contracts
 

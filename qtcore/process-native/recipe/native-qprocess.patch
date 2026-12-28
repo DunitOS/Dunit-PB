@@ -1,0 +1,731 @@
+--- a/src/corelib/CMakeLists.txt
++++ b/src/corelib/CMakeLists.txt
+@@ -1176,11 +1176,16 @@
+         io/qprocess_win.cpp
+ )
+ 
+-qt_internal_extend_target(Core CONDITION QT_FEATURE_processenvironment AND UNIX
++qt_internal_extend_target(Core CONDITION QT_FEATURE_processenvironment AND UNIX AND NOT (DUNIT AND QT_FEATURE_process)
+     SOURCES
+         io/qprocess_unix.cpp
+ )
+ 
++qt_internal_extend_target(Core CONDITION QT_FEATURE_process AND DUNIT
++    SOURCES
++        io/qprocess_dunit.cpp
++)
++
+ qt_internal_extend_target(Core CONDITION QT_FEATURE_settings
+     SOURCES
+         io/qsettings.cpp io/qsettings.h io/qsettings_p.h
+@@ -1206,7 +1211,7 @@
+         io/qfilesystemiterator_win.cpp
+ )
+ 
+-qt_internal_extend_target(Core CONDITION QT_FEATURE_process AND UNIX
++qt_internal_extend_target(Core CONDITION QT_FEATURE_process AND UNIX AND NOT DUNIT
+     SOURCES
+         ../3rdparty/forkfd/forkfd.h
+         io/forkfd_qt.c
+--- a/src/corelib/io/qprocess.cpp
++++ b/src/corelib/io/qprocess.cpp
+@@ -1199,9 +1199,13 @@
+     if (channel->pipe[0] == INVALID_Q_PIPE)
+         return false;
+ 
++#ifdef Q_OS_DUNIT
++    constexpr qint64 available = 4096; // bounded actual read, native pipes lack FIONREAD
++#else
+     qint64 available = bytesAvailableInChannel(channel);
+     if (available == 0)
+         available = 1;      // always try to read at least one byte
++#endif
+ 
+     QProcess::ProcessChannel channelIdx = (channel == &stdoutChannel
+                                            ? QProcess::StandardOutput
+@@ -1289,7 +1293,10 @@
+     // in case there is data in the pipeline and this slot by chance
+     // got called before the read notifications, call these functions
+     // so the data is made available before we announce death.
+-#ifdef Q_OS_WIN
++#ifdef Q_OS_DUNIT
++    processFinished();
++    return;
++#elif defined(Q_OS_WIN)
+     drainOutputPipes();
+ #else
+     _q_canReadStandardOutput();
+@@ -1313,12 +1320,30 @@
+     qDebug("QProcessPrivate::processFinished()");
+ #endif
+ 
+-#ifdef Q_OS_UNIX
++#ifdef Q_OS_DUNIT
++    if(dunitFinishing || processState==QProcess::NotRunning)return;
++    dunitFinishing=true;
++    if(!waitForDeadChild()) {dunitFinishing=false;return;}
++    // A dead direct child has at most one pipe's bounded pending data per
++    // stream. Read through actual EOF. Do not claim inherited-grandchild
++    // pipe lifetime support; report failure instead of silently truncating.
++    for(Channel *channel:{&stdoutChannel,&stderrChannel}) {
++        for(int i=0;i<18 && channel->pipe[0]!=INVALID_Q_PIPE;++i)
++            tryReadFromChannel(channel);
++        if(channel->pipe[0]!=INVALID_Q_PIPE)
++            setErrorAndEmit(QProcess::ReadError,QProcess::tr("Native child output did not reach EOF"));
++    }
++    // Keep native restart guard through cleanup and readChannelFinished.
++#elif defined(Q_OS_UNIX)
+     waitForDeadChild();
+ #else
+     findExitCode();
+ #endif
+ 
++#ifdef Q_OS_DUNIT
++    const int completedExitCode=exitCode;
++    const auto completedExitStatus=QProcess::ExitStatus(exitStatus);
++#endif
+     cleanup();
+ 
+     if (exitStatus == QProcess::CrashExit)
+@@ -1330,7 +1355,12 @@
+     //emit q->standardOutputClosed();
+     //emit q->standardErrorClosed();
+ 
++#ifdef Q_OS_DUNIT
++    dunitFinishing=false;
++    emit q->finished(completedExitCode,completedExitStatus);
++#else
+     emit q->finished(exitCode, QProcess::ExitStatus(exitStatus));
++#endif
+ 
+ #if defined QPROCESS_DEBUG
+     qDebug("QProcessPrivate::processFinished(): process is dead");
+@@ -2461,6 +2491,12 @@
+ void QProcessPrivate::start(QIODevice::OpenMode mode)
+ {
+     Q_Q(QProcess);
++#ifdef Q_OS_DUNIT
++    if(dunitFinishing) {
++        qWarning("Native QProcess: defer restart until finished or errorOccurred");
++        return;
++    }
++#endif
+ #if defined QPROCESS_DEBUG
+     qDebug() << "QProcess::start(" << program << ',' << arguments << ',' << mode << ')';
+ #endif
+--- a/src/corelib/io/qprocess_p.h
++++ b/src/corelib/io/qprocess_p.h
+@@ -319,7 +319,12 @@
+     void terminateProcess();
+     void killProcess();
+ #ifdef Q_OS_UNIX
++#ifdef Q_OS_DUNIT
++    bool waitForDeadChild();
++    bool dunitFinishing=false;
++#else
+     void waitForDeadChild();
++#endif
+ #else
+     void findExitCode();
+ #endif
+--- /dev/null
++++ b/src/corelib/io/qprocess_dunit.cpp
+@@ -0,0 +1,598 @@
++// Copyright (C) 2020 The Qt Company Ltd.
++// Copyright (C) 2022 Intel Corporation.
++// Copyright (C) 2021 Alex Trotsenko.
++// SPDX-License-Identifier: LicenseRef-Qt-Commercial OR LGPL-3.0-only OR GPL-2.0-only OR GPL-3.0-only
++// Qt-Security score:critical reason:execute-external-code
++
++//#define QPROCESS_DEBUG
++#include "qdebug.h"
++#include <private/qdebug_p.h>
++#include "qplatformdefs.h"
++
++#include "qprocess.h"
++#include "qprocess_p.h"
++#include "qstandardpaths.h"
++#include "private/qcore_unix_p.h"
++#include "private/qlocking_p.h"
++
++#ifdef Q_OS_DARWIN
++#include <private/qcore_mac_p.h>
++#endif
++
++#include <private/qcoreapplication_p.h>
++#include <private/qthread_p.h>
++#include <qfile.h>
++#include <qfileinfo.h>
++#include <qdir.h>
++#include <qlist.h>
++#include <qmutex.h>
++#include <qsocketnotifier.h>
++#include <qthread.h>
++
++#ifdef Q_OS_QNX
++#  include <sys/neutrino.h>
++#endif
++
++#include <errno.h>
++#include <fcntl.h>
++#include <spawn.h>
++#include <sys/wait.h>
++#include <signal.h>
++#include <unistd.h>
++#include <dunit/syscall.h>
++
++extern char **environ;
++QT_BEGIN_NAMESPACE
++using namespace Qt::StringLiterals;
++
++QProcessEnvironment QProcessEnvironment::systemEnvironment()
++{
++    QProcessEnvironment env;
++    const char *entry;
++    for (int count = 0; (entry = environ[count]); ++count) {
++        const char *equal = strchr(entry, '=');
++        if (!equal)
++            continue;
++
++        QByteArray name(entry, equal - entry);
++        QByteArray value(equal + 1);
++        env.d->vars.insert(QProcessEnvironmentPrivate::Key(name),
++                           QProcessEnvironmentPrivate::Value(value));
++    }
++    return env;
++}
++
++
++#if QT_CONFIG(process)
++
++namespace {
++constexpr quint32 processKind=4, exitedEvent=32, ctlAdd=1, closeOnExec=1;
++constexpr quint64 waitToken=1;
++struct NativeExit {quint64 token; quint32 events,reserved; quint64 data;};
++static_assert(sizeof(NativeExit)==24 && alignof(NativeExit)==8);
++constexpr int maxArguments=16, maxEnvironment=16, maxStringBytes=127;
++bool validNativeString(const QByteArray &v)
++{
++    return v.size()<=maxStringBytes && !v.contains('\0');
++}
++bool nonBlocking(int fd)
++{
++    const int flags=fcntl(fd,F_GETFL);
++    return flags>=0 && fcntl(fd,F_SETFL,flags|O_NONBLOCK)==0;
++}
++} // namespace
++
++static QString errorMessageForSyscall(QUtf8StringView fnName, int errnoCode = -1)
++{
++    QString msg = qt_error_string(errnoCode);
++    return QProcess::tr("Child process set up failed: %1: %2").arg(fnName, msg);
++}
++
++struct QProcessPoller
++{
++    QProcessPoller(const QProcessPrivate &proc);
++
++    int poll(const QDeadlineTimer &deadline);
++
++    pollfd &stdinPipe() { return pfds[0]; }
++    pollfd &stdoutPipe() { return pfds[1]; }
++    pollfd &stderrPipe() { return pfds[2]; }
++    pollfd &forkfd() { return pfds[3]; }
++
++    enum { n_pfds = 4 };
++    pollfd pfds[n_pfds];
++};
++
++QProcessPoller::QProcessPoller(const QProcessPrivate &proc)
++{
++    for (int i = 0; i < n_pfds; i++)
++        pfds[i] = qt_make_pollfd(-1, POLLIN);
++
++    stdoutPipe().fd = proc.stdoutChannel.pipe[0];
++    stderrPipe().fd = proc.stderrChannel.pipe[0];
++
++    if (!proc.writeBuffer.isEmpty()) {
++        stdinPipe().fd = proc.stdinChannel.pipe[1];
++        stdinPipe().events = POLLOUT;
++    }
++
++    forkfd().fd = proc.forkfd;
++}
++
++int QProcessPoller::poll(const QDeadlineTimer &deadline)
++{
++    return qt_safe_poll(pfds, n_pfds, deadline);
++}
++
++void QProcessPrivate::destroyPipe(int *pipe)
++{
++    if (pipe[1] != -1) {
++        qt_safe_close(pipe[1]);
++        pipe[1] = -1;
++    }
++    if (pipe[0] != -1) {
++        qt_safe_close(pipe[0]);
++        pipe[0] = -1;
++    }
++}
++
++void QProcessPrivate::closeChannel(Channel *channel)
++{
++    delete channel->notifier;
++    channel->notifier = nullptr;
++
++    destroyPipe(channel->pipe);
++}
++
++void QProcessPrivate::cleanup()
++{
++    closeChannels();
++    delete stateNotifier;
++    stateNotifier = nullptr;
++    destroyPipe(childStartedPipe);
++    pid = 0;
++    if (forkfd != -1) {
++        qt_safe_close(forkfd);
++        forkfd = -1;
++    }
++    q_func()->setProcessState(QProcess::NotRunning);
++}
++
++/*
++    Create the pipes to a QProcessPrivate::Channel.
++*/
++static bool qt_pollfd_check(const pollfd &pfd, short revents)
++{
++    return pfd.fd >= 0 && (pfd.revents & (revents | POLLHUP | POLLERR | POLLNVAL)) != 0;
++}
++bool QProcessPrivate::openChannel(Channel &channel)
++{
++    Q_Q(QProcess);
++    if(channel.type!=Channel::Normal || channel.pipe[0]!=-1 || channel.pipe[1]!=-1) {
++        setError(QProcess::FailedToStart,QProcess::tr("Unsupported Dunit native pipe configuration"));
++        return false;
++    }
++    if(::pipe2(channel.pipe,O_CLOEXEC)!=0) {
++        setError(QProcess::FailedToStart,errorMessageForSyscall("pipe2"));
++        return false;
++    }
++    if(threadData.loadRelaxed()->hasEventDispatcher()) {
++        if(&channel==&stdinChannel) {
++            channel.notifier=new QSocketNotifier(channel.pipe[1],QSocketNotifier::Write,q);
++            channel.notifier->setEnabled(false);
++            QObjectPrivate::connect(channel.notifier,&QSocketNotifier::activated,this,&QProcessPrivate::_q_canWrite);
++        } else {
++            channel.notifier=new QSocketNotifier(channel.pipe[0],QSocketNotifier::Read,q);
++            auto receiver=&channel==&stdoutChannel?&QProcessPrivate::_q_canReadStandardOutput:&QProcessPrivate::_q_canReadStandardError;
++            QObjectPrivate::connect(channel.notifier,&QSocketNotifier::activated,this,receiver);
++        }
++    }
++    return true;
++}
++
++// This profile intentionally provides only local managed children with
++// separate private stdio streams. No child callback, detached mode, shell,
++// PATH search, working-directory change, or Unix flags are implemented.
++void QProcessPrivate::startProcess()
++{
++    Q_Q(QProcess);
++    q->setProcessState(QProcess::Starting);
++    const auto failStart=[this](const QString &reason) {
++        dunitFinishing=true;
++        cleanup();
++        dunitFinishing=false;
++        setErrorAndEmit(QProcess::FailedToStart, reason);
++    };
++    if (!program.startsWith(u'/') || !workingDirectory.isEmpty()
++        || processChannelMode!=QProcess::SeparateChannels
++        || inputChannelMode!=QProcess::ManagedInputChannel
++        || stdinChannel.type!=Channel::Normal || stdoutChannel.type!=Channel::Normal
++        || stderrChannel.type!=Channel::Normal || (unixExtras &&
++          (unixExtras->childProcessModifier || unixExtras->processParameters.flags
++           || unixExtras->processParameters.lowestFileDescriptorToClose))) {
++        failStart(QProcess::tr("Unsupported Dunit managed process setup"));
++        return;
++    }
++    QList<QByteArray> argvValues{QFile::encodeName(program)};
++    for (const QString &argument:arguments)
++        argvValues.append(argument.toLocal8Bit());
++    QStringList envList=(environment.inheritsFromParent()
++        ? QProcessEnvironment::systemEnvironment():environment).toStringList();
++    QList<QByteArray> envValues;
++    for (const QString &entry:envList)
++        envValues.append(entry.toLocal8Bit());
++    if (argvValues.size()>maxArguments || envValues.size()>maxEnvironment) {
++        failStart(QProcess::tr("Dunit native process argument or environment limit exceeded"));
++        return;
++    }
++    QList<char *> argv,envp;
++    for (auto &value:argvValues) {
++        if (!validNativeString(value)) { failStart(QProcess::tr("Invalid Dunit native argument"));return; }
++        argv.append(value.data());
++    }
++    for (auto &value:envValues) {
++        if (!validNativeString(value)) {failStart(QProcess::tr("Invalid Dunit native environment"));return;}
++        envp.append(value.data());
++    }
++    argv.append(nullptr);envp.append(nullptr);
++    if (!openChannels()) {const QString reason=errorString;failStart(reason);return;}
++    // Every child descriptor is private, not an existing standard stream.
++    for (Channel *channel:{&stdinChannel,&stdoutChannel,&stderrChannel})
++        if (channel->pipe[0]<=2 || channel->pipe[1]<=2) {
++            failStart(QProcess::tr("Invalid Dunit private process pipe"));return;
++        }
++    if (!nonBlocking(stdinChannel.pipe[1]) || !nonBlocking(stdoutChannel.pipe[0])
++        || !nonBlocking(stderrChannel.pipe[0])) {
++        failStart(errorMessageForSyscall("fcntl"));return;
++    }
++    long descriptor=syscall(SYS_WAIT_SET_CREATE,closeOnExec);
++    if(descriptor<=2 || descriptor>INT_MAX) {
++        if(descriptor>=0 && descriptor<=INT_MAX) qt_safe_close(int(descriptor));
++        failStart(errorMessageForSyscall("WaitSetCreate"));return;
++    }
++    forkfd=int(descriptor);
++    posix_spawn_file_actions_t actions;
++    int rc=posix_spawn_file_actions_init(&actions);
++    if(rc) {failStart(errorMessageForSyscall("posix_spawn_file_actions_init",rc));return;}
++    auto addClose=[&](int fd){if(!rc)rc=posix_spawn_file_actions_addclose(&actions,fd);};
++    auto addDup=[&](int fd,int dest){if(!rc)rc=posix_spawn_file_actions_adddup2(&actions,fd,dest);};
++    addClose(stdinChannel.pipe[1]);addClose(stdoutChannel.pipe[0]);addClose(stderrChannel.pipe[0]);
++    addDup(stdinChannel.pipe[0],STDIN_FILENO);addDup(stdoutChannel.pipe[1],STDOUT_FILENO);
++    addDup(stderrChannel.pipe[1],STDERR_FILENO);
++    addClose(stdinChannel.pipe[0]);addClose(stdoutChannel.pipe[1]);addClose(stderrChannel.pipe[1]);
++    if(!rc)rc=posix_spawn(&pid,argv[0],&actions,nullptr,argv.data(),envp.data());
++    posix_spawn_file_actions_destroy(&actions);
++    if(rc || pid<=0) {pid=0;failStart(errorMessageForSyscall("posix_spawn",rc?rc:EIO));return;}
++    qt_safe_close(stdinChannel.pipe[0]);stdinChannel.pipe[0]=-1;
++    qt_safe_close(stdoutChannel.pipe[1]);stdoutChannel.pipe[1]=-1;
++    qt_safe_close(stderrChannel.pipe[1]);stderrChannel.pipe[1]=-1;
++    if(syscall(SYS_WAIT_SET_CTL,forkfd,ctlAdd,processKind,quint64(pid),exitedEvent,waitToken)!=0) {
++        const int error=errno;
++        // Exact owned child, never a global process operation.
++        ::kill(pid,SIGKILL);
++        int status=0;
++        qt_safe_waitpid(pid,&status,0);
++        pid=0;failStart(errorMessageForSyscall("WaitSetCtl",error));return;
++    }
++    if(threadData.loadRelaxed()->hasEventDispatcher()) {
++        stateNotifier=new QSocketNotifier(forkfd,QSocketNotifier::Read,q);
++        QObjectPrivate::connect(stateNotifier,&QSocketNotifier::activated,this,&QProcessPrivate::_q_processDied);
++        if(stdinChannel.notifier)stdinChannel.notifier->setEnabled(false);
++    }
++    // Spawn returned success synchronously; registration snapshots already-exited
++    // owned children without reaping, so immediate exit remains observable.
++    _q_startupNotification();
++}
++void QProcess::failChildProcessModifier(const char *,int) noexcept
++{
++    // A native managed child never enters the unsupported modifier callback.
++    qFatal("Dunit QProcess has no child-process modifier context");
++}
++bool QProcessPrivate::processStarted(QString *)
++{
++    return pid>0 && forkfd>=0;
++}
++qint64 QProcessPrivate::bytesAvailableInChannel(const Channel *) const
++{
++    // No FIONREAD on native pipes; the generic Dunit reader reserves a fixed
++    // bounded read chunk instead of interpreting this as real availability.
++    return 0;
++}
++qint64 QProcessPrivate::readFromChannel(const Channel *channel, char *data, qint64 maxlen)
++{
++    Q_ASSERT(channel->pipe[0] != INVALID_Q_PIPE);
++    qint64 bytesRead = qt_safe_read(channel->pipe[0], data, maxlen);
++#if defined QPROCESS_DEBUG
++    int save_errno = errno;
++    qDebug("QProcessPrivate::readFromChannel(%d, %p \"%s\", %lld) == %lld",
++           int(channel - &stdinChannel),
++           data, QtDebugUtils::toPrintable(data, bytesRead, 16).constData(), maxlen, bytesRead);
++    errno = save_errno;
++#endif
++    if (bytesRead == -1 && errno == EWOULDBLOCK)
++        return -2;
++    return bytesRead;
++}
++
++/*! \reimp
++*/
++qint64 QProcess::writeData(const char *data, qint64 len)
++{
++    Q_D(QProcess);
++
++    if (d->stdinChannel.closed) {
++#if defined QPROCESS_DEBUG
++        qDebug("QProcess::writeData(%p \"%s\", %lld) == 0 (write channel closing)",
++               data, QtDebugUtils::toPrintable(data, len, 16).constData(), len);
++#endif
++        return 0;
++    }
++
++    d->write(data, len);
++    if (d->stdinChannel.notifier)
++        d->stdinChannel.notifier->setEnabled(true);
++
++#if defined QPROCESS_DEBUG
++    qDebug("QProcess::writeData(%p \"%s\", %lld) == %lld (written to buffer)",
++           data, QtDebugUtils::toPrintable(data, len, 16).constData(), len, len);
++#endif
++    return len;
++}
++
++bool QProcessPrivate::_q_canWrite()
++{
++    if (writeBuffer.isEmpty()) {
++        if (stdinChannel.notifier)
++            stdinChannel.notifier->setEnabled(false);
++#if defined QPROCESS_DEBUG
++        qDebug("QProcessPrivate::canWrite(), not writing anything (empty write buffer).");
++#endif
++        return false;
++    }
++
++    const bool writeSucceeded = writeToStdin();
++
++    if (writeBuffer.isEmpty() && stdinChannel.closed)
++        closeWriteChannel();
++    else if (stdinChannel.notifier)
++        stdinChannel.notifier->setEnabled(!writeBuffer.isEmpty());
++
++    return writeSucceeded;
++}
++
++bool QProcessPrivate::writeToStdin()
++{
++    const char *data = writeBuffer.readPointer();
++    const qint64 bytesToWrite = writeBuffer.nextDataBlockSize();
++
++    qint64 written = qt_safe_write_nosignal(stdinChannel.pipe[1], data, bytesToWrite);
++#if defined QPROCESS_DEBUG
++    qDebug("QProcessPrivate::writeToStdin(), write(%p \"%s\", %lld) == %lld", data,
++           QtDebugUtils::toPrintable(data, bytesToWrite, 16).constData(), bytesToWrite, written);
++    if (written == -1)
++        qDebug("QProcessPrivate::writeToStdin(), failed to write (%ls)", qUtf16Printable(qt_error_string(errno)));
++#endif
++    if (written == -1) {
++        // If the O_NONBLOCK flag is set and If some data can be written without blocking
++        // the process, write() will transfer what it can and return the number of bytes written.
++        // Otherwise, it will return -1 and set errno to EAGAIN
++        if (errno == EAGAIN)
++            return true;
++
++        closeChannel(&stdinChannel);
++        setErrorAndEmit(QProcess::WriteError);
++        return false;
++    }
++    writeBuffer.free(written);
++    if (!emittedBytesWritten && written != 0) {
++        emittedBytesWritten = true;
++        emit q_func()->bytesWritten(written);
++        emittedBytesWritten = false;
++    }
++    return true;
++}
++
++void QProcessPrivate::terminateProcess()
++{
++#if defined (QPROCESS_DEBUG)
++    qDebug("QProcessPrivate::terminateProcess() pid=%jd", intmax_t(pid));
++#endif
++    if (pid > 0)
++        ::kill(pid, SIGTERM);
++}
++
++void QProcessPrivate::killProcess()
++{
++#if defined (QPROCESS_DEBUG)
++    qDebug("QProcessPrivate::killProcess() pid=%jd", intmax_t(pid));
++#endif
++    if (pid > 0)
++        ::kill(pid, SIGKILL);
++}
++
++
++bool QProcessPrivate::waitForStarted(const QDeadlineTimer &)
++{
++    return processState==QProcess::Running;
++}
++bool QProcessPrivate::waitForReadyRead(const QDeadlineTimer &deadline)
++{
++#if defined (QPROCESS_DEBUG)
++    qDebug("QProcessPrivate::waitForReadyRead(%lld)", deadline.remainingTime());
++#endif
++
++    if (dunitFinishing) return false;
++    forever {
++        QProcessPoller poller(*this);
++
++        int ret = poller.poll(deadline);
++
++        if (ret < 0) {
++            break;
++        }
++        if (ret == 0) {
++            setError(QProcess::Timedout);
++            return false;
++        }
++
++        // This calls QProcessPrivate::tryReadFromChannel(), which returns true
++        // if we emitted readyRead() signal on the current read channel.
++        bool readyReadEmitted = false;
++        if (qt_pollfd_check(poller.stdoutPipe(), POLLIN) && _q_canReadStandardOutput())
++            readyReadEmitted = true;
++        if (qt_pollfd_check(poller.stderrPipe(), POLLIN) && _q_canReadStandardError())
++            readyReadEmitted = true;
++
++        if (readyReadEmitted)
++            return true;
++
++        if (qt_pollfd_check(poller.stdinPipe(), POLLOUT))
++            _q_canWrite();
++
++        // Signals triggered by I/O may have stopped this process:
++        if (processState == QProcess::NotRunning)
++            return false;
++
++        // We do this after checking the pipes, so we cannot reach it as long
++        // as there is any data left to be read from an already dead process.
++        if (qt_pollfd_check(poller.forkfd(), POLLIN)) {
++            processFinished();
++            return false;
++        }
++    }
++    return false;
++}
++
++bool QProcessPrivate::waitForBytesWritten(const QDeadlineTimer &deadline)
++{
++#if defined (QPROCESS_DEBUG)
++    qDebug("QProcessPrivate::waitForBytesWritten(%lld)", deadline.remainingTime());
++#endif
++
++    if (dunitFinishing) return false;
++    while (!writeBuffer.isEmpty()) {
++        QProcessPoller poller(*this);
++
++        int ret = poller.poll(deadline);
++
++        if (ret < 0) {
++            break;
++        }
++
++        if (ret == 0) {
++            setError(QProcess::Timedout);
++            return false;
++        }
++
++        if (qt_pollfd_check(poller.stdinPipe(), POLLOUT))
++            return _q_canWrite();
++
++        if (qt_pollfd_check(poller.stdoutPipe(), POLLIN))
++            _q_canReadStandardOutput();
++
++        if (qt_pollfd_check(poller.stderrPipe(), POLLIN))
++            _q_canReadStandardError();
++
++        // Signals triggered by I/O may have stopped this process:
++        if (processState == QProcess::NotRunning)
++            return false;
++
++        if (qt_pollfd_check(poller.forkfd(), POLLIN)) {
++            processFinished();
++            return false;
++        }
++    }
++
++    return false;
++}
++
++bool QProcessPrivate::waitForFinished(const QDeadlineTimer &deadline)
++{
++#if defined (QPROCESS_DEBUG)
++    qDebug("QProcessPrivate::waitForFinished(%lld)", deadline.remainingTime());
++#endif
++
++    if (dunitFinishing) return false;
++    forever {
++        QProcessPoller poller(*this);
++
++        int ret = poller.poll(deadline);
++
++        if (ret < 0) {
++            break;
++        }
++        if (ret == 0) {
++            setError(QProcess::Timedout);
++            return false;
++        }
++
++        if (qt_pollfd_check(poller.stdinPipe(), POLLOUT))
++            _q_canWrite();
++
++        if (qt_pollfd_check(poller.stdoutPipe(), POLLIN))
++            _q_canReadStandardOutput();
++
++        if (qt_pollfd_check(poller.stderrPipe(), POLLIN))
++            _q_canReadStandardError();
++
++        // Signals triggered by I/O may have stopped this process:
++        if (processState == QProcess::NotRunning)
++            return true;
++
++        if (qt_pollfd_check(poller.forkfd(), POLLIN)) {
++            processFinished();
++            if(processState==QProcess::NotRunning)return true;
++        }
++    }
++    return false;
++}
++
++
++bool QProcessPrivate::waitForDeadChild()
++{
++    if(forkfd<0 || pid<=0)return false;
++    NativeExit event{};
++    const long count=syscall(SYS_WAIT_SET_POLL,forkfd,&event,1,0,0,0);
++    if(count==0)return false; // readiness alone is not an exit outcome
++    if(count!=1 || event.token!=waitToken || event.events!=exitedEvent || event.reserved) {
++        setErrorAndEmit(QProcess::ReadError,QProcess::tr("Invalid native child-exit notification"));
++        return false;
++    }
++    int status=0;
++    const pid_t result=qt_safe_waitpid(pid,&status,WNOHANG);
++    if(result!=pid) {
++        setErrorAndEmit(QProcess::ReadError,QProcess::tr("Native owned child status unavailable"));
++        return false;
++    }
++    pid=0;
++    delete stateNotifier;stateNotifier=nullptr;
++    qt_safe_close(forkfd);forkfd=-1;
++    const qint32 code=qint32(event.data);
++    const quint32 kind=quint32(event.data>>32);
++    // Native exit codes are signed 32-bit; the pinned musl waitpid ABI
++    // reports normal POSIX exit status modulo 256.
++    if(kind==0 && WIFEXITED(status) && quint32(WEXITSTATUS(status))==(quint32(code)&255u)) {
++        exitCode=WEXITSTATUS(status);exitStatus=QProcess::NormalExit;
++    } else {
++        const int expectedSignal=kind==1 || kind==2 ? SIGSEGV
++            : kind==3 ? SIGILL : kind==4 ? SIGFPE : kind==5 ? SIGKILL
++            : kind==6 ? int((0u-quint32(code))&127u) : 0;
++        if(expectedSignal>0 && WIFSIGNALED(status) && WTERMSIG(status)==expectedSignal)
++            exitCode=WTERMSIG(status);
++        else {
++            // The owned child was genuinely reaped, but status sources disagree.
++            exitCode=-1;
++            setErrorAndEmit(QProcess::ReadError,QProcess::tr("Inconsistent native child-exit status"));
++        }
++        exitStatus=QProcess::CrashExit;
++    }
++    return true;
++}
++bool QProcessPrivate::startDetached(qint64 *outPid)
++{
++    if(outPid)*outPid=-1;
++    setErrorAndEmit(QProcess::FailedToStart,QProcess::tr("Detached processes are not supported on Dunit"));
++    return false;
++}
++#endif // QT_CONFIG(process)
++QT_END_NAMESPACE

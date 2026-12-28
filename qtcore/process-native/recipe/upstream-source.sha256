@@ -1,0 +1,4 @@
+b42bae29689683d3cad8f598f752f8dd22b10ee2ddd00888ba8d15c821aff0df  src/corelib/CMakeLists.txt
+905b407f1e3c9c7fb8d68212a23a7671cb2980620a6c4b3b495087b2b7a29ddf  src/corelib/io/qprocess.cpp
+f7569c72965fc7efcbc2e17b965b24c597942a4175de349b35befcb13ce9bb80  src/corelib/io/qprocess_unix.cpp
+9cf8a9876c44dbdd7db3dd87fd2b990969d90397a3aaea131229e34606ed32e9  src/corelib/io/qprocess_p.h

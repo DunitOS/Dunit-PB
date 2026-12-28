@@ -1,0 +1,17 @@
+[WAIT] pid=4 kind=0 code=0
+[WAIT] pid=6 kind=0 code=23
+[STDERR] [QPROCESS-NATIVE] stream PASS stdout=70001 stderr=66003 signals=18,17 written=13 exit=23
+[WAIT] pid=7 kind=0 code=7
+[STDERR] [QPROCESS-NATIVE] immediate PASS output exact exit=7
+[WAIT] pid=8 kind=0 code=256
+[STDERR] [QPROCESS-NATIVE] restart positive PASS wide exit=256 POSIX exit=0
+[WAIT] pid=9 kind=0 code=-1
+[STDERR] [QPROCESS-NATIVE] restart negative PASS wide exit=-1 POSIX exit=255
+[STDERR] [QPROCESS-NATIVE] missing PASS actual FailedToStart
+[WAIT] pid=11 kind=0 code=23
+[STDERR] [QPROCESS-NATIVE] blocking PASS actual timeout and complete outputs
+[STDERR] [QPROCESS-NATIVE] detached unsupported PASS
+[STDERR] [QPROCESS-NATIVE] PASS managed local QProcess
+[WAIT] pid=5 kind=0 code=0
+[STDOUT] [GUI-EXIT] app=qprocess_parent kind=0 code=0
+[STDOUT] gui_server: reaped client pid=5 clients=0 (spawn slot freed)

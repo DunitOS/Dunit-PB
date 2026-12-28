@@ -1,0 +1,42 @@
+{
+  "status": "PASS",
+  "iso_sha256": "820f6faf9623cdb1a3a40e68047742e699fd07708e3475087d71bb28713ecb2f",
+  "serial_at_acceptance_sha256": "382104592021131441730e2d31e863fa710831b39c4545527883ee8b5d14580b",
+  "serial_at_acceptance_bytes": 9216,
+  "serial_sha256": "40f473f5ff8c4bf04dea65038b937e441fbd47c75c003c70fdb8cfab406ee874",
+  "serial_bytes": 9306,
+  "qt": "6.12.1",
+  "qt_feature_process": 1,
+  "core_sha256": "e9e39f83ae3b71c076ce9acb4b50327b0683805dea0bb09fe144fe54beec36eb",
+  "parent_sha256": "657903223573181967ecc4462a487c2d16a340c5686a5f5a36d551e3c72c4677",
+  "child_sha256": "dd3983eb1f02cc647814a365a50eff1e2da923766c00eda5940c2f1f08982e26",
+  "kernel_sha256": "57a3ac6da3f25ae32a587a102063f6df7c90619218d0376cd90d216f417c6f89",
+  "wm_sha256": "144394bcf72b9283959d65eb7a918889ea890a38971a03f080ac16a4247dc99a",
+  "kernel_source": "a7603c2e329b67a14c099d9d68acbd5ec20f869c",
+  "wm_source": "c7a787762472ce8dcdf7e498dbc8509ca1b083ad",
+  "wm_os_source": "d570521eab28c8109678738f56878054e30bb439",
+  "stage_packer_os_source": "e8f38ffd78ded9b9d91dd8321bd34e9057deb075",
+  "stdout": 70001,
+  "stderr": 66003,
+  "stdin": 13,
+  "async_read_signals": [
+    18,
+    17
+  ],
+  "async_exit": 23,
+  "immediate_exit": 7,
+  "sync_exit": 23,
+  "parent_exit": 0,
+  "missing_failed_to_start": true,
+  "detached_refused": true,
+  "sync_timeout_observed": true,
+  "same_object_restart": true,
+  "wide_native_exits": [
+    256,
+    -1
+  ],
+  "wide_posix_exits": [
+    0,
+    255
+  ]
+}
