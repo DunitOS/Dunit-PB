@@ -7,7 +7,12 @@ here=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
 SQLITE_SRC=$(realpath "$SQLITE_SRC")
 c=$(realpath "$CANDIDATE_DIR"); w=$(realpath -m "$SQL_WORK"); os=$(realpath "$DUNIT_OS_ROOT")
 case "$w/" in "$c/build/"*) ;; *) exit 2;; esac; [ ! -e "$w" ]
-(cd "$c/build"; sha256sum -c "$here/base-core.sha256")
+[[ "${DUNIT_QT_CORE_PROFILE:-legacy}" == legacy || "${DUNIT_QT_CORE_PROFILE:-legacy}" == combined ]]
+if [ "${DUNIT_QT_CORE_PROFILE:-legacy}" = combined ]; then
+  (cd "$c/build"; sha256sum -c "$here/../qtxml/combined-base-core.sha256")
+else
+  (cd "$c/build"; sha256sum -c "$here/base-core.sha256")
+fi
 (cd "$c/source"; sha256sum -c "$here/qt-source.sha256")
 mkdir -p "$w/source/src/plugins/sqldrivers" "$w/source/src/corelib/global" "$w/sqlite-src" "$w/build"
 cp -a "$c/source/src/sql" "$w/source/src/"
@@ -40,3 +45,9 @@ cd "$w/fixture"
 "$w/profile/dunit-runtime-cxx" --target=x86_64-unknown-dunit -D__dunit__=1 -D_GNU_SOURCE=1 -DQT_CORE_LIB -DQT_SQL_LIB -DQT_NO_DEBUG -I"$b/include" -I"$b/include/QtCore" -I"$s/include" -I"$s/include/QtSql" -I"$c/source/mkspecs/dunit-clang" -std=c++20 -O2 -Wall -Wextra -Werror -c qt_sql_fixture.cpp -o qt_sql_fixture.o
 "$w/profile/dunit-runtime-cxx" qt_sql_fixture.o -Wl,--start-group "$s/plugins/sqldrivers/libqsqlite.a" "$s/lib/libQt6Sql.a" "$q/libsqlite3-meta.a" "$b/lib/libQt6Core.a" "$b/lib/libQt6BundledPcre2.a" "$b/lib/libQt6BundledZLIB.a" -Wl,--end-group -Wl,--no-undefined -o qt_sql_fixture
 python3 "$os/tools/check_userspace_elf.py" qt_sql_fixture
+
+if [ "${DUNIT_QT_CORE_PROFILE:-legacy}" = combined ]; then
+  (cd "$c/build"; sha256sum -c "$here/../qtxml/combined-base-core.sha256")
+else
+  (cd "$c/build"; sha256sum -c "$here/base-core.sha256")
+fi

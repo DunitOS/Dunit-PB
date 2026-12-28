@@ -5,7 +5,10 @@ here=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
 : "${DUNIT_CXX_SDK:?}" "${DUNIT_SYSROOT:?}" "${DUNIT_CXX_RUNTIME_ROOT:?}" "${DUNIT_LLVM_BIN:?}" "${CMAKE_ABI_MODULES:?}" "${CMAKE:?}"
 c=$(realpath "$CANDIDATE_DIR"); w=$(realpath -m "$XML_WORK"); os=$(realpath "$DUNIT_OS_ROOT")
 case "$w/" in "$c/build/"*) ;; *) exit 2;; esac; [ ! -e "$w" ]
-(cd "$c/build"; sha256sum -c "$here/base-core.sha256")
+[[ "${DUNIT_QT_CORE_PROFILE:-legacy}" == legacy || "${DUNIT_QT_CORE_PROFILE:-legacy}" == combined ]]
+base_pins=base-core.sha256
+if [ "${DUNIT_QT_CORE_PROFILE:-legacy}" = combined ]; then base_pins=combined-base-core.sha256; fi
+(cd "$c/build"; sha256sum -c "$here/$base_pins")
 (cd "$c/source"; sha256sum -c "$here/qt-source.sha256")
 mkdir -p "$w/source/src" "$w/build"
 cp -a "$c/source/src/xml" "$w/source/src/"; cp "$c/source/.cmake.conf" "$w/source/"
@@ -20,3 +23,5 @@ cd "$w/fixture"
 "$w/profile/dunit-runtime-cxx" --target=x86_64-unknown-dunit -D__dunit__=1 -D_GNU_SOURCE=1 -DQT_CORE_LIB -DQT_XML_LIB -DQT_NO_DEBUG -I"$b/include" -I"$b/include/QtCore" -I"$s/include" -I"$s/include/QtXml" -I"$c/source/mkspecs/dunit-clang" -std=c++20 -O2 -Wall -Wextra -Werror -c qt_xml_fixture.cpp -o qt_xml_fixture.o
 "$w/profile/dunit-runtime-cxx" qt_xml_fixture.o -Wl,--start-group "$s/lib/libQt6Xml.a" "$b/lib/libQt6Core.a" "$b/lib/libQt6BundledPcre2.a" "$b/lib/libQt6BundledZLIB.a" -Wl,--end-group -Wl,--no-undefined -o qt_xml_fixture
 python3 "$os/tools/check_userspace_elf.py" qt_xml_fixture
+
+(cd "$c/build"; sha256sum -c "$here/$base_pins")

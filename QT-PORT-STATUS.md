@@ -25,9 +25,9 @@ installable PBC package, production security, AArch64, or physical hardware.
 | [Native title QPA](qtgui/qpa/title/README.md) | Initial/update title; scoped sibling unchanged; real Peg-E New Game chrome | Only tested titlebar semantics |
 | [Strict QtSvg](qtsvg/strict/README.md) | Fresh static module, actual renderer/image plugin/widget and exact framebuffer in both initial-main lanes | Icon plugin compile only, no broad SVG/GPU/ARM |
 | [QtSvg](qtsvg/README.md) | Generated SVG through QSvgRenderer, QSvgWidget and static image plugin | Simple generated shapes only |
-| [QtNetwork](qtnetwork/README.md) | Numeric IPv4 TCP and actual HTTP/1.1 with isolated QEMU peer | No TLS, DNS, IPv6, UDP, proxy, server/listen, HTTP/2 or general Internet qualification |
-| [QtSql](qtsql/README.md) | QSQLITE in-memory transactions, UTF-8/blob and QSqlQueryModel | File-backed database VFS still blocked; no other drivers |
-| [QtXml](qtxml/README.md) | Trusted generated DOM parse/edit/exact serialize | No general XML or hostile-input qualification |
+| [QtNetwork](qtnetwork/README.md) | Numeric IPv4 TCP and actual HTTP/1.1 with isolated QEMU peer; separate native profile, not combined installed SDK | No TLS, DNS, IPv6, UDP, proxy, server/listen, HTTP/2 or general Internet qualification |
+| [QtSql](qtsql/README.md) | QSQLITE in-memory transactions, UTF-8/blob and QSqlQueryModel; [combined installed CMake](qt-sdk/README.md) verified both lanes | File-backed database VFS still blocked; no other drivers |
+| [QtXml](qtxml/README.md) | Trusted generated DOM parse/edit/exact serialize; [combined installed CMake](qt-sdk/README.md) verified both lanes | No general XML or hostile-input qualification |
 | [Strict QtPrintSupport](qtprintsupport/strict/README.md) | Fresh module, real native QPrinter PDF, exact two pages/text/raster with embedded font, both initial-main lanes | PDF output only; no physical printer/printdialog/preview |
 | [QtPrintSupport](qtprintsupport/README.md) | Native QPrinter writes a two-page A4 PDF, independent text and raster checks | No physical printer, CUPS, print dialogs or preview |
 | [JPEG QPA-independent plugin](qtjpeg/README.md) | Generated 47×35 RGB encode/decode, Q95/Q75, measured lossy error | Explicit static plugin; no general codec/hostile input claim |

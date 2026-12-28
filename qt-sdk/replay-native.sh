@@ -2,9 +2,9 @@
 set -euo pipefail
 here=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
 : "${DUNIT_OS_ROOT:?strict native SDK source}" "${DUNIT_NATIVE_BASE:?qualified boot build}" "${DUNIT_TEMPLATE:?exact ordinary desktop test template}" "${DUNIT_QEMU_DATA:?firmware dir}"
-[ "$#" -eq 3 ] || { echo "usage: replay-native.sh widgets|quick|contact|combined|combined-desktop <exact ELF> <new isolated output root>" >&2; exit 2; }
+[ "$#" -eq 3 ] || { echo "usage: replay-native.sh widgets|quick|contact|combined|combined-desktop|combined-data <exact ELF> <new isolated output root>" >&2; exit 2; }
 mode=$1; elf=$(realpath "$2"); out=$(realpath -m "$3")
-[[ "$mode" == widgets || "$mode" == quick || "$mode" == contact || "$mode" == combined || "$mode" == combined-desktop ]]
+[[ "$mode" == widgets || "$mode" == quick || "$mode" == contact || "$mode" == combined || "$mode" == combined-desktop || "$mode" == combined-data ]]
 [ ! -e "$out" ]; mkdir "$out"
 receipt="$here/proofs/$mode-native.json"
 python3 - "$receipt" "$elf" "$DUNIT_TEMPLATE" <<'PY'

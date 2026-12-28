@@ -1,0 +1,94 @@
+{
+  "status": "PASS",
+  "application": "qt_data_fixture",
+  "fixture_sha256": "b5b67600c9b33cd9655b9aeb81b989b04f41b704b9a85f96fab6cab1a8f781e1",
+  "kernel_sha256": "eb598f1407338a7b0af5baf4ee99339a3a4be8af415016709d263c9080368e93",
+  "wm_sha256": "144394bcf72b9283959d65eb7a918889ea890a38971a03f080ac16a4247dc99a",
+  "iso_sha256": "a11011ba8aaeeb06d032e4d5e4dd0c0b1c6b923b5f1fe3a7966f45b623477963",
+  "root_archive_sha256": "13599f569c17328184b66481de7e89d37f40d705fab9f7bdebbf7c6a339cff11",
+  "strict_libc_sha256": "4c018503f82c25b84898206260c2347ff4b5e54f61a284d550953e2e30b3a138",
+  "combined_core_sha256": "e9e39f83ae3b71c076ce9acb4b50327b0683805dea0bb09fe144fe54beec36eb",
+  "sqlite_source_sha256": "1d9c4569215c99f8e8e1c4a8aa405a89105de45bb1ce010a6bfba9dfa74049e8",
+  "sqlite_source_sha3_256": "21ba795069fe2197759d1622c281c299e1953c6640c327bc5604e2b0a8367a27",
+  "fresh_module_steps": {
+    "Xml": 11,
+    "Sql_and_QSQLite": 33
+  },
+  "fresh_modules_reproduced_previous_archive_hashes": true,
+  "installed_data_artifacts": {
+    "target/lib/libQt6Xml.a": "d6775b90f53e7339267122a40f87752ed8731ac45d2a863919a637f238fe0010",
+    "target/lib/libQt6Sql.a": "b554b0e651bee388d97aeabba8cada762ad95b17a9ad89809b37760f9cb164ca",
+    "target/plugins/sqldrivers/libqsqlite.a": "f4a1def5968831c3e14aeaec30f1adc33ff56de2bc40745173ec6ff1c6589a68",
+    "target/plugins/sqldrivers/objects-Release/QSQLiteDriverPlugin_init/QSQLiteDriverPlugin_init.cpp.o": "8dcf73396eca1ca7659c3d1bec6817bfaab4a4ab28ed47f19c416172f3e45477",
+    "target/lib/libsqlite3-meta.a": "ca536f98a35a2a620d926a7ba7452f7b3a7728d67a62da2ff5e9166f5cf620d4",
+    "target/include/dunit-sqlite3/sqlite3.h": "40f64c4288bb9ec835d5f8926bfcbb610e715af625d4041a4d82beaaa3945ed6",
+    "target/include/dunit-sqlite3/sqlite3ext.h": "48963abfefb41ac329ef9d706acb5eadba952a99a748285c9ded6b5e0942721b"
+  },
+  "installed_pin_manifests": {
+    "combined-artifact-pins.sha256": {
+      "count": 20,
+      "sha256": "7414963c2e9121ba113e78eaf90407c2cfa6341b6399651eab1685cbba9b1fdf"
+    },
+    "combined-quick-artifact-pins.sha256": {
+      "count": 62,
+      "sha256": "52a9eb694883fcecac5797c7bd140f6fe58f46720003ccc25f4b5eb9149a97a3"
+    },
+    "extra-artifact-pins.sha256": {
+      "count": 7,
+      "sha256": "18d245271bcfbf54c3490ace2ae6156c5fd7176cad544d4d636a88f8141976c2"
+    },
+    "uitools-artifact-pins.sha256": {
+      "count": 1,
+      "sha256": "c9793e31928397ec24f0fdd10ef679948e38aef7d22f5728f51438ae95702621"
+    },
+    "data-artifact-pins.sha256": {
+      "count": 7,
+      "sha256": "3dbf42b236535b4d90e2316e531c1e44936695eba2be76cbf54a0ba79cb75c43"
+    }
+  },
+  "installed_pin_count": 97,
+  "original_fixture_source_sha256": {
+    "xml": "b67104c1fa4293167b33c6984030c48448c27942526ea1256f526a425495b525",
+    "sql": "272fe0b1c2dea8ed143083244652eae7f962ac29cfa333fd05c034b57eaa28ea"
+  },
+  "combined_fixture_source_sha256": "0c81257d56aa1f333077a8a132b78d33e38a2a1913fbebce34b313e74e1a53d6",
+  "actual_installed_cmake_targets": true,
+  "explicit_relocated_native_sqlite_target": true,
+  "prefix_relocated": true,
+  "original_qt_tree_unavailable_build": true,
+  "old_build_path_absent_from_build_log": true,
+  "lanes": [
+    {
+      "status": "PASS",
+      "entropy": "trusted=not-ready source=none",
+      "initial_stack": 1048576,
+      "guard": 4096,
+      "ordinary_initial_thread": true,
+      "xml_exact_bytes_roundtrip": true,
+      "qsqlite_memory_3_55_0": true,
+      "sqlite_prepared_utf8_blob_commit_rollback_model": true,
+      "iso_sha256": "a11011ba8aaeeb06d032e4d5e4dd0c0b1c6b923b5f1fe3a7966f45b623477963",
+      "serial_sha256": "ca6fcca7e4c798d195930102b7c090e103f21153ac379f7b9a1d3dd37e76e358"
+    },
+    {
+      "status": "PASS",
+      "entropy": "trusted=ready source=virtio",
+      "initial_stack": 1048576,
+      "guard": 4096,
+      "ordinary_initial_thread": true,
+      "xml_exact_bytes_roundtrip": true,
+      "qsqlite_memory_3_55_0": true,
+      "sqlite_prepared_utf8_blob_commit_rollback_model": true,
+      "iso_sha256": "a11011ba8aaeeb06d032e4d5e4dd0c0b1c6b923b5f1fe3a7966f45b623477963",
+      "serial_sha256": "fb9ad5cf058c84ed9d44ef677c828dbc5cb9309650b98c9ce7c19ba909c61b85"
+    }
+  ],
+  "logs_sha256": {
+    "combined-xml-build.log": "ac1afbd239b8b87fb6df2e9b254c061a0cdb62083050661e77533287b7913bbf",
+    "combined-sql-build.log": "63e9eb97b7cabaa4621447a6ef3dd4d936ba70ad07c23628626845699f525b77",
+    "combined-data-install.log": "a2d6f8bb07144ad925f14a441df61dd150b16be2d531c7e0b9fdb7706c7cadd1",
+    "combined-data-consumer.log": "93f43c0d8680a30b9065e41082cefb7510a8208472284c65456b7cde3db51605",
+    "combined-data-stage.log": "063173ecfdc77e28660ee8658b167d2661fdda84f0732958e3f13ba280f92ac5"
+  },
+  "scope": "Trusted generated XML only; SQLite in-memory only, NIC disabled both lanes; separate QtNetwork profile not exercised."
+}
