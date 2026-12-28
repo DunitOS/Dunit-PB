@@ -1,0 +1,177 @@
+{
+  "status": "PASS",
+  "application": "qt_controls_fixture",
+  "fixture_sha256": "ced18ca723cd011d5b06d4b1d37df0438d35b1961529cc35a2fe8a4bf24b0f64",
+  "kernel_sha256": "eb598f1407338a7b0af5baf4ee99339a3a4be8af415016709d263c9080368e93",
+  "wm_sha256": "144394bcf72b9283959d65eb7a918889ea890a38971a03f080ac16a4247dc99a",
+  "strict_libc_sha256": "4c018503f82c25b84898206260c2347ff4b5e54f61a284d550953e2e30b3a138",
+  "official_install_export_only": true,
+  "old_qt_source_and_build_unavailable_during_build": true,
+  "old_install_prefix_unavailable_during_build": true,
+  "lanes": [
+    {
+      "status": "PASS",
+      "entropy": "trusted=not-ready source=none",
+      "initial_stack": 1048576,
+      "guard": 4096,
+      "ordinary_initial_thread": true,
+      "extent": [
+        300,
+        134,
+        360,
+        220
+      ],
+      "initial": [
+        [
+          10,
+          10,
+          [
+            32,
+            48,
+            64
+          ]
+        ],
+        [
+          350,
+          200,
+          [
+            32,
+            48,
+            64
+          ]
+        ],
+        [
+          180,
+          168,
+          [
+            39,
+            107,
+            217
+          ]
+        ]
+      ],
+      "clicked": [
+        [
+          10,
+          10,
+          [
+            32,
+            48,
+            64
+          ]
+        ],
+        [
+          350,
+          200,
+          [
+            32,
+            48,
+            64
+          ]
+        ],
+        [
+          180,
+          168,
+          [
+            49,
+            203,
+            120
+          ]
+        ]
+      ],
+      "click": [
+        400,
+        196
+      ],
+      "iso_sha256": "0fdbc63bef661df2f878467c78c333b9b3833781eb4ae3cbbf8b9b0de736e84e",
+      "initial_screenshot_sha256": "052aa6fc5d2438872200858d55935e9dfa681a04096138930ba54ce99fce53a9",
+      "clicked_screenshot_sha256": "6656db0cb923e48e2c9c8f706fe1f92f5cc4c8b1d4cf3b88f5df4032b0ec4b16",
+      "serial_sha256": "e81f0dba89efb5c30b4acb5e76881ad4d7bc5f4a4af03772e46be7ccf26c150e",
+      "serial_at_acceptance_sha256": "e81f0dba89efb5c30b4acb5e76881ad4d7bc5f4a4af03772e46be7ccf26c150e",
+      "serial_bytes": 10869
+    },
+    {
+      "status": "PASS",
+      "entropy": "trusted=ready source=virtio",
+      "initial_stack": 1048576,
+      "guard": 4096,
+      "ordinary_initial_thread": true,
+      "extent": [
+        300,
+        134,
+        360,
+        220
+      ],
+      "initial": [
+        [
+          10,
+          10,
+          [
+            32,
+            48,
+            64
+          ]
+        ],
+        [
+          350,
+          200,
+          [
+            32,
+            48,
+            64
+          ]
+        ],
+        [
+          180,
+          168,
+          [
+            39,
+            107,
+            217
+          ]
+        ]
+      ],
+      "clicked": [
+        [
+          10,
+          10,
+          [
+            32,
+            48,
+            64
+          ]
+        ],
+        [
+          350,
+          200,
+          [
+            32,
+            48,
+            64
+          ]
+        ],
+        [
+          180,
+          168,
+          [
+            49,
+            203,
+            120
+          ]
+        ]
+      ],
+      "click": [
+        400,
+        196
+      ],
+      "iso_sha256": "0fdbc63bef661df2f878467c78c333b9b3833781eb4ae3cbbf8b9b0de736e84e",
+      "initial_screenshot_sha256": "052aa6fc5d2438872200858d55935e9dfa681a04096138930ba54ce99fce53a9",
+      "clicked_screenshot_sha256": "6656db0cb923e48e2c9c8f706fe1f92f5cc4c8b1d4cf3b88f5df4032b0ec4b16",
+      "serial_sha256": "07c23b59416ed8f9b98d7a863815f08603c6573f09c56e85dfc80f7d71795abd",
+      "serial_at_acceptance_sha256": "07c23b59416ed8f9b98d7a863815f08603c6573f09c56e85dfc80f7d71795abd",
+      "serial_bytes": 10866
+    }
+  ],
+  "scope": "Actual installed QtCore/Gui/Widgets/Qml/Quick/Controls Basic/Layouts static CMake imports/plugins and generated resource init; actual ordinary QEMU Basic Button click and retained readback. External strict Dunit SDK sysroot/LLVM/CMake required.",
+  "first_elf_sha256": "ced18ca723cd011d5b06d4b1d37df0438d35b1961529cc35a2fe8a4bf24b0f64"
+}

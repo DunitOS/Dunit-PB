@@ -1,0 +1,64 @@
+{
+  "status": "PASS",
+  "application": "native QtWidgets installed-export CMake consumer",
+  "fixture_sha256": "fff3267fdd8a627e2742baae131563fa80396d9f20230018557fd522db1db875",
+  "same_elf_second_build": "fff3267fdd8a627e2742baae131563fa80396d9f20230018557fd522db1db875",
+  "kernel_sha256": "eb598f1407338a7b0af5baf4ee99339a3a4be8af415016709d263c9080368e93",
+  "wm_sha256": "144394bcf72b9283959d65eb7a918889ea890a38971a03f080ac16a4247dc99a",
+  "strict_libc_sha256": "4c018503f82c25b84898206260c2347ff4b5e54f61a284d550953e2e30b3a138",
+  "official_install_export_only": true,
+  "old_qt_source_and_build_unavailable_during_second_build": true,
+  "old_prefix_A_unavailable_during_second_build": true,
+  "actual_sdk_stage_bytes": 159936772,
+  "lanes": [
+    {
+      "status": "PASS",
+      "entropy": "trusted=not-ready source=none",
+      "strict_initial_stack": 1048576,
+      "strict_guard": 4096,
+      "initial_qthread_main": true,
+      "native_wid_stable": true,
+      "iso_sha256": "a715467faecd5734ad0fbde2f032fa2a58edd61e7a31bac3a79a8f8b5ebc317a",
+      "serial_sha256": "4c8fcf8ecead62057a16813b4054e50a766cee505157d8ffc83b99eae9bb0be7",
+      "root": [
+        300,
+        134,
+        420,
+        220
+      ],
+      "changed_label_pixels": 1703,
+      "screenshots": {
+        "clicked.png": "f7577d348f421cc6ae26d20f7cd3f23e2018dee7c90206cb84766e5a297ec8f1",
+        "closed.png": "4014e32275dc4f9f18673bc56e55874226cddd7ed53715581d1cf931662e9846",
+        "initial.png": "84b2e2df062ac5eb1d1d523b5d6e17ea2f64e133ba55ce562c86a211e5f81b1a"
+      },
+      "serial_at_acceptance_sha256": "4c8fcf8ecead62057a16813b4054e50a766cee505157d8ffc83b99eae9bb0be7",
+      "serial_bytes": 9294
+    },
+    {
+      "status": "PASS",
+      "entropy": "trusted=ready source=virtio",
+      "strict_initial_stack": 1048576,
+      "strict_guard": 4096,
+      "initial_qthread_main": true,
+      "native_wid_stable": true,
+      "iso_sha256": "a715467faecd5734ad0fbde2f032fa2a58edd61e7a31bac3a79a8f8b5ebc317a",
+      "serial_sha256": "d5ea6d3218c45fe315eb473d1b0a215bb609526907780bba6f490dfc3027bef5",
+      "root": [
+        300,
+        134,
+        420,
+        220
+      ],
+      "changed_label_pixels": 1703,
+      "screenshots": {
+        "clicked.png": "f7577d348f421cc6ae26d20f7cd3f23e2018dee7c90206cb84766e5a297ec8f1",
+        "closed.png": "4014e32275dc4f9f18673bc56e55874226cddd7ed53715581d1cf931662e9846",
+        "initial.png": "84b2e2df062ac5eb1d1d523b5d6e17ea2f64e133ba55ce562c86a211e5f81b1a"
+      },
+      "serial_at_acceptance_sha256": "d5ea6d3218c45fe315eb473d1b0a215bb609526907780bba6f490dfc3027bef5",
+      "serial_bytes": 9291
+    }
+  ],
+  "scope": "Scoped relocatable installed QtCore/Gui/Widgets static target prefix, matching host tools, explicit Dunit QPA/bridge and static C++ runtime packages with exact external Dunit SDK sysroot/LLVM/CMake. Genuine Qt CMake package imports, generated moc/rcc and actual ordinary native GUI; no all Qt module SDK, native compiler inside guest, fully relocatable runtime/sysroot, package-manager installation, ARM, GPU or broad security claim."
+}

@@ -14,6 +14,7 @@ installable PBC package, production security, AArch64, or physical hardware.
 | [Strict combined QProcess + QtConcurrent](qtcore/strict-process-concurrent/README.md) | Both features genuinely ON in one fresh strict-runtime Core; actual managed process and two-worker concurrent fixtures, ordinary initial1MiB stack on trusted-provider QEMU | [Fresh combined GUI/Widgets and strict CMake click/close also passed](qtcore/strict-process-concurrent/widgets-integration/README.md); no crypto/no-provider, detached, broad API/desktop, QML, hardware or ARM claim |
 | [QtConcurrent](qtconcurrent/README.md) | Real fresh configuration, ordered 64-value mapped/reduce + run, two native workers and unchanged Core regression | Fresh Core/Gui/Widgets and resources byte-identical; CMake consumer replay passed, individual applications still need qualification |
 | [QtGui](qtgui/README.md) | CPU raster, QPainter, generated PNG exact pixels | No native GPU/EGL/Vulkan qualification |
+| [Scoped installed Qt developer SDK](qt-sdk/README.md) | Genuine relocated Qt Core/Gui/Widgets and Qml/Quick/Controls Basic/Layouts installed CMake targets, source-tree-independent builds, identical widget and Controls ELFs, real upstream Contact List via installed moc/rcc; six native QEMU lanes PASS | Explicit Dunit static x86 CMake toolchain and external strict sysroot/compiler required; no generic qmake/default toolkit, PBC install, all Qt, ARM or GPU claim |
 | [QtWidgets CMake consumer](qtwidgets/cmake-consumer/README.md) | Official generated find_package/targets, native static QPA, actual AUTOMOC/AUTORCC and generated slot in QEMU | Exact completed build tree only, no installed/relocatable SDK or broad third-party ABI claim |
 | [Strict QtGui/QtWidgets migration](qtwidgets/strict/README.md) | Fresh matching Core/Gui/Widgets, fresh exact QPA and bridge; real initial-thread 1MiB WId, RCC, moc click and 1703 changed pixels in both QEMU entropy lanes | Separate strict stack source candidate, CPU raster; no strict Quick, full app compatibility, installed baseline or physical/ARM claim |
 | [QtWidgets + native QPA](qtgui/qpa/modal/README.md) | Two top-level windows, scoped input/resize, Qt menus, native popup, window/application-modal dialogs, stable Qt identity distinct from native IDs | Mapped role immutability, explicit parent required, no blanket Qt window-system claim |
@@ -60,7 +61,7 @@ installable PBC package, production security, AArch64, or physical hardware.
   transparently. Preserve fail-closed behavior whenever native functionality
   is unavailable.
 - The PBC recipe/container format, native dynamic/shared library loading,
-  installed/relocatable SDK CMake exports and AArch64 builds require their own reproducible
+  full installed/relocatable standalone SDK beyond scoped native CMake profiles, and AArch64 builds require their own reproducible
   artifacts and qualification. Do not mix host libraries into Dunit binaries
   or equate a compiled archive with an installed package.
 
