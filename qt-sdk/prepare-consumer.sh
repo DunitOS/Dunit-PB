@@ -2,16 +2,19 @@
 set -euo pipefail
 here=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
 : "${DUNIT_QT_CANDIDATE:?relocated installed Qt prefix root}" "${DUNIT_WORK_ROOT:?isolated workspace}" "${DUNIT_CXX_SDK:?exact native SDK tools}" "${DUNIT_SYSROOT:?exact strict native sysroot}" "${DUNIT_LLVM_BIN:?exact qualified LLVM}" "${CMAKE_ABI_MODULES:?pinned host ABI sources}" "${CMAKE:?exact CMake}"
-[ "$#" -eq 2 ] || { echo "usage: prepare-consumer.sh widgets|quick|contact|combined <new consumer build>" >&2; exit 2; }
+[ "$#" -eq 2 ] || { echo "usage: prepare-consumer.sh widgets|quick|contact|combined|combined-desktop <new consumer build>" >&2; exit 2; }
 mode=$1; b=$(realpath "$DUNIT_QT_CANDIDATE"); out=$(realpath -m "$2"); root=$(realpath "$DUNIT_WORK_ROOT")
-[[ "$mode" == widgets || "$mode" == quick || "$mode" == contact || "$mode" == combined ]]
+[[ "$mode" == widgets || "$mode" == quick || "$mode" == contact || "$mode" == combined || "$mode" == combined-desktop ]]
 case "$out/" in "$root/"*) ;; *) exit 2;; esac
 [ "$out" != "$root" ] && [ ! -e "$out" ]
-if [ "$mode" = combined ]; then
+if [[ "$mode" == combined || "$mode" == combined-desktop ]]; then
   (cd "$b"; sha256sum -c "$here/combined-artifact-pins.sha256"; sha256sum -c "$here/combined-quick-artifact-pins.sha256")
 else
   (cd "$b"; sha256sum -c "$here/artifact-pins.sha256")
   if [ "$mode" != widgets ]; then (cd "$b"; sha256sum -c "$here/quick-artifact-pins.sha256"); fi
+fi
+if [ "$mode" = combined-desktop ]; then
+  (cd "$b"; sha256sum -c "$here/extra-artifact-pins.sha256"; sha256sum -c "$here/uitools-artifact-pins.sha256")
 fi
 mkdir -p "$out/pinned"
 cp -a "$here/$mode" "$out/src"

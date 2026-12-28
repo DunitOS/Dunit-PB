@@ -3,14 +3,14 @@
 set -euo pipefail
 here=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
 : "${CANDIDATE_DIR:?qualified fresh strict QtBase tree}" "${DUNIT_WORK_ROOT:?isolated writable build workspace}" "${CMAKE:?pinned host CMake executable}"
-[ "$#" -eq 2 ] || { echo "usage: install-prefix.sh widgets|quick|desktop|combined <new SDK stage>" >&2; exit 2; }
+[ "$#" -eq 2 ] || { echo "usage: install-prefix.sh widgets|quick|desktop|combined|combined-desktop <new SDK stage>" >&2; exit 2; }
 mode=$1; stage=$(realpath -m "$2"); root=$(realpath "$DUNIT_WORK_ROOT"); c=$(realpath "$CANDIDATE_DIR"); base="$c/build"
 case "$stage/" in "$root/"*) ;; *) exit 2;; esac
 [ "$stage" != "$root" ] && [ ! -e "$stage" ]
-[[ "$mode" == widgets || "$mode" == quick || "$mode" == desktop || "$mode" == combined ]]
+[[ "$mode" == widgets || "$mode" == quick || "$mode" == desktop || "$mode" == combined || "$mode" == combined-desktop ]]
 base_pins=artifact-pins.sha256
 quick_pins=quick-artifact-pins.sha256
-if [ "$mode" = combined ]; then
+if [[ "$mode" == combined || "$mode" == combined-desktop ]]; then
   base_pins=combined-artifact-pins.sha256
   quick_pins=combined-quick-artifact-pins.sha256
   (cd "$base"; sha256sum -c "$here/../qtquick/combined/base-artifacts.sha256"; sha256sum -c "$here/../qtquick/combined/base-resources.sha256")
@@ -21,7 +21,7 @@ mkdir "$stage"
 for part in . src src/3rdparty src/3rdparty/pcre2 src/3rdparty/zlib src/3rdparty/freetype src/3rdparty/harfbuzz-ng src/3rdparty/libpng src/corelib src/gui src/widgets; do
   "$CMAKE" -DCMAKE_INSTALL_PREFIX="$stage/target" -DCMAKE_INSTALL_CONFIG_NAME=Release -DCMAKE_INSTALL_LOCAL_ONLY=1 -P "$base/$part/cmake_install.cmake"
 done
-if [ "$mode" = combined ]; then
+if [[ "$mode" == combined || "$mode" == combined-desktop ]]; then
   "$CMAKE" -DCMAKE_INSTALL_PREFIX="$stage/target" -DCMAKE_INSTALL_CONFIG_NAME=Release -DCMAKE_INSTALL_LOCAL_ONLY=1 -P "$base/src/concurrent/cmake_install.cmake"
 fi
 cp -a "$c/host/host-prefix" "$stage/host"
@@ -33,7 +33,7 @@ cp "$here/$base_pins" "$stage/artifact-pins.sha256"
 if [ "$mode" != widgets ]; then
   : "${QUICK_WORK:?qualified merged strict QtDeclarative build}"
   q=$(realpath "$QUICK_WORK")
-  if [ "$mode" = combined ]; then
+  if [[ "$mode" == combined || "$mode" == combined-desktop ]]; then
     (cd "$q/build"; sha256sum -c "$here/../qtquick/combined/fresh-artifacts.sha256")
   else
     (cd "$q/build"; sha256sum -c "$here/../qtquick/strict/proofs/qml-artifacts.sha256"; sha256sum -c "$here/../qtquick/strict/proofs/quick-artifacts.sha256"; sha256sum -c "$here/../qtquickcontrols/strict/controls-libs.sha256"; sha256sum -c "$here/../qtquickcontrols/strict/controls-resources.sha256")
@@ -47,7 +47,7 @@ if [ "$mode" != widgets ]; then
 fi
 # Original generated Qt consumer exports retained. No qmake/global install claim.
 
-if [ "$mode" = desktop ]; then
+if [[ "$mode" == desktop || "$mode" == combined-desktop ]]; then
   : "${PRINT_WORK:?qualified strict PrintSupport build}" "${SVG_WORK:?qualified strict Svg build}" "${UITOOLS_WORK:?qualified strict UiTools build}"
   p=$(realpath "$PRINT_WORK"); s=$(realpath "$SVG_WORK"); u=$(realpath "$UITOOLS_WORK")
   (cd "$p/build"; sha256sum -c "$here/../qtprintsupport/strict/module-artifacts.sha256")

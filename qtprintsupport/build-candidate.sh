@@ -5,7 +5,15 @@ here=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
 : "${DUNIT_CXX_SDK:?}" "${DUNIT_SYSROOT:?}" "${DUNIT_CXX_RUNTIME_ROOT:?}" "${DUNIT_LLVM_BIN:?}" "${CMAKE_ABI_MODULES:?}" "${CMAKE:?}"
 c=$(realpath "$CANDIDATE_DIR"); w=$(realpath -m "$PRINT_WORK")
 case "$w/" in "$c/build/"*) ;; *) exit 2;; esac; [ ! -e "$w" ]
-(cd "$c/build"; sha256sum -c "$here/base-libs.sha256"; sha256sum -c "$here/base-resources.sha256")
+[[ "${DUNIT_QT_CORE_PROFILE:-legacy}" == legacy || "${DUNIT_QT_CORE_PROFILE:-legacy}" == combined ]]
+verify_base() {
+  if [ "${DUNIT_QT_CORE_PROFILE:-legacy}" = combined ]; then
+    (cd "$c/build"; sha256sum -c "$here/../qtquick/combined/base-artifacts.sha256"; sha256sum -c "$here/../qtquick/combined/base-resources.sha256")
+  else
+    (cd "$c/build"; sha256sum -c "$here/base-libs.sha256"; sha256sum -c "$here/base-resources.sha256")
+  fi
+}
+verify_base
 (cd "$c/source"; sha256sum -c "$here/printsupport-source.sha256")
 mkdir -p "$w/source/src" "$w/build"
 cp -a "$c/source/src/printsupport" "$w/source/src/"
@@ -16,5 +24,5 @@ python3 "$DUNIT_CXX_SDK/dunit_cxx_runtime_project.py" --mode static --cmake-stat
 args=(); for d in "$c"/build/lib/cmake/Qt6*; do [ ! -f "$d/$(basename "$d")Config.cmake" ] || args+=("-D$(basename "$d")_DIR=$d"); done
 "$CMAKE" -S "$w/source" -B "$w/build" -G Ninja -DCMAKE_TOOLCHAIN_FILE="$w/profile/toolchain-runtime.cmake" "${args[@]}" -DCMAKE_PREFIX_PATH="$c/build" -DQT_HOST_PATH="$c/host/host-prefix" -DQT_BUILD_TESTS=OFF -DQT_BUILD_EXAMPLES=OFF -DQT_BUILD_TOOLS_BY_DEFAULT=OFF -DCMAKE_BUILD_TYPE=Release -DBUILD_SHARED_LIBS=OFF -DCMAKE_NO_SYSTEM_FROM_IMPORTED=TRUE -DBUILD_WITH_PCH=OFF -DQT_GENERATE_SBOM=OFF -DFEATURE_cups=OFF -DFEATURE_printdialog=OFF -DFEATURE_printpreviewwidget=OFF
 "$CMAKE" --build "$w/build" -j2
-(cd "$c/build"; sha256sum -c "$here/base-libs.sha256"; sha256sum -c "$here/base-resources.sha256")
+verify_base
 sha256sum "$w/build/lib/libQt6PrintSupport.a"

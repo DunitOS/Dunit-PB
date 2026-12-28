@@ -1,0 +1,188 @@
+{
+  "status": "PASS",
+  "application": "qt_uitools",
+  "fixture_sha256": "f3b4dcfd9043a7ecb95d657975d00ce057270eabbec3cb76ed7913ea2ec6afb6",
+  "kernel_sha256": "eb598f1407338a7b0af5baf4ee99339a3a4be8af415016709d263c9080368e93",
+  "wm_sha256": "144394bcf72b9283959d65eb7a918889ea890a38971a03f080ac16a4247dc99a",
+  "iso_sha256": "d697e2bdf643055ca9d351953ed85a4082adc34869c1252ad49392941683ffb1",
+  "root_archive_sha256": "d04935e29b434492f73577128e77ad8d1fa5a9fbf833af523a00ba761ae2f070",
+  "strict_libc_sha256": "4c018503f82c25b84898206260c2347ff4b5e54f61a284d550953e2e30b3a138",
+  "combined_core_sha256": "e9e39f83ae3b71c076ce9acb4b50327b0683805dea0bb09fe144fe54beec36eb",
+  "combined_gui_sha256": "629681d279b2b85b08ebddeacbf9192899e286af6da1a034e4aebad60070f5ed",
+  "combined_concurrent_sha256": "bbe8d2106916ff156f4d64e32da8dd9feb5b4cc0c6d344ca8077920cdd504709",
+  "fresh_module_steps": {
+    "PrintSupport": 18,
+    "Svg": 58,
+    "UiTools": 18
+  },
+  "fresh_modules_reproduced_previous_archive_hashes": true,
+  "installed_extra_artifacts": {
+    "target/lib/libQt6PrintSupport.a": "0b1b65c491ae0dcab599ebd30fa17c1705e31fe1ec71a65267e3f31fa2c015e7",
+    "target/lib/libQt6Svg.a": "d6c43cbac26ed42456f3a98146e51892c073c912285bbc48e16d4a75a5ff12b5",
+    "target/lib/libQt6SvgWidgets.a": "98604f5fb67cc5e52e486dcd74c665fec4dd3aaa728e6ed9c265bf1be34354a2",
+    "target/lib/libQt6UiTools.a": "21a4403150c4120e34ef14186fab62e392bd309d39c7f1cb286f6df8dce03dbc",
+    "target/plugins/imageformats/libqsvg.a": "c6ce272f638865df08136f4c76e70a38551f630a7a7cbe661377eb5269dd788e",
+    "target/plugins/iconengines/libqsvgicon.a": "ecc41dbe622d7fa5c5a608f668d932d9fce83b97903287cf92aeeb11711b8d86"
+  },
+  "installed_pin_manifests": {
+    "combined-artifact-pins.sha256": {
+      "count": 20,
+      "sha256": "7414963c2e9121ba113e78eaf90407c2cfa6341b6399651eab1685cbba9b1fdf"
+    },
+    "combined-quick-artifact-pins.sha256": {
+      "count": 62,
+      "sha256": "52a9eb694883fcecac5797c7bd140f6fe58f46720003ccc25f4b5eb9149a97a3"
+    },
+    "extra-artifact-pins.sha256": {
+      "count": 7,
+      "sha256": "18d245271bcfbf54c3490ace2ae6156c5fd7176cad544d4d636a88f8141976c2"
+    },
+    "uitools-artifact-pins.sha256": {
+      "count": 1,
+      "sha256": "c9793e31928397ec24f0fdd10ef679948e38aef7d22f5728f51438ae95702621"
+    }
+  },
+  "installed_pin_count": 90,
+  "fixture_source_sha256": "038b36676938f5853adb04740bd14c51a497c6eea2b97fe24de5393b715498f8",
+  "actual_installed_cmake_targets": true,
+  "prefix_relocated": true,
+  "original_qt_tree_unavailable_build": true,
+  "old_build_path_absent_from_build_log": true,
+  "svg_icon_plugin_linked_not_exercised": true,
+  "lanes": [
+    {
+      "status": "PASS",
+      "entropy": "trusted=not-ready source=none",
+      "strict_initial_stack": 1048576,
+      "strict_guard": 4096,
+      "initial_qthread_main": true,
+      "native_wid_stable": true,
+      "iso_sha256": "d697e2bdf643055ca9d351953ed85a4082adc34869c1252ad49392941683ffb1",
+      "serial_sha256": "de5611020f993c4c8ddce75dc47945e8fa1e0e7677d2c0c78486c9a3d292c765",
+      "root": [
+        300,
+        134,
+        400,
+        180
+      ],
+      "changed_label_pixels": 14700,
+      "svg_renderer_plugin_widget_exact": true,
+      "pdf_sha256": "46682e626875bc39ebc0890a4711a8b55755bf55de9d53b24da5c2aabccdf709",
+      "pdf_size": 10866,
+      "pdf_pages": [
+        {
+          "page": 1,
+          "text": "DUNIT PRINT PAGE ONE",
+          "pixel": [
+            180,
+            140
+          ],
+          "rgb": [
+            215,
+            39,
+            48
+          ],
+          "raster_extent": [
+            595,
+            842
+          ]
+        },
+        {
+          "page": 2,
+          "text": "DUNIT PRINT PAGE TWO",
+          "pixel": [
+            180,
+            140
+          ],
+          "rgb": [
+            32,
+            87,
+            211
+          ],
+          "raster_extent": [
+            595,
+            842
+          ]
+        }
+      ],
+      "screenshots": {
+        "clicked.png": "761a3ce699f29b26f5f3485d280c935c3d8562af730115c04c11039f9f990776",
+        "closed.png": "f4ab3013b76db302362d1934aec825e3112dc0b0612352c7ff69724525587eb1",
+        "initial.png": "23524c91719bc831832016977b7c93511dad29f8ad429f7834a3c5c943bcd0a9",
+        "page-1.png": "195e4e8fd234164cb431b8da03ea9e8dd87e2a247e2bc2b698fca0d77f75c95b",
+        "page-2.png": "52f391be545f894cd7a03caebcb132f977ffefb89f0b738787b95e8de8c0188a"
+      }
+    },
+    {
+      "status": "PASS",
+      "entropy": "trusted=ready source=virtio",
+      "strict_initial_stack": 1048576,
+      "strict_guard": 4096,
+      "initial_qthread_main": true,
+      "native_wid_stable": true,
+      "iso_sha256": "d697e2bdf643055ca9d351953ed85a4082adc34869c1252ad49392941683ffb1",
+      "serial_sha256": "beea109406970edef39d041e46d4d7165ef92a76d87a6cf301c7944b9234cf1c",
+      "root": [
+        300,
+        134,
+        400,
+        180
+      ],
+      "changed_label_pixels": 14700,
+      "svg_renderer_plugin_widget_exact": true,
+      "pdf_sha256": "6dddbf9dc0e5426ca4da6f27235eacaa47b7aebc6c50afa68fb372c097df3fe9",
+      "pdf_size": 10866,
+      "pdf_pages": [
+        {
+          "page": 1,
+          "text": "DUNIT PRINT PAGE ONE",
+          "pixel": [
+            180,
+            140
+          ],
+          "rgb": [
+            215,
+            39,
+            48
+          ],
+          "raster_extent": [
+            595,
+            842
+          ]
+        },
+        {
+          "page": 2,
+          "text": "DUNIT PRINT PAGE TWO",
+          "pixel": [
+            180,
+            140
+          ],
+          "rgb": [
+            32,
+            87,
+            211
+          ],
+          "raster_extent": [
+            595,
+            842
+          ]
+        }
+      ],
+      "screenshots": {
+        "clicked.png": "f86eb85e8ab3f78e17a7158af4ef142cbf619d823eb57b6e16c04cd9cf2ac50f",
+        "closed.png": "bf53cdfba4243dd90239f63cd77ebd72a725b9c3d702a0b67d8297956b9555b4",
+        "initial.png": "00bf5607b1f112fd82ae71ae2be42dd6ac0a3c12e9f371440c42e861c181fbe9",
+        "page-1.png": "195e4e8fd234164cb431b8da03ea9e8dd87e2a247e2bc2b698fca0d77f75c95b",
+        "page-2.png": "52f391be545f894cd7a03caebcb132f977ffefb89f0b738787b95e8de8c0188a"
+      }
+    }
+  ],
+  "logs_sha256": {
+    "combined-print-build.log": "60ad45c218a8da0b709c939f01f6b0659256664ec26ca55abb67b9f4b105a267",
+    "combined-svg-build.log": "d07af8ee83c5f1af8f5d2d99841a6dd40513b7f3e2739e1483ed9e239c61518f",
+    "combined-uitools-build.log": "e4e9c762a5cc0b8951001ec90abc123c1cfa96edd49f28de12e71b5ffd04e9ed",
+    "desktop-combined-install.log": "70694f3ddce108bc7ecdd8bb0d3f20adfb7d4c163d9254fe56077136724113cb",
+    "desktop-combined-consumer3.log": "040304ebfda7c797f5b68704c4fc5d5d10e9fd37da8f52646481263000737b29",
+    "desktop-combined-stage2.log": "c3792687f28553681fb66b8f9fb39ec5672cb51590a15baa363aacb691aef21f"
+  }
+}
