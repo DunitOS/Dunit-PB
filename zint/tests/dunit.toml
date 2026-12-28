@@ -1,0 +1,8 @@
+schema_version = 1
+[application]
+id = "zint-qt"
+name = "Zint Barcode Studio"
+kind = "gui"
+binary = "zint-qt"
+icon = "/assets/icons/zint-qt.png"
+capabilities = []

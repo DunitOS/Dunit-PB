@@ -1,0 +1,21 @@
+--- a/backend/CMakeLists.txt
++++ b/backend/CMakeLists.txt
+@@ -122 +122 @@
+-if(NOT MSVC)
++if(NOT MSVC AND NOT CMAKE_SYSTEM_NAME STREQUAL "Dunit")
+--- a/frontend_qt/CMakeLists.txt
++++ b/frontend_qt/CMakeLists.txt
+@@ -54,0 +55,13 @@
++if(CMAKE_SYSTEM_NAME STREQUAL "Dunit")
++    include("${DUNIT_QT_PLATFORM_FILE}")
++    target_sources(${PROJECT_NAME} PRIVATE dunit-entry.cpp)
++    set_source_files_properties(main.cpp PROPERTIES COMPILE_DEFINITIONS "main=zint_gui_main")
++    foreach(plugin QSvgPlugin QSvgIconPlugin)
++        if(NOT TARGET Qt6::${plugin})
++            find_package(Qt6${plugin} 6.12.1 EXACT REQUIRED CONFIG PATHS "${DUNIT_QT_CANDIDATE}/target/lib/cmake/Qt6Gui" NO_DEFAULT_PATH)
++        endif()
++        target_link_libraries(${PROJECT_NAME} Qt6::${plugin})
++    endforeach()
++    target_link_libraries(${PROJECT_NAME} DunitQt::Platform)
++endif()
++

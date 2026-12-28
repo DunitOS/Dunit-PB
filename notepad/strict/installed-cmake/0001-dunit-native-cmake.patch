@@ -1,0 +1,31 @@
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -17,4 +17,4 @@
+-find_package(Qt6 COMPONENTS Core)
+-find_package(Qt6 COMPONENTS Gui)
+-find_package(Qt6 COMPONENTS Widgets)
+-find_package(Qt6 COMPONENTS PrintSupport)
++find_package(Qt6 6.12.1 EXACT REQUIRED COMPONENTS Core)
++find_package(Qt6 6.12.1 EXACT REQUIRED COMPONENTS Gui)
++find_package(Qt6 6.12.1 EXACT REQUIRED COMPONENTS Widgets)
++find_package(Qt6 6.12.1 EXACT REQUIRED COMPONENTS PrintSupport)
+@@ -22 +22 @@
+-if(UNIX)
++if(UNIX OR CMAKE_SYSTEM_NAME STREQUAL "Dunit")
+@@ -54 +54,12 @@
+-install(TARGETS notepad RUNTIME DESTINATION /usr/bin)
++if(CMAKE_SYSTEM_NAME STREQUAL "Dunit")
++  include("${DUNIT_QT_PLATFORM_FILE}")
++  target_sources(notepad PRIVATE dunit-entry.cpp)
++  set_source_files_properties(src/main.cpp PROPERTIES COMPILE_DEFINITIONS "main=notepad_main")
++  target_link_libraries(notepad PRIVATE DunitQt::Platform)
++endif()
++
++if(CMAKE_SYSTEM_NAME STREQUAL "Dunit")
++  install(TARGETS notepad RUNTIME DESTINATION app)
++else()
++  install(TARGETS notepad RUNTIME DESTINATION /usr/bin)
++endif()
+@@ -56 +67 @@
+-if(UNIX)
++if(UNIX AND NOT CMAKE_SYSTEM_NAME STREQUAL "Dunit")

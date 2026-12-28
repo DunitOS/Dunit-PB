@@ -1,0 +1,8 @@
+schema_version = 1
+[application]
+id = "qt_uitools"
+name = "Qt UiTools Witness"
+kind = "gui"
+binary = "qt_uitools"
+icon = "/assets/icons/calculator.rgba"
+capabilities = []

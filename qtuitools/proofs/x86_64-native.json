@@ -1,0 +1,61 @@
+{
+  "status": "PASS",
+  "application": "qt_uitools",
+  "fixture_sha256": "fcf871ba13de46489d400211611439888c329c81dcb09cd263ddde4aeab44540",
+  "kernel_sha256": "eb598f1407338a7b0af5baf4ee99339a3a4be8af415016709d263c9080368e93",
+  "wm_sha256": "144394bcf72b9283959d65eb7a918889ea890a38971a03f080ac16a4247dc99a",
+  "strict_libc_sha256": "4c018503f82c25b84898206260c2347ff4b5e54f61a284d550953e2e30b3a138",
+  "lanes": [
+    {
+      "status": "PASS",
+      "entropy": "trusted=not-ready source=none",
+      "strict_initial_stack": 1048576,
+      "strict_guard": 4096,
+      "initial_qthread_main": true,
+      "native_wid_stable": true,
+      "iso_sha256": "69da883a11ac370038215279fbe6eccf06646c02a6075ef15f6eef1849c50f47",
+      "serial_sha256": "6c98b7d6848dc595be2224defbd93510974f188d3d73de6eee601375711c9f6a",
+      "root": [
+        300,
+        134,
+        400,
+        180
+      ],
+      "changed_label_pixels": 14700,
+      "screenshots": {
+        "clicked.png": "9ea98292616cce377a0ab48ee23392d462235e8ae003ba9154af02de53ac23ec",
+        "closed.png": "2dfef4a460630a43fc66c77f8f6713263c2d498e13b270826d2abf13fc76e338",
+        "initial.png": "c1ab403331120f2fa70dd6381191a840bc9315002936a46375bd1b7184b53d0c"
+      },
+      "serial_at_acceptance_sha256": "6c98b7d6848dc595be2224defbd93510974f188d3d73de6eee601375711c9f6a",
+      "serial_bytes": 9164
+    },
+    {
+      "status": "PASS",
+      "entropy": "trusted=ready source=virtio",
+      "strict_initial_stack": 1048576,
+      "strict_guard": 4096,
+      "initial_qthread_main": true,
+      "native_wid_stable": true,
+      "iso_sha256": "69da883a11ac370038215279fbe6eccf06646c02a6075ef15f6eef1849c50f47",
+      "serial_sha256": "80e1a600a38514219eb73206641508ffdc062cb5998a1c837e9a8d34a2ac09d2",
+      "root": [
+        300,
+        134,
+        400,
+        180
+      ],
+      "changed_label_pixels": 14700,
+      "screenshots": {
+        "clicked.png": "9ea98292616cce377a0ab48ee23392d462235e8ae003ba9154af02de53ac23ec",
+        "closed.png": "4014e32275dc4f9f18673bc56e55874226cddd7ed53715581d1cf931662e9846",
+        "initial.png": "c1ab403331120f2fa70dd6381191a840bc9315002936a46375bd1b7184b53d0c"
+      },
+      "serial_at_acceptance_sha256": "80e1a600a38514219eb73206641508ffdc062cb5998a1c837e9a8d34a2ac09d2",
+      "serial_bytes": 9161
+    }
+  ],
+  "source_sha256": "0d3d1a7eba32d1477f36211fb527c2c75f60cb10f3ddc41fdb804fd94147b640",
+  "module_sha256": "21a4403150c4120e34ef14186fab62e392bd309d39c7f1cb286f6df8dce03dbc",
+  "scope": "Original Qt UiTools, generated trusted local .ui using actual loader-created widget tree and XML connection, real native QMP button click reveals label, independent framebuffer, actual red close and ordinary Qt main 1MiB/4K. No custom plugins, full Designer, arbitrary .ui, GPU/ARM/physical or broad security."
+}

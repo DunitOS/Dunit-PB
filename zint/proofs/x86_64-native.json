@@ -1,0 +1,87 @@
+{
+  "status": "PASS",
+  "application": "Zint Barcode Studio 2.16.0",
+  "upstream_commit": "55541e139e62b9209b71cd9b0ba9010cec28b1d9",
+  "source_sha256": "9f09d2ba0838291188fb9fdea36a864b5e1fdd9c1ff9eb1ac673fa38dbfe69cc",
+  "fixture_sha256": "92e95316adeb70cec4a0722368f705ef92210bed2a4eab4153071e1cdf6c4c38",
+  "static_backend_sha256": "5659f3d6c9d687e3e8700e95ae181cd210ff335228da8d6f6507430eb55011ff",
+  "native_qt_backend_sha256": "79e7a56b6bdcb1448bd29296f95a8a3e0d6d84a1180c43d9e6f855c4d27aab45",
+  "kernel_sha256": "eb598f1407338a7b0af5baf4ee99339a3a4be8af415016709d263c9080368e93",
+  "wm_sha256": "144394bcf72b9283959d65eb7a918889ea890a38971a03f080ac16a4247dc99a",
+  "iso_sha256": "ae94accfb1533b1a0cf49a5a1c65288bfe4e020e4e3c9327d3b585d6ebad4dc4",
+  "strict_libc_sha256": "4c018503f82c25b84898206260c2347ff4b5e54f61a284d550953e2e30b3a138",
+  "host_oracle_modules_sha256": "09a6d6239ea8d61a55d99a87f846a726d708d48a7c69e70e525846fb5954eef0",
+  "lanes": [
+    {
+      "status": "PASS",
+      "entropy": "trusted=not-ready source=none",
+      "ordinary_initial_thread": true,
+      "initial_stack": 1048576,
+      "guard": 4096,
+      "code128_modules": 255,
+      "qr_modules": 625,
+      "payload": "dunit local test 123",
+      "code128_bounds": [
+        315,
+        1071,
+        250
+      ],
+      "qr_bounds": [
+        573,
+        164,
+        814,
+        405
+      ],
+      "code128_mismatches": 0,
+      "qr_mismatches": 0,
+      "screenshots": {
+        "before.png": "c1ed5913e31b489bfcea9d46a187212856cc84ebe2597aa02bf516d3c57b37e0",
+        "closed.png": "dcc9d1eae6be20362a8c5f5f4ce6249e66de7bae8351c95476824ac9d2224b8a",
+        "code128.png": "62ffda1123fc25d324f39d1e57e0e90389310411597c4adc76fe7a945c171c59",
+        "qrcode.png": "6619bcc2f5f1bb74a878b53ca83be3bddae0b207b94cd6e641b7f0ffbf6a7f4f",
+        "qrcode2.png": "4addbb3c4498693400f7521364f7ea725c21e2e9b00230f5b810d6beeee5a34e",
+        "symbology-home.png": "475590b33ff32b99753b96e7a2ae321d2a2b8794ca6751bc52fd425da6ac947c",
+        "symbology-menu.png": "2f84ae5a0a1a60eb6721ca5bde6e855b18bda9484e683b06902188c4049a1fdd",
+        "symbology-menu2.png": "17e342d26a09722078478ae1125a6119f323b14f60938a9083cc0b745fb8dfd5"
+      },
+      "serial_sha256": "87967551b58da4c35056ab90f5b2216e1871b8af2b4372bcec0499f1592c46d5",
+      "serial_bytes": 13412
+    },
+    {
+      "status": "PASS",
+      "entropy": "trusted=ready source=virtio",
+      "ordinary_initial_thread": true,
+      "initial_stack": 1048576,
+      "guard": 4096,
+      "code128_modules": 255,
+      "qr_modules": 625,
+      "payload": "dunit local test 123",
+      "code128_bounds": [
+        315,
+        1071,
+        250
+      ],
+      "qr_bounds": [
+        559,
+        150,
+        828,
+        419
+      ],
+      "code128_mismatches": 0,
+      "qr_mismatches": 0,
+      "screenshots": {
+        "before.png": "bc679b9da2bdb5357c9fc535b356c9a6cf7c55481c8c757273e245fcbb30653a",
+        "closed.png": "4551c7f975dd6ffafbd62c318820e09eaa809c91501764b7c1f04af0f8f734af",
+        "code128.png": "a130e4990211d6ac1dea9d7b4bc279a5f9c15a8e3bd39dd320eec6579044d707",
+        "qrcode.png": "24fa9b32bd2288e633a5e471af50e166b4223bc5831c21991ba7ec0a6553b0f6",
+        "qrcode2.png": "98c0002c266ffd55826b49b29692b96c75ba1d99b1a7bdc81d2ca44db6215ad8",
+        "symbology-home.png": "92d957aa6064a223d3ff2478a72e1afc3596640c66a55d64e7f190d23a4da09a",
+        "symbology-menu.png": "7db642b59258cf074d15a2d1f59fc8ccada2d2fca6291524023290781adf26f2",
+        "symbology-menu2.png": "28e39125d48d0887ce0c51a3751e054f7154735d7a9bbccce36ca26befd2e7fa"
+      },
+      "serial_sha256": "1374e781b9ce5b902fa78b29e513570edc9872e2fa81132e1be749f49d39feeb",
+      "serial_bytes": 13409
+    }
+  ],
+  "scope": "Original Zint Barcode Studio installed Qt static x86 build, GS1 syntax engine and PNG disabled, actual Code128 and QR data entry/preview matrices match separately built host upstream exact module oracle, actual native popup/selection and red close, normal initial pthread/1MiB/4K guard. No save/export/clipboard/PNG/GS1 engine or all symbologies, physical/ARM/full desktop or installed baseline claim."
+}

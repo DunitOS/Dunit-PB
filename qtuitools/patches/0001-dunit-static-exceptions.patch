@@ -1,0 +1,7 @@
+--- a/src/uitools/CMakeLists.txt
++++ b/src/uitools/CMakeLists.txt
+@@ -35,0 +36,4 @@
++if(DUNIT AND DUNIT_RUNTIME_MODE STREQUAL "static" AND NOT BUILD_SHARED_LIBS)
++    qt_internal_set_exceptions_flags(UiTools TRUE)
++endif()
++

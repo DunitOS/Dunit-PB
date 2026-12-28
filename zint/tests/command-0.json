@@ -1,0 +1,1 @@
+[{"click": [590, 542]}, {"key": ["ctrl", "a"]}, {"text": "dunit local test 123"}, {"move": [10, 40]}, {"delay": 1.5}, {"screenshot": "code128"}]
