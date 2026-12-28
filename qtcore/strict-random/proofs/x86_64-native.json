@@ -1,0 +1,38 @@
+{
+  "status": "PASS separate strict native QRandomGenerator fail-closed profile",
+  "core_sha256": "3a646894ec2c9c57ea9229cfa98ee7ea9be83654b34618702819c37b93505592",
+  "patch_sha256": "6423586cf05cd86a57f42f33a8289e848e06a1f63b40448ea1f70272ae8122f6",
+  "fixture_sha256": "21d4a9b812367151ecbf930a071185a27bfbc1d06210af9fce9a7d5a86e23f7b",
+  "kernel_sha256": "eb598f1407338a7b0af5baf4ee99339a3a4be8af415016709d263c9080368e93",
+  "iso_sha256": "a52117babeb069f4097cddb6e297ccfaca954ff47b6c2e1275ad5697d59f3027",
+  "getentropy": true,
+  "randomgenerator_disable_fallback": true,
+  "lanes": [
+    {
+      "status": "PASS ordinary trusted random request",
+      "trusted_entropy_lane": true,
+      "entropy": "trusted=ready source=virtio",
+      "exit_kind": 0,
+      "exit_code": 0,
+      "random_values_recorded": false,
+      "fixture_main_reached": true,
+      "iso_sha256": "a52117babeb069f4097cddb6e297ccfaca954ff47b6c2e1275ad5697d59f3027",
+      "serial_sha256": "f2c75ce040d332ddf97df06481baf6dfe70b249a240fbf571f48dbd6090bfc18",
+      "serial_bytes": 8353
+    },
+    {
+      "status": "PASS explicit refusal without trusted entropy",
+      "trusted_entropy_lane": false,
+      "entropy": "trusted=not-ready source=none",
+      "exit_kind": 6,
+      "exit_code": -6,
+      "random_values_recorded": false,
+      "fixture_main_reached": false,
+      "iso_sha256": "a52117babeb069f4097cddb6e297ccfaca954ff47b6c2e1275ad5697d59f3027",
+      "serial_sha256": "101dccabb4c02a36f055832306e9b0e6287ae6bba0bb40bce64eaef9e00f9c5e",
+      "serial_bytes": 8237
+    }
+  ],
+  "first_host_oracle": "Default startup refused before main (diagnostic, actual signal 6 and reaped). Initial host driver incorrectly required a main marker in both lanes; it was stopped after observed refusal and replayed same ISO with corrected expected ordinary startup refusal. No guest or source changes between lanes.",
+  "scope": "Release static QtCore candidate, actual native source readiness and explicit refusal; no random data recorded; not full crypto conformance, broad security, HTTPS, GUI, ARM, installed baseline or physical claim."
+}

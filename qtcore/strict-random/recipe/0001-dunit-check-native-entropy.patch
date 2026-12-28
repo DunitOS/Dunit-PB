@@ -1,0 +1,50 @@
+--- a/src/corelib/global/qrandom.cpp
++++ b/src/corelib/global/qrandom.cpp
+@@ -15,6 +15,11 @@
+ 
+ #include <errno.h>
+ 
++#if defined(Q_OS_DUNIT) && QT_CONFIG(getentropy)
++#  include <cstdlib>
++#  include <unistd.h>
++#endif
++
+ #if QT_CONFIG(getauxval)
+ #  include <sys/auxv.h>
+ #endif
+@@ -70,6 +75,16 @@
+ struct QRandomGenerator::SystemGenerator
+ {
+ #if QT_CONFIG(getentropy)
++#ifdef Q_OS_DUNIT
++    static void requireEntropy(int result) noexcept
++    {
++        if (result != 0) {
++            static constexpr char msg[] = "QRandomGenerator: native entropy unavailable; terminating.\n";
++            (void)::write(STDERR_FILENO, msg, sizeof(msg) - 1);
++            std::abort();
++        }
++    }
++#endif
+     static qsizetype fillBuffer(void *buffer, qsizetype count) noexcept
+     {
+         // getentropy can read at most 256 bytes, so break the reading
+@@ -77,12 +92,18 @@
+         while (count - read > 256) {
+             // getentropy can't fail under normal circumstances
+             int ret = getentropy(reinterpret_cast<uchar *>(buffer) + read, 256);
++#ifdef Q_OS_DUNIT
++            requireEntropy(ret);
++#endif
+             Q_ASSERT(ret == 0);
+             Q_UNUSED(ret);
+             read += 256;
+         }
+ 
+         int ret = getentropy(reinterpret_cast<uchar *>(buffer) + read, count - read);
++#ifdef Q_OS_DUNIT
++        requireEntropy(ret);
++#endif
+         Q_ASSERT(ret == 0);
+         Q_UNUSED(ret);
+         return count;

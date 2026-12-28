@@ -1,0 +1,8 @@
+schema_version=1
+[application]
+id="qt_random_strict"
+name="Qt native random availability"
+kind="gui"
+binary="qt_random_strict"
+icon="/assets/icons/monitor.rgba"
+capabilities=[]
