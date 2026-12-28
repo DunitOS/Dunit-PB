@@ -1,0 +1,17 @@
+{
+  "independent_git": "git version 2.56.1",
+  "pack_sha256": "6e79b9759d5f6432aa07f8d9840c2dd2693f14682feeb385ce784f6bd0bfc3cd",
+  "native_index_sha256": "2b01ba9172ef4e9005a1fb13985df0d647d12a3facc78607da56ec3b6286b0c0",
+  "reference_index_sha256": "2b01ba9172ef4e9005a1fb13985df0d647d12a3facc78607da56ec3b6286b0c0",
+  "byte_exact": 1184,
+  "pack_sha1": "4faee3b4320a475b9a71b6aaf691a95c247ef90a",
+  "verify_pack": [
+    "d64fecd154d05207aae96aecb400293e82181b69 commit 207 138 12",
+    "2375e37986d9507b193b3a57c152472e7479a7eb tree   75 79 150",
+    "1d48a08d5ef401ce8f33df2d4dc4c8e271214d57 blob   23142 10972 229",
+    "13ceb157648a7b99ee53578c6dff3a202603ac5f blob   27 36 11201 1 1d48a08d5ef401ce8f33df2d4dc4c8e271214d57",
+    "non delta: 3 objects",
+    "chain length = 1: 1 object",
+    "native.pack: ok"
+  ]
+}

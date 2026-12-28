@@ -1,0 +1,110 @@
+--- a/builtin/pack-objects.c
++++ b/builtin/pack-objects.c
+@@ -47,6 +47,11 @@
+ #include "blob.h"
+ #include "tree.h"
+ #include "path-walk.h"
++#include "dunit-private-init.h"
++#include "setup.h"
++#include "dunit-private-pack.h"
++#include "dunit-private-storage.h"
++#include <dunit/abi_query.h>
+ 
+ /*
+  * Objects we are going to pack are collected in the `to_pack` structure.
+@@ -55,6 +60,20 @@
+  */
+ static struct packing_data to_pack;
+ 
++/* Explicit native object-list pack backend. Authenticated scope reads each
++ * actual loose object once; upstream writer consumes these verified bytes. */
++#define DUNIT_PRIVATE_PACK_LIST_MAX 32u
++struct private_pack_item {
++	struct object_id oid;
++	enum object_type type;
++	void *data;
++	size_t len;
++};
++static struct private_pack_item private_items[DUNIT_PRIVATE_PACK_LIST_MAX];
++static size_t private_item_count, private_item_cursor;
++static int private_pack_output;
++
++
+ static inline struct object_entry *oe_delta(
+ 		const struct packing_data *pack,
+ 		const struct object_entry *e)
+@@ -527,7 +546,17 @@
+ 	const unsigned hashsz = the_hash_algo->rawsz;
+ 
+ 	if (!usable_delta) {
+-		if (oe_type(entry) == OBJ_BLOB &&
++		if (private_pack_output) {
++			if (private_item_cursor >= private_item_count)
++				BUG("private pack item cursor");
++			struct private_pack_item *item = &private_items[private_item_cursor++];
++			if (!oideq(&item->oid, &entry->idx.oid) || !item->data)
++				BUG("private pack item mismatch");
++			buf = item->data;
++			item->data = NULL;
++			type = item->type;
++			size = item->len;
++		} else if (oe_type(entry) == OBJ_BLOB &&
+ 		    oe_size_greater_than(&to_pack, entry,
+ 					 repo_settings_get_big_file_threshold(the_repository)) &&
+ 		    (st = odb_stream_from_object(the_repository->objects, &entry->idx.oid,
+@@ -5582,3 +5611,55 @@
+ 
+ 	return 0;
+ }
++
++int dunit_private_pack_objects(int argc, const char **argv)
++{
++	/* Actual normal pack-objects list mode options, restricted to non-delta
++	 * stdout packs. OID list arrives over a real native ordinary pipe. */
++	if (argc != 5 || strcmp(argv[1], "--stdout") || strcmp(argv[2], "--window=0") ||
++	    strcmp(argv[3], "--no-reuse-delta") || strcmp(argv[4], "--no-reuse-object"))
++		die("private pack-objects requires --stdout --window=0 --no-reuse-delta --no-reuse-object");
++	const char *const env[] = { "GIT_WORK_TREE", "GIT_COMMON_DIR", "GIT_NAMESPACE", "GIT_PREFIX", "GIT_OBJECT_DIRECTORY", "GIT_ALTERNATE_OBJECT_DIRECTORIES", "GIT_CONFIG", "GIT_CONFIG_SYSTEM", "GIT_CONFIG_PARAMETERS", "GIT_CONFIG_COUNT", NULL };
++	for (size_t i = 0; env[i]; i++) if (getenv(env[i])) die("private pack-objects does not support %s", env[i]);
++	const char *global = getenv("GIT_CONFIG_GLOBAL"), *nosystem = getenv("GIT_CONFIG_NOSYSTEM");
++	if (!global || strcmp(global,"/dev/null") || !nosystem || strcmp(nosystem,"1") || startup_info->have_repository)
++		die("private pack-objects requires explicit config isolation and no ambient repository");
++	if (syscall(SYS_ABI_QUERY,DUNIT_ABI_QUERY_DESCRIPTOR_KIND_V1,0) != DUNIT_DESCRIPTOR_KIND_PIPE ||
++	    syscall(SYS_ABI_QUERY,DUNIT_ABI_QUERY_DESCRIPTOR_KIND_V1,1) != DUNIT_DESCRIPTOR_KIND_PIPE)
++		die("private pack-objects requires actual stdin/stdout pipes");
++	struct dunit_ws_scope scope;
++	char native[DUNIT_WS_NATIVE_PATH_MAX+1];
++	if (dunit_ws_scope_start(&scope) < 0 ||
++	    dunit_ws_scope_resolve(&scope,getenv("GIT_DIR"),0,native) < 0)
++		die_errno("cannot open private pack repository");
++	char *slash = strchr(native,'/');
++	if (!slash || slash==native || strcmp(slash,"/.git"))
++		die("private pack-objects requires a top-level native worktree .git path");
++	*slash=0;
++	if (dunit_ws_scope_chdir(&scope,native)<0 || dunit_ws_scope_owner(&scope,".")!=1)
++		die_errno("cannot enter owned private worktree");
++	dunit_private_validate_repo_config(&scope);
++	if (!the_repository->initialized) initialize_repository(the_repository);
++	repo_set_hash_algo(the_repository,GIT_HASH_SHA1);
++	char line[44];
++	while (fgets(line,sizeof(line),stdin)) {
++		if (private_item_count >= DUNIT_PRIVATE_PACK_LIST_MAX || strlen(line)!=41 || line[40]!='\n')
++			die("private pack object list requires 1..32 exact SHA-1 IDs");
++		line[40]=0;
++		struct private_pack_item *item=&private_items[private_item_count];
++		if (get_oid_hex(line,&item->oid)<0 || is_null_oid(&item->oid)) die("invalid private pack object ID");
++		for (size_t i=0;i<private_item_count;i++) if (oideq(&private_items[i].oid,&item->oid)) die("duplicate private pack object ID");
++		item->data=dunit_private_read_object_any(&scope,&item->oid,&item->type,&item->len);
++		private_item_count++;
++	}
++	if (ferror(stdin) || !private_item_count) die("empty or unreadable private pack object list");
++	private_pack_output=1;
++	struct hashfile *f=hashfd(the_repository->hash_algo,1,"<private pack stdout>");
++	write_pack_header(f,(uint32_t)private_item_count);
++	for (size_t i=0;i<private_item_count;i++) {
++		struct object_entry entry={0};
++		oidcpy(&entry.idx.oid,&private_items[i].oid);
++		if (write_no_reuse_object(f,&entry,0,0)<=0) die("cannot write private packed object");
++	}
++	return finalize_hashfile(f,NULL,FSYNC_COMPONENT_NONE,CSUM_HASH_IN_STREAM|CSUM_CLOSE);
++}

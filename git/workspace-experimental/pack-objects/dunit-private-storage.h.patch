@@ -1,0 +1,8 @@
+--- a/dunit-private-storage.h
++++ b/dunit-private-storage.h
+@@ -7,4 +7,5 @@
+ void dunit_private_publish_object(struct dunit_ws_scope *,enum object_type,const void *,size_t,struct object_id *);
+ unsigned char *dunit_private_read_object(struct dunit_ws_scope *,const struct object_id *,enum object_type,size_t *);
+ void dunit_private_validate_repo_config(struct dunit_ws_scope *);
++unsigned char *dunit_private_read_object_any(struct dunit_ws_scope *,const struct object_id *,enum object_type *,size_t *);
+ #endif

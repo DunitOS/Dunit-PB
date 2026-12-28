@@ -1,0 +1,228 @@
+--- a/builtin/index-pack.c
++++ b/builtin/index-pack.c
+@@ -1,6 +1,12 @@
+ #define USE_THE_REPOSITORY_VARIABLE
+ #define DISABLE_SIGN_COMPARE_WARNINGS
+ 
++#include "dunit-private-init.h"
++#include "dunit-private-pack.h"
++#include "dunit-workspace-path.h"
++#include <dunit/abi_query.h>
++#include <dunit/workspace.h>
++
+ #include "builtin.h"
+ #include "config.h"
+ #include "delta.h"
+@@ -153,6 +159,42 @@
+ static struct git_hash_ctx input_ctx;
+ static uint32_t input_crc32;
+ static int input_fd, output_fd;
++
++/* Explicit experimental native workspace path only; no ambient fallback. */
++#define DUNIT_PACK_MAX (256u * 1024u)
++#define DUNIT_PACK_OBJECT_MAX (64u * 1024u)
++#define DUNIT_PACK_COUNT_MAX 32u
++static int private_pack;
++static struct dunit_ws_scope private_scope;
++static uint64_t private_pack_size;
++static char private_index_lock[DUNIT_WS_SCOPED_PATH_MAX + 6];
++static ssize_t private_pread(int fd, void *buf, size_t count, off_t off)
++{
++	if (off < 0 || count > 65536) { errno = EINVAL; return -1; }
++	return syscall(SYS_WORKSPACE_OP, (unsigned long)DUNIT_WORKSPACE_READ_FD_AT,
++		       (unsigned long)fd, 0UL, (unsigned long)(uintptr_t)buf,
++		       (unsigned long)count, (unsigned long)off);
++}
++/* Check the two standard delta size varints before upstream patch_delta's
++ * allocation. This private profile accepts only bounded self-contained data. */
++static void private_check_delta(const void *raw, size_t len)
++{
++	const unsigned char *p = raw, *end = p + len;
++	for (unsigned field = 0; field < 2; field++) {
++		unsigned value = 0, shift = 0;
++		for (;;) {
++			if (p == end || shift > 14)
++				die("private pack delta size exceeds profile");
++			unsigned byte = *p++;
++			value |= (byte & 127u) << shift;
++			if (!(byte & 128u)) break;
++			shift += 7;
++		}
++		if (value > DUNIT_PACK_OBJECT_MAX)
++			die("private pack delta size exceeds profile");
++	}
++}
++
+ static const char *curr_pack;
+ 
+ /*
+@@ -370,7 +412,18 @@
+ 		}
+ 		nothread_data.pack_fd = output_fd;
+ 	} else {
+-		input_fd = xopen(pack_name, O_RDONLY);
++		if (private_pack) {
++			struct dunit_ws_meta m;
++			input_fd = dunit_ws_scope_open(&private_scope, pack_name, O_RDONLY | O_CLOEXEC, 0);
++			if (input_fd < 0 || dunit_ws_meta_fd(input_fd, &m) < 0)
++				die_errno("cannot open private pack");
++			if (syscall(SYS_ABI_QUERY, DUNIT_ABI_QUERY_DESCRIPTOR_KIND_V1, input_fd) != DUNIT_DESCRIPTOR_KIND_REGULAR ||
++			    m.kind != DUNIT_WS_REGULAR || m.owner != private_scope.owner ||
++			    m.size < sizeof(struct pack_header) + 20 || m.size > DUNIT_PACK_MAX)
++				die("unsupported private pack descriptor or size");
++			private_pack_size = m.size;
++		} else
++			input_fd = xopen(pack_name, O_RDONLY);
+ 		output_fd = -1;
+ 		nothread_data.pack_fd = input_fd;
+ 	}
+@@ -392,6 +445,8 @@
+ 	hdr += 4;
+ 
+ 	nr_objects = get_be32(hdr);
++	if (private_pack && (nr_objects <= 0 || nr_objects > DUNIT_PACK_COUNT_MAX))
++		die("private pack object count exceeds profile");
+ 	use(sizeof(struct pack_header));
+ }
+ 
+@@ -547,6 +602,8 @@
+ 		shift += 7;
+ 	}
+ 	obj->size = size;
++	if (private_pack && (size > DUNIT_PACK_OBJECT_MAX || obj->type == OBJ_REF_DELTA))
++		die("private pack supports bounded non-thin offset-delta objects only");
+ 
+ 	switch (obj->type) {
+ 	case OBJ_REF_DELTA:
+@@ -607,7 +664,8 @@
+ 
+ 	do {
+ 		ssize_t n = (len < 64*1024) ? (ssize_t)len : 64*1024;
+-		n = xpread(get_thread_data()->pack_fd, inbuf, n, from);
++		n = private_pack ? private_pread(get_thread_data()->pack_fd, inbuf, n, from) :
++			xpread(get_thread_data()->pack_fd, inbuf, n, from);
+ 		if (n < 0)
+ 			die_errno(_("cannot pread pack file"));
+ 		if (!n)
+@@ -1013,6 +1071,7 @@
+ 			obj = c->obj;
+ 			base = get_base_data(c->base);
+ 			raw = get_data_from_pack(obj);
++			if (private_pack) private_check_delta(raw, obj->size);
+ 			c->data = patch_delta(
+ 				base, c->base->size,
+ 				raw, obj->size,
+@@ -1061,6 +1120,7 @@
+ 		obj_stat[i].base_object_no = j;
+ 	}
+ 	delta_data = get_data_from_pack(delta_obj);
++	if (private_pack) private_check_delta(delta_data, delta_obj->size);
+ 	assert(base->data);
+ 	result_data = patch_delta(base->data, base->size,
+ 				  delta_data, delta_obj->size, &result_size);
+@@ -1299,11 +1359,19 @@
+ 	use(the_hash_algo->rawsz);
+ 
+ 	/* If input_fd is a file, we should have reached its end now. */
+-	if (fstat(input_fd, &st))
+-		die_errno(_("cannot fstat packfile"));
+-	if (S_ISREG(st.st_mode) &&
+-			lseek(input_fd, 0, SEEK_CUR) - input_len != st.st_size)
+-		die(_("pack has junk at the end"));
++	if (private_pack) {
++		struct dunit_ws_meta m;
++		off_t cursor = lseek(input_fd, 0, SEEK_CUR);
++		if (cursor < 0 || dunit_ws_meta_fd(input_fd, &m) < 0 ||
++		    m.size != private_pack_size || cursor < input_len ||
++		    (uint64_t)(cursor - input_len) != m.size)
++			die("private pack size or end-of-file mismatch");
++	} else {
++		if (fstat(input_fd, &st))
++			die_errno(_("cannot fstat packfile"));
++		if (S_ISREG(st.st_mode) && lseek(input_fd, 0, SEEK_CUR) - input_len != st.st_size)
++			die(_("pack has junk at the end"));
++	}
+ 
+ 	for (i = 0; i < nr_objects; i++) {
+ 		struct object_entry *obj = &objects[i];
+@@ -1920,7 +1988,8 @@
+ 
+ 	reset_pack_idx_option(&opts);
+ 	opts.flags |= WRITE_REV;
+-	repo_config(the_repository, git_index_pack_config, &opts);
++	if (!private_pack)
++		repo_config(the_repository, git_index_pack_config, &opts);
+ 	if (prefix && chdir(prefix))
+ 		die(_("Cannot come back to cwd"));
+ 
+@@ -2055,7 +2124,7 @@
+ 		read_idx_option(&opts, index_name);
+ 		opts.flags |= WRITE_IDX_VERIFY | WRITE_IDX_STRICT;
+ 	}
+-	if (strict)
++	if (strict || private_pack)
+ 		opts.flags |= WRITE_IDX_STRICT;
+ 
+ 	if (HAVE_THREADS && !nr_threads) {
+@@ -2100,7 +2169,13 @@
+ 	ALLOC_ARRAY(idx_objects, nr_objects);
+ 	for (i = 0; i < nr_objects; i++)
+ 		idx_objects[i] = &objects[i].idx;
+-	curr_index = write_idx_file(the_repository, index_name, idx_objects,
++	if (private_pack) {
++		int fd = dunit_ws_scope_open(&private_scope, private_index_lock, O_WRONLY | O_CREAT | O_EXCL | O_CLOEXEC, 0600);
++		if (fd < 0) die_errno("cannot acquire private pack index lock");
++		curr_index = dunit_private_write_idx_fd(the_repository, index_name, fd,
++				idx_objects, nr_objects, &opts, pack_hash);
++	} else
++		curr_index = write_idx_file(the_repository, index_name, idx_objects,
+ 				    nr_objects, &opts, pack_hash);
+ 	if (rev_index)
+ 		curr_rev_index = write_rev_file(the_repository, rev_index_name,
+@@ -2108,7 +2183,11 @@
+ 						pack_hash, opts.flags);
+ 	free(idx_objects);
+ 
+-	if (!verify)
++	if (private_pack) {
++		if (close(input_fd) < 0 || dunit_ws_scope_publish(&private_scope, private_index_lock, index_name) < 0)
++			die_errno("cannot publish private pack index");
++		printf("%s\n", hash_to_hex(pack_hash));
++	} else if (!verify)
+ 		final(pack_name, curr_pack,
+ 		      index_name, curr_index,
+ 		      rev_index_name, curr_rev_index,
+@@ -2155,3 +2234,33 @@
+ 
+ 	return 0;
+ }
++
++int dunit_private_index_pack_requested(int argc,const char **argv)
++{
++	for (int i=1;i<argc;i++) if (dunit_private_workspace_requested(argv[i])) return 1;
++	return 0;
++}
++int dunit_private_index_pack(int argc,const char **argv)
++{
++	/* Only this explicit ordinary upstream syntax is enabled in the profile. */
++	if (argc != 7 || strcmp(argv[1], "--object-format=sha1") ||
++	    strcmp(argv[2], "--threads=1") || strcmp(argv[3], "--no-rev-index") ||
++	    strcmp(argv[4], "-o") || !dunit_private_workspace_requested(argv[5]) ||
++	    !dunit_private_workspace_requested(argv[6]))
++		die("private index-pack requires --object-format=sha1 --threads=1 --no-rev-index -o <private.idx> <private.pack>");
++	const char *const env[] = { "GIT_DIR", "GIT_WORK_TREE", "GIT_COMMON_DIR", "GIT_CONFIG", "GIT_CONFIG_SYSTEM", "GIT_CONFIG_PARAMETERS", "GIT_CONFIG_COUNT", "GIT_FORCE_THREADS", "GIT_OBJECT_DIRECTORY", "GIT_ALTERNATE_OBJECT_DIRECTORIES", NULL };
++	for (size_t i=0;env[i];i++) if (getenv(env[i])) die("private index-pack does not support %s",env[i]);
++	const char *global=getenv("GIT_CONFIG_GLOBAL"),*nosystem=getenv("GIT_CONFIG_NOSYSTEM");
++	if (!global || strcmp(global,"/dev/null") || !nosystem || strcmp(nosystem,"1"))
++		die("private index-pack requires GIT_CONFIG_GLOBAL=/dev/null and GIT_CONFIG_NOSYSTEM=1");
++	if (startup_info->have_repository) die("private index-pack refuses an ambient repository context");
++	if (dunit_ws_scope_start(&private_scope) < 0) die_errno("cannot admit private pack workspace");
++	struct dunit_ws_meta m;
++	if (dunit_ws_scope_meta(&private_scope,argv[5],&m)==0 || errno!=ENOENT)
++		die("private pack index must be new");
++	if (snprintf(private_index_lock,sizeof private_index_lock,"%s.lock",argv[5]) >= (int)sizeof private_index_lock)
++		die("private pack index path too long");
++	if (!the_repository->initialized) initialize_repository(the_repository);
++	private_pack=1; max_input_size=DUNIT_PACK_MAX;
++	return cmd_index_pack(argc,argv,NULL,NULL);
++}

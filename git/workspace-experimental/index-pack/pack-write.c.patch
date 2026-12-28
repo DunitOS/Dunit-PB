@@ -1,0 +1,62 @@
+--- a/pack-write.c
++++ b/pack-write.c
+@@ -13,6 +13,7 @@
+ #include "path.h"
+ #include "repository.h"
+ #include "strbuf.h"
++#include "dunit-private-pack.h"
+ 
+ void reset_pack_idx_option(struct pack_idx_option *opts)
+ {
+@@ -54,10 +55,10 @@
+  * The *sha1 contains the pack content SHA1 hash.
+  * The objects array passed in will be sorted by SHA1 on exit.
+  */
+-const char *write_idx_file(struct repository *repo,
++static const char *write_idx_file_impl(struct repository *repo,
+ 			   const char *index_name, struct pack_idx_entry **objects,
+ 			   int nr_objects, const struct pack_idx_option *opts,
+-			   const unsigned char *sha1)
++			   const unsigned char *sha1, int native_fd)
+ {
+ 	struct hashfile *f;
+ 	struct pack_idx_entry **sorted_by_sha, **list, **last;
+@@ -78,7 +79,10 @@
+ 	else
+ 		sorted_by_sha = list = last = NULL;
+ 
+-	if (opts->flags & WRITE_IDX_VERIFY) {
++	if (native_fd >= 0) {
++		assert(index_name && !(opts->flags & WRITE_IDX_VERIFY));
++		f = hashfd(repo->hash_algo, native_fd, index_name);
++	} else if (opts->flags & WRITE_IDX_VERIFY) {
+ 		assert(index_name);
+ 		f = hashfd_check(repo->hash_algo, index_name);
+ 	} else {
+@@ -175,10 +179,25 @@
+ 	hashwrite(f, sha1, repo->hash_algo->rawsz);
+ 	finalize_hashfile(f, NULL, FSYNC_COMPONENT_PACK_METADATA,
+ 			  CSUM_HASH_IN_STREAM | CSUM_CLOSE |
+-			  ((opts->flags & WRITE_IDX_VERIFY) ? 0 : CSUM_FSYNC));
++			  ((native_fd >= 0 || (opts->flags & WRITE_IDX_VERIFY)) ? 0 : CSUM_FSYNC));
+ 	return index_name;
+ }
+ 
++const char *write_idx_file(struct repository *repo, const char *name,
++			   struct pack_idx_entry **objects, int nr_objects,
++			   const struct pack_idx_option *opts, const unsigned char *sha1)
++{
++	return write_idx_file_impl(repo, name, objects, nr_objects, opts, sha1, -1);
++}
++
++const char *dunit_private_write_idx_fd(struct repository *repo, const char *name, int fd,
++			   struct pack_idx_entry **objects, int nr_objects,
++			   const struct pack_idx_option *opts, const unsigned char *sha1)
++{
++	assert(fd >= 0);
++	return write_idx_file_impl(repo, name, objects, nr_objects, opts, sha1, fd);
++}
++
+ static int pack_order_cmp(const void *va, const void *vb, void *ctx)
+ {
+ 	struct pack_idx_entry **objects = ctx;

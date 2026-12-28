@@ -1,0 +1,69 @@
+{
+  "pack_bytes": 373,
+  "index_bytes": 1212,
+  "pack_sha1": "b666b2939c9b064117dce1f7037d1d6a46824215",
+  "pack_sha256": "5148cd2f8456fc9a9d355cee91f33ded36e962d26fedc9233f6e13e41c225b4b",
+  "index_sha256": "a87a2f252de0963e5b71b254f8bc6f58aba1cd802498be733a21d83a1d4f596b",
+  "objects": [
+    "1ed71d432bbf3f20fb8c32ae4fff031c200539cb",
+    "5f913dc1d15d02b4b0a93ac65b48bd4c75987186",
+    "97a2d841ba34d790cb351004f48c1a11ec74d4fc",
+    "98b4d44399b6dc503c86eda5e4da7ddbe35803f3",
+    "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+  ],
+  "commit": "5f913dc1d15d02b4b0a93ac65b48bd4c75987186",
+  "checks": [
+    {
+      "independent_index_pack": "native idx byte-exact"
+    },
+    {
+      "independent_pack_objects_byte_exact": true,
+      "host_pack_sha256": "5148cd2f8456fc9a9d355cee91f33ded36e962d26fedc9233f6e13e41c225b4b"
+    },
+    {
+      "packed_object": "1ed71d432bbf3f20fb8c32ae4fff031c200539cb",
+      "type": "blob",
+      "bytes": 42,
+      "sha256": "58eb91593a2609f218803a0e039f43ec8cecdd0699ebc7548436fabff66b1fb1"
+    },
+    {
+      "packed_object": "5f913dc1d15d02b4b0a93ac65b48bd4c75987186",
+      "type": "commit",
+      "bytes": 210,
+      "sha256": "e575b2126a75acdaab28033bb7ca2c5a7379e3c48415a7786210a86811e8dcb3"
+    },
+    {
+      "packed_object": "97a2d841ba34d790cb351004f48c1a11ec74d4fc",
+      "type": "tree",
+      "bytes": 142,
+      "sha256": "f8d5ab9b4809c430d71278628d10975ebd23296a03944d8eeeb3effa6ff9e4d7"
+    },
+    {
+      "packed_object": "98b4d44399b6dc503c86eda5e4da7ddbe35803f3",
+      "type": "blob",
+      "bytes": 9,
+      "sha256": "6e9b7961fd25cef00a037eb8141e7644f0b585e37950aa2238a98f163020780d"
+    },
+    {
+      "packed_object": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "type": "blob",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "packed_only_fsck": 0
+    },
+    {
+      "packed_only_head": "5f913dc1d15d02b4b0a93ac65b48bd4c75987186"
+    }
+  ],
+  "independent_oracle": "git version 2.56.1",
+  "verify_pack": [
+    "1ed71d432bbf3f20fb8c32ae4fff031c200539cb blob 42 52 12",
+    "98b4d44399b6dc503c86eda5e4da7ddbe35803f3 blob 9 18 64",
+    "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391 blob 0 9 82",
+    "97a2d841ba34d790cb351004f48c1a11ec74d4fc tree 142 119 91",
+    "5f913dc1d15d02b4b0a93ac65b48bd4c75987186 commit 210 143 210",
+    "roundtrip.pack: ok"
+  ]
+}

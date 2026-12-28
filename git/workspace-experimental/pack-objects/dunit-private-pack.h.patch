@@ -1,0 +1,8 @@
+--- a/dunit-private-pack.h
++++ b/dunit-private-pack.h
+@@ -5,4 +5,5 @@
+ int dunit_private_index_pack(int argc,const char **argv);
+ const char *dunit_private_write_idx_fd(struct repository *,const char *,int fd,
+     struct pack_idx_entry **,int,const struct pack_idx_option *,const unsigned char *);
++int dunit_private_pack_objects(int argc,const char **argv);
+ #endif

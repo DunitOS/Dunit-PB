@@ -1,0 +1,11 @@
+--- a/git.c
++++ b/git.c
+@@ -484,6 +484,8 @@
+ 	if (!strcmp(p->cmd, "add") && dunit_private_add_requested(argc, argv))
+ 		return dunit_private_add(argc, argv);
+ 	if (dunit_private_commit_requested()) {
++		if (!strcmp(p->cmd, "pack-objects"))
++			return dunit_private_pack_objects(argc, argv);
+ 		if (!strcmp(p->cmd, "commit"))
+ 			return dunit_private_commit(argc, argv);
+ 		if (!strcmp(p->cmd, "log"))

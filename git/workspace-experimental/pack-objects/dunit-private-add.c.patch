@@ -1,0 +1,28 @@
+--- a/dunit-private-add.c
++++ b/dunit-private-add.c
+@@ -134,7 +134,7 @@
+     return 0;
+ }
+ 
+-unsigned char *dunit_private_read_object(struct dunit_ws_scope *s,const struct object_id *oid,enum object_type type,size_t *len){
++unsigned char *dunit_private_read_object_any(struct dunit_ws_scope *s,const struct object_id *oid,enum object_type *type,size_t *len){
+     char hex[GIT_MAX_HEXSZ+1],path[96];oid_to_hex_r(hex,oid);xsnprintf(path,sizeof path,".git/objects/%.2s/%s",hex,hex+2);
+     size_t compressed_len;unsigned char *compressed=dunit_private_read_bytes(s,path,MAX_BLOB+4096,&compressed_len);
+     uLongf raw_len=MAX_BLOB+MAX_HEADER_LEN;uLong consumed=compressed_len;unsigned char *raw=xmalloc(raw_len+1);
+@@ -142,8 +142,13 @@
+     if(rc!=Z_OK||consumed!=compressed_len)die("invalid private loose object '%s'",path);
+     unsigned char *nul=memchr(raw,0,raw_len);if(!nul||nul-raw>=MAX_HEADER_LEN)die("invalid private object header '%s'",path);
+     enum object_type found;size_t declared=0;struct object_info oi=OBJECT_INFO_INIT;oi.typep=&found;oi.sizep=&declared;
+-    if(parse_loose_header((char*)raw,&oi)<0||found!=type||declared!=raw_len-(size_t)(nul+1-raw)||declared>MAX_BLOB)die("private loose object type or size mismatch '%s'",path);
+-    struct object_id actual;hash_object_file(&hash_algos[GIT_HASH_SHA1],nul+1,declared,type,&actual);
++    if(parse_loose_header((char*)raw,&oi)<0||(found!=OBJ_BLOB&&found!=OBJ_TREE&&found!=OBJ_COMMIT&&found!=OBJ_TAG)||declared!=raw_len-(size_t)(nul+1-raw)||declared>MAX_BLOB)die("private loose object type or size mismatch '%s'",path);
++    struct object_id actual;hash_object_file(&hash_algos[GIT_HASH_SHA1],nul+1,declared,found,&actual);
+     if(!oideq(&actual,oid))die("private loose object hash mismatch '%s'",path);
+-    *len=declared;memmove(raw,nul+1,declared);raw[declared]=0;return raw;
++    *type=found;*len=declared;memmove(raw,nul+1,declared);raw[declared]=0;return raw;
++}
++
++unsigned char *dunit_private_read_object(struct dunit_ws_scope *s,const struct object_id *oid,enum object_type type,size_t *len){
++    enum object_type actual;unsigned char *buf=dunit_private_read_object_any(s,oid,&actual,len);
++    if(actual!=type)die("private loose object type mismatch");return buf;
+ }
