@@ -1,0 +1,179 @@
+{
+  "status": "PASS",
+  "application": "qt_controls_fixture",
+  "fixture_sha256": "d4002a3ca27bb21d6158bb8d749314c4680f20a759d53081b90ee7e90f29f3e6",
+  "kernel_sha256": "eb598f1407338a7b0af5baf4ee99339a3a4be8af415016709d263c9080368e93",
+  "wm_sha256": "144394bcf72b9283959d65eb7a918889ea890a38971a03f080ac16a4247dc99a",
+  "strict_libc_sha256": "4c018503f82c25b84898206260c2347ff4b5e54f61a284d550953e2e30b3a138",
+  "combined_core_sha256": "e9e39f83ae3b71c076ce9acb4b50327b0683805dea0bb09fe144fe54beec36eb",
+  "combined_concurrent_sha256": "bbe8d2106916ff156f4d64e32da8dd9feb5b4cc0c6d344ca8077920cdd504709",
+  "combined_gui_sha256": "629681d279b2b85b08ebddeacbf9192899e286af6da1a034e4aebad60070f5ed",
+  "qml_sha256": "f79233d8b456cd2a2b3d41b59b4aa5f8e51f31c42a2f5244e879bb36368fc813",
+  "lanes": [
+    {
+      "status": "PASS",
+      "entropy": "trusted=not-ready source=none",
+      "initial_stack": 1048576,
+      "guard": 4096,
+      "ordinary_initial_thread": true,
+      "extent": [
+        300,
+        134,
+        360,
+        220
+      ],
+      "initial": [
+        [
+          10,
+          10,
+          [
+            32,
+            48,
+            64
+          ]
+        ],
+        [
+          350,
+          200,
+          [
+            32,
+            48,
+            64
+          ]
+        ],
+        [
+          180,
+          168,
+          [
+            39,
+            107,
+            217
+          ]
+        ]
+      ],
+      "clicked": [
+        [
+          10,
+          10,
+          [
+            32,
+            48,
+            64
+          ]
+        ],
+        [
+          350,
+          200,
+          [
+            32,
+            48,
+            64
+          ]
+        ],
+        [
+          180,
+          168,
+          [
+            49,
+            203,
+            120
+          ]
+        ]
+      ],
+      "click": [
+        400,
+        196
+      ],
+      "iso_sha256": "468c95d61c9cf50c6027eff420c4d0314dcf05d94617b39d0e104b6503455838",
+      "initial_screenshot_sha256": "796212001533d2d7d9166bb90dae653794736faab1448bd7521c853367f55e2e",
+      "clicked_screenshot_sha256": "ecda787ee17bf21d5cd25a5468426a0d4ed152525ce9ccad11a67c9c47da229d",
+      "serial_sha256": "abcec32b450dfbf4f9c29a5bf45b83ba5c8f7e2f72ed36ccb811e4a76f939d90",
+      "serial_at_acceptance_sha256": "abcec32b450dfbf4f9c29a5bf45b83ba5c8f7e2f72ed36ccb811e4a76f939d90",
+      "serial_bytes": 11171
+    },
+    {
+      "status": "PASS",
+      "entropy": "trusted=ready source=virtio",
+      "initial_stack": 1048576,
+      "guard": 4096,
+      "ordinary_initial_thread": true,
+      "extent": [
+        300,
+        134,
+        360,
+        220
+      ],
+      "initial": [
+        [
+          10,
+          10,
+          [
+            32,
+            48,
+            64
+          ]
+        ],
+        [
+          350,
+          200,
+          [
+            32,
+            48,
+            64
+          ]
+        ],
+        [
+          180,
+          168,
+          [
+            39,
+            107,
+            217
+          ]
+        ]
+      ],
+      "clicked": [
+        [
+          10,
+          10,
+          [
+            32,
+            48,
+            64
+          ]
+        ],
+        [
+          350,
+          200,
+          [
+            32,
+            48,
+            64
+          ]
+        ],
+        [
+          180,
+          168,
+          [
+            49,
+            203,
+            120
+          ]
+        ]
+      ],
+      "click": [
+        400,
+        196
+      ],
+      "iso_sha256": "468c95d61c9cf50c6027eff420c4d0314dcf05d94617b39d0e104b6503455838",
+      "initial_screenshot_sha256": "796212001533d2d7d9166bb90dae653794736faab1448bd7521c853367f55e2e",
+      "clicked_screenshot_sha256": "e8d73fe6b96f4c04c789720189a0d7baccae5a552db6e6d145f1b34e4f00cb53",
+      "serial_sha256": "9b1f819112888d6f0b3867703f73f253473d79812e731dd01b3afb98be48d3cf",
+      "serial_at_acceptance_sha256": "9b1f819112888d6f0b3867703f73f253473d79812e731dd01b3afb98be48d3cf",
+      "serial_bytes": 11168
+    }
+  ],
+  "quick_sha256": "a129799b758ca4b7a3d40f4aca0aa03def50b073a2202d333e9c8b173ccd1954",
+  "concurrent_result": 151,
+  "scope": "Actual same strict Process+Concurrent core, fresh Qml/Quick/Controls Basic, real QMP click triggers native QtConcurrent worker and QFutureWatcher delivers on initial Qt main, actual result151 changes badge, independent exact pixels and retained readback, pool joins, Exit0 and reaped both lanes; QProcess separately verified on same Core, not invoked in this GUI. No GPU/ARM/general all Qt or installed unified SDK claim."
+}

@@ -1,0 +1,8 @@
+schema_version = 1
+[application]
+id = "qt_controls_fixture"
+name = "Qt Quick Basic Controls Witness"
+kind = "gui"
+binary = "qt_controls_fixture"
+icon = "/assets/icons/calculator.rgba"
+capabilities = []

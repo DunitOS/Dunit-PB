@@ -1,0 +1,51 @@
+{
+  "status": "PASS",
+  "application": "qml_strict_main",
+  "fixture_sha256": "6bd437a60fe8d179aca313051fd9b7ccb70067538d146f30ef34e235c98943f0",
+  "kernel_sha256": "eb598f1407338a7b0af5baf4ee99339a3a4be8af415016709d263c9080368e93",
+  "wm_sha256": "144394bcf72b9283959d65eb7a918889ea890a38971a03f080ac16a4247dc99a",
+  "strict_libc_sha256": "4c018503f82c25b84898206260c2347ff4b5e54f61a284d550953e2e30b3a138",
+  "combined_core_sha256": "e9e39f83ae3b71c076ce9acb4b50327b0683805dea0bb09fe144fe54beec36eb",
+  "combined_concurrent_sha256": "bbe8d2106916ff156f4d64e32da8dd9feb5b4cc0c6d344ca8077920cdd504709",
+  "combined_gui_sha256": "629681d279b2b85b08ebddeacbf9192899e286af6da1a034e4aebad60070f5ed",
+  "qml_sha256": "f79233d8b456cd2a2b3d41b59b4aa5f8e51f31c42a2f5244e879bb36368fc813",
+  "lanes": [
+    {
+      "status": "PASS ordinary initial-thread strict interpreter-only QtQml",
+      "trusted_entropy_lane": false,
+      "entropy": "trusted=not-ready source=none",
+      "requested_stack": 1048576,
+      "guard": 4096,
+      "native_exit": 0,
+      "actual_reactive_binding": [
+        52,
+        84
+      ],
+      "initial_qthread_main": true,
+      "trusted_generated_objects": 4096,
+      "iso_sha256": "819dcb255ddb57e481ae0ecd40a496e1cf7de18a05a329efb1b22bcc582f4f6f",
+      "serial_sha256": "99da14ebd0f463d6e076c7a8586b9756b872911054f993d99cfe61d46e280829",
+      "serial_at_acceptance_sha256": "99da14ebd0f463d6e076c7a8586b9756b872911054f993d99cfe61d46e280829",
+      "serial_bytes": 9192
+    },
+    {
+      "status": "PASS ordinary initial-thread strict interpreter-only QtQml",
+      "trusted_entropy_lane": true,
+      "entropy": "trusted=ready source=virtio",
+      "requested_stack": 1048576,
+      "guard": 4096,
+      "native_exit": 0,
+      "actual_reactive_binding": [
+        52,
+        84
+      ],
+      "initial_qthread_main": true,
+      "trusted_generated_objects": 4096,
+      "iso_sha256": "819dcb255ddb57e481ae0ecd40a496e1cf7de18a05a329efb1b22bcc582f4f6f",
+      "serial_sha256": "68ce131a1df85837e9fbe99109c68ef0b87cd694590edf709aa84e27ccc66bf0",
+      "serial_at_acceptance_sha256": "68ce131a1df85837e9fbe99109c68ef0b87cd694590edf709aa84e27ccc66bf0",
+      "serial_bytes": 9099
+    }
+  ],
+  "scope": "Fresh merged strict Process+Concurrent QtCore profile, actual independent ordinary initial main native QtQml interpreter both lanes reactive52\u219284 and JS/GC, not broad UI/JIT/network claim."
+}
