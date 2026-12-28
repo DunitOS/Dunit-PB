@@ -1,0 +1,1 @@
+Exact strict native CMake acceptance source. The preparer verifies strict SDK receipt and QPA/archive pins; no legacy profile. Both genuine QEMU lanes verified in parent `../proofs/x86_64-native.json`. Stage via `tests/stage-app.sh` and run ordinary `tests/live.py` default and trusted on identical exact strict image. No API breadth or install claim.

@@ -1,0 +1,2 @@
+Exact public source commit d570521eab28c8109678738f56878054e30bb439 from https://codeload.github.com/DunitOS/dunit-os/tar.gz/d570521eab28c8109678738f56878054e30bb439
+Full original codeload archive SHA256 e707cddba3774d03bfab03543a4d755e676d842852617a8c26ca750c8aa93ba1. Selected directories runtime userspace abi protocols images are the same source scope as existing qualified git-archive bridge recipe. No runtime target binary present. Rebuild exact sealed Rust archive and compare to prior 72440cc9… before use; no claim yet.

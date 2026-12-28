@@ -1,0 +1,1 @@
+Native CMake resource ready

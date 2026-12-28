@@ -1,0 +1,6 @@
+5657bd6e37bcaa3478a28da76263ec456c79d82bdafbf5063415ae023bcbd2a0  qtcore/patches/0001-dunit-native-core.patch
+7d9555d4ed6a0828b3207b3f0c603a8b4fb8ede027fa44c7e5e22904d46b6c9b  qtcore/patches/0002-refuse-unattested-launch.patch
+999286fb1b2fb1a63628d71b696ca8676d28fcb3a2eeb028ff3ab16295221e45  qtcore/patches/0003-reproducible-mime-gzip.patch
+f3e64ead5ecc1b8af66ab77deaa9034fe4ad31a54cfb5eb2c48ac38c97d34034  qtcore/patches/0004-use-native-launch-attestation.patch
+6bbdb4a4c9f5b9cd25a6926ed089f6b05f690c8d4cc12b20058e86a64ab8fe5c  qtgui/patches/0005-dunit-gui-compiler-profile.patch
+15f16c819ada317aed5254db31362180acfcbcc8f15370f217eada917a817547  qtwidgets/patches/0006-dunit-widgets-profile.patch
