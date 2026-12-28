@@ -1,0 +1,8 @@
+schema_version = 1
+[application]
+id = "pineapple"
+name = "Pineapple Pictures"
+kind = "gui"
+binary = "ppic"
+icon = "/assets/icons/pineapple.png"
+capabilities = []

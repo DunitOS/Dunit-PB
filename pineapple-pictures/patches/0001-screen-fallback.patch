@@ -1,0 +1,22 @@
+--- a/app/mainwindow.cpp
++++ b/app/mainwindow.cpp
+@@ -602,12 +602,18 @@
+ 
+ void MainWindow::centerWindow()
+ {
++    auto *screen = qApp->screenAt(QCursor::pos());
++    if (!screen)
++        screen = qApp->primaryScreen();
++    if (!screen)
++        return;
++
+     this->setGeometry(
+         QStyle::alignedRect(
+             Qt::LeftToRight,
+             Qt::AlignCenter,
+             this->size(),
+-            qApp->screenAt(QCursor::pos())->availableGeometry()
++            screen->availableGeometry()
+         )
+     );
+ }

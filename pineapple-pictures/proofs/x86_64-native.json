@@ -1,0 +1,218 @@
+{
+  "status": "PASS narrow native trusted synthetic JPEG open and zoom",
+  "upstream_commit": "987bc76c537bb74961c6900d80de46069861ac9f",
+  "upstream_archive_sha256": "71d90abe1c693fb4dce6c3d6dbde7ad2cf3923b663267862066eaf842c7f0304",
+  "minimal_screen_patch_sha256": "3518bfdf9f7eda233e5744979ae6822894a0d2bb8075352e20da39bc9393fbc3",
+  "elf_sha256": "468ec48abbfb222c0e5e6838315dbf43103aa5123f29f575b72cc7a5c3f683d9",
+  "iso_sha256": "808c3e616f0bb346543a7e61dae4539c325d5ed56a0c94fd447c8f291d3fff2d",
+  "kernel_sha256": "57a3ac6da3f25ae32a587a102063f6df7c90619218d0376cd90d216f417c6f89",
+  "wm_sha256": "144394bcf72b9283959d65eb7a918889ea890a38971a03f080ac16a4247dc99a",
+  "source_jpeg_sha256": "eef1a522568d125f9df4d76d1a0916c16d8566d951091b2a9d99c61e44e5721f",
+  "baseline_bounds": [
+    410,
+    234,
+    830,
+    514
+  ],
+  "baseline_pixels_compared": 117600,
+  "baseline_max_channel_error": 0,
+  "zoom_bounds": [
+    357,
+    199,
+    882,
+    549
+  ],
+  "zoom_scale": 1.25,
+  "zoom_samples": [
+    {
+      "source": [
+        70,
+        70
+      ],
+      "expected_rgb": [
+        230,
+        17,
+        35
+      ],
+      "screen": [
+        445,
+        287
+      ],
+      "actual_rgb": [
+        230,
+        17,
+        35
+      ],
+      "max_error": 0
+    },
+    {
+      "source": [
+        210,
+        70
+      ],
+      "expected_rgb": [
+        22,
+        218,
+        58
+      ],
+      "screen": [
+        620,
+        287
+      ],
+      "actual_rgb": [
+        22,
+        218,
+        58
+      ],
+      "max_error": 0
+    },
+    {
+      "source": [
+        350,
+        70
+      ],
+      "expected_rgb": [
+        249,
+        224,
+        20
+      ],
+      "screen": [
+        795,
+        287
+      ],
+      "actual_rgb": [
+        249,
+        224,
+        20
+      ],
+      "max_error": 0
+    },
+    {
+      "source": [
+        70,
+        210
+      ],
+      "expected_rgb": [
+        25,
+        202,
+        235
+      ],
+      "screen": [
+        445,
+        462
+      ],
+      "actual_rgb": [
+        25,
+        202,
+        235
+      ],
+      "max_error": 0
+    },
+    {
+      "source": [
+        210,
+        210
+      ],
+      "expected_rgb": [
+        212,
+        19,
+        196
+      ],
+      "screen": [
+        620,
+        462
+      ],
+      "actual_rgb": [
+        212,
+        19,
+        196
+      ],
+      "max_error": 0
+    },
+    {
+      "source": [
+        350,
+        210
+      ],
+      "expected_rgb": [
+        248,
+        248,
+        248
+      ],
+      "screen": [
+        795,
+        462
+      ],
+      "actual_rgb": [
+        248,
+        248,
+        248
+      ],
+      "max_error": 0
+    },
+    {
+      "source": [
+        32,
+        32
+      ],
+      "expected_rgb": [
+        0,
+        0,
+        0
+      ],
+      "screen": [
+        397,
+        239
+      ],
+      "actual_rgb": [
+        0,
+        0,
+        0
+      ],
+      "max_error": 0
+    },
+    {
+      "source": [
+        387,
+        252
+      ],
+      "expected_rgb": [
+        0,
+        0,
+        0
+      ],
+      "screen": [
+        841,
+        514
+      ],
+      "actual_rgb": [
+        0,
+        0,
+        0
+      ],
+      "max_error": 0
+    }
+  ],
+  "actual_input_sequence": [
+    "Ctrl+O",
+    "typed /assets/ppic-witness.jpg",
+    "Enter",
+    "click visible native image viewer magnifier plus 597,584",
+    "click DWM close 318,118"
+  ],
+  "unqualified_attempt": "Ctrl+Shift+Equal had no observed zoom; click succeeded",
+  "native_exit": "Exit(0); reaped clients=0",
+  "serial_sha256": "aeb6ac472c105e900224a01d271de2260c3bcc8f5404c71e7755d5527b17339f",
+  "screenshots": {
+    "filename-settled.png": "e8d5813fabae003596dcdb3e4b9ed299cb51d7eaf307bb3f2121887527a66b75",
+    "startup.png": "b4bd99f2da62590ab4e5742107b3b42ee0ffc312abfb16ac9a58b3720d81a32c",
+    "zoom-clicked.png": "53e618f56a3602d8075ec2fbc8c22b45164fb55d3dc706f66e45a69263a79dd8",
+    "controls.png": "3ee0b1e1b4a3941e9b7e21d97791f2309e3c9c40f427fcf7d927878c2b4340e3",
+    "zoom-in.png": "75b44bc69d810758473f25f2ff7ff788ab3a618808839026c952ddfda494267c",
+    "filename.png": "1b53632d428a3e458f205bf1d4855693f880c2a6a2dee3ef415f0873c7ec4214",
+    "closed.png": "2e2280440a2330c266b90b3388199a8ce14a7fb483733f59e5490d5427323509",
+    "image-open.png": "24e4d54d9dc65ef46f5cc601a7bebff4137351cb0496e1035bafaed87e213ef9",
+    "open-dialog.png": "e14e56ec502773b1147843fdd1760c018e32d39ed18f49ae515c3fb3a56cd427"
+  },
+  "limitations": "x86_64 QEMU BIOS existing native reconstructed kernel/WM; network off, no general JPEG/PNG/SVG metadata, no file mutation, no frameless native parity, no ARM or physical hardware. Optional DBus/Exiv2 omitted. Existing ENOSYS diagnostics and QFileSystemWatcher/Qt input shortcut limitations remain."
+}

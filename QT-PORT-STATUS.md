@@ -27,6 +27,7 @@ installable PBC package, production security, AArch64, or physical hardware.
 | [QtQuick Controls Basic and Layouts](qtquickcontrols/README.md) | Real Basic buttons, RowLayout geometry, actual click and owned software readback | Basic style only; no full controls/layout or normal initial-thread claim |
 | [Qt Contact List upstream example](qt-contactlist-example/README.md) | Unmodified 6.12.1 QML/model, real ItemDelegate expand, actual model labels visible and framebuffer changed | Official upstream example, not third-party app; no add/edit/remove or normal-initial-thread claim |
 | [Notepad](notepad/README.md) | Actual upstream Qt6 editor open local file, edit, pixel-exact Undo, Save As and reopen exact text | Separate two-instance scoped clipboard passed; no reboot persistence/general write/print claim |
+| [Pineapple Pictures 1.6.1](pineapple-pictures/README.md) | Actual upstream viewer with native screen fallback, real file dialog and JPEG at 1:1 (117,600 exact RGB pixels), actual 1.25× zoom and clean close | Scoped local generated JPEG; optional Exiv2/DBus off, frameless hint and global cursor not qualified |
 | [Peg-E](peg-e/README.md), [XaoS](xaos/MODAL.md) | Upstream Qt6 native games/visualization menu, dialogs, actual board move/Undo and actual fractal zoom | Tested application paths only, no full app conformance |
 | [QFileDialog](qtwidgets/file-dialog-witness/README.md) | Real dialog lists generated local file, keyboard selects it, exact native QFile read and remove | No broad filesystem, external mount or general chooser claim |
 

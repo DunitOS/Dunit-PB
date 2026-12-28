@@ -1,0 +1,11 @@
+{
+  "status": "PASS independent fresh-directory source recipe replay",
+  "objects_equal": 39,
+  "elf_sha256": "468ec48abbfb222c0e5e6838315dbf43103aa5123f29f575b72cc7a5c3f683d9",
+  "replay_elf_sha256": "468ec48abbfb222c0e5e6838315dbf43103aa5123f29f575b72cc7a5c3f683d9",
+  "staged_elf_sha256": "468ec48abbfb222c0e5e6838315dbf43103aa5123f29f575b72cc7a5c3f683d9",
+  "staged_original_icon_sha256": "af05e512a3d9721ea68c7b14be5927fa6dccffa8109b138990c8c38a1df307d1",
+  "actual_log_sha256": "d41b0d255c8e1bfbe1e407e1b6ec404c06fdf082b2a25530c5353570c9f3c5c9",
+  "recipe_sha256": "5c5f546f8dc7e25123babbddacd4078b295ff04da18771472cc2d968873b3480",
+  "notes": "Exact 39 app objects and final ELF match separately built native-tested artifact; same compiler/runtime/inputs. No second native run: byte-identical executable."
+}
