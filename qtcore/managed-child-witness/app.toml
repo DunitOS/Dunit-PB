@@ -1,0 +1,8 @@
+schema_version=1
+[application]
+id="qprocess_parent"
+name="Native managed child witness"
+kind="gui"
+binary="qprocess_parent"
+icon="/assets/icons/monitor.rgba"
+capabilities=[]

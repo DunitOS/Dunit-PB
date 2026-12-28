@@ -1,0 +1,11 @@
+[STDERR] [PROC-BRIDGE] root 300 134 480 220
+[STDERR] [PROC-BRIDGE] actual child pid=6
+[STDERR] [PROC-BRIDGE] stdin exact bytes=13 EOF sent
+[STDERR] [PROC-BRIDGE] actual EOF bytes=70001
+[STDERR] [PROC-BRIDGE] actual EOF bytes=66003
+[WAIT] pid=6 kind=0 code=23
+[STDERR] [PROC-BRIDGE] actual Qt death notifier and exact owned reap pid=6 code=23
+[STDERR] [PROC-BRIDGE] PASS stdout=70001 stderr=66003 read-notifiers=6,6 child=23
+[STDERR] [PROC-BRIDGE] clean window close
+[STDOUT] [GUI-EXIT] app=qprocess_parent kind=0 code=0
+[STDOUT] gui_server: reaped client pid=5 clients=0 (spawn slot freed)

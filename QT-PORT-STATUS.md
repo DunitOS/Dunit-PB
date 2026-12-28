@@ -32,7 +32,7 @@ installable PBC package, production security, AArch64, or physical hardware.
 
 ## Next gates
 
-- [Native QProcess blockers](qtcore/QPROCESS-BLOCKERS.md): managed-child spawn, stdio and wait-set transport need their own native qualification; detached launch and Linux desktop services are separate.
+- [Native QProcess blockers](qtcore/QPROCESS-BLOCKERS.md): [Managed-child transport](qtcore/managed-child-witness/README.md) passed actual Qt notifiers, exact stdio/EOF and owned exit/reap; Qt QProcess itself remains disabled, detached launch and Linux desktop services are separate.
 - [Native cursor position blockers](qtgui/qpa/CURSOR-BLOCKERS.md): real screen geometry exists, but an authenticated initial cursor snapshot is not yet available.
 - Broaden ordinary QtWidgets interoperability: larger typed clipboard,
   input composition, additional application workflows, real resize and

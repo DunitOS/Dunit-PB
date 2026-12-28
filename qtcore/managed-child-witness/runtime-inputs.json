@@ -1,0 +1,34 @@
+{
+  "cmake_abi_source_sha256": {
+    "CMakeCCompilerABI.c": "cbfd8e8ad2a4c80ff299ecda953808e35d3bca562e22adfe332314728e5140eb",
+    "CMakeCXXCompilerABI.cpp": "c0a7473f0caf0da9735e708af9157bb8e686ce4df91d9ff2d1aeaabe797c2c32",
+    "CMakeCompilerABI.h": "62b46f92fc9761d644af763910c29b2ccbfbbfbbefcbc125eed7585d036f5345"
+  },
+  "cmake_abi_version": "3.31.6",
+  "inputs": {
+    "libcxx_headers_sha256": "1bb0f3f1d802877c82296ae1869a7bac47f8570de1a81a0f680e316d0d313a3a",
+    "llvm_headers_sha256": "76c5ffb67ac308070a8a4647dc5982741c43d7b28cc86d0b5316ad2c61537a93",
+    "musl_headers_sha256": "892870a7f0cff79466808a6904355bc29739c22c75bdcfe6353efc8e28574f9b",
+    "package_inputs": {
+      "builtins": {"archive_sha256": "510e2761d5daef95e1471638cc59062e848461755715c26cb8be0c2113fb8030", "receipt_sha256": "b4c9df91137e378d7fe475bf800c4dc3f3a6098a31eca1918ee59988973f2d65"},
+      "libcxx": {"archive_sha256": "b22910627ab854bc65ea970de2ce256d88ac1ffe366b9b3769f1f68facc88cdb", "receipt_sha256": "5788e920335c70929e237e199fad28c67a9ee920a6483e9847469d68339e8efe"},
+      "libcxxabi": {"archive_sha256": "a889143a74082f18d566e179b2a0cc4b540550b4418a9b096012361f06c93e2f", "receipt_sha256": "1f990880d0924e63e5cbcb86e3cf2c0f98a79b46abb884c155f028acd0aa41d0"},
+      "libunwind": {"archive_sha256": "22522e0defadcef10f2e4a506747e56e08fa8a8d4b2944dc03b13b7da534a6bf", "receipt_sha256": "f2249ce4c9c06fe414f1e218b1fb8fd0c8e40991ee18d221fa598beb4a8f54b4"}
+    },
+    "sysroot_inputs": {
+      "include/dunit/syscall.h": "0bdbeec4aa5a9d7028f68a2f076602ffc439c45dbd966511aa4d01f859beb03c",
+      "include/stdio.h": "f158cf8fed586a99533f0d16de2f5e0b4678a3b5bd2aac619c1d277e7bc2811b",
+      "include/string.h": "714a7724b0051be159c0fb7ec7f97c4ff9dd16c22e1be926c957f747cc6a8906",
+      "lib/crt1.o": "0bf7d10e84d9503a9790717c993f6b0a3da8e664c4b95afe1ac8b1c80288f9a1",
+      "lib/crti.o": "00741e79ec4076ba78d36f47ad34875a22d744bd587dcdf2dc40ecd898211826",
+      "lib/crtn.o": "8ed7acba3a8365b6a7290bf6d3e220185c538961dbb1118e170d7699789d832d",
+      "lib/libc.a": "f183d7fbd4167e97367371052d25b981a6a42ed90935dd73ff5d8c8ce6297bbc"
+    }
+  },
+  "llvm_version": "23.1.5",
+  "mode": "static",
+  "profile": "dunit-cxx20-runtime-cmake-static-native",
+  "schema_version": 1,
+  "source_sha256": "fb50b1eac93ddeb3aa8dab4cfe324dff74f4a9c2bdee6160c9e36188f8d06a6e",
+  "target": "x86_64-unknown-dunit"
+}

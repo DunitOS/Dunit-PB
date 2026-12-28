@@ -1,0 +1,35 @@
+{
+  "status": "PASS",
+  "iso_sha256": "09e92eb70febd10ab95e7ad82dccb41393eef5e4ad303e8400e2f6784e1b6147",
+  "serial_sha256": "6fee0a3434c83d26caae01f9de8f412df0e92ae4ff6b6fe495219b3a3b5deac6",
+  "root": [
+    300,
+    134,
+    480,
+    220
+  ],
+  "changed_label_pixels": 2120,
+  "screenshots": {
+    "clicked.png": "9b93db1ce7fa67035f46bae415e48e17177ba447d2a88fd71ff46c34ef819bec",
+    "closed.png": "2dfef4a460630a43fc66c77f8f6713263c2d498e13b270826d2abf13fc76e338",
+    "initial.png": "930345ee3098164cf6858f555f68ae210df5d978201c54006d3f410e1ce63e9c"
+  },
+  "parent_sha256": "b2a75fab891fbffc2d8917d64fd2620b340983e1e421d6b9c4834c6838ad06e9",
+  "child_sha256": "60c7576f266a8fcdd1b5e9402a16ef1688b2d19f622745dac4d4e0442a171f2a",
+  "kernel_sha256": "57a3ac6da3f25ae32a587a102063f6df7c90619218d0376cd90d216f417c6f89",
+  "wm_sha256": "144394bcf72b9283959d65eb7a918889ea890a38971a03f080ac16a4247dc99a",
+  "kernel_source": "a7603c2e329b67a14c099d9d68acbd5ec20f869c",
+  "wm_source": "c7a787762472ce8dcdf7e498dbc8509ca1b083ad",
+  "wm_os_source": "d570521eab28c8109678738f56878054e30bb439",
+  "stage_packer_os_source": "e8f38ffd78ded9b9d91dd8321bd34e9057deb075",
+  "stdout": 70001,
+  "stderr": 66003,
+  "stdin": 13,
+  "child_exit": 23,
+  "parent_exit": 0,
+  "read_notifier_activations": [
+    6,
+    6
+  ],
+  "independent_rebuild_same_elfs": true
+}
