@@ -1,0 +1,8 @@
+schema_version=1
+[application]
+id="qt_concurrent_fixture"
+name="Qt Concurrent witness"
+kind="gui"
+binary="qt_concurrent_fixture"
+icon="/assets/icons/monitor.rgba"
+capabilities=[]
