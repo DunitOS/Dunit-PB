@@ -1,0 +1,30 @@
+# The candidate was configured from the immutable approved QtGuiCandidate
+# source tree and an isolated build tree. Its platform export still names
+# that original mkspec path. Relocate ONLY the byte-identical native mkspec
+# to this candidate's project root so the SDK's input guard remains active.
+if(NOT TARGET Qt6::Platform)
+  message(FATAL_ERROR "Missing native Qt6 platform export")
+endif()
+get_target_property(_inc Qt6::Platform INTERFACE_INCLUDE_DIRECTORIES)
+list(LENGTH _inc _inc_count)
+if(NOT _inc_count EQUAL 2)
+  message(FATAL_ERROR "Unexpected native platform include list")
+endif()
+list(GET _inc 0 _orig)
+list(GET _inc 1 _build_inc)
+if(NOT _orig MATCHES "/QtGuiCandidate/source/mkspecs/dunit-clang$" OR
+   NOT _build_inc STREQUAL "${DUNIT_QT_CANDIDATE}/build/include")
+  message(FATAL_ERROR "Unexpected exported native mkspec/build include paths")
+endif()
+set(_copy "${DUNIT_QT_CANDIDATE}/mkspecs/dunit-clang")
+foreach(_path "${_orig}" "${_copy}")
+  file(SHA256 "${_path}/qplatformdefs.h" _sha)
+  if(NOT _sha STREQUAL "f2d7854bb61ae4cb3089be81d4f65c3fabeeb5e6870483a7d8a3948905788ed7")
+    message(FATAL_ERROR "Unqualified native mkspec header: ${_path}")
+  endif()
+  file(SHA256 "${_path}/qmake.conf" _sha)
+  if(NOT _sha STREQUAL "e33ff78a8b685b902780322009a8fe1d13979f9bb49af7e6af60eef491eb35ed")
+    message(FATAL_ERROR "Unqualified native mkspec config: ${_path}")
+  endif()
+endforeach()
+set_property(TARGET Qt6::Platform PROPERTY INTERFACE_INCLUDE_DIRECTORIES "${_copy};${_build_inc}")

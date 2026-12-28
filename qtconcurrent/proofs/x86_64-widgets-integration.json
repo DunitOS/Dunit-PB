@@ -1,0 +1,17 @@
+{
+  "status": "PASS",
+  "iso_sha256": "149731650011aa67b46a7b57bba140ab045806cc5388e41760cd56023ff62088",
+  "serial_sha256": "e0e90c9422470fc71d878fad428deb1a7581e6d30118ffe689fb24ec15e8cb41",
+  "root": [
+    300,
+    134,
+    420,
+    220
+  ],
+  "changed_label_pixels": 1703,
+  "screenshots": {
+    "clicked.png": "f7577d348f421cc6ae26d20f7cd3f23e2018dee7c90206cb84766e5a297ec8f1",
+    "closed.png": "6529c12f55d4737eba44d8054e5277f4e313fa0a7d3f3cb458dd67b243d55361",
+    "initial.png": "84b2e2df062ac5eb1d1d523b5d6e17ea2f64e133ba55ce562c86a211e5f81b1a"
+  }
+}
