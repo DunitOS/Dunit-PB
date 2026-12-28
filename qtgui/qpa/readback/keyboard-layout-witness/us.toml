@@ -1,0 +1,8 @@
+schema_version = 1
+[application]
+id = "qt_keyboard_us"
+name = "Qt physical keyboard us"
+kind = "gui"
+binary = "qt_keyboard_us"
+icon = "/assets/icons/monitor.rgba"
+capabilities = []

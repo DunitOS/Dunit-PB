@@ -1,0 +1,408 @@
+{
+  "status": "PASS",
+  "fixture_elf_sha256": "9dd5a7d7346a0bd8bf792c8e569340df916fdcd84b8020ad3dc869f78bdc4673",
+  "independent_fixture_build_exact": true,
+  "qpa_plugin_sha256": "c296b898122c4931fcf1beba97b1e13d441892650fc6474780a74e4b4024bfad",
+  "qpa_bridge_sha256": "72440cc9b7e23e23ac7d6e5d51ea56482b4f70d639ddf6cb1c00076b585b946a",
+  "qpa_sdk_revision": "d570521eab28c8109678738f56878054e30bb439",
+  "kernel_source_revision": "a7603c2e329b67a14c099d9d68acbd5ec20f869c",
+  "kernel_elf_sha256": "57a3ac6da3f25ae32a587a102063f6df7c90619218d0376cd90d216f417c6f89",
+  "candidate_os_patch_sha256": "f667f22cf06810f6d1c96bd06f135f9dbb1534451c3262b762ab70ea46979b1c",
+  "candidate_wm_patch_sha256": "7c2f6e64b38614e8daba6be0098425429abc3f740d2ad280225194e5edaf9da6",
+  "candidate_wm_elf_sha256": "44a7b865d3e90a5ad4403e8be0a24acccee3e2e7cb91d5626d65966741948f01",
+  "candidate_os_base_revision": "bb1d99f44d743c80832ad0dd6a0afa65f79bd916",
+  "candidate_wm_base_revision": "c7a787762472ce8dcdf7e498dbc8509ca1b083ad",
+  "published_wm_revision": "12d77026e72b013d04a655b91c6554957f420747",
+  "published_os_revision": "ea616abcff07266aedf89529a4dca5e95b06bcda",
+  "strict_predecessor_revision": "e8f38ffd78ded9b9d91dd8321bd34e9057deb075",
+  "strict_predecessor_ci": "Build and Cross succeeded",
+  "publication_scope": "Published source lineage; native receipt is earlier exact candidate, not final merged kernel/WM bytes or keyboard CI.",
+  "baseline_wm_revision": "c7a787762472ce8dcdf7e498dbc8509ca1b083ad",
+  "baseline_wm_elf_sha256": "144394bcf72b9283959d65eb7a918889ea890a38971a03f080ac16a4247dc99a",
+  "candidate_template_manifest_sha256": "bbf50113759a592ed7d22382141f0dc061daf61495b86f8a8db8c184b4a86c84",
+  "baseline_template_manifest_sha256": "0ceeba6fa70b6bb1bf37efddaacce1c49241ebf519ee2e2036d25ee6a15cf549",
+  "ru_layout_toml_sha256": "7eeb883d5c161e75b75f808fbef90bddf1423b4a32e7696dbb2d4728766847db",
+  "new_ru_initrd_sha256": "d1db3437ec86eecf3d30ff0d519577863945f004c6b53c48d3037db601269e08",
+  "new_ru_config_sha256": "1a0a9cbb3fe8d01b3e6bbc4c01cf88a98e9dcbcd178af64da0564814ff91b4d5",
+  "new_us_initrd_sha256": "1fc72f686fe3d6beadec287ecba70d41bdcdb92523aa1d87fbc0c7b465a69dd9",
+  "old_us_initrd_sha256": "511715d3e8654ba0878fa83b70879569de6592e4f0ce5367c97ccd6980dbfb91",
+  "default_us_config_sha256": "53aa9a4f6d6d097d7e199d08319372e1511abd4964213248fd0eebdaaa0eb71a",
+  "default_us_old_new_histories_exact_match": true,
+  "first_oracle_caveat": "Initial US witness expected grave accent/tilde, but actual historical kernel does not map scancode0x29, so only ghbdtnG# is correct. The corrected identical ELF was rerun on candidate RU, candidate default-US and old baseline-US; all actual passes. First failed oracle and prior RU retained in proof archive. No backend correction or fake event.",
+  "scope": "native x86 ordinary physical QMP keys via real DWM configured at boot, no clipboard or synthetic application text; independent native surfaces, Shift, Ctrl+A, Cyrillic and punctuation. No live-layout switching, IME, CapsLock, AltGr, all keyboard keys, ARM or physical hardware claim.",
+  "lanes": [
+    {
+      "status": "PASS",
+      "layout": "ru",
+      "iso_sha256": "417f0571efdb9c969d957677a334df6f4bc496b493955791b0ebde1daa1b30b9",
+      "serial_sha256": "c3cc9824adaa5d16e3031e3340186c02cb48b0a6b240399baec1eca84572a776",
+      "roots": {
+        "A": [
+          300,
+          134,
+          480,
+          240
+        ],
+        "B": [
+          132,
+          102,
+          480,
+          240
+        ]
+      },
+      "physical_keys": {
+        "A": [
+          "g",
+          "h",
+          "b",
+          "d",
+          "t",
+          "n",
+          "shift+g",
+          "grave_accent",
+          "shift+grave_accent",
+          "shift+3"
+        ],
+        "B": [
+          "v",
+          "b",
+          "h",
+          "shift+v"
+        ]
+      },
+      "text_histories": {
+        "A": [
+          [
+            1,
+            2,
+            "п"
+          ],
+          [
+            2,
+            4,
+            "пр"
+          ],
+          [
+            3,
+            6,
+            "при"
+          ],
+          [
+            4,
+            8,
+            "прив"
+          ],
+          [
+            5,
+            10,
+            "приве"
+          ],
+          [
+            6,
+            12,
+            "привет"
+          ],
+          [
+            7,
+            14,
+            "приветП"
+          ],
+          [
+            8,
+            16,
+            "приветПё"
+          ],
+          [
+            9,
+            18,
+            "приветПёЁ"
+          ],
+          [
+            10,
+            21,
+            "приветПёЁ№"
+          ]
+        ],
+        "B": [
+          [
+            1,
+            2,
+            "м"
+          ],
+          [
+            2,
+            4,
+            "ми"
+          ],
+          [
+            3,
+            6,
+            "мир"
+          ],
+          [
+            4,
+            8,
+            "мирМ"
+          ]
+        ]
+      },
+      "ctrl_a_exact": true,
+      "screenshots": {
+        "a-selected.png": "7583ec91768c5b5e694af9ac2fc0bb39f49ee9f8800d0dcf9c8b927e860fa4a4",
+        "a-survives.png": "8dc199e59a057e39ccec365d928b0343563597da2bdf6be6f8999f2ccd346529",
+        "a-typed.png": "7215b48692bbe90a688f028aaacd0a009506712fed5fba6f1043d190dacc0eb0",
+        "b-typed.png": "81561aa247621783d784f8f7b619af714da8551b38b872ea3df15da0b626018f",
+        "both-empty.png": "2046be11f14d718d68d52c1c408ca4965e9382ea1b622826bd69a33d1bf99335",
+        "closed.png": "05fbd04751c49de6e8b565071b84d9e66b0dff460e13b23863f2c873b4c28da2"
+      },
+      "lane": "final-ru",
+      "native_exit": {
+        "pid": 5,
+        "code": 0,
+        "reaped": true
+      }
+    },
+    {
+      "status": "PASS",
+      "layout": "us",
+      "iso_sha256": "0f28585ca607a200a0fcf0ef71bf07ca4926189d9aa4310801a72673b72cf199",
+      "serial_sha256": "e32043d871ca32ad4392f28672de053c2be99b55138c770f39424e065d00af25",
+      "roots": {
+        "A": [
+          300,
+          134,
+          480,
+          240
+        ],
+        "B": [
+          132,
+          102,
+          480,
+          240
+        ]
+      },
+      "physical_keys": {
+        "A": [
+          "g",
+          "h",
+          "b",
+          "d",
+          "t",
+          "n",
+          "shift+g",
+          "grave_accent",
+          "shift+grave_accent",
+          "shift+3"
+        ],
+        "B": [
+          "v",
+          "b",
+          "h",
+          "shift+v"
+        ]
+      },
+      "text_histories": {
+        "A": [
+          [
+            1,
+            1,
+            "g"
+          ],
+          [
+            2,
+            2,
+            "gh"
+          ],
+          [
+            3,
+            3,
+            "ghb"
+          ],
+          [
+            4,
+            4,
+            "ghbd"
+          ],
+          [
+            5,
+            5,
+            "ghbdt"
+          ],
+          [
+            6,
+            6,
+            "ghbdtn"
+          ],
+          [
+            7,
+            7,
+            "ghbdtnG"
+          ],
+          [
+            8,
+            8,
+            "ghbdtnG#"
+          ]
+        ],
+        "B": [
+          [
+            1,
+            1,
+            "v"
+          ],
+          [
+            2,
+            2,
+            "vb"
+          ],
+          [
+            3,
+            3,
+            "vbh"
+          ],
+          [
+            4,
+            4,
+            "vbhV"
+          ]
+        ]
+      },
+      "ctrl_a_exact": true,
+      "screenshots": {
+        "a-selected.png": "8405838ca667e1be801d0f670bcfc421eedab989f7f813c8668a6a218e254ad0",
+        "a-survives.png": "0f435c19d25ff3093f15e6201b16a6ea2f68cf60f260216132fdc2dc4461954a",
+        "a-typed.png": "eaa3598f64fbef3041104dc3f6da35f53d9ef577ccee03355827fb5ff21745b6",
+        "b-typed.png": "8080010b5a0c75120f0c5b97e9048611ef621ce12f47a33a504e8d6a1d3421a7",
+        "both-empty.png": "52be218cc45666129dcdc3b17d00f89d8f382883c19e259fdce7c2f065a9d8d3",
+        "closed.png": "05fbd04751c49de6e8b565071b84d9e66b0dff460e13b23863f2c873b4c28da2"
+      },
+      "lane": "final-us",
+      "native_exit": {
+        "pid": 5,
+        "code": 0,
+        "reaped": true
+      }
+    },
+    {
+      "status": "PASS",
+      "layout": "us",
+      "iso_sha256": "5bbf94a4ef6c830a290724b2ff3e07f4af9be04d91613c55b4d6deae3850c69c",
+      "serial_sha256": "05ad9fecf313dd2c40e92479c0edfc495ddfe2fe9f29e614e35d7401900d9abb",
+      "roots": {
+        "A": [
+          300,
+          134,
+          480,
+          240
+        ],
+        "B": [
+          132,
+          102,
+          480,
+          240
+        ]
+      },
+      "physical_keys": {
+        "A": [
+          "g",
+          "h",
+          "b",
+          "d",
+          "t",
+          "n",
+          "shift+g",
+          "grave_accent",
+          "shift+grave_accent",
+          "shift+3"
+        ],
+        "B": [
+          "v",
+          "b",
+          "h",
+          "shift+v"
+        ]
+      },
+      "text_histories": {
+        "A": [
+          [
+            1,
+            1,
+            "g"
+          ],
+          [
+            2,
+            2,
+            "gh"
+          ],
+          [
+            3,
+            3,
+            "ghb"
+          ],
+          [
+            4,
+            4,
+            "ghbd"
+          ],
+          [
+            5,
+            5,
+            "ghbdt"
+          ],
+          [
+            6,
+            6,
+            "ghbdtn"
+          ],
+          [
+            7,
+            7,
+            "ghbdtnG"
+          ],
+          [
+            8,
+            8,
+            "ghbdtnG#"
+          ]
+        ],
+        "B": [
+          [
+            1,
+            1,
+            "v"
+          ],
+          [
+            2,
+            2,
+            "vb"
+          ],
+          [
+            3,
+            3,
+            "vbh"
+          ],
+          [
+            4,
+            4,
+            "vbhV"
+          ]
+        ]
+      },
+      "ctrl_a_exact": true,
+      "screenshots": {
+        "a-selected.png": "e655b682c0d3fc43390d83709bd777ea58b6a319ae72621ac91d526f8953c239",
+        "a-survives.png": "e7fb064e5290e97da94af6c0eb5fcea6bd2df7eea9e26abc463b5d6600f10519",
+        "a-typed.png": "eaa3598f64fbef3041104dc3f6da35f53d9ef577ccee03355827fb5ff21745b6",
+        "b-typed.png": "8080010b5a0c75120f0c5b97e9048611ef621ce12f47a33a504e8d6a1d3421a7",
+        "both-empty.png": "52be218cc45666129dcdc3b17d00f89d8f382883c19e259fdce7c2f065a9d8d3",
+        "closed.png": "181456271090fc64e7114b28197b6aceea3eecc0f2d3f97a3f3c61c7a4599798"
+      },
+      "lane": "old-us",
+      "native_exit": {
+        "pid": 5,
+        "code": 0,
+        "reaped": true
+      }
+    }
+  ]
+}
