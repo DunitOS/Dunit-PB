@@ -2,18 +2,26 @@
 set -euo pipefail
 here=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
 : "${DUNIT_QT_CANDIDATE:?relocated installed Qt prefix root}" "${DUNIT_WORK_ROOT:?isolated workspace}" "${DUNIT_CXX_SDK:?exact native SDK tools}" "${DUNIT_SYSROOT:?exact strict native sysroot}" "${DUNIT_LLVM_BIN:?exact qualified LLVM}" "${CMAKE_ABI_MODULES:?pinned host ABI sources}" "${CMAKE:?exact CMake}"
-[ "$#" -eq 2 ] || { echo "usage: prepare-consumer.sh widgets|quick|contact <new consumer build>" >&2; exit 2; }
+[ "$#" -eq 2 ] || { echo "usage: prepare-consumer.sh widgets|quick|contact|combined <new consumer build>" >&2; exit 2; }
 mode=$1; b=$(realpath "$DUNIT_QT_CANDIDATE"); out=$(realpath -m "$2"); root=$(realpath "$DUNIT_WORK_ROOT")
-[[ "$mode" == widgets || "$mode" == quick || "$mode" == contact ]]
+[[ "$mode" == widgets || "$mode" == quick || "$mode" == contact || "$mode" == combined ]]
 case "$out/" in "$root/"*) ;; *) exit 2;; esac
 [ "$out" != "$root" ] && [ ! -e "$out" ]
-(cd "$b"; sha256sum -c "$here/artifact-pins.sha256")
-if [ "$mode" != widgets ]; then (cd "$b"; sha256sum -c "$here/quick-artifact-pins.sha256"); fi
+if [ "$mode" = combined ]; then
+  (cd "$b"; sha256sum -c "$here/combined-artifact-pins.sha256"; sha256sum -c "$here/combined-quick-artifact-pins.sha256")
+else
+  (cd "$b"; sha256sum -c "$here/artifact-pins.sha256")
+  if [ "$mode" != widgets ]; then (cd "$b"; sha256sum -c "$here/quick-artifact-pins.sha256"); fi
+fi
 mkdir -p "$out/pinned"
 cp -a "$here/$mode" "$out/src"
 cp "$here/"{toolchain.cmake,DunitQtPlatform.cmake} "$out/"
 cp "$here/import.cpp" "$out/pinned/"
 cp "$b/platform/"*.a "$out/pinned/"
+if [ "$mode" = combined ]; then
+  # The upstream generated QML plugin init objects and Dunit Platform supply imports.
+  sed '/^Q_IMPORT_PLUGIN(/d' "$here/../qtquick/combined/tests/qt_controls_fixture.cpp" > "$out/src/qt_controls_fixture.cpp"
+fi
 if [ "$mode" = contact ]; then
   : "${QT_DECLARATIVE_SRC:?official original QtDeclarative archive}"
   printf '%s  %s\n' 91853e52d7ba958bfd85ea46b5efcf4a3b28b02e7bcd0e7c97a7b797ed6d1ecc "$QT_DECLARATIVE_SRC" | sha256sum -c -
