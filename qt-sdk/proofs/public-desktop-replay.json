@@ -1,0 +1,10 @@
+{
+  "status": "PASS independently replayed public scoped desktop SDK install/prepare wrappers",
+  "recipe_commit": "5b31011d9e9d2d04fdcf65ed5a25cd5b4aedbbc1",
+  "installed_artifact_pins_verified": 89,
+  "contact_elf_sha256": "b555ef57b6a218abed1e13a4bf2a6eedd71d2dcca8c85a8916eab976db9975a7",
+  "previous_native_qualified_contact_elf_sha256": "b555ef57b6a218abed1e13a4bf2a6eedd71d2dcca8c85a8916eab976db9975a7",
+  "install_log_sha256": "ba5f9b0f26100ecf153059e1875c9588330459257363f8699d804356dc3d78b8",
+  "consumer_build_log_sha256": "5f883bf71f6be2bdea2c6b23f5ba79678e4c086740d91c26e923d2caa36e767e",
+  "scope": "Fresh actual generated scoped Qt install through published desktop wrapper, prefix moved, public prepare-consumer contact wrapper extracted pinned original source, actual real CMake and installed moc/rcc built bit-identical native ELF. Original Qt tree was not hidden during this third replay (previous separate no-tree proof). No separate native run of identical ELF and no arbitrary SDK claim."
+}
