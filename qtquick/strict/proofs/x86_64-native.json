@@ -1,0 +1,212 @@
+{
+  "status": "PASS real QtQuick software scene on ordinary strict initial main",
+  "fixture_sha256": "3b8b10d9505a6d08f8cd3607ad8abb1ebdc1626d1d9d4af982b094e9f120fcbf",
+  "kernel_sha256": "eb598f1407338a7b0af5baf4ee99339a3a4be8af415016709d263c9080368e93",
+  "wm_sha256": "144394bcf72b9283959d65eb7a918889ea890a38971a03f080ac16a4247dc99a",
+  "strict_libc_sha256": "4c018503f82c25b84898206260c2347ff4b5e54f61a284d550953e2e30b3a138",
+  "qml_sha256": "ae47357419dc913cc35322662e4854fc3def52eced04999e68688150c413a75c",
+  "quick_sha256": "780d38082322bde1a1f28d080267ce6381bc4af67b8c36201a588f84a0ae6f41",
+  "qpa_sha256": "c296b898122c4931fcf1beba97b1e13d441892650fc6474780a74e4b4024bfad",
+  "bridge_sha256": "72440cc9b7e23e23ac7d6e5d51ea56482b4f70d639ddf6cb1c00076b585b946a",
+  "lanes": [
+    {
+      "status": "PASS",
+      "entropy": "trusted=ready source=virtio",
+      "initial_stack": 1048576,
+      "guard": 4096,
+      "ordinary_initial_thread": true,
+      "extent": [
+        300,
+        134,
+        320,
+        240
+      ],
+      "initial": [
+        [
+          10,
+          10,
+          [
+            32,
+            48,
+            64
+          ]
+        ],
+        [
+          80,
+          60,
+          [
+            230,
+            68,
+            102
+          ]
+        ],
+        [
+          220,
+          70,
+          [
+            39,
+            107,
+            217
+          ]
+        ],
+        [
+          160,
+          170,
+          [
+            240,
+            191,
+            56
+          ]
+        ]
+      ],
+      "clicked": [
+        [
+          10,
+          10,
+          [
+            32,
+            48,
+            64
+          ]
+        ],
+        [
+          80,
+          60,
+          [
+            230,
+            68,
+            102
+          ]
+        ],
+        [
+          220,
+          70,
+          [
+            49,
+            203,
+            120
+          ]
+        ],
+        [
+          160,
+          170,
+          [
+            240,
+            191,
+            56
+          ]
+        ]
+      ],
+      "click": [
+        485,
+        177
+      ],
+      "iso_sha256": "0f08923ec915a363a4779c5cabc21b06f8190af43376ab0be8f7d2790c79d14b",
+      "initial_screenshot_sha256": "51256b5127face79e529b839b6dbeb2355e1d6e157fbaad9d8c6adc6c81cdf44",
+      "clicked_screenshot_sha256": "21f0e4be189b98c1705ae23cb2848f4e89676c8e2f72e3774bbb6cb615662fc7",
+      "serial_sha256": "7066750cfb10fd3eaa3757cd169cfe04eea6edd4cf8be449608a1a15a379b14e",
+      "serial_at_acceptance_sha256": "7066750cfb10fd3eaa3757cd169cfe04eea6edd4cf8be449608a1a15a379b14e",
+      "serial_bytes": 9741
+    },
+    {
+      "status": "PASS",
+      "entropy": "trusted=not-ready source=none",
+      "initial_stack": 1048576,
+      "guard": 4096,
+      "ordinary_initial_thread": true,
+      "extent": [
+        300,
+        134,
+        320,
+        240
+      ],
+      "initial": [
+        [
+          10,
+          10,
+          [
+            32,
+            48,
+            64
+          ]
+        ],
+        [
+          80,
+          60,
+          [
+            230,
+            68,
+            102
+          ]
+        ],
+        [
+          220,
+          70,
+          [
+            39,
+            107,
+            217
+          ]
+        ],
+        [
+          160,
+          170,
+          [
+            240,
+            191,
+            56
+          ]
+        ]
+      ],
+      "clicked": [
+        [
+          10,
+          10,
+          [
+            32,
+            48,
+            64
+          ]
+        ],
+        [
+          80,
+          60,
+          [
+            230,
+            68,
+            102
+          ]
+        ],
+        [
+          220,
+          70,
+          [
+            49,
+            203,
+            120
+          ]
+        ],
+        [
+          160,
+          170,
+          [
+            240,
+            191,
+            56
+          ]
+        ]
+      ],
+      "click": [
+        485,
+        177
+      ],
+      "iso_sha256": "0f08923ec915a363a4779c5cabc21b06f8190af43376ab0be8f7d2790c79d14b",
+      "initial_screenshot_sha256": "51256b5127face79e529b839b6dbeb2355e1d6e157fbaad9d8c6adc6c81cdf44",
+      "clicked_screenshot_sha256": "fd16ff383bbe2eae437722dda4dc6389e4d60573a028cd438cc4570cdab8d9c9",
+      "serial_sha256": "eb9039e42c191617dccef866994354d2aa9fd65ec082937eb1ad972c66c04ae5",
+      "serial_at_acceptance_sha256": "eb9039e42c191617dccef866994354d2aa9fd65ec082937eb1ad972c66c04ae5",
+      "serial_bytes": 9744
+    }
+  ],
+  "scope": "Same actual native ISO, ordinary x86 static software Qt Quick, first actual initial 1MiB stack 4096 guard, real QThread main, actual QML reactive click and independent framebuffer, actual owned readback before/after, retained original exact, normal Exit0/reaped. No JIT/GPU/animations/general QtQuick or complete Qt, physical or ARM, crypto/security claim."
+}

@@ -1,0 +1,5 @@
+ad2f30e96a2353617c74b5d31ebf87183dc55caabe8e4216f94af049331d8c95  host-ext/bin/qsb
+a18b844d9f77b3b6e8395de76e81be854fc7ae9770edecafe0fddef904811518  source/src/CMakeLists.txt
+1e5cfeee6d23bec3b37cef936ae0864e2918eeea5ab978efb45a535abee07885  source/src/quick/CMakeLists.txt
+8e9ff7b8dc7224aaff984e50efdf216c6e6737bce8df3775137621bff5885f0a  source/src/qmlmeta/CMakeLists.txt
+62cdce340451eb5bfc3da8d96af6de8e41c4cc8874ef0793316e22ab795eb12c  source/src/qmlmodels/CMakeLists.txt

@@ -1,0 +1,16 @@
+{
+  "status": "PASS ordinary initial-thread strict interpreter-only QtQml",
+  "trusted_entropy_lane": false,
+  "entropy": "trusted=not-ready source=none",
+  "requested_stack": 1048576,
+  "guard": 4096,
+  "native_exit": 0,
+  "actual_reactive_binding": [
+    52,
+    84
+  ],
+  "initial_qthread_main": true,
+  "trusted_generated_objects": 4096,
+  "iso_sha256": "91406d98ff5f0153cd4e6f25b2ac308d383198970f4957212fed8619294a9d43",
+  "serial_sha256": "59fb613591c97e70c00d0e6d5401c0b7e89b330ee74dbfac1812cd8d8df07722"
+}
