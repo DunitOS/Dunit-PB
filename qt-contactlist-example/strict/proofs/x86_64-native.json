@@ -1,0 +1,83 @@
+{
+  "status": "PASS",
+  "application": "qt_contactlist",
+  "fixture_sha256": "6e5b164a88ffacff20a7045bb9c83c08796e4369b6e4b5e6231e9817238bb4f4",
+  "kernel_sha256": "eb598f1407338a7b0af5baf4ee99339a3a4be8af415016709d263c9080368e93",
+  "wm_sha256": "144394bcf72b9283959d65eb7a918889ea890a38971a03f080ac16a4247dc99a",
+  "strict_libc_sha256": "4c018503f82c25b84898206260c2347ff4b5e54f61a284d550953e2e30b3a138",
+  "qml_sha256": "ae47357419dc913cc35322662e4854fc3def52eced04999e68688150c413a75c",
+  "quick_sha256": "780d38082322bde1a1f28d080267ce6381bc4af67b8c36201a588f84a0ae6f41",
+  "qpa_sha256": "c296b898122c4931fcf1beba97b1e13d441892650fc6474780a74e4b4024bfad",
+  "bridge_sha256": "72440cc9b7e23e23ac7d6e5d51ea56482b4f70d639ddf6cb1c00076b585b946a",
+  "lanes": [
+    {
+      "status": "PASS",
+      "entropy": "trusted=not-ready source=none",
+      "initial_stack": 1048576,
+      "guard": 4096,
+      "ordinary_initial_thread": true,
+      "extent": [
+        300,
+        134,
+        320,
+        480
+      ],
+      "delegate_initial": [
+        0,
+        40,
+        320,
+        43
+      ],
+      "click": [
+        406,
+        195
+      ],
+      "delegate_initial_final_height": [
+        43,
+        130
+      ],
+      "changed_framebuffer_pixels": 64838,
+      "iso_sha256": "d775ee2fb68d91f56c3c64c47f0b2dbc77aac015e063b907c4efd730eca90d78",
+      "initial_screenshot_sha256": "7d4a2519f9637e5fab3443fde43c1beaf18f55208241e1983cca60f977caf444",
+      "clicked_screenshot_sha256": "3dee9f785276b0180b35ad026ee0d4b71a9f36023b852ceefc907bccc5069163",
+      "serial_sha256": "7fc19f47fe16d16e8f983d054f2bd5902302d05d93b597713cd8194207281e3b",
+      "serial_at_acceptance_sha256": "7fc19f47fe16d16e8f983d054f2bd5902302d05d93b597713cd8194207281e3b",
+      "serial_bytes": 19715
+    },
+    {
+      "status": "PASS",
+      "entropy": "trusted=ready source=virtio",
+      "initial_stack": 1048576,
+      "guard": 4096,
+      "ordinary_initial_thread": true,
+      "extent": [
+        300,
+        134,
+        320,
+        480
+      ],
+      "delegate_initial": [
+        0,
+        40,
+        320,
+        43
+      ],
+      "click": [
+        406,
+        195
+      ],
+      "delegate_initial_final_height": [
+        43,
+        130
+      ],
+      "changed_framebuffer_pixels": 64838,
+      "iso_sha256": "d775ee2fb68d91f56c3c64c47f0b2dbc77aac015e063b907c4efd730eca90d78",
+      "initial_screenshot_sha256": "7d4a2519f9637e5fab3443fde43c1beaf18f55208241e1983cca60f977caf444",
+      "clicked_screenshot_sha256": "3dee9f785276b0180b35ad026ee0d4b71a9f36023b852ceefc907bccc5069163",
+      "serial_sha256": "836ef09a382674d5b20122faff19260a3c7f5ad658166b0c9910bb108afed9dc",
+      "serial_at_acceptance_sha256": "836ef09a382674d5b20122faff19260a3c7f5ad658166b0c9910bb108afed9dc",
+      "serial_bytes": 19712
+    }
+  ],
+  "scope": "Original official QtDeclarative Contact List example, unmodified model and QML, separate native launcher on initial thread. Actual expand interaction and visible fields; no add/edit/delete/dialog, general app or GPU/ARM claim."
+}
