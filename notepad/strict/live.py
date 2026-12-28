@@ -1,10 +1,10 @@
 from pathlib import Path
 import sys,time,re,json,hashlib,subprocess,argparse
 from PIL import Image
-ap=argparse.ArgumentParser();ap.add_argument('iso',type=Path);ap.add_argument('out',type=Path);ap.add_argument('--os',type=Path,required=True);ap.add_argument('--firmware',type=Path,required=True);ap.add_argument('--trusted',action='store_true');args=ap.parse_args()
+ap=argparse.ArgumentParser();ap.add_argument('iso',type=Path);ap.add_argument('out',type=Path);ap.add_argument('--os',type=Path,required=True);ap.add_argument('--firmware',type=Path,required=True);ap.add_argument('--trusted',action='store_true');ap.add_argument('--expected-iso-sha256',default='2dd2af6d3fe2dd3942abd40f30f51b3b2dd14bbffbfbbb26310cc2aa8c49dc0c');args=ap.parse_args()
 iso=args.iso.resolve();out=args.out.resolve();fw=args.firmware.resolve()
 sys.path.insert(0,str(args.os.resolve()/'tools')); from qemu_test import Qmp,build_qemu_command,trusted_entropy_arguments
-assert hashlib.sha256(iso.read_bytes()).hexdigest()=="2dd2af6d3fe2dd3942abd40f30f51b3b2dd14bbffbfbbb26310cc2aa8c49dc0c", "unqualified ISO"
+assert hashlib.sha256(iso.read_bytes()).hexdigest()==args.expected_iso_sha256, "unqualified ISO"
 out.mkdir(); serial=out/'serial.log'
 def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
 def read():
@@ -35,7 +35,7 @@ def snap(q,name):
 def click(q,x,y):
     move(q,x,y);button(q,True);button(q,False)
 def key(q,*keys):
-    q.send_key(list(keys),45);time.sleep(.12)
+    q.send_key(list(keys),90);time.sleep(.32)
 def type_text(q,value):
     names={'/':'slash','-':'minus','.':'dot',' ':'spc'}
     for ch in value:key(q,names.get(ch,ch))
@@ -54,7 +54,7 @@ with (out/'qemu-stderr.log').open('wb') as err:
         wait("[GUI-PRESENT] app=notepad");wait("gui_server: desktop ready");time.sleep(2)
         snap(q,'before')
         click(q,358,174);time.sleep(2);snap(q,'open-dialog')
-        click(q,500,483);type_text(q,'/assets/notepad-test.txt');time.sleep(.5);snap(q,'path-entered');key(q,'ret');time.sleep(2)
+        click(q,500,483);type_text(q,'/assets/notepad-test.txt');move(q,10,40);time.sleep(.8);entered=snap(q,'path-entered');ocr(entered,'path-entered',(405,474,833,497));key(q,'ret');time.sleep(2)
         move(q,10,40);opened=snap(q,'file-opened')
         crop=(305,197,840,289);expected="DUNIT NATIVE TEXT FILE\nAlpha beta gamma\nOriginal line 42"
         original=ocr(opened,'file-opened',crop)

@@ -6,8 +6,13 @@ set -euo pipefail
 [ "$#" -eq 3 ]; elf=$(realpath "$1"); manifest=$(realpath "$2"); out=$(realpath -m "$3"); [ ! -e "$out" ]
 python3 "$DUNIT_OS_ROOT/tools/check_userspace_elf.py" "$elf"
 (cd "$DUNIT_TEMPLATE"; sha256sum --quiet -c template.sha256)
+case "${NOTEPAD_PROFILE:-strict}" in
+  strict) expected_elf=b1a583781eb15d880544b96e31db18523c41ebb21ecdffa3ac6d49850d0c7cf0;;
+  combined) expected_elf=2f7f84c6e5a31b1cb627a1bd5e7cf881e3a1559083d404f979e13851459a23b6;;
+  *) exit 2;;
+esac
 printf '%s  %s\n' \
- b1a583781eb15d880544b96e31db18523c41ebb21ecdffa3ac6d49850d0c7cf0 "$elf" \
+ "$expected_elf" "$elf" \
  eb598f1407338a7b0af5baf4ee99339a3a4be8af415016709d263c9080368e93 "$DUNIT_TEMPLATE/iso/boot/kernel.elf" \
  144394bcf72b9283959d65eb7a918889ea890a38971a03f080ac16a4247dc99a "$DUNIT_TEMPLATE/overlay/app/gui_server" | sha256sum -c -
 mkdir "$out"; cp -a "$DUNIT_TEMPLATE/overlay" "$DUNIT_TEMPLATE/iso" "$out/"; o="$out/overlay"

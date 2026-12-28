@@ -1,0 +1,77 @@
+{
+  "status": "PASS",
+  "application": "notepad",
+  "fixture_sha256": "2f7f84c6e5a31b1cb627a1bd5e7cf881e3a1559083d404f979e13851459a23b6",
+  "kernel_sha256": "eb598f1407338a7b0af5baf4ee99339a3a4be8af415016709d263c9080368e93",
+  "wm_sha256": "144394bcf72b9283959d65eb7a918889ea890a38971a03f080ac16a4247dc99a",
+  "iso_sha256": "f7bd65954aaec6a981f9b1ee53ef321731ed0eb782cb48b070106bb7d1d6643c",
+  "root_archive_sha256": "67b1ee5ce4e60c938e8ed5718e96638149a6db9a66fad2632504f46cc99f3811",
+  "strict_libc_sha256": "4c018503f82c25b84898206260c2347ff4b5e54f61a284d550953e2e30b3a138",
+  "source_sha256": "80ed1ebbc71cbbc8ecd142cba58a8ce4585acd7375c0e83a02295102e06e9493",
+  "upstream_commit": "15756723441db956c385652f2da572a63efe70ef",
+  "original_regular_archive_files": 42,
+  "only_upstream_file_adapted": "CMakeLists.txt",
+  "separate_native_entry": true,
+  "combined_core_sha256": "e9e39f83ae3b71c076ce9acb4b50327b0683805dea0bb09fe144fe54beec36eb",
+  "combined_gui_sha256": "629681d279b2b85b08ebddeacbf9192899e286af6da1a034e4aebad60070f5ed",
+  "printsupport_sha256": "0b1b65c491ae0dcab599ebd30fa17c1705e31fe1ec71a65267e3f31fa2c015e7",
+  "installed_pins_count": 90,
+  "installed_autogen_tools": {
+    "moc": "a62b4433aea1a38ebecbc689960b5cae231f49684fe97d3c212e2c99e11b06f0",
+    "rcc": "983dfd3195a0fd7c716903c6ec0b288285232ad71b2a0e997b90f85dbde2e22c",
+    "uic": "b1fd13fa27d9bd17d7ea3617de5e73467f3189d57bd9abc36254ca7da1fd7791"
+  },
+  "actual_installed_cmake_targets": true,
+  "prefix_relocated": true,
+  "original_qt_tree_unavailable_build": true,
+  "old_build_path_absent_from_build_log": true,
+  "lanes": [
+    {
+      "status": "PASS",
+      "entropy": "trusted=not-ready source=none",
+      "initial_stack": 1048576,
+      "guard": 4096,
+      "ordinary_initial_thread": true,
+      "original_text": "DUNIT NATIVE TEXT FILE\nAlpha beta gamma\nOriginal line 42",
+      "edited_text": "DUNIT NATIVE TEXT FILE\nAlpha beta gamma\nOriginal line 42\n\nnative edit ok|",
+      "undo_text": "DUNIT NATIVE TEXT FILE\nAlpha beta gamma\nOriginal line 42",
+      "iso_sha256": "f7bd65954aaec6a981f9b1ee53ef321731ed0eb782cb48b070106bb7d1d6643c",
+      "screenshots": {
+        "before": "2c514778eed07c3c7f7f38d0cf208a7f1247fb99e04716cc77c8a9ebbbaddd03",
+        "open-dialog": "0b8da5f532d003ea7f881bd887e4ead6e384bbcd4a5ee180dc9cce1cc98308d0",
+        "path-entered": "74008395254e025c75b8e9bd0bd83d73fa8422f534cb93ac63c55dfb6bc1eb65",
+        "file-opened": "237eecc4dc00b63825b0a988624d8e55e9c4bdba9805bb68dcf6cea7d6ef7fd8",
+        "text-edited": "d3734f81471e450d0710b08d3e81a80e772ac93b8ee40822c3a860874d1a350f",
+        "text-undo": "510236a403fe381ec85f24fc11d0f6aa04794cbb5efe6afa9d48c029e5cbeefd",
+        "closed": "531a847797ea06bcabbff18ddeb8b7007135c7156c65b481e3b1a055c89874b7"
+      },
+      "serial_sha256": "d66062c43eefa8c14bc77f354476f87d3509bcd442178cc5ed9dd514b41d8e70"
+    },
+    {
+      "status": "PASS",
+      "entropy": "trusted=ready source=virtio",
+      "initial_stack": 1048576,
+      "guard": 4096,
+      "ordinary_initial_thread": true,
+      "original_text": "DUNIT NATIVE TEXT FILE\nAlpha beta gamma\nOriginal line 42",
+      "edited_text": "DUNIT NATIVE TEXT FILE\nAlpha beta gamma\nOriginal line 42\n\nnative edit ok",
+      "undo_text": "DUNIT NATIVE TEXT FILE\nAlpha beta gamma\nOriginal line 42",
+      "iso_sha256": "f7bd65954aaec6a981f9b1ee53ef321731ed0eb782cb48b070106bb7d1d6643c",
+      "screenshots": {
+        "before": "2c514778eed07c3c7f7f38d0cf208a7f1247fb99e04716cc77c8a9ebbbaddd03",
+        "open-dialog": "667dcb37995427541b7edf9ad171e65eff02c0bc2664fcfb6a356516de8e39f6",
+        "path-entered": "d86f895bada026146e5307d54e7164fd6f8c3e4783c6e2b4c2346dec743b735a",
+        "file-opened": "4298c5a5e24f4cd2f6ad0f75094baa944f365293591c6fda508aad95aaeab735",
+        "text-edited": "559f4f396f8f474cb21bd4f203a74ffbfdb9bf9f4dcd24e46a69f768985c3bc7",
+        "text-undo": "510236a403fe381ec85f24fc11d0f6aa04794cbb5efe6afa9d48c029e5cbeefd",
+        "closed": "25ed9b14a9f0af57614d9345f6f2523a04e54e4c2e6b3574db50d72071acff74"
+      },
+      "serial_sha256": "56e10dd40301acd836fed782fe5f2c7388d67f65c3181369ba8c006791e07571"
+    }
+  ],
+  "logs_sha256": {
+    "combined-notepad-consumer.log": "c4f1d39a471ca72154ce3ff0cdae3506e89f1326fc125d39d21538101a71b449",
+    "combined-notepad-stage.log": "69d09af07cc605edcda0b01bf821c10017858fbe7ba6d09bafd423187a7c8ffe"
+  },
+  "scope": "Actual upstream file open with normal modal dialog, text edit, Undo and red close; no save/clipboard/printing interaction."
+}
