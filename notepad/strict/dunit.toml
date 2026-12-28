@@ -1,0 +1,8 @@
+schema_version = 1
+[application]
+id = "notepad"
+name = "Notepad"
+kind = "gui"
+binary = "notepad"
+icon = "/assets/icons/notepad.png"
+capabilities = []

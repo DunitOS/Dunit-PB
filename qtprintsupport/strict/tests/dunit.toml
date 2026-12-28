@@ -1,0 +1,8 @@
+schema_version = 1
+[application]
+id = "qt_print_fixture"
+name = "Qt Print Witness"
+kind = "gui"
+binary = "qt_print_fixture"
+icon = "/assets/icons/calculator.rgba"
+capabilities = []

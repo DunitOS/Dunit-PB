@@ -20,10 +20,12 @@ installable PBC package, production security, AArch64, or physical hardware.
 | [Scoped clipboard QPA](qtgui/qpa/clipboard/README.md) | Real Qt Ctrl+C/V across two ordinary opted-in native processes, exact UTF-8, owner exit clears | Text only, 192-byte cap, no legacy interop or background clipboard claim |
 | [Native US/RU keyboard layouts](qtgui/qpa/readback/keyboard-layout-witness/README.md) | Real physical QMP input in two focused Qt surfaces, Cyrillic/Shift/Ctrl+A, unchanged default-US history vs previous WM | Source published in OS/WM main; three earlier candidate QEMU lanes, no live toggle, IME, CapsLock/AltGr or new-kernel matrix claim |
 | [Native title QPA](qtgui/qpa/title/README.md) | Initial/update title; scoped sibling unchanged; real Peg-E New Game chrome | Only tested titlebar semantics |
+| [Strict QtSvg](qtsvg/strict/README.md) | Fresh static module, actual renderer/image plugin/widget and exact framebuffer in both initial-main lanes | Icon plugin compile only, no broad SVG/GPU/ARM |
 | [QtSvg](qtsvg/README.md) | Generated SVG through QSvgRenderer, QSvgWidget and static image plugin | Simple generated shapes only |
 | [QtNetwork](qtnetwork/README.md) | Numeric IPv4 TCP and actual HTTP/1.1 with isolated QEMU peer | No TLS, DNS, IPv6, UDP, proxy, server/listen, HTTP/2 or general Internet qualification |
 | [QtSql](qtsql/README.md) | QSQLITE in-memory transactions, UTF-8/blob and QSqlQueryModel | File-backed database VFS still blocked; no other drivers |
 | [QtXml](qtxml/README.md) | Trusted generated DOM parse/edit/exact serialize | No general XML or hostile-input qualification |
+| [Strict QtPrintSupport](qtprintsupport/strict/README.md) | Fresh module, real native QPrinter PDF, exact two pages/text/raster with embedded font, both initial-main lanes | PDF output only; no physical printer/printdialog/preview |
 | [QtPrintSupport](qtprintsupport/README.md) | Native QPrinter writes a two-page A4 PDF, independent text and raster checks | No physical printer, CUPS, print dialogs or preview |
 | [JPEG QPA-independent plugin](qtjpeg/README.md) | Generated 47×35 RGB encode/decode, Q95/Q75, measured lossy error | Explicit static plugin; no general codec/hostile input claim |
 | [WebP QtImageFormats plugin](qtwebp/README.md) | Generated RGB/RGBA lossless roundtrip, all 14,469 channel values exact | No animation, external data or general codec coverage |
@@ -36,8 +38,10 @@ installable PBC package, production security, AArch64, or physical hardware.
 | [Strict official Qt Contact List example](qt-contactlist-example/strict/README.md) | Original model and QML, main stack1MiB, actual delegate 43→130, 64,838 changed pixels in both lanes | One interaction; not edit/add/delete/dialog or broad application support |
 | [QtQuick Controls Basic and Layouts](qtquickcontrols/README.md) | Real Basic buttons, RowLayout geometry, actual click and owned software readback | Basic style only; no full controls/layout or normal initial-thread claim |
 | [Qt Contact List upstream example](qt-contactlist-example/README.md) | Unmodified 6.12.1 QML/model, real ItemDelegate expand, actual model labels visible and framebuffer changed | Official upstream example, not third-party app; no add/edit/remove or normal-initial-thread claim |
+| [Strict Notepad](notepad/strict/README.md) | Original application, ordinary initial main, real modal open/edit/Undo/red close in both native lanes | No strict save/clipboard/printing, GPU or ARM claim |
 | [Notepad](notepad/README.md) | Actual upstream Qt6 editor open local file, edit, pixel-exact Undo, Save As and reopen exact text | Separate two-instance scoped clipboard passed; no reboot persistence/general write/print claim |
 | [Pineapple Pictures 1.6.1](pineapple-pictures/README.md) | Actual upstream viewer with native screen fallback, real file dialog and JPEG at 1:1 (117,600 exact RGB pixels), actual 1.25× zoom and clean close | Scoped local generated JPEG; optional Exiv2/DBus off, frameless hint and global cursor not qualified |
+| [Strict Peg-E 1.3.7](peg-e/strict/README.md) | Original application, ordinary initial main, real randomized game move, pixel-exact Undo and red close in both native lanes | Static x86 desktop application; no full game/physical/ARM or installed claim |
 | [Peg-E](peg-e/README.md), [XaoS](xaos/MODAL.md) | Upstream Qt6 native games/visualization menu, dialogs, actual board move/Undo and actual fractal zoom | Tested application paths only, no full app conformance |
 | [QFileDialog](qtwidgets/file-dialog-witness/README.md) | Real dialog lists generated local file, keyboard selects it, exact native QFile read and remove | No broad filesystem, external mount or general chooser claim |
 

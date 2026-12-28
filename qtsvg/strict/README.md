@@ -1,0 +1,7 @@
+# Strict QtSvg 6.12.1
+
+Source-only extension of fresh [strict QtGui/Widgets](../../qtwidgets/strict/README.md) static SDK/runtime (4c018503… libc). Exact original official QtSvg source SHA6a7157a9… and existing narrowly scoped exception flag patch. Fresh actual 58/58 compilation; Svg, SvgWidgets, qsvg image and qsvgicon plugin all match prior pinned archive bytes. Base archives and six resources exact. The icon engine plugin is compiled only, not linked to or run by this fixture.
+
+Actual ordinary initial Qt main with same pthread and stack1MiB/4K before/after, both x86_64 native BIOS QEMU lanes on same ISO da7579d2… . Genuine original QSvgRenderer, static QSvgPlugin via QImage::fromData, real mapped QSvgWidget and widget grab; exact four expected rendered RGB pixels in application and independent framebuffer per lane. Actual screenshots identical; actual timer exit code0 and reaped. [Receipt](proofs/x86_64-native.json). No claim of icon plugin runtime, all SVG/API conformance, physical hardware, ARM, GPU, broad security or installed SDK.
+
+Build-candidate.sh calls the original official source recipe with exact fresh strict base, SDK/runtime, SVG_WORK and official QT_SVG_SRC. New strict wrapper validates base and module pins before/after. Tests build exact fixture, stage exact template, run default and --trusted on same native ISO. Relocated replay not separately executed; no binaries included.

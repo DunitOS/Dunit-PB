@@ -1,0 +1,8 @@
+schema_version = 1
+[application]
+id = "peg-e"
+name = "Peg-E"
+kind = "gui"
+binary = "peg-e"
+icon = "/assets/icons/peg-e.png"
+capabilities = []

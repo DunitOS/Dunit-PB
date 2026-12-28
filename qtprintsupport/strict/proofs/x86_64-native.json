@@ -1,0 +1,113 @@
+{
+  "status": "PASS",
+  "application": "qt_print_fixture",
+  "fixture_sha256": "b9856e25fe0d387ef0c67fe21b70530bcdc02aea92a286ba061f6b1750b53033",
+  "kernel_sha256": "eb598f1407338a7b0af5baf4ee99339a3a4be8af415016709d263c9080368e93",
+  "wm_sha256": "144394bcf72b9283959d65eb7a918889ea890a38971a03f080ac16a4247dc99a",
+  "strict_libc_sha256": "4c018503f82c25b84898206260c2347ff4b5e54f61a284d550953e2e30b3a138",
+  "qpa_sha256": "c296b898122c4931fcf1beba97b1e13d441892650fc6474780a74e4b4024bfad",
+  "bridge_sha256": "72440cc9b7e23e23ac7d6e5d51ea56482b4f70d639ddf6cb1c00076b585b946a",
+  "lanes": [
+    {
+      "status": "PASS",
+      "entropy": "trusted=not-ready source=none",
+      "initial_stack": 1048576,
+      "guard": 4096,
+      "ordinary_initial_thread": true,
+      "pdf_size": 10866,
+      "pdf_sha256": "6700d8e02cc35c89737739b5df8c39464c219f0d00ef7ffd0bc0bad5560c2a70",
+      "page_count": 2,
+      "pages": [
+        {
+          "page": 1,
+          "text": "DUNIT PRINT PAGE ONE",
+          "pixel": [
+            180,
+            140
+          ],
+          "rgb": [
+            215,
+            39,
+            48
+          ],
+          "raster_extent": [
+            595,
+            842
+          ]
+        },
+        {
+          "page": 2,
+          "text": "DUNIT PRINT PAGE TWO",
+          "pixel": [
+            180,
+            140
+          ],
+          "rgb": [
+            32,
+            87,
+            211
+          ],
+          "raster_extent": [
+            595,
+            842
+          ]
+        }
+      ],
+      "iso_sha256": "1322aab6b2a4254102198a1404b28390b1d5e37575fa41652736090082006914",
+      "serial_sha256": "3824e20b5916cd2c1bed83a91dfbdc1de08afa976f0d7dea67c26750c69c1a23",
+      "serial_at_acceptance_sha256": "3824e20b5916cd2c1bed83a91dfbdc1de08afa976f0d7dea67c26750c69c1a23",
+      "serial_bytes": 25369
+    },
+    {
+      "status": "PASS",
+      "entropy": "trusted=ready source=virtio",
+      "initial_stack": 1048576,
+      "guard": 4096,
+      "ordinary_initial_thread": true,
+      "pdf_size": 10866,
+      "pdf_sha256": "500fef81402c594baea80dca90511e3110415d52fe61d8cba5d6771405bb50d4",
+      "page_count": 2,
+      "pages": [
+        {
+          "page": 1,
+          "text": "DUNIT PRINT PAGE ONE",
+          "pixel": [
+            180,
+            140
+          ],
+          "rgb": [
+            215,
+            39,
+            48
+          ],
+          "raster_extent": [
+            595,
+            842
+          ]
+        },
+        {
+          "page": 2,
+          "text": "DUNIT PRINT PAGE TWO",
+          "pixel": [
+            180,
+            140
+          ],
+          "rgb": [
+            32,
+            87,
+            211
+          ],
+          "raster_extent": [
+            595,
+            842
+          ]
+        }
+      ],
+      "iso_sha256": "1322aab6b2a4254102198a1404b28390b1d5e37575fa41652736090082006914",
+      "serial_sha256": "86088257416fa86ad03da8ea259174898a1b2c28637f96a94521e7e886e20310",
+      "serial_at_acceptance_sha256": "86088257416fa86ad03da8ea259174898a1b2c28637f96a94521e7e886e20310",
+      "serial_bytes": 25366
+    }
+  ],
+  "scope": "Actual ordinary strict initial main and native QPrinter PDF file with two A4 pages, embedded DejaVu Sans, exact text and RGB; no physical printer/printdialog/preview or full Qt/ARM claim."
+}

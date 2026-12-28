@@ -1,0 +1,125 @@
+{
+  "status": "PASS",
+  "application": "qt_svg_fixture",
+  "fixture_sha256": "17344c54edb0ce4c9c9c2de8dc0736c1a82539b64b8c1e01eef657de9d64e813",
+  "kernel_sha256": "eb598f1407338a7b0af5baf4ee99339a3a4be8af415016709d263c9080368e93",
+  "wm_sha256": "144394bcf72b9283959d65eb7a918889ea890a38971a03f080ac16a4247dc99a",
+  "strict_libc_sha256": "4c018503f82c25b84898206260c2347ff4b5e54f61a284d550953e2e30b3a138",
+  "qpa_sha256": "c296b898122c4931fcf1beba97b1e13d441892650fc6474780a74e4b4024bfad",
+  "bridge_sha256": "72440cc9b7e23e23ac7d6e5d51ea56482b4f70d639ddf6cb1c00076b585b946a",
+  "lanes": [
+    {
+      "status": "PASS",
+      "entropy": "trusted=not-ready source=none",
+      "initial_stack": 1048576,
+      "guard": 4096,
+      "ordinary_initial_thread": true,
+      "extent": [
+        300,
+        134,
+        320,
+        240
+      ],
+      "pixels": [
+        [
+          10,
+          10,
+          [
+            32,
+            64,
+            96
+          ]
+        ],
+        [
+          80,
+          80,
+          [
+            234,
+            96,
+            60
+          ]
+        ],
+        [
+          230,
+          90,
+          [
+            20,
+            200,
+            150
+          ]
+        ],
+        [
+          160,
+          190,
+          [
+            243,
+            189,
+            53
+          ]
+        ]
+      ],
+      "iso_sha256": "da7579d2ed53b8d4270b36f92ffea83718aadb57d8f15a873243eb91c864b576",
+      "screenshot_sha256": "9aeb2f1e74e794ea18fa60aebd683fdd5a5d2e6937443a58d08c8c5f013a3dba",
+      "serial_sha256": "ba7f3a5880b147bb70e9cde0c1cf17ead19f30470d8c7a409b4dda76182ed3dd",
+      "serial_at_acceptance_sha256": "ba7f3a5880b147bb70e9cde0c1cf17ead19f30470d8c7a409b4dda76182ed3dd",
+      "serial_bytes": 9055
+    },
+    {
+      "status": "PASS",
+      "entropy": "trusted=ready source=virtio",
+      "initial_stack": 1048576,
+      "guard": 4096,
+      "ordinary_initial_thread": true,
+      "extent": [
+        300,
+        134,
+        320,
+        240
+      ],
+      "pixels": [
+        [
+          10,
+          10,
+          [
+            32,
+            64,
+            96
+          ]
+        ],
+        [
+          80,
+          80,
+          [
+            234,
+            96,
+            60
+          ]
+        ],
+        [
+          230,
+          90,
+          [
+            20,
+            200,
+            150
+          ]
+        ],
+        [
+          160,
+          190,
+          [
+            243,
+            189,
+            53
+          ]
+        ]
+      ],
+      "iso_sha256": "da7579d2ed53b8d4270b36f92ffea83718aadb57d8f15a873243eb91c864b576",
+      "screenshot_sha256": "9aeb2f1e74e794ea18fa60aebd683fdd5a5d2e6937443a58d08c8c5f013a3dba",
+      "serial_sha256": "e97b4f53fa33f1539822bfc020d25610cee4951439eed74de1554b1c3e790765",
+      "serial_at_acceptance_sha256": "e97b4f53fa33f1539822bfc020d25610cee4951439eed74de1554b1c3e790765",
+      "serial_bytes": 9052
+    }
+  ],
+  "scope": "Actual ordinary strict initial main native Qt SVG renderer, image plugin and QSvgWidget; icon plugin compiled only and not runtime qualified. No general SVG, GPU, physical or ARM claim."
+}

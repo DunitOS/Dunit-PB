@@ -1,0 +1,67 @@
+{
+  "status": "PASS",
+  "application": "Notepad 0.5.1 Qt6 revision",
+  "source_sha256": "80ed1ebbc71cbbc8ecd142cba58a8ce4585acd7375c0e83a02295102e06e9493",
+  "fixture_sha256": "b1a583781eb15d880544b96e31db18523c41ebb21ecdffa3ac6d49850d0c7cf0",
+  "kernel_sha256": "eb598f1407338a7b0af5baf4ee99339a3a4be8af415016709d263c9080368e93",
+  "wm_sha256": "144394bcf72b9283959d65eb7a918889ea890a38971a03f080ac16a4247dc99a",
+  "strict_libc_sha256": "4c018503f82c25b84898206260c2347ff4b5e54f61a284d550953e2e30b3a138",
+  "printsupport_sha256": "0b1b65c491ae0dcab599ebd30fa17c1705e31fe1ec71a65267e3f31fa2c015e7",
+  "generated_file_sha256": "e2c2691ce6e5ce04abba8c5aacb02b2200b13c1b21a57bb9174ff9cb2133c1c4",
+  "object_hashes": {
+    "main.o": "e32a95b2bcd96e95a18072ea5ffe15503eff6c035c94a00664c41f9c0ddc83fb",
+    "moc_notepad.o": "bd986bf65ef3673a231b5ab2e69f0043eb139e604f758c3adebb0525995d3d9a",
+    "notepad.o": "24d2a047ead384e578484a2ea6f965b197918027da5fb865c71c651d15e051a6",
+    "qrc_notepad.o": "74f9bd1751a9b5f128d706385bce9d9e6745c458167c1734d025f6c570aaee50",
+    "static-platform.o": "c6e4ee740bc5cd25537403890c31280fe9767baf04cf382d7af0fc294354d6e5"
+  },
+  "lanes": [
+    {
+      "status": "PASS",
+      "entropy": "trusted=not-ready source=none",
+      "initial_stack": 1048576,
+      "guard": 4096,
+      "ordinary_initial_thread": true,
+      "original_text": "IDUNIT NATIVE TEXT FILE\nAlpha beta gamma\nOriginal line 42",
+      "edited_text": "DUNIT NATIVE TEXT FILE\nAlpha beta gamma\nOriginal line 42\n\nnative edit ok|",
+      "undo_text": "DUNIT NATIVE TEXT FILE\nAlpha beta gamma\nOriginal line 42",
+      "iso_sha256": "2dd2af6d3fe2dd3942abd40f30f51b3b2dd14bbffbfbbb26310cc2aa8c49dc0c",
+      "screenshots": {
+        "before": "2c514778eed07c3c7f7f38d0cf208a7f1247fb99e04716cc77c8a9ebbbaddd03",
+        "open-dialog": "667dcb37995427541b7edf9ad171e65eff02c0bc2664fcfb6a356516de8e39f6",
+        "path-entered": "886ea8b3eaa9c1b9fb8727a1c0701e09699ff500ec691d2bab8e634c3dd8d27d",
+        "file-opened": "17d40420ca5970179401735491e2815fc7710f55fdf94e2b7a8086394f297017",
+        "text-edited": "82467f51fcb6c19d5e3d46f591976efe2ace26fa81ebfd5b9068c68e9a855fe4",
+        "text-undo": "b9423270df87fe4de6adc574478bc4ac0b53d1ccdf8e57e5a4b653a47e81e0cc",
+        "closed": "72be195670bedda395727189dfbab4bf63624427d80766e04a71f89a82ec7a03"
+      },
+      "serial_sha256": "b57c4680921305222622d0960ca05a43c3de24339490ca8c4f35b96e38b447bb",
+      "serial_at_acceptance_sha256": "b57c4680921305222622d0960ca05a43c3de24339490ca8c4f35b96e38b447bb",
+      "serial_bytes": 31635
+    },
+    {
+      "status": "PASS",
+      "entropy": "trusted=ready source=virtio",
+      "initial_stack": 1048576,
+      "guard": 4096,
+      "ordinary_initial_thread": true,
+      "original_text": "DUNIT NATIVE TEXT FILE\nAlpha beta gamma\nOriginal line 42",
+      "edited_text": "DUNIT NATIVE TEXT FILE\nAlpha beta gamma\nOriginal line 42\n\nnative edit ok|",
+      "undo_text": "DUNIT NATIVE TEXT FILE\nAlpha beta gamma\nOriginal line 42",
+      "iso_sha256": "2dd2af6d3fe2dd3942abd40f30f51b3b2dd14bbffbfbbb26310cc2aa8c49dc0c",
+      "screenshots": {
+        "before": "3dc827adc344e3c8c3da5e92c7b01d373103dcc7ff2ab99bf80d9ffbb182f255",
+        "open-dialog": "7f35a384bfc976e8de731f06abe464dd2421402fa4c60a87a690e959fd14b1e0",
+        "path-entered": "32a48e31a9e7cf6af557c725f8e4bcc7f341ff64574c710d821114aab27d0334",
+        "file-opened": "39b80ba93922ed5c4de9e0d53f7d7ddec893b9131a683bc256178838713be487",
+        "text-edited": "30a8ad4064693814643526dd3e9d5c4d20fd9bf3db69b3de1d4d24e7f43c9e8f",
+        "text-undo": "b9423270df87fe4de6adc574478bc4ac0b53d1ccdf8e57e5a4b653a47e81e0cc",
+        "closed": "72be195670bedda395727189dfbab4bf63624427d80766e04a71f89a82ec7a03"
+      },
+      "serial_sha256": "9ae465fb162878b1102df6bccdc4335d0a5a9858bc50e00a8213fac233f9c6aa",
+      "serial_at_acceptance_sha256": "9ae465fb162878b1102df6bccdc4335d0a5a9858bc50e00a8213fac233f9c6aa",
+      "serial_bytes": 31710
+    }
+  ],
+  "scope": "Original Qt6 Notepad unchanged source, UI and original artwork; separate native entry wrapper calls unchanged application source with renamed entry; actual modal Open, ordinary text entry, Undo, actual red close, normal initial pthread/stack. No native save/clipboard/print behavior, broad app/physical/ARM or installed SDK claim."
+}

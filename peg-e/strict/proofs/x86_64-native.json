@@ -1,0 +1,131 @@
+{
+  "status": "PASS",
+  "application": "Peg-E 1.3.7",
+  "source_sha256": "e38874e73b56feea6af6bf68445399480fec51a5db2774ed26a1a54a8b6a160b",
+  "fixture_sha256": "d757ea054e327e666886a433e8ee1415e9219a6b0661b3284cdb78f39b3c1197",
+  "kernel_sha256": "eb598f1407338a7b0af5baf4ee99339a3a4be8af415016709d263c9080368e93",
+  "wm_sha256": "144394bcf72b9283959d65eb7a918889ea890a38971a03f080ac16a4247dc99a",
+  "strict_libc_sha256": "4c018503f82c25b84898206260c2347ff4b5e54f61a284d550953e2e30b3a138",
+  "object_hashes": {
+    "board.o": "77153196d58e6f6e240f65d8076c90a6f8d7cbf0fd04f3e80f8a190978ab9ea0",
+    "hole.o": "0226f9749f76253a9f0d0f3455d1032063662bf9f2333bb6b32bcce9ec19f443",
+    "locale_dialog.o": "f79fec8aeed3470861d383bb453079b441165e93082849d301f755223bc1fbe0",
+    "main.o": "02d43ee15a25ffca0557e2dd7538930b71197b978cfaff440a1038d5bbb96755",
+    "moc_board.o": "38d5895804d9de1ff58be19a3050c179b52f78c88ed41bc506efe1b4a4a84017",
+    "moc_locale_dialog.o": "c417dcf6d46fc967e2e427320dddd911c4e099e2b7bb176b99bdeb4e89c337a9",
+    "moc_window.o": "c59570d61b1bd9ec0840b783ebad9506058c77153e2b3ad3b3f2205e8d07725a",
+    "movement.o": "e97c5d00184702210cdcde9e5a73b2faa3c0b3f9b7379c5c49ff1a8507b1fb8b",
+    "peg.o": "cab8306557eac035b433d1dcb73fb8c374368483f57bf6545e8714b28ae2527e",
+    "puzzle.o": "55b4b240cb38dfe0496d6bbc8012a0d6ed525607bd08d754f8ee6c9f38d3c7ed",
+    "qrc_icon.o": "70798e7489a6c61fdbd5d25a151233eeaee218e151e4e23a9f98d51615816beb",
+    "static-platform.o": "7a1a9ef7f72a18dd89a66f57f9f20268b01f6a28a477dcd29c244e38df2c50be",
+    "window.o": "d9e6debbff4308b46e9b263e4e6cf61e440ad433ef1777851d0aa96768535ec5"
+  },
+  "lanes": [
+    {
+      "status": "PASS",
+      "entropy": "trusted=not-ready source=none",
+      "initial_stack": 1048576,
+      "guard": 4096,
+      "ordinary_initial_thread": true,
+      "points": [
+        [
+          443,
+          379
+        ],
+        [
+          480,
+          342
+        ],
+        [
+          517,
+          305
+        ]
+      ],
+      "before": [
+        true,
+        true,
+        false
+      ],
+      "after_move": [
+        false,
+        false,
+        true
+      ],
+      "after_undo": [
+        true,
+        true,
+        false
+      ],
+      "pixel_exact_undo_crop": [
+        301,
+        192,
+        699,
+        533
+      ],
+      "iso_sha256": "bc9c81272be76185aa11ea10a0a2cde82fcbace8230a347026fd08519263e300",
+      "screenshots": {
+        "before": "63d7f75e10e64dba160ff14c588ccf1d975928025e7ad7432302fbcf42e82468",
+        "after-move": "22331d67327b6952b99881b103c91cefd08327fdb4fd8ea66f8f0d479a2dc6f9",
+        "after-undo": "b0529baab1504c8784966cb289cc5475b5ecb74ae447790daf567a3b6d09053a",
+        "after-close": "20c2463abec1862d10b8c91353bd9fa388e38e7ede0e0fbefc197a2ed18bbba9"
+      },
+      "serial_sha256": "7678608481807fd55309a723862a2d7cbb1aebcc931377b5d6196bd1e6fcef46",
+      "serial_at_acceptance_sha256": "7678608481807fd55309a723862a2d7cbb1aebcc931377b5d6196bd1e6fcef46",
+      "serial_bytes": 18373
+    },
+    {
+      "status": "PASS",
+      "entropy": "trusted=ready source=virtio",
+      "initial_stack": 1048576,
+      "guard": 4096,
+      "ordinary_initial_thread": true,
+      "points": [
+        [
+          389,
+          427
+        ],
+        [
+          433,
+          383
+        ],
+        [
+          477,
+          339
+        ]
+      ],
+      "before": [
+        true,
+        true,
+        false
+      ],
+      "after_move": [
+        false,
+        false,
+        true
+      ],
+      "after_undo": [
+        true,
+        true,
+        false
+      ],
+      "pixel_exact_undo_crop": [
+        301,
+        192,
+        699,
+        533
+      ],
+      "iso_sha256": "bc9c81272be76185aa11ea10a0a2cde82fcbace8230a347026fd08519263e300",
+      "screenshots": {
+        "before": "83e64d0303c402a5cd14afc853b35fc28e7dcf2abc022ef17980531dc2af1ed1",
+        "after-move": "c671ae018e9dd2485a9393eafc57f67f8c87086a45315e0ee4375e2b64f3b4bb",
+        "after-undo": "3915153060200dbd206f056c14eaec898f8779e1ac088f36941958239e06b055",
+        "after-close": "20c2463abec1862d10b8c91353bd9fa388e38e7ede0e0fbefc197a2ed18bbba9"
+      },
+      "serial_sha256": "2dc19cb1e4aa8bdb24ca437800fb8fe145459d8f242ca783f703feddabb24e6c",
+      "serial_at_acceptance_sha256": "2dc19cb1e4aa8bdb24ca437800fb8fe145459d8f242ca783f703feddabb24e6c",
+      "serial_bytes": 18370
+    }
+  ],
+  "scope": "Original Peg-E game with source-pinned upstream app and original artwork; separate native entry wrapper calls unchanged application source with renamed entry; native drag, exact undo and actual red close, normal initial pthread 1MiB/4K guard. No full game/physical/ARM or installed SDK claim."
+}
