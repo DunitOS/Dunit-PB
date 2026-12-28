@@ -1,0 +1,107 @@
+{
+  "scope": "Private directly supervised Git smart HTTPS ref-list, not ordinary Git transport or repo mutation; Dunit QEMU TCG BIOS E1000 localhost peer, trusted VirtIO entropy.",
+  "source": "dec13ab65fd1479d0d70a320aeac692fd289dcf2",
+  "os_fixture_source": "f0af05756796987526bb121d88ab2e067dfe2b97",
+  "kernel_sha256": "eb598f1407338a7b0af5baf4ee99339a3a4be8af415016709d263c9080368e93",
+  "netd_sha256": "b7e17f4f3754f063c832ebc101a1607d970829ffe630b1c53a63803cd9942af9",
+  "private_init_sha256": "614a7ef49f861e3cdee0fa00405338e1db44f25185972a0ee9af4d703f63ac91",
+  "git_elf_sha256": "092d932c02feab7e7ce67c1335c4debf4bcf0633b4be075acc7be7e320aa905f",
+  "helper_elf_sha256": "ea2f59e0a36f4c911cd5562fefa14899dfa367bc9ed31f88a01d6f3dc5d898f5",
+  "local_git_fixture_advertisement_sha256": "20a5e7cd4a64137668d2eb69f8a9b3f1e5d1a7c521ce4724bfed907989bc6bbe",
+  "independent_local_ref": "0db2ca3b2cc54db7f1e6b820c69a5ce2a124fc9c",
+  "lanes": {
+    "trusted": {
+      "status": "PASS",
+      "lane": "trusted",
+      "expected_ref": "0db2ca3b2cc54db7f1e6b820c69a5ce2a124fc9c",
+      "iso": "ae2af8570d7ab2652bd235daae9639e1cadf1edf5590370f863cbf958b871b5c",
+      "serial": "a8d28080a8ac96c0fab209ee666647692bf988d79212130b2510781f30e28c08",
+      "wire": {
+        "ok": true,
+        "packets": 20,
+        "bytes": 1860,
+        "responses": 10,
+        "errors": [],
+        "transport": "localhost-tcp-qemu-socket",
+        "protocols": [
+          "ARP",
+          "UDP",
+          "DNS",
+          "TCP",
+          "TLS 1.3 (OpenSSL)",
+          "HTTP/1.1"
+        ],
+        "stages": [
+          "dns_resolved",
+          "git_advertisement_sent",
+          "tls_handshake_ok"
+        ],
+        "requests": [
+          [
+            "GET",
+            "/repository.git/info/refs?service=git-upload-pack"
+          ]
+        ]
+      }
+    },
+    "unrelated": {
+      "status": "PASS",
+      "lane": "unrelated",
+      "expected_ref": "0db2ca3b2cc54db7f1e6b820c69a5ce2a124fc9c",
+      "iso": "5d1c1b3ab9d99cfd48e03587e92aeb523d9b4e0b08928edf82ecd231dea20854",
+      "serial": "9250e5950f8735be5090f37b662b8f7a78ea49e0f229eb614dd128d85bcb6ec9",
+      "wire": {
+        "ok": true,
+        "packets": 14,
+        "bytes": 1168,
+        "responses": 7,
+        "errors": [],
+        "transport": "localhost-tcp-qemu-socket",
+        "protocols": [
+          "ARP",
+          "UDP",
+          "DNS",
+          "TCP",
+          "TLS 1.3 (OpenSSL)",
+          "HTTP/1.1"
+        ],
+        "stages": [
+          "dns_resolved"
+        ],
+        "requests": []
+      }
+    },
+    "verify-off": {
+      "status": "PASS",
+      "lane": "verify-off",
+      "expected_ref": "0db2ca3b2cc54db7f1e6b820c69a5ce2a124fc9c",
+      "iso": "9593cfacd8dd915a2bd73704b129b2651ef2e99031c33e96f384b9184b187ff3",
+      "serial": "0c3a36c405c7782e3a39026a2d376509255017015a2df3e9e7a765c99045e671",
+      "wire": {
+        "ok": true,
+        "packets": 0,
+        "bytes": 0,
+        "responses": 0,
+        "errors": [],
+        "transport": "localhost-tcp-qemu-socket",
+        "protocols": [
+          "ARP",
+          "UDP",
+          "DNS",
+          "TCP",
+          "TLS 1.3 (OpenSSL)",
+          "HTTP/1.1"
+        ],
+        "stages": [],
+        "requests": []
+      }
+    }
+  },
+  "limits": [
+    "Direct init-authorized NET_CONNECT to this helper, no parent-child grant inheritance",
+    "No clone/fetch/push, credential helper, hooks, global CA, public internet, arbitrary/stock launcher, ARM or physical hardware claim",
+    "Private fixture CA keys not published; regenerated local fixture yields different refs/certs",
+    "Unrelated CA and explicit sslVerify=false rejected (exit128), no HTTP; sslVerify=false lane stops before NIC sends packets",
+    "Kernel older strict baseline prints invalid syscall 0x44440004 during startup (optional probe, ordinary output and exit unaffected); not a blanket clean log claim"
+  ]
+}

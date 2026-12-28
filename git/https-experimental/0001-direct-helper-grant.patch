@@ -1,0 +1,46 @@
+--- a/remote-curl.c
++++ b/remote-curl.c
+@@ -3,6 +3,9 @@
+ 
+ #include "git-compat-util.h"
+ #include "git-curl-compat.h"
++#ifdef DUNIT_NATIVE_HTTPS_HELPER
++#include "dunit_net_bootstrap.h"
++#endif
+ #include "config.h"
+ #include "environment.h"
+ #include "gettext.h"
+@@ -1570,6 +1573,9 @@
+ 	struct strbuf buf = STRBUF_INIT;
+ 	int nongit;
+ 	int ret = 1;
++#ifdef DUNIT_NATIVE_HTTPS_HELPER
++	uint32_t net_grant = 0;
++#endif
+ 
+ 	setup_git_directory_gently(the_repository, &nongit);
+ 	if (argc < 2) {
+@@ -1605,6 +1611,13 @@
+ 		end_url_with_slash(&url, remote->url.v[0]);
+ 	}
+ 
++#ifdef DUNIT_NATIVE_HTTPS_HELPER
++	/* Use only this helper's own supervisor-authorized grant. */
++	if (dunit_curl_network(&net_grant)) {
++		error_errno("Dunit network grant unavailable");
++		goto cleanup;
++	}
++#endif
+ 	http_init(remote, url.buf, 0);
+ 
+ 	do {
+@@ -1678,6 +1691,9 @@
+ 	http_cleanup();
+ 	ret = 0;
+ cleanup:
++#ifdef DUNIT_NATIVE_HTTPS_HELPER
++	dunit_curl_close_grant(net_grant);
++#endif
+ 	strbuf_release(&buf);
+ 
+ 	return ret;

@@ -33,3 +33,8 @@ or treat a stat metadata placeholder as verified ownership. Do not
 advertise init/add/commit/log, clone/pull/push, hooks, remote networking,
 persistent repositories, or ARM support as working. The native evidence
 receipt explicitly lists successes and retained errors.
+
+A separate [experimental direct HTTPS helper](https-experimental/README.md)
+has passed native controlled-peer TLS 1.3 ref-listing, unrelated-CA refusal,
+and refusal of explicitly disabled verification. It is not the ordinary
+Git executable's managed child transport, nor a working clone/fetch/push.

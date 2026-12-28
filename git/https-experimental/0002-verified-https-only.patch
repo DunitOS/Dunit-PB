@@ -1,0 +1,28 @@
+--- a/http.c
++++ b/http.c
+@@ -1280,7 +1280,12 @@
+ 	curl_easy_setopt(result, CURLOPT_MAXREDIRS, 20L);
+ 	curl_easy_setopt(result, CURLOPT_POSTREDIR, (long)CURL_REDIR_POST_ALL);
+ 
+-#ifdef GIT_CURL_HAVE_CURLOPT_PROTOCOLS_STR
++#ifdef DUNIT_NATIVE_HTTPS_HELPER
++	/* This isolated Dunit transport profile never downgrades HTTPS. */
++	if (curl_easy_setopt(result, CURLOPT_REDIR_PROTOCOLS_STR, "https") != CURLE_OK ||
++	    curl_easy_setopt(result, CURLOPT_PROTOCOLS_STR, "https") != CURLE_OK)
++		die("Dunit Git HTTPS transport: could not enforce HTTPS-only protocols");
++#elif defined(GIT_CURL_HAVE_CURLOPT_PROTOCOLS_STR)
+ 	{
+ 		struct strbuf buf = STRBUF_INIT;
+ 
+@@ -1535,6 +1540,11 @@
+ 	if (curl_ssl_verify == -1)
+ 		curl_ssl_verify = 1;
+ 
++#ifdef DUNIT_NATIVE_HTTPS_HELPER
++	if (!url || !starts_with(url, "https://") || !curl_ssl_verify)
++		die("Dunit Git HTTPS transport requires HTTPS and verified certificates");
++#endif
++
+ 	curl_session_count = 0;
+ 	if (max_requests < 1)
+ 		max_requests = DEFAULT_MAX_REQUESTS;

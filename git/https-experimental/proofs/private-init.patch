@@ -1,0 +1,28 @@
+--- a/userspace/system_apps/init/src/main.rs
++++ b/userspace/system_apps/init/src/main.rs
+@@ -369,11 +369,23 @@
+     let mut count_env = String::from("DUNIT_NET_COUNT=");
+     let expected = if svc.net_devices.is_empty() { 1 } else { svc.net_devices.len() as u32 };
+     push_u32(&mut count_env, expected);
+-    let mut child = Child::spawn_with_env(
++    let mut child = if svc.name == "git-https-direct-fixture" {
++        // Private test-only known input, with normal child descriptor action.
++        let fd = libdunit::open("/system/boot-services/git-commands.txt", libdunit::OPEN_READ);
++        if fd < 0 { return Err(dunit::Error(fd)); }
++        let result = Child::spawn_with_actions(
++            &svc.exec,
++            &[&svc.exec, "origin", "https://https.du.net.test/repository.git"],
++            &[&sender, &count_env, "DUNIT_NET_ROOT=", "GIT_SSL_CAINFO=/system/boot-services/git-test-ca.pem", "GIT_CONFIG_NOSYSTEM=1", "HOME=/data", "GIT_TERMINAL_PROMPT=0", "GIT_PROTOCOL=version=0"],
++            &[libdunit::process::SpawnAction::Dup { src: fd as u32, dst: 0 }],
++        );
++        let _ = libdunit::close(fd as usize);
++        result?
++    } else { Child::spawn_with_env(
+         &svc.exec,
+         &[&svc.exec],
+         &[&sender, &count_env, "DUNIT_NET_ROOT="],
+-    )?;
++    )? };
+     let grant = (|| {
+         if !svc.net_devices.is_empty() {
+             let mut rights = libdunit::RIGHT_READ | libdunit::RIGHT_WRITE | libdunit::RIGHT_NET_RAW;
