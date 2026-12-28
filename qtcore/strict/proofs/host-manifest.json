@@ -1,0 +1,722 @@
+[
+  {
+    "path": "libexec/syncqt",
+    "source": "build/libexec/syncqt",
+    "sha256": "a3f3d58bc024099ae835d59622e6edcad86426fc771a781dd379c9918112acab",
+    "bytes": 368848
+  },
+  {
+    "path": "libexec/moc",
+    "source": "build/libexec/moc",
+    "sha256": "a62b4433aea1a38ebecbc689960b5cae231f49684fe97d3c212e2c99e11b06f0",
+    "bytes": 1168768
+  },
+  {
+    "path": "libexec/rcc",
+    "source": "build/libexec/rcc",
+    "sha256": "983dfd3195a0fd7c716903c6ec0b288285232ad71b2a0e997b90f85dbde2e22c",
+    "bytes": 8751304
+  },
+  {
+    "path": "libexec/tracepointgen",
+    "source": "build/libexec/tracepointgen",
+    "sha256": "69d2f2ba74806da1a50dabcf0421a817e42cadf8a11587d23e2490b6814a436d",
+    "bytes": 912696
+  },
+  {
+    "path": "libexec/tracegen",
+    "source": "build/libexec/tracegen",
+    "sha256": "c2af770be34519bd2e78d2ff18afda340088362561ebbe2d158bfa8c7e3b2921",
+    "bytes": 996136
+  },
+  {
+    "path": "libexec/cmake_automoc_parser",
+    "source": "build/libexec/cmake_automoc_parser",
+    "sha256": "44815c11f5b721c7516b4b870e7e7fb0ff83b67339c33f6ea7545ec7c1c08f16",
+    "bytes": 670136
+  },
+  {
+    "path": "libexec/qlalr",
+    "source": "build/libexec/qlalr",
+    "sha256": "fc31b52007e3f7b17f67d8d47042d2873fd17c1b85f120d0106415ae29feec0c",
+    "bytes": 8321600
+  },
+  {
+    "path": "bin/qtpaths",
+    "source": "build/bin/qtpaths",
+    "sha256": "7acc6135c2b064fdf60f15664e0a21b97753545362569683e9f70b74c448e64c",
+    "bytes": 8294680
+  },
+  {
+    "path": "lib/cmake/Qt6HostInfo/Qt6HostInfoConfig.cmake",
+    "source": "build/lib/cmake/Qt6HostInfo/Qt6HostInfoConfig.cmake",
+    "sha256": "1b3988ed2646bcf6f432200cf9fb425cfe11dd115a979172ece51b9d9499b2fc",
+    "bytes": 1381
+  },
+  {
+    "path": "lib/cmake/Qt6HostInfo/Qt6HostInfoConfigVersion.cmake",
+    "source": "build/lib/cmake/Qt6HostInfo/Qt6HostInfoConfigVersion.cmake",
+    "sha256": "30b0b40153349d18ec04f86834ed2e27a3e453e7bba89df31901146954286e58",
+    "bytes": 1403
+  },
+  {
+    "path": "lib/cmake/Qt6CoreTools/Qt6CoreToolsAdditionalTargetInfo.cmake",
+    "source": "build/lib/cmake/Qt6CoreTools/Qt6CoreToolsAdditionalTargetInfo.cmake",
+    "sha256": "bc703b93eedecde8f5b986b7ac95308242ffa3d250c4bdf19f2174135e75bb5e",
+    "bytes": 8195
+  },
+  {
+    "path": "lib/cmake/Qt6CoreTools/Qt6CoreToolsConfig.cmake",
+    "source": "build/lib/cmake/Qt6CoreTools/Qt6CoreToolsConfig.cmake",
+    "sha256": "358526ad4350f7cd8ce2390b8ace192f1059fca5669db090381bb4d5096dd720",
+    "bytes": 4786
+  },
+  {
+    "path": "lib/cmake/Qt6CoreTools/Qt6CoreToolsConfigVersion.cmake",
+    "source": "build/lib/cmake/Qt6CoreTools/Qt6CoreToolsConfigVersion.cmake",
+    "sha256": "b4edf1e4f407c56290679b0fabed3c29064ec62c01fd8c963314b132632275b5",
+    "bytes": 3559
+  },
+  {
+    "path": "lib/cmake/Qt6CoreTools/Qt6CoreToolsConfigVersionImpl.cmake",
+    "source": "build/lib/cmake/Qt6CoreTools/Qt6CoreToolsConfigVersionImpl.cmake",
+    "sha256": "30b0b40153349d18ec04f86834ed2e27a3e453e7bba89df31901146954286e58",
+    "bytes": 1403
+  },
+  {
+    "path": "lib/cmake/Qt6CoreTools/Qt6CoreToolsDependencies.cmake",
+    "source": "build/lib/cmake/Qt6CoreTools/Qt6CoreToolsDependencies.cmake",
+    "sha256": "e859c12afaf915c7b3df4443e510b5899ca0dc03719451f1d27d693a81018a37",
+    "bytes": 525
+  },
+  {
+    "path": "lib/cmake/Qt6CoreTools/Qt6CoreToolsTargetsPrecheck.cmake",
+    "source": "build/lib/cmake/Qt6CoreTools/Qt6CoreToolsTargetsPrecheck.cmake",
+    "sha256": "a1571e85f7b80041fd2d544f662910821ff809c8dc1064d6911fcb0b4ade01d8",
+    "bytes": 209
+  },
+  {
+    "path": "lib/cmake/Qt6CoreTools/Qt6CoreToolsVersionlessTargets.cmake",
+    "source": "build/lib/cmake/Qt6CoreTools/Qt6CoreToolsVersionlessTargets.cmake",
+    "sha256": "e8f58036a1cc94e3581d063f0e264233589fa431b301bc8a9baa175d75ba047e",
+    "bytes": 1091
+  },
+  {
+    "path": "lib/cmake/Qt6CoreTools/Qt6CoreToolsTargets.cmake",
+    "source": "build/CMakeFiles/Export/6aa69552a04158ecb5afa231838d1da1/Qt6CoreToolsTargets.cmake",
+    "sha256": "76452d52c036031dbef9a0d3a674990457af7a20e980d7122058de3e59e02930",
+    "bytes": 6699
+  },
+  {
+    "path": "lib/cmake/Qt6CoreTools/Qt6CoreToolsTargets-release.cmake",
+    "source": "build/CMakeFiles/Export/6aa69552a04158ecb5afa231838d1da1/Qt6CoreToolsTargets-release.cmake",
+    "sha256": "f37de11cfdd36207931d8d56c423c447f64e021ff2e5c1d884bfbfc5fbe670bf",
+    "bytes": 3673
+  },
+  {
+    "path": "lib/cmake/Qt6/QtPublicAndroidHelpers.cmake",
+    "source": "build/lib/cmake/Qt6/QtPublicAndroidHelpers.cmake",
+    "sha256": "7b1fee7b4e8e9ef198476b5736d571f54607477ff9cf766c09e9b8596c732678",
+    "bytes": 4063
+  },
+  {
+    "path": "lib/cmake/Qt6/QtPublicAppleHelpers.cmake",
+    "source": "build/lib/cmake/Qt6/QtPublicAppleHelpers.cmake",
+    "sha256": "50e1fbbcbfc04c733cf45bebdb26aeb5f91d82ef572e84e990685521cc1fda51",
+    "bytes": 53141
+  },
+  {
+    "path": "lib/cmake/Qt6/QtPublicCMakeEarlyPolicyHelpers.cmake",
+    "source": "build/lib/cmake/Qt6/QtPublicCMakeEarlyPolicyHelpers.cmake",
+    "sha256": "8c873211fe629c5ca7518f90a00d6a5f8548d94acc6ff4fe89bd4f0ab6fc512d",
+    "bytes": 963
+  },
+  {
+    "path": "lib/cmake/Qt6/QtPublicCMakeHelpers.cmake",
+    "source": "build/lib/cmake/Qt6/QtPublicCMakeHelpers.cmake",
+    "sha256": "f7ea7234fe3a072bc398c32d52eba8a313105ba2b6b4efe18f34628af85dada3",
+    "bytes": 48069
+  },
+  {
+    "path": "lib/cmake/Qt6/QtPublicCMakeIncludeGuardHelpers.cmake",
+    "source": "build/lib/cmake/Qt6/QtPublicCMakeIncludeGuardHelpers.cmake",
+    "sha256": "738fa3d53d2a06aca53e5cdd897be03faf646bf8715244c2731c39376a27bd16",
+    "bytes": 3575
+  },
+  {
+    "path": "lib/cmake/Qt6/QtPublicCMakeVersionHelpers.cmake",
+    "source": "build/lib/cmake/Qt6/QtPublicCMakeVersionHelpers.cmake",
+    "sha256": "489550e32cf1ade498a8441d1b3563e7ea292127a73dbc4c42445c49d624da83",
+    "bytes": 10104
+  },
+  {
+    "path": "lib/cmake/Qt6/QtPublicDependencyHelpers.cmake",
+    "source": "build/lib/cmake/Qt6/QtPublicDependencyHelpers.cmake",
+    "sha256": "d6250df0db5f2d1efd5ad14ce677d2a21e83a9a3f195fc05f68a892e2366ab5d",
+    "bytes": 16303
+  },
+  {
+    "path": "lib/cmake/Qt6/QtPublicExternalProjectHelpers.cmake",
+    "source": "build/lib/cmake/Qt6/QtPublicExternalProjectHelpers.cmake",
+    "sha256": "002a6c750c7a0ad564c8567673c33d682aedc4d0ffbb4e7a74bce5bd4a16bfd1",
+    "bytes": 4348
+  },
+  {
+    "path": "lib/cmake/Qt6/QtPublicFinalizerHelpers.cmake",
+    "source": "build/lib/cmake/Qt6/QtPublicFinalizerHelpers.cmake",
+    "sha256": "a216d2c421687306c8b6bd8eff7fe969e13c10961c4f415e3142cd0766f0a9bb",
+    "bytes": 1348
+  },
+  {
+    "path": "lib/cmake/Qt6/QtPublicFindPackageHelpers.cmake",
+    "source": "build/lib/cmake/Qt6/QtPublicFindPackageHelpers.cmake",
+    "sha256": "b301f25f7bdac355e75b0fb57ceffc16caeb6b3bd8ade5723b7b179a2cac2e7c",
+    "bytes": 1852
+  },
+  {
+    "path": "lib/cmake/Qt6/QtPublicGitHelpers.cmake",
+    "source": "build/lib/cmake/Qt6/QtPublicGitHelpers.cmake",
+    "sha256": "c1b98af3ceeb4ebd17068ebe6106a352f8c44878486b552422faf170936713b1",
+    "bytes": 6034
+  },
+  {
+    "path": "lib/cmake/Qt6/QtPublicHarmonyOSToolchainHelpers.cmake",
+    "source": "build/lib/cmake/Qt6/QtPublicHarmonyOSToolchainHelpers.cmake",
+    "sha256": "03952fc88fdb8de93928454ddba7b983de345bfebd2fc84eb83e3a3c588a10ba",
+    "bytes": 1556
+  },
+  {
+    "path": "lib/cmake/Qt6/QtPublicJsonHelpers.cmake",
+    "source": "build/lib/cmake/Qt6/QtPublicJsonHelpers.cmake",
+    "sha256": "4b4b0c714b68ef53933a797e2beff0f3f15c9f315124632b99af7c5454ea9956",
+    "bytes": 566
+  },
+  {
+    "path": "lib/cmake/Qt6/QtPublicPluginHelpers.cmake",
+    "source": "build/lib/cmake/Qt6/QtPublicPluginHelpers.cmake",
+    "sha256": "3d3a95eaf248c367842d9047aaac823fbda607c3ce635ca98a78b38d6cd73baf",
+    "bytes": 28594
+  },
+  {
+    "path": "lib/cmake/Qt6/QtPublicPluginHelpers_v2.cmake",
+    "source": "build/lib/cmake/Qt6/QtPublicPluginHelpers_v2.cmake",
+    "sha256": "b922ff6d8c3bc2a518133062d318ef3962676b95570e00e632cc9f4210a5b991",
+    "bytes": 1198
+  },
+  {
+    "path": "lib/cmake/Qt6/QtPublicSbomAttributionHelpers.cmake",
+    "source": "build/lib/cmake/Qt6/QtPublicSbomAttributionHelpers.cmake",
+    "sha256": "2893eaf8cca5d6026b8715d6b17dc746087be155909b6226400b375fb2a28e02",
+    "bytes": 28331
+  },
+  {
+    "path": "lib/cmake/Qt6/QtPublicSbomBuildToolHelpers.cmake",
+    "source": "build/lib/cmake/Qt6/QtPublicSbomBuildToolHelpers.cmake",
+    "sha256": "10e803720d066cfdb1b42fbf278e459340008d7dd6b6774b892e75b42bdd4bef",
+    "bytes": 13634
+  },
+  {
+    "path": "lib/cmake/Qt6/QtPublicSbomCommonGenerationHelpers.cmake",
+    "source": "build/lib/cmake/Qt6/QtPublicSbomCommonGenerationHelpers.cmake",
+    "sha256": "c9bbd85ad03120400b506b614147c1100b3e6340e5f8466cf3d3cdbdb55403cf",
+    "bytes": 32176
+  },
+  {
+    "path": "lib/cmake/Qt6/QtPublicSbomCpeHelpers.cmake",
+    "source": "build/lib/cmake/Qt6/QtPublicSbomCpeHelpers.cmake",
+    "sha256": "47a45be109511f273d905ac3e2cd4b4c8bd2411d805be3f9e036868eea48cfc9",
+    "bytes": 2812
+  },
+  {
+    "path": "lib/cmake/Qt6/QtPublicSbomCycloneDXHelpers.cmake",
+    "source": "build/lib/cmake/Qt6/QtPublicSbomCycloneDXHelpers.cmake",
+    "sha256": "b71a086e3636cf3efc7c489ca67e483b1b88ace0ca78c3e875ff10d842ed0a6b",
+    "bytes": 16564
+  },
+  {
+    "path": "lib/cmake/Qt6/QtPublicSbomDepHelpers.cmake",
+    "source": "build/lib/cmake/Qt6/QtPublicSbomDepHelpers.cmake",
+    "sha256": "36fb6debc97efc81a72674147c552811a4f3bb9a0eb2460fce7dcf4afa880aba",
+    "bytes": 15910
+  },
+  {
+    "path": "lib/cmake/Qt6/QtPublicSbomDocumentNamespaceHelpers.cmake",
+    "source": "build/lib/cmake/Qt6/QtPublicSbomDocumentNamespaceHelpers.cmake",
+    "sha256": "01ab6dd8b031eed7265817c5642a86e25c752667e426adf002698fac512da041",
+    "bytes": 17608
+  },
+  {
+    "path": "lib/cmake/Qt6/QtPublicSbomExternalReferenceHelpers.cmake",
+    "source": "build/lib/cmake/Qt6/QtPublicSbomExternalReferenceHelpers.cmake",
+    "sha256": "6f30912fa6bc3b76580d3fd3769de2b87097961a75c61e835763d47da0cb5745",
+    "bytes": 30500
+  },
+  {
+    "path": "lib/cmake/Qt6/QtPublicSbomFileHelpers.cmake",
+    "source": "build/lib/cmake/Qt6/QtPublicSbomFileHelpers.cmake",
+    "sha256": "e4aa988c87f8e3fad5532474f547eaa67b5ee58f51069bf25dda08285892c463",
+    "bytes": 47067
+  },
+  {
+    "path": "lib/cmake/Qt6/QtPublicSbomGenerationCycloneDXHelpers.cmake",
+    "source": "build/lib/cmake/Qt6/QtPublicSbomGenerationCycloneDXHelpers.cmake",
+    "sha256": "091a9b7ee8d205800998454c28f9c70719a7200fa8d3c28c02e7ef4f85caa9ed",
+    "bytes": 16074
+  },
+  {
+    "path": "lib/cmake/Qt6/QtPublicSbomGenerationHelpers.cmake",
+    "source": "build/lib/cmake/Qt6/QtPublicSbomGenerationHelpers.cmake",
+    "sha256": "24dd54f376661e7598343a89208c424ac178eecc0ff0d070cfa50f4272f0b50e",
+    "bytes": 42886
+  },
+  {
+    "path": "lib/cmake/Qt6/QtPublicSbomHelpers.cmake",
+    "source": "build/lib/cmake/Qt6/QtPublicSbomHelpers.cmake",
+    "sha256": "da3aa8e87079c5e20f94bd7e61b74bd69dab0feacbdbaddecb4e1ff9a4356ec5",
+    "bytes": 129307
+  },
+  {
+    "path": "lib/cmake/Qt6/QtPublicSbomLicenseHelpers.cmake",
+    "source": "build/lib/cmake/Qt6/QtPublicSbomLicenseHelpers.cmake",
+    "sha256": "afc380c337332d8732f0d82c3e8cf59acb35f9fb0eb6722ef95fde8082381cad",
+    "bytes": 3608
+  },
+  {
+    "path": "lib/cmake/Qt6/QtPublicSbomOpsHelpers.cmake",
+    "source": "build/lib/cmake/Qt6/QtPublicSbomOpsHelpers.cmake",
+    "sha256": "056fca05f9d8d1862aed09f145cb5649c56030e2f9955d2f94976f85fb3d3cf3",
+    "bytes": 52953
+  },
+  {
+    "path": "lib/cmake/Qt6/QtPublicSbomPurlHelpers.cmake",
+    "source": "build/lib/cmake/Qt6/QtPublicSbomPurlHelpers.cmake",
+    "sha256": "285796cc7e841d023127981c166e1528a82d5bc9096bf6211c27480115383bd0",
+    "bytes": 12702
+  },
+  {
+    "path": "lib/cmake/Qt6/QtPublicSbomPythonHelpers.cmake",
+    "source": "build/lib/cmake/Qt6/QtPublicSbomPythonHelpers.cmake",
+    "sha256": "e23b96752d64044337710c6b8ec289ef08c4f701ef4d22a6cf5b601a36eef38b",
+    "bytes": 17398
+  },
+  {
+    "path": "lib/cmake/Qt6/QtPublicSbomQtEntityHelpers.cmake",
+    "source": "build/lib/cmake/Qt6/QtPublicSbomQtEntityHelpers.cmake",
+    "sha256": "898fd2341473ae2009b21e8ea42ff6c3e2cc25dfd3187ad8eea2f1d07c6f308f",
+    "bytes": 18780
+  },
+  {
+    "path": "lib/cmake/Qt6/QtPublicSbomRelationshipHelpers.cmake",
+    "source": "build/lib/cmake/Qt6/QtPublicSbomRelationshipHelpers.cmake",
+    "sha256": "5a7fd63c5bf99983fb1aad1f768948dceea130bf38e2811539bcedc8f29db40b",
+    "bytes": 23238
+  },
+  {
+    "path": "lib/cmake/Qt6/QtPublicSbomSystemDepHelpers.cmake",
+    "source": "build/lib/cmake/Qt6/QtPublicSbomSystemDepHelpers.cmake",
+    "sha256": "7fcc9d9e72e649110ade68c2aea06df96ba4ae68050c420141174093e0eec4c2",
+    "bytes": 13296
+  },
+  {
+    "path": "lib/cmake/Qt6/QtPublicTargetHelpers.cmake",
+    "source": "build/lib/cmake/Qt6/QtPublicTargetHelpers.cmake",
+    "sha256": "81001e00ddc314acf8c6b617558728f380ddad8577a79aeb904507b2f0ff1404",
+    "bytes": 24103
+  },
+  {
+    "path": "lib/cmake/Qt6/QtPublicTestHelpers.cmake",
+    "source": "build/lib/cmake/Qt6/QtPublicTestHelpers.cmake",
+    "sha256": "f35e5fab3367a6cf9e05aa4fb3b9ace8201c3a3a8dbc2659f7fe77b7de6afaa6",
+    "bytes": 5725
+  },
+  {
+    "path": "lib/cmake/Qt6/QtPublicToolHelpers.cmake",
+    "source": "build/lib/cmake/Qt6/QtPublicToolHelpers.cmake",
+    "sha256": "f889f5e38148b81ec061a7fcf71539e86301338d12c8bfc27efbfaf6dfd7540c",
+    "bytes": 5064
+  },
+  {
+    "path": "lib/cmake/Qt6/QtPublicWalkLibsHelpers.cmake",
+    "source": "build/lib/cmake/Qt6/QtPublicWalkLibsHelpers.cmake",
+    "sha256": "99b157f73ae34a75fd7da9ab2ff55a1373c067b875688fadb9fd3becb1f62d3f",
+    "bytes": 20488
+  },
+  {
+    "path": "lib/cmake/Qt6/QtPublicWasmToolchainHelpers.cmake",
+    "source": "build/lib/cmake/Qt6/QtPublicWasmToolchainHelpers.cmake",
+    "sha256": "cb06e51df5e7665bb6e428c323926e2ccc1e03b3629caaef1308b845e6a9be08",
+    "bytes": 4708
+  },
+  {
+    "path": "lib/cmake/Qt6/QtPublicWindowsHelpers.cmake",
+    "source": "build/lib/cmake/Qt6/QtPublicWindowsHelpers.cmake",
+    "sha256": "72c5cbb3f2ee5cd04bd1778f2dca439187d0ecd9c53cf18a4a65e97108fead6f",
+    "bytes": 10069
+  },
+  {
+    "path": "lib/cmake/Qt6/QtFeature.cmake",
+    "source": "build/lib/cmake/Qt6/QtFeature.cmake",
+    "sha256": "2755378207102fa22d73ec6c3fa0bbbeb0436b97c883f870c64f73bc63d04640",
+    "bytes": 83513
+  },
+  {
+    "path": "lib/cmake/Qt6/QtFeatureCommon.cmake",
+    "source": "build/lib/cmake/Qt6/QtFeatureCommon.cmake",
+    "sha256": "d653e42ba6ef84b705656479363f51010206095c75c96b9eadc47b9efade132b",
+    "bytes": 439
+  },
+  {
+    "path": "lib/cmake/Qt6/Qt6PublicHelpers.cmake",
+    "source": "build/lib/cmake/Qt6/Qt6PublicHelpers.cmake",
+    "sha256": "513203cddf44cc804a370b764c7385727595efa0128ee8449959d3996b2fccdb",
+    "bytes": 1730
+  },
+  {
+    "path": "LICENSES/AFL-2.1.txt",
+    "source": "qtbase/LICENSES/AFL-2.1.txt",
+    "sha256": "93bb4f7417aa775bab9026cc3d0af28aeb64451fc5a8ec651876785edd8eaf9b",
+    "bytes": 8948
+  },
+  {
+    "path": "LICENSES/Apache-2.0.txt",
+    "source": "qtbase/LICENSES/Apache-2.0.txt",
+    "sha256": "e3ba223bb1423f0aad8c3dfce0fe3148db48926d41e6fbc3afbbf5ff9e1c89cb",
+    "bytes": 10398
+  },
+  {
+    "path": "LICENSES/BSD-2-Clause.txt",
+    "source": "qtbase/LICENSES/BSD-2-Clause.txt",
+    "sha256": "8fda146749ca071ac9cdce2e24d25444676ea48d1f9dccc2b7c15c054b717db8",
+    "bytes": 1276
+  },
+  {
+    "path": "LICENSES/BSD-3-Clause.txt",
+    "source": "qtbase/LICENSES/BSD-3-Clause.txt",
+    "sha256": "9f0490f18656c6f2435bd14f603ef0c96434d1825615363dce43abb42ed1dcce",
+    "bytes": 1469
+  },
+  {
+    "path": "LICENSES/BSD-4-Clause.txt",
+    "source": "qtbase/LICENSES/BSD-4-Clause.txt",
+    "sha256": "83faa0d205c316ce3efeafee465b6a165914fb29595968c08dc6437021b7b6fd",
+    "bytes": 1672
+  },
+  {
+    "path": "LICENSES/BSL-1.0.txt",
+    "source": "qtbase/LICENSES/BSL-1.0.txt",
+    "sha256": "3abd6471b9a9a08d65ce771143f8e278bb4c1aeb10c1c2d476935a6b049653f5",
+    "bytes": 1340
+  },
+  {
+    "path": "LICENSES/Bitstream-Vera.txt",
+    "source": "qtbase/LICENSES/Bitstream-Vera.txt",
+    "sha256": "7a083b136e64d064794c3419751e5c7dd10d2f64c108fe5ba161eae5e5958a93",
+    "bytes": 8816
+  },
+  {
+    "path": "LICENSES/CC0-1.0.txt",
+    "source": "qtbase/LICENSES/CC0-1.0.txt",
+    "sha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+    "bytes": 7048
+  },
+  {
+    "path": "LICENSES/FTL.txt",
+    "source": "qtbase/LICENSES/FTL.txt",
+    "sha256": "08c135755dd589039470f1fdbb400daaabaaa50d0b366d19cebff4d22986baa1",
+    "bytes": 6743
+  },
+  {
+    "path": "LICENSES/GFDL-1.3-no-invariants-only.txt",
+    "source": "qtbase/LICENSES/GFDL-1.3-no-invariants-only.txt",
+    "sha256": "110535522396708cea37c72a802c5e7e81391139f5f7985631c93ef242b206a4",
+    "bytes": 22955
+  },
+  {
+    "path": "LICENSES/GPL-2.0-only.txt",
+    "source": "qtbase/LICENSES/GPL-2.0-only.txt",
+    "sha256": "8177f97513213526df2cf6184d8ff986c675afb514d4e68a404010521b880643",
+    "bytes": 18092
+  },
+  {
+    "path": "LICENSES/GPL-2.0-or-later.txt",
+    "source": "qtbase/LICENSES/GPL-2.0-or-later.txt",
+    "sha256": "8177f97513213526df2cf6184d8ff986c675afb514d4e68a404010521b880643",
+    "bytes": 18092
+  },
+  {
+    "path": "LICENSES/GPL-3.0-only.txt",
+    "source": "qtbase/LICENSES/GPL-3.0-only.txt",
+    "sha256": "8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903",
+    "bytes": 35147
+  },
+  {
+    "path": "LICENSES/HPND.txt",
+    "source": "qtbase/LICENSES/HPND.txt",
+    "sha256": "67ac968431270291f5e9cd3ed76705e1169f57082ee102093b2543b28cef63cf",
+    "bytes": 1188
+  },
+  {
+    "path": "LICENSES/IJG.txt",
+    "source": "qtbase/LICENSES/IJG.txt",
+    "sha256": "1cb448f5e2e6d3aca60943f4eee1a04675628dc0266a074a42bc1560ebc28d61",
+    "bytes": 1815
+  },
+  {
+    "path": "LICENSES/IPL-1.0.txt",
+    "source": "qtbase/LICENSES/IPL-1.0.txt",
+    "sha256": "d5328e672fb1bff47ee18e890784541453380081cf3771bb7b3c06fc19c7d503",
+    "bytes": 11789
+  },
+  {
+    "path": "LICENSES/Imlib2.txt",
+    "source": "qtbase/LICENSES/Imlib2.txt",
+    "sha256": "8846f2baba1a7f4c36f7ca19a923a000d8a21afa37cf0fe006f6ce88a6058a89",
+    "bytes": 1986
+  },
+  {
+    "path": "LICENSES/LGPL-2.1-or-later.txt",
+    "source": "qtbase/LICENSES/LGPL-2.1-or-later.txt",
+    "sha256": "1ccf09bf2f598308df4bed9cd8e9657dc5cd0973d2800318f2e241486e2edf3f",
+    "bytes": 25906
+  },
+  {
+    "path": "LICENSES/LGPL-3.0-only.txt",
+    "source": "qtbase/LICENSES/LGPL-3.0-only.txt",
+    "sha256": "da7eabb7bafdf7d3ae5e9f223aa5bdc1eece45ac569dc21b3b037520b4464768",
+    "bytes": 7651
+  },
+  {
+    "path": "LICENSES/Libpng.txt",
+    "source": "qtbase/LICENSES/Libpng.txt",
+    "sha256": "58fe669792f9b4e0740bf75ecfe90b5326128bb2ce7e27e1c342abd9db4d8ea6",
+    "bytes": 4120
+  },
+  {
+    "path": "LICENSES/LicenseRef-BSD-3-Clause-with-PCRE2-Binary-Like-Packages-Exception.txt",
+    "source": "qtbase/LICENSES/LicenseRef-BSD-3-Clause-with-PCRE2-Binary-Like-Packages-Exception.txt",
+    "sha256": "0526625fcc746a42d3f19a0ab357d3dc8479fdbe3bfd168825498f50215c7a63",
+    "bytes": 1852
+  },
+  {
+    "path": "LICENSES/LicenseRef-ICC-License.txt",
+    "source": "qtbase/LICENSES/LicenseRef-ICC-License.txt",
+    "sha256": "9e34ff47b3a44814e183342e7e198d127a6740e29d20e8381fba7688dafc79dd",
+    "bytes": 463
+  },
+  {
+    "path": "LICENSES/LicenseRef-Lcs-Telegraphics.txt",
+    "source": "qtbase/LICENSES/LicenseRef-Lcs-Telegraphics.txt",
+    "sha256": "c10225ebbd5191bfdd761b0d7752c785f2453ab665d6c454473fb12d254668aa",
+    "bytes": 139
+  },
+  {
+    "path": "LICENSES/LicenseRef-Qt-Commercial.txt",
+    "source": "qtbase/LICENSES/LicenseRef-Qt-Commercial.txt",
+    "sha256": "9b1f50aae6267f9d5e0ceb6775ee86450262c25ec7c0573e151fe5d3f18a4700",
+    "bytes": 462
+  },
+  {
+    "path": "LICENSES/LicenseRef-SHA1-Public-Domain.txt",
+    "source": "qtbase/LICENSES/LicenseRef-SHA1-Public-Domain.txt",
+    "sha256": "65d86b8ec6b1cd8b8f6e64fd8710274ba00d6a3c520e00dfdcd1c3d2071f3305",
+    "bytes": 144
+  },
+  {
+    "path": "LICENSES/Linux-syscall-note.txt",
+    "source": "qtbase/LICENSES/Linux-syscall-note.txt",
+    "sha256": "3f9e477523febab58de8b716ccfbcf02e6ef1c8e7728953905e8558637abe2a9",
+    "bytes": 624
+  },
+  {
+    "path": "LICENSES/MIT-Khronos-old.txt",
+    "source": "qtbase/LICENSES/MIT-Khronos-old.txt",
+    "sha256": "3c58021633974f9ed3c3d445a374240a5244fd039628f4d7f6f3e674bc8e6694",
+    "bytes": 1306
+  },
+  {
+    "path": "LICENSES/MIT-open-group.txt",
+    "source": "qtbase/LICENSES/MIT-open-group.txt",
+    "sha256": "c55d2ab72d8a4f9e9cd8fbd1379268e575e8cfa16874affa5899b75a6d754514",
+    "bytes": 897
+  },
+  {
+    "path": "LICENSES/MIT.txt",
+    "source": "qtbase/LICENSES/MIT.txt",
+    "sha256": "d040359701c01996a017d5c515678929cd1b0625e64cb86db44025fbb6cdf1fc",
+    "bytes": 1111
+  },
+  {
+    "path": "LICENSES/MPL-2.0.txt",
+    "source": "qtbase/LICENSES/MPL-2.0.txt",
+    "sha256": "3f3d9e0024b1921b067d6f7f88deb4a60cbe7a78e76c64e3f1d7fc3b779b9d04",
+    "bytes": 16726
+  },
+  {
+    "path": "LICENSES/Qt-GPL-exception-1.0.txt",
+    "source": "qtbase/LICENSES/Qt-GPL-exception-1.0.txt",
+    "sha256": "40678d338ce53cd93f8b22b281a2ecbcaa3ee65ce60b25ffb0c462b0530846b2",
+    "bytes": 965
+  },
+  {
+    "path": "LICENSES/SPL-1.0.txt",
+    "source": "qtbase/LICENSES/SPL-1.0.txt",
+    "sha256": "f58f2f30909982445f97f1a61667261920a7caeab21ef5bea1b740f5b144d141",
+    "bytes": 23547
+  },
+  {
+    "path": "LICENSES/Unicode-3.0.txt",
+    "source": "qtbase/LICENSES/Unicode-3.0.txt",
+    "sha256": "80bb6294022d8764adb36a9d65ebb6bd94efb1865918a71e31e6c247607d7634",
+    "bytes": 1995
+  },
+  {
+    "path": "LICENSES/X11.txt",
+    "source": "qtbase/LICENSES/X11.txt",
+    "sha256": "e2936c6509784b4f0ec27bac74182393866fad9422b29a70e085ff14aba87193",
+    "bytes": 1338
+  },
+  {
+    "path": "LICENSES/Xerox.txt",
+    "source": "qtbase/LICENSES/Xerox.txt",
+    "sha256": "b6bc52205d01e10cf43dbb7b8aec06dcaa3b21d1486e7c9c0bec329ee8244d8d",
+    "bytes": 965
+  },
+  {
+    "path": "LICENSES/Zlib.txt",
+    "source": "qtbase/LICENSES/Zlib.txt",
+    "sha256": "d7e3139972874dc8abdbbfce27ec1e6f942b28279dd7d27453630a8b4610e080",
+    "bytes": 1465
+  },
+  {
+    "path": "LICENSES/blessing.txt",
+    "source": "qtbase/LICENSES/blessing.txt",
+    "sha256": "592db1199aab67aafe4515db9808b420db122083807c5329b2f061951e79acbe",
+    "bytes": 244
+  },
+  {
+    "path": "LICENSES/libpng-2.0.txt",
+    "source": "qtbase/LICENSES/libpng-2.0.txt",
+    "sha256": "7317e078e2d3b5d7ba5a6159e650945153262b44b76f6700f8e9edb261c5143e",
+    "bytes": 5345
+  },
+  {
+    "path": "libexec/uic",
+    "source": "DunitQtHostTools/build/libexec/uic",
+    "sha256": "b1fd13fa27d9bd17d7ea3617de5e73467f3189d57bd9abc36254ca7da1fd7791",
+    "bytes": 9054712
+  },
+  {
+    "path": "libexec/qvkgen",
+    "source": "DunitQtHostTools/build/libexec/qvkgen",
+    "sha256": "daf6c3e2d26f8e60abc567381e9e35532661707d1238414ce0e4d8e14fc729b4",
+    "bytes": 8326136
+  },
+  {
+    "path": "lib/cmake/Qt6WidgetsTools/Qt6WidgetsToolsAdditionalTargetInfo.cmake",
+    "source": "DunitQtHostTools/build/lib/cmake/Qt6WidgetsTools/Qt6WidgetsToolsAdditionalTargetInfo.cmake",
+    "sha256": "151b15e0797f95e51d0f6be291bdcc0f159457e066d544218627cc695390c61f",
+    "bytes": 1431
+  },
+  {
+    "path": "lib/cmake/Qt6WidgetsTools/Qt6WidgetsToolsConfig.cmake",
+    "source": "DunitQtHostTools/build/lib/cmake/Qt6WidgetsTools/Qt6WidgetsToolsConfig.cmake",
+    "sha256": "a526498644fc1f75474c45d8e3fcb0ac2a326cec803fc5cf5216510de3429cb0",
+    "bytes": 3855
+  },
+  {
+    "path": "lib/cmake/Qt6WidgetsTools/Qt6WidgetsToolsConfigVersion.cmake",
+    "source": "DunitQtHostTools/build/lib/cmake/Qt6WidgetsTools/Qt6WidgetsToolsConfigVersion.cmake",
+    "sha256": "c0be4d675939f91b8fe1969a7e46bc5a2a1f8f516a31727128698f209a0383ff",
+    "bytes": 3562
+  },
+  {
+    "path": "lib/cmake/Qt6WidgetsTools/Qt6WidgetsToolsConfigVersionImpl.cmake",
+    "source": "DunitQtHostTools/build/lib/cmake/Qt6WidgetsTools/Qt6WidgetsToolsConfigVersionImpl.cmake",
+    "sha256": "30b0b40153349d18ec04f86834ed2e27a3e453e7bba89df31901146954286e58",
+    "bytes": 1403
+  },
+  {
+    "path": "lib/cmake/Qt6WidgetsTools/Qt6WidgetsToolsDependencies.cmake",
+    "source": "DunitQtHostTools/build/lib/cmake/Qt6WidgetsTools/Qt6WidgetsToolsDependencies.cmake",
+    "sha256": "8bd211ab33a3eb757ee66846902b3eb0f12576bd8b8fdb4c41a2a078b6454268",
+    "bytes": 552
+  },
+  {
+    "path": "lib/cmake/Qt6WidgetsTools/Qt6WidgetsToolsTargetsPrecheck.cmake",
+    "source": "DunitQtHostTools/build/lib/cmake/Qt6WidgetsTools/Qt6WidgetsToolsTargetsPrecheck.cmake",
+    "sha256": "4de38581f161da135482cbea1d16f31ce248d3cfa9bbfc561895441d4ee44cb2",
+    "bytes": 143
+  },
+  {
+    "path": "lib/cmake/Qt6WidgetsTools/Qt6WidgetsToolsVersionlessTargets.cmake",
+    "source": "DunitQtHostTools/build/lib/cmake/Qt6WidgetsTools/Qt6WidgetsToolsVersionlessTargets.cmake",
+    "sha256": "12ad68c5db9f70c27ff2305eb2596e5b47ca5981fd7b84fc1448cf90606d4420",
+    "bytes": 1022
+  },
+  {
+    "path": "lib/cmake/Qt6WidgetsTools/Qt6WidgetsToolsTargets.cmake",
+    "source": "DunitQtHostTools/build/CMakeFiles/Export/61ccb0a9e331d8d49bd3ddd0c2a866cd/Qt6WidgetsToolsTargets.cmake",
+    "sha256": "df55bb855286b67edc4d8b2e860932ff6323a203b33f1a23c48adbf72a467570",
+    "bytes": 4242
+  },
+  {
+    "path": "lib/cmake/Qt6WidgetsTools/Qt6WidgetsToolsTargets-release.cmake",
+    "source": "DunitQtHostTools/build/CMakeFiles/Export/61ccb0a9e331d8d49bd3ddd0c2a866cd/Qt6WidgetsToolsTargets-release.cmake",
+    "sha256": "01a6f6ee8ea2c0634a2e2562b315020dd3b4ed05d3dd32e7fbdef2b3d61cd82a",
+    "bytes": 755
+  },
+  {
+    "path": "lib/cmake/Qt6GuiTools/Qt6GuiToolsAdditionalTargetInfo.cmake",
+    "source": "DunitQtHostTools/build/lib/cmake/Qt6GuiTools/Qt6GuiToolsAdditionalTargetInfo.cmake",
+    "sha256": "a937089fbbf4e6f1ab0c63e09f7c2fa952608552cd90e75eec67879bad371a8c",
+    "bytes": 1454
+  },
+  {
+    "path": "lib/cmake/Qt6GuiTools/Qt6GuiToolsConfig.cmake",
+    "source": "DunitQtHostTools/build/lib/cmake/Qt6GuiTools/Qt6GuiToolsConfig.cmake",
+    "sha256": "eb077bb87d08f9cf82dc64a254e54fda28d2b7a60dde78a1b3c4d6e490edb0dc",
+    "bytes": 3733
+  },
+  {
+    "path": "lib/cmake/Qt6GuiTools/Qt6GuiToolsConfigVersion.cmake",
+    "source": "DunitQtHostTools/build/lib/cmake/Qt6GuiTools/Qt6GuiToolsConfigVersion.cmake",
+    "sha256": "c373fc4dc771d6e53a42180d3b71204789d490c2f98695ff6ee5fd099d2ddb82",
+    "bytes": 3558
+  },
+  {
+    "path": "lib/cmake/Qt6GuiTools/Qt6GuiToolsConfigVersionImpl.cmake",
+    "source": "DunitQtHostTools/build/lib/cmake/Qt6GuiTools/Qt6GuiToolsConfigVersionImpl.cmake",
+    "sha256": "30b0b40153349d18ec04f86834ed2e27a3e453e7bba89df31901146954286e58",
+    "bytes": 1403
+  },
+  {
+    "path": "lib/cmake/Qt6GuiTools/Qt6GuiToolsDependencies.cmake",
+    "source": "DunitQtHostTools/build/lib/cmake/Qt6GuiTools/Qt6GuiToolsDependencies.cmake",
+    "sha256": "47d6cff87a6b24450f5bcbcc9204a916862d97f4fa2d259d42bc8d10a325c841",
+    "bytes": 516
+  },
+  {
+    "path": "lib/cmake/Qt6GuiTools/Qt6GuiToolsTargetsPrecheck.cmake",
+    "source": "DunitQtHostTools/build/lib/cmake/Qt6GuiTools/Qt6GuiToolsTargetsPrecheck.cmake",
+    "sha256": "430d8d6e64d5bffc28b4ea96cf741bb02fc7625164fd7017909dab3dcbe6c16a",
+    "bytes": 142
+  },
+  {
+    "path": "lib/cmake/Qt6GuiTools/Qt6GuiToolsVersionlessTargets.cmake",
+    "source": "DunitQtHostTools/build/lib/cmake/Qt6GuiTools/Qt6GuiToolsVersionlessTargets.cmake",
+    "sha256": "532e4e3217ddf1b144ca734ad8ad4173d7accc3c0475d66b267e136ac4fd999f",
+    "bytes": 1025
+  },
+  {
+    "path": "lib/cmake/Qt6GuiTools/Qt6GuiToolsTargets.cmake",
+    "source": "DunitQtHostTools/build/CMakeFiles/Export/46d59e3ff542596ed6f0cefd2251eaab/Qt6GuiToolsTargets.cmake",
+    "sha256": "3106e1b2ae242fe40009be6c7aba9711825bc95c4ebdcdc34e355ac3e4020a8e",
+    "bytes": 4250
+  },
+  {
+    "path": "lib/cmake/Qt6GuiTools/Qt6GuiToolsTargets-release.cmake",
+    "source": "DunitQtHostTools/build/CMakeFiles/Export/46d59e3ff542596ed6f0cefd2251eaab/Qt6GuiToolsTargets-release.cmake",
+    "sha256": "1bbae0c6d2a491ff38cd1989ed307a7c1700b921d41f8be03f960cda6c2d88c7",
+    "bytes": 776
+  }
+]

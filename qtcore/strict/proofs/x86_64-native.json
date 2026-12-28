@@ -1,0 +1,61 @@
+{
+  "status": "PASS fresh strict static QtCore ordinary initial-thread x86",
+  "qt_source_archive_sha256": "cd837bb9fd631e20439a04eaa0c2f252f19ad92fdf5adf10229d0fbc2fab2d53",
+  "strict_runtime_profile_sha256": "1a4f4e19e53d33af9633a7ecd17ddbaf72e156530e004d395f1d55565edeaea6",
+  "strict_libc_sha256": "4c018503f82c25b84898206260c2347ff4b5e54f61a284d550953e2e30b3a138",
+  "strict_kernel_sha256": "eb598f1407338a7b0af5baf4ee99339a3a4be8af415016709d263c9080368e93",
+  "wm_sha256": "144394bcf72b9283959d65eb7a918889ea890a38971a03f080ac16a4247dc99a",
+  "native_app_sha256": "71b1306afdd8a96a4b94688b1c8a9e3f3e6330572d4017aa21d9661df293b4c2",
+  "stack_note": "DUNIT v1 bytes=1048576 guard=4096 actual auxv/pthread metadata, no constructor workaround",
+  "fresh_build_steps": 295,
+  "fresh_core_archive_sha256": "3047e4bc17acef9c9cbb33222472b03a9d8f78a4b329e0ccf5216384439c1d7f",
+  "fresh_bundled_pcre2_sha256": "9383a1c63cc0639e2416db1bed8cad5ac5fd5d9c473584e39c1840d572995ec2",
+  "fresh_bundled_zlib_sha256": "48db280c9ace64c238dabba056a3f4743a04d17a14bb916d1a89bc6cf3928538",
+  "generated_config": {
+    "src/corelib/global/qconfig.h": "aecca77ad89b9a35ab77489f8ad81d6361a25c25b6b143e262837a1bd2fc6c2c",
+    "src/corelib/qtcore-config.h": "b39fcdb55f79c0697fd3ad3a2b906d7cd4fce158ae8bc72afff5155b3da8b3a9",
+    "src/corelib/qtcore-config_p.h": "7e4c6e687b98be768181635e940ae701064579b56c5ad676fd998d251640f298"
+  },
+  "features": {
+    "gui": false,
+    "widgets": false,
+    "network": false,
+    "process": false,
+    "concurrent": false
+  },
+  "lanes": [
+    {
+      "status": "PASS ordinary initial-thread strict QtCore",
+      "trusted_entropy_lane": false,
+      "entropy": "trusted=not-ready source=none",
+      "requested_stack": 1048576,
+      "guard": 4096,
+      "native_exit": 0,
+      "actual_callback_count": 1,
+      "actual_timer_count": 1,
+      "iso_sha256": "e3516dbcad3f4987468953a9bad01aad24013f4bf8537072695f0c9f4514c673",
+      "serial_sha256": "959b23455a20c9576e8a28039be2194bf42828af1c9c846b47cac02ff0917c20",
+      "elapsed_ms": 29,
+      "invalid_syscall_diagnostics": [
+        "1145307140"
+      ]
+    },
+    {
+      "status": "PASS ordinary initial-thread strict QtCore",
+      "trusted_entropy_lane": true,
+      "entropy": "trusted=ready source=virtio",
+      "requested_stack": 1048576,
+      "guard": 4096,
+      "native_exit": 0,
+      "actual_callback_count": 1,
+      "actual_timer_count": 1,
+      "iso_sha256": "e3516dbcad3f4987468953a9bad01aad24013f4bf8537072695f0c9f4514c673",
+      "serial_sha256": "f5502a3cb37bce6cde889388dc80b01e75a8ef61ced31675c6a26b4c1c7be4ef",
+      "elapsed_ms": 28,
+      "invalid_syscall_diagnostics": [
+        "1145307140"
+      ]
+    }
+  ],
+  "scope": "ordinary x86 QEMU BIOS exact static native QtCore only, 1MiB initial thread actual stack geometry. No general Qt, QtGui/QPA/QtWidgets/QML/Quick, managed-child concurrency, QProcess, ARM, dynamic runtime, physical hardware, trusted entropy guarantee or broad security claim. Existing invalid-syscall notices retained."
+}

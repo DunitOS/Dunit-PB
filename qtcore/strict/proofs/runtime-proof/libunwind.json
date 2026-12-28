@@ -1,0 +1,18 @@
+{
+  "archive_sha256": "22522e0defadcef10f2e4a506747e56e08fa8a8d4b2944dc03b13b7da534a6bf",
+  "compile_commands": 9,
+  "llvm_version": "23.1.5",
+  "profile": "static libunwind for Dunit musl ELF; native DWARF backtrace",
+  "smoke_sha256": "1967f4789f03486865b82690822a0267a7f31ab9a05faece753c0c2ceaf4fc42",
+  "source_sha256": "fb50b1eac93ddeb3aa8dab4cfe324dff74f4a9c2bdee6160c9e36188f8d06a6e",
+  "sysroot_inputs": {
+    "include/dunit/syscall.h": "0bdbeec4aa5a9d7028f68a2f076602ffc439c45dbd966511aa4d01f859beb03c",
+    "include/stdio.h": "f158cf8fed586a99533f0d16de2f5e0b4678a3b5bd2aac619c1d277e7bc2811b",
+    "include/string.h": "714a7724b0051be159c0fb7ec7f97c4ff9dd16c22e1be926c957f747cc6a8906",
+    "lib/crt1.o": "0bf7d10e84d9503a9790717c993f6b0a3da8e664c4b95afe1ac8b1c80288f9a1",
+    "lib/crti.o": "00741e79ec4076ba78d36f47ad34875a22d744bd587dcdf2dc40ecd898211826",
+    "lib/crtn.o": "8ed7acba3a8365b6a7290bf6d3e220185c538961dbb1118e170d7699789d832d",
+    "lib/libc.a": "4c018503f82c25b84898206260c2347ff4b5e54f61a284d550953e2e30b3a138"
+  },
+  "target": "x86_64-unknown-dunit"
+}

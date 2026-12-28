@@ -1,0 +1,27 @@
+{
+  "archive_sha256": "a889143a74082f18d566e179b2a0cc4b540550b4418a9b096012361f06c93e2f",
+  "builtins_sha256": "510e2761d5daef95e1471638cc59062e848461755715c26cb8be0c2113fb8030",
+  "compile_commands": 18,
+  "llvm_version": "23.1.5",
+  "native_guard_thread_identity": {
+    "adapted_guard_sha256": "1e11232ed30870f1714576f1aef28fd4e825c15f83b6aa607fe472d7f648ff49",
+    "libc_archive_sha256": "4c018503f82c25b84898206260c2347ff4b5e54f61a284d550953e2e30b3a138",
+    "provider": "gettid",
+    "strategy": "dunit-musl-tcb-gettid-v1",
+    "upstream_guard_sha256": "a797e74fdd91db19cfe8df5ce8a8a8b5ac1ecc0386fe9675476c786b40d34853"
+  },
+  "native_tls_destructors": true,
+  "smoke_sha256": "943325c7a6b449c3257614f8aed5692e8cd0368152ab8dd5aaed0c9d99d36766",
+  "source_sha256": "fb50b1eac93ddeb3aa8dab4cfe324dff74f4a9c2bdee6160c9e36188f8d06a6e",
+  "sysroot_inputs": {
+    "include/dunit/syscall.h": "0bdbeec4aa5a9d7028f68a2f076602ffc439c45dbd966511aa4d01f859beb03c",
+    "include/stdio.h": "f158cf8fed586a99533f0d16de2f5e0b4678a3b5bd2aac619c1d277e7bc2811b",
+    "include/string.h": "714a7724b0051be159c0fb7ec7f97c4ff9dd16c22e1be926c957f747cc6a8906",
+    "lib/crt1.o": "0bf7d10e84d9503a9790717c993f6b0a3da8e664c4b95afe1ac8b1c80288f9a1",
+    "lib/crti.o": "00741e79ec4076ba78d36f47ad34875a22d744bd587dcdf2dc40ecd898211826",
+    "lib/crtn.o": "8ed7acba3a8365b6a7290bf6d3e220185c538961dbb1118e170d7699789d832d",
+    "lib/libc.a": "4c018503f82c25b84898206260c2347ff4b5e54f61a284d550953e2e30b3a138"
+  },
+  "target": "x86_64-unknown-dunit",
+  "unwind_sha256": "22522e0defadcef10f2e4a506747e56e08fa8a8d4b2944dc03b13b7da534a6bf"
+}

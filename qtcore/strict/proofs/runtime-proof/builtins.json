@@ -1,0 +1,8 @@
+{
+  "target": "x86_64-unknown-dunit",
+  "llvm_version": "23.1.5",
+  "source_sha256": "fb50b1eac93ddeb3aa8dab4cfe324dff74f4a9c2bdee6160c9e36188f8d06a6e",
+  "archive_sha256": "510e2761d5daef95e1471638cc59062e848461755715c26cb8be0c2113fb8030",
+  "compile_commands": 170,
+  "profile": "compiler-rt generic core builtins (PIC)"
+}

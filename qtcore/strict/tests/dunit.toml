@@ -1,0 +1,8 @@
+schema_version = 1
+[application]
+id = "qtcore_strict"
+name = "QtCore strict stack"
+kind = "gui"
+binary = "qtcore_strict"
+icon = "/assets/icons/monitor.rgba"
+capabilities = []

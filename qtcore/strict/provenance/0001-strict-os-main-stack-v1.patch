@@ -1,0 +1,618 @@
+diff --git a/abi/README.md b/abi/README.md
+index ee7d534..2445f3d 100644
+--- a/abi/README.md
++++ b/abi/README.md
+@@ -485,3 +485,25 @@ supplies native CSPRNG entropy; current support does not imply signals,
+ cancellation, fork/image-exec, dynamic linking, full termios, POSIX
+ ownership/accounts or a frozen previous-release fixture suite.
+ See [current state](../docs/architecture/current-state.md#open-gates).
++
++## Main-thread stack request (x86 candidate v1)
++
++The default usable main-thread stack is unchanged (64 KiB). Opt-in ELF
++executables may request a page-aligned usable size from 64 KiB through 1 MiB
++using `DUNIT_REQUEST_MAIN_STACK_BYTES(n)` in
++[`include/dunit/main-stack.h`](include/dunit/main-stack.h). Its dedicated
++PT_NOTE record uses name `DUNIT\0`, type 0x4453544b, a little-endian v1
++descriptor containing version 1, reserved zero and the 64-bit byte count.
++A valid request must be unique and completely verifiable; invalid recognized
++requests are rejected. The opt-in profile disallows executable stacks and
++reserves an unmapped 4 KiB guard immediately below the usable stack. An ELF
++interpreter cannot supply its own main-stack request. PT_GNU_STACK size
++semantics for workers are not changed.
++
++On x86 the initial auxv additionally provides version (0x44550000, value 1),
++usable low address (0x44550001), usable size bytes (0x44550002) and lower
++guard size bytes (0x44550003). These are actual mapping bounds, validated
++before publication, not inferred defaults. Old kernels without the complete
++metadata do not support the new musl main-thread stack query (ENOTSUP).
++Worker-stack queries remain unchanged. Marked AArch64 executables are
++currently rejected; this is not an ARM ABI enablement.
+diff --git a/kernel/src/elf/decoder.rs b/kernel/src/elf/decoder.rs
+index 34e83db..3eb1e45 100644
+--- a/kernel/src/elf/decoder.rs
++++ b/kernel/src/elf/decoder.rs
+@@ -59,6 +59,14 @@ pub const PF_X: u32 = 0x1;
+ pub const PF_W: u32 = 0x2;
+ pub const PF_R: u32 = 0x4;
+ pub const PAGE_SIZE: usize = 4096;
++// Versioned Dunit main-stack request note. Separate from PT_GNU_STACK's
++// standard flags/worker-stack hint; the note grants no extra authority.
++pub const DEFAULT_MAIN_STACK: usize = 64 * 1024;
++pub const MAX_MAIN_STACK: usize = 1024 * 1024;
++pub const DUNIT_STACK_NOTE_TYPE: u32 = 0x4453_544b;
++const DUNIT_STACK_NOTE_NAME: &[u8] = b"DUNIT\0";
++const DUNIT_STACK_NOTE_VERSION: u32 = 1;
++const MAX_STACK_NOTE_SEGMENT: usize = 64 * 1024;
+ 
+ #[derive(Debug, Clone, Copy, PartialEq, Eq)]
+ pub enum ElfError {
+@@ -131,12 +139,14 @@ pub struct ValidatedImage<'a> {
+     entry: usize,
+     headers: AuxProgramHeaders<'a>,
+     executable_stack: bool,
++    main_stack_request: Option<usize>,
+     mapped_bytes: Option<usize>,
+ }
+ impl<'a> ValidatedImage<'a> {
+     pub fn entry(&self)->usize { self.entry }
+     pub fn program_headers(&self)->AuxProgramHeaders<'a> { self.headers }
+     pub fn executable_stack(&self)->bool { self.executable_stack }
++    pub fn main_stack_request(&self)->Option<usize> { self.main_stack_request }
+     pub fn mapped_bytes(&self)->Result<usize,ElfError> {
+         self.mapped_bytes.ok_or(ElfError::InvalidProgramHeader)
+     }
+@@ -274,6 +284,84 @@ impl<'a> ElfDecoder<'a> {
+     }
+ 
+ 
++    /// Scan ordinary bounded ELF note segments for the explicit Dunit v1
++    /// request. Unknown legacy notes remain inert. Malformed recognized
++    /// requests never enlarge the mapping; at most one request is legal.
++    pub fn main_stack_request(&self) -> Result<Option<usize>, ElfError> {
++        let mut request = None;
++        let mut ambiguous = false;
++        for ph in self.program_headers()?.filter(|ph| ph.p_type == PT_NOTE) {
++            // Existing legacy ELF loaders did not interpret arbitrary notes.
++            // An unmarked image can retain inert unknown notes; an image
++            // asking for a larger stack must have fully scanned note metadata
++            // so that no second request can be concealed in another segment.
++            if ph.p_filesz > MAX_STACK_NOTE_SEGMENT as u64 { ambiguous = true; continue; }
++            let Ok(bytes) = self.file_bytes(&ph) else { ambiguous = true; continue; };
++            let alignment = match ph.p_align {
++                0 | 1 | 2 | 4 => 4,
++                8 => 8,
++                _ => { ambiguous = true; 4 }
++            };
++            let align = |n: usize| n.checked_add(alignment - 1).map(|v| v & !(alignment - 1));
++            let mut cursor = 0usize;
++            while let Some(header) = bytes.get(cursor..).and_then(|b| b.get(..12)) {
++                let name_len = u32_at(header, 0) as usize;
++                let desc_len = u32_at(header, 4) as usize;
++                let kind = u32_at(header, 8);
++                let name_start = cursor + 12;
++                let Some(name_end) = name_start.checked_add(name_len) else { ambiguous = true; break; };
++                let Some(name) = bytes.get(name_start..name_end) else { ambiguous = true; break; };
++                let recognized = kind == DUNIT_STACK_NOTE_TYPE && name == DUNIT_STACK_NOTE_NAME;
++                let Some(desc_start) = align(name_end) else {
++                    if recognized { return Err(ElfError::InvalidProgramHeader); } else { ambiguous = true; break; }
++                };
++                let Some(desc_end) = desc_start.checked_add(desc_len) else {
++                    if recognized { return Err(ElfError::InvalidProgramHeader); } else { ambiguous = true; break; }
++                };
++                let Some(desc) = bytes.get(desc_start..desc_end) else {
++                    if recognized { return Err(ElfError::InvalidProgramHeader); } else { ambiguous = true; break; }
++                };
++                let Some(next) = align(desc_end).filter(|n| *n <= bytes.len()) else {
++                    if recognized { return Err(ElfError::InvalidProgramHeader); } else { ambiguous = true; break; }
++                };
++                if recognized {
++                    // ABI v1 uses a four-byte aligned note, a zero reserved
++                    // field and an exact page-multiple byte count.
++                    if request.is_some() || ph.p_align != 4 || ph.p_offset % 4 != 0
++                        || ph.p_filesz != ph.p_memsz || desc.len() != 16
++                        || u32_at(desc, 0) != DUNIT_STACK_NOTE_VERSION || u32_at(desc, 4) != 0
++                    {
++                        return Err(ElfError::InvalidProgramHeader);
++                    }
++                    let size = usize::try_from(u64_at(desc, 8))
++                        .map_err(|_| ElfError::InvalidProgramHeader)?;
++                    if size < DEFAULT_MAIN_STACK || size > MAX_MAIN_STACK || size % PAGE_SIZE != 0 {
++                        return Err(ElfError::InvalidProgramHeader);
++                    }
++                    request = Some(size);
++                }
++                cursor = next;
++            }
++            if bytes[cursor..].iter().any(|&byte|byte != 0) { ambiguous = true; }
++        }
++        // ARM's early private ELF path does not implement the v1 request yet.
++        if request.is_some() && (ambiguous || self.architecture == Architecture::Aarch64) {
++            return Err(ElfError::InvalidProgramHeader);
++        }
++        Ok(request)
++    }
++
++    /// The caller-owned high stack must have an unmapped lower guard page.
++    /// This bound is exclusive for all image LOADs (including interpreter).
++    pub fn main_stack_range(&self, top: usize) -> Result<Range<usize>, ElfError> {
++        let size = self.main_stack_request()?.unwrap_or(DEFAULT_MAIN_STACK);
++        let start = top.checked_sub(size).ok_or(ElfError::InvalidProgramHeader)?;
++        if top % PAGE_SIZE != 0 || top > USER_CEILING || start < PAGE_SIZE * 2 {
++            return Err(ElfError::InvalidProgramHeader);
++        }
++        Ok(start..top)
++    }
++
+     fn rebase(&self, address:u64,bias:usize)->Result<usize,ElfError>{
+         usize::try_from(address).ok().and_then(|a|bias.checked_add(a))
+             .ok_or(ElfError::InvalidProgramHeader)
+@@ -314,6 +402,7 @@ impl<'a> ElfDecoder<'a> {
+         if bias%PAGE_SIZE!=0||(self.header.elf_type==ELF_TYPE_EXEC&&bias!=0){
+             return Err(ElfError::InvalidProgramHeader);
+         }
++        let main_stack_request = self.main_stack_request()?;
+         let strict=self.architecture==Architecture::Aarch64;
+         if strict{
+             let (dynamic,interp)=self.linker_requirement()?;
+@@ -365,7 +454,8 @@ impl<'a> ElfDecoder<'a> {
+             mapped_bytes=mapped_bytes.and_then(|total|total.checked_add(segment.pages.len()));
+         }
+         if !entry_exec||(self.header.elf_type==ELF_TYPE_DYN&&entry_writable)
+-            ||(strict&&(stack_headers!=1||executable_stack)){
++            ||(strict&&(stack_headers!=1||executable_stack))
++            ||(main_stack_request.is_some()&&executable_stack){
+             return Err(ElfError::InvalidProgramHeader);
+         }
+         let mut headers=self.aux_program_headers()?;
+@@ -378,7 +468,7 @@ impl<'a> ElfDecoder<'a> {
+         if let Some(address)=headers.mapped_address{
+             headers.mapped_address=Some(self.rebase(address,bias)? as u64);
+         }
+-        Ok(ValidatedImage{decoder:*self,bias,allowed,entry,headers,executable_stack,mapped_bytes})
++        Ok(ValidatedImage{decoder:*self,bias,allowed,entry,headers,executable_stack,main_stack_request,mapped_bytes})
+     }
+ 
+     /// A bounded static image and reserved non-executable stack. The caller
+diff --git a/kernel/src/elf/exec.rs b/kernel/src/elf/exec.rs
+index 4adad01..b522680 100644
+--- a/kernel/src/elf/exec.rs
++++ b/kernel/src/elf/exec.rs
+@@ -32,7 +32,7 @@ pub(crate) fn prepare_exec(
+     envp: &[&[u8]],
+ ) -> Result<PreparedExec, ElfError> {
+     let parser = ElfParser::new(bytes)?;
+-    let plan = parser.bounded_boot_plan(PAGE_SIZE..USER_STACK_TOP - USER_STACK_SIZE, MAX_LOAD_BYTES)?;
++    let plan = parser.bounded_boot_plan(user_image_range(&parser)?, MAX_LOAD_BYTES)?;
+     let entry_page = align_down(plan.entry, PAGE_SIZE);
+     // Spawn supports adjacent legacy LOADs sharing a page. For exec an NX
+     // entry after the writable-wins merge is not a publishable image.
+diff --git a/kernel/src/elf/handoff_smoke.rs b/kernel/src/elf/handoff_smoke.rs
+index 35a92cb..ccda7c1 100644
+--- a/kernel/src/elf/handoff_smoke.rs
++++ b/kernel/src/elf/handoff_smoke.rs
+@@ -30,12 +30,13 @@ fn run(main: &[u8], interpreter: &[u8]) -> bool {
+     let Ok(parser) = ElfParser::parse_image(main) else {
+         return false;
+     };
++    let Ok(image_range) = user_image_range(&parser) else { return false; };
+     let Ok((main, interpreter)) = parser.interpreted_load_plan(
+         INTERPRETER_PATH,
+         interpreter,
+         0,
+         INTERPRETER_BIAS,
+-        PAGE_SIZE..USER_STACK_TOP - USER_STACK_SIZE,
++        image_range,
+     ) else {
+         return false;
+     };
+diff --git a/kernel/src/elf/initial_stack.rs b/kernel/src/elf/initial_stack.rs
+index 662d1c3..0fb4b93 100644
+--- a/kernel/src/elf/initial_stack.rs
++++ b/kernel/src/elf/initial_stack.rs
+@@ -17,6 +17,11 @@ const AT_BASE: u64 = 7;
+ const AT_ENTRY: u64 = 9;
+ const AT_SECURE: u64 = 23;
+ const AT_RANDOM: u64 = 25;
++// Dunit-specific additive auxv ABI, x86 verified main mappings only.
++pub(crate) const AT_DUNIT_STACK_VERSION: u64 = 0x4455_0000;
++pub(crate) const AT_DUNIT_STACK_BASE: u64 = 0x4455_0001;
++pub(crate) const AT_DUNIT_STACK_SIZE: u64 = 0x4455_0002;
++pub(crate) const AT_DUNIT_STACK_GUARD: u64 = 0x4455_0003;
+ 
+ #[derive(Clone, Copy, Debug, Eq, PartialEq)]
+ pub(crate) enum StackAbi {
+@@ -82,7 +87,7 @@ pub(crate) struct StackPlan<'a> {
+     envp: [Option<StringSlot<'a>>; MAX_ITEMS],
+     entropy: Option<(usize, &'a [u8; 16])>,
+     copied_headers: Option<(usize, &'a [u8])>,
+-    aux: [(u64, u64); 8],
++    aux: [(u64, u64); 12],
+     aux_count: usize,
+     padding: Option<usize>,
+ }
+@@ -106,6 +111,31 @@ pub(crate) fn plan<'a, A: AsRef<[u8]>, E: AsRef<[u8]>>(
+     argv: &'a [A],
+     envp: &'a [E],
+     random: StackRandom<'a>,
++) -> Result<StackPlan<'a>, StackError> {
++    plan_impl(stack, abi, image, argv, envp, random, false)
++}
++
++/// Only the native x86 loader calls this after verifying every usable page
++/// and the absent lower guard in its unpublished address-space mapping.
++pub(crate) fn plan_verified_x86_main<'a, A: AsRef<[u8]>, E: AsRef<[u8]>>(
++    stack: Range<usize>,
++    image: StackImage<'a>,
++    argv: &'a [A],
++    envp: &'a [E],
++    random: StackRandom<'a>,
++) -> Result<StackPlan<'a>, StackError> {
++    if stack.start < PAGE * 2 { return Err(StackError::InvalidBounds); }
++    plan_impl(stack, StackAbi::X86_64, image, argv, envp, random, true)
++}
++
++fn plan_impl<'a, A: AsRef<[u8]>, E: AsRef<[u8]>>(
++    stack: Range<usize>,
++    abi: StackAbi,
++    image: StackImage<'a>,
++    argv: &'a [A],
++    envp: &'a [E],
++    random: StackRandom<'a>,
++    publish_verified_main: bool,
+ ) -> Result<StackPlan<'a>, StackError> {
+     if stack.start < PAGE
+         || stack.end > USER_END
+@@ -197,7 +227,7 @@ pub(crate) fn plan<'a, A: AsRef<[u8]>, E: AsRef<[u8]>>(
+         // The validated strict ARM image plan requires a mapped PHDR.
+         None => return Err(StackError::InvalidHeaders),
+     };
+-    let mut aux = [(0, 0); 8];
++    let mut aux = [(0, 0); 12];
+     aux[..6].copy_from_slice(&[
+         (AT_PHDR, phdr as u64),
+         (AT_PHENT, image.phent as u64),
+@@ -215,6 +245,15 @@ pub(crate) fn plan<'a, A: AsRef<[u8]>, E: AsRef<[u8]>>(
+         aux[aux_count] = (AT_BASE, base as u64);
+         aux_count += 1;
+     }
++    if publish_verified_main {
++        aux[aux_count..aux_count+4].copy_from_slice(&[
++            (AT_DUNIT_STACK_VERSION, 1),
++            (AT_DUNIT_STACK_BASE, stack.start as u64),
++            (AT_DUNIT_STACK_SIZE, (stack.end-stack.start) as u64),
++            (AT_DUNIT_STACK_GUARD, PAGE as u64),
++        ]);
++        aux_count += 4;
++    }
+     // argc + argv + NULL + envp + NULL + auxv pairs + AT_NULL pair.
+     let words = argv.len() + envp.len() + 3 + (aux_count + 1) * 2;
+     sp &= !(ALIGN - 1);
+diff --git a/kernel/src/elf/mod.rs b/kernel/src/elf/mod.rs
+index 5495ad1..8db1c2b 100644
+--- a/kernel/src/elf/mod.rs
++++ b/kernel/src/elf/mod.rs
+@@ -4,7 +4,7 @@ use alloc::vec::Vec;
+ mod exec;
+ pub(crate) use exec::{prepare_exec, PreparedExec};
+ mod initial_stack;
+-use initial_stack::{InitialStack, StackAbi, StackImage, StackRandom};
++use initial_stack::{InitialStack, StackImage, StackRandom};
+ mod interpreter;
+ mod parser;
+ pub use parser::*;
+@@ -15,7 +15,7 @@ use crate::memory::vmm::{AddressSpace, PageFlags, VirtualAddress};
+ use crate::process::{Process, ProcessId};
+ use crate::task_context::{UserControlContext, UserLocation};
+ 
+-pub const USER_STACK_SIZE: usize = 0x10000;
++pub const USER_STACK_SIZE: usize = DEFAULT_MAIN_STACK;
+ pub const USER_STACK_TOP: usize = 0x00007FFF_FFFFF000;
+ 
+ 
+@@ -23,6 +23,18 @@ fn align_down(value: usize, align: usize) -> usize {
+     value & !(align - 1)
+ }
+ 
++// A single exclusive image ceiling derived from the validated requested stack.
++// The page immediately below the usable stack stays unmapped. Normal mmap,
++// munmap and mprotect ranges end far below this fixed high user stack.
++fn user_image_range(parser: &ElfParser<'_>) -> Result<core::ops::Range<usize>, ElfError> {
++    let stack = parser.main_stack_range(USER_STACK_TOP)?;
++    Ok(PAGE_SIZE..stack.start - PAGE_SIZE)
++}
++
++fn mapped_main_stack(plan: &ImageLoadPlan<'_>) -> core::ops::Range<usize> {
++    USER_STACK_TOP - plan.main_stack_size..USER_STACK_TOP
++}
++
+ /// Prepare argv, env and TLS. The caller publishes the task after committing
+ /// its foreground or descriptor state.
+ pub fn prepare_process_elf_env_suspended(
+@@ -43,7 +55,7 @@ pub(crate) struct StaticProcessImage<'a> {
+ impl<'a> StaticProcessImage<'a> {
+     pub(crate) fn validate(data: &'a [u8], max_mapped: usize) -> Result<Self, ElfError> {
+         let parser = ElfParser::new(data)?;
+-        let plan = parser.bounded_boot_plan(PAGE_SIZE..USER_STACK_TOP - USER_STACK_SIZE, max_mapped)?;
++        let plan = parser.bounded_boot_plan(user_image_range(&parser)?, max_mapped)?;
+         Ok(Self { parser, plan })
+     }
+ 
+@@ -112,7 +124,7 @@ pub fn validate_executable(data: &[u8]) -> Result<(), ElfError> {
+             } else {
+                 0
+             };
+-            let _ = parser.load_plan(main_bias, PAGE_SIZE..USER_STACK_TOP - USER_STACK_SIZE)?;
++            let _ = parser.load_plan(main_bias, user_image_range(&parser)?)?;
+             Ok(())
+         }
+         None if dynamic => Err(ElfError::UnsupportedDynamicLinking),
+@@ -122,7 +134,7 @@ pub fn validate_executable(data: &[u8]) -> Result<(), ElfError> {
+             } else {
+                 0
+             };
+-            let _ = parser.load_plan(main_bias, PAGE_SIZE..USER_STACK_TOP - USER_STACK_SIZE)?;
++            let _ = parser.load_plan(main_bias, user_image_range(&parser)?)?;
+             Ok(())
+         }
+     }
+@@ -148,13 +160,13 @@ fn prepare_process_elf_env_impl(
+             &interp_data,
+             main_bias,
+             INTERPRETER_BIAS,
+-            PAGE_SIZE..USER_STACK_TOP - USER_STACK_SIZE,
++            user_image_range(&parser)?,
+         )?;
+         prepare_process_image(pid, &parser, &main, Some(&interpreter), argv, extra_env)
+     } else if dynamic {
+         Err(ElfError::UnsupportedDynamicLinking)
+     } else {
+-        let plan = parser.load_plan(main_bias, PAGE_SIZE..USER_STACK_TOP - USER_STACK_SIZE)?;
++        let plan = parser.load_plan(main_bias, user_image_range(&parser)?)?;
+         prepare_process_image(pid, &parser, &plan, None, argv, extra_env)
+     }
+ }
+@@ -234,9 +246,24 @@ fn prepare_initial_stack(
+     let mut random = [0u8; 16];
+     let random_kind = crate::entropy::fill_bootstrap_bytes(&mut random);
+     let result = (|| {
+-        let plan = initial_stack::plan(
+-            USER_STACK_TOP - USER_STACK_SIZE..USER_STACK_TOP,
+-            StackAbi::X86_64,
++        let stack = mapped_main_stack(main);
++        // Only publish the actual mapped bounds, after verifying the guard
++        // and every writable user page in the unpublished address space.
++        let guard = VirtualAddress::from_usize(stack.start - PAGE_SIZE);
++        if space.user_page_flags(guard).map_err(|_| ElfError::InvalidProgramHeader)?.is_some() {
++            return Err(ElfError::InvalidProgramHeader);
++        }
++        for page in stack.clone().step_by(PAGE_SIZE) {
++            let flags = space.user_page_flags(VirtualAddress::from_usize(page))
++                .map_err(|_| ElfError::InvalidProgramHeader)?
++                .ok_or(ElfError::InvalidProgramHeader)?;
++            if !flags.contains(PageFlags::PRESENT | PageFlags::USER | PageFlags::WRITABLE)
++                || (!main.executable_stack && !flags.contains(PageFlags::NO_EXECUTE)) {
++                return Err(ElfError::InvalidProgramHeader);
++            }
++        }
++        let plan = initial_stack::plan_verified_x86_main(
++            stack,
+             StackImage {
+                 entry: main.entry,
+                 phent: parser.header().phentsize,
+@@ -331,8 +358,17 @@ fn load_into_address_space(
+     if plan.executable_stack {
+         stack_flags.remove(PageFlags::NO_EXECUTE);
+     }
+-    for page in 1..=(USER_STACK_SIZE / PAGE_SIZE) {
+-        let virt = VirtualAddress::from_usize(USER_STACK_TOP - (page * PAGE_SIZE));
++    let stack = mapped_main_stack(plan);
++    let guard = VirtualAddress::from_usize(stack.start - PAGE_SIZE);
++    if address_space.user_page_flags(guard).map_err(|_| ElfError::InvalidProgramHeader)?.is_some() {
++        return Err(ElfError::InvalidProgramHeader);
++    }
++    for page in stack.step_by(PAGE_SIZE) {
++        let virt = VirtualAddress::from_usize(page);
++        // Stack pages cannot overlap any LOAD or another mapping.
++        if address_space.user_page_flags(virt).map_err(|_| ElfError::InvalidProgramHeader)?.is_some() {
++            return Err(ElfError::InvalidProgramHeader);
++        }
+         ensure_process_page(address_space, virt, stack_flags)?;
+     }
+ 
+diff --git a/kernel/src/elf/parser.rs b/kernel/src/elf/parser.rs
+index 6e5ab39..302c159 100644
+--- a/kernel/src/elf/parser.rs
++++ b/kernel/src/elf/parser.rs
+@@ -7,7 +7,7 @@ mod decoder;
+ pub use decoder::{ElfDecoder as ElfParser, ElfHeader, ProgramHeader, ProgramHeaderIterator,
+     ElfError, ELF_MAGIC, ELF_CLASS_64, ELF_DATA_LSB, ELF_MACHINE_X86_64,
+     ELF_TYPE_EXEC, PT_LOAD, PT_TLS, PT_GNU_STACK, PF_X, PF_W, PF_R};
+-pub(super) use decoder::{AuxProgramHeaders, LoadSegment, ELF_TYPE_DYN, PAGE_SIZE};
++pub(super) use decoder::{AuxProgramHeaders, LoadSegment, ELF_TYPE_DYN, PAGE_SIZE, DEFAULT_MAIN_STACK};
+ use decoder::{Architecture,ValidatedImage};
+ #[cfg(test)]
+ use decoder::{PT_DYNAMIC, PT_INTERP, PT_PHDR};
+@@ -17,6 +17,7 @@ pub(super) struct ImageLoadPlan<'a> {
+     pub program_headers: AuxProgramHeaders<'a>,
+     pub segments: Vec<LoadSegment<'a>>,
+     pub executable_stack: bool,
++    pub main_stack_size: usize,
+ }
+ pub(super) struct InterpreterLoadPlan<'a> {
+     pub image: ImageLoadPlan<'a>,
+@@ -51,6 +52,7 @@ impl<'a> ElfParser<'a> {
+         if interpreter.header().elf_type != ELF_TYPE_DYN
+             || interpreter.linker_requirement()?.1.is_some()
+             || interpreter_bias == 0
++            || interpreter.main_stack_request()?.is_some()
+         {
+             return Err(ElfError::InvalidProgramHeader);
+         }
+@@ -85,7 +87,8 @@ impl<'a> ElfParser<'a> {
+             .map_err(|_|ElfError::OutOfMemory)?;
+         for segment in plan.segments(){segments.push(segment?);}
+         Ok(ImageLoadPlan{entry:plan.entry(),program_headers:plan.program_headers(),
+-            segments,executable_stack:plan.executable_stack()})
++            segments,executable_stack:plan.executable_stack(),
++            main_stack_size:plan.main_stack_request().unwrap_or(DEFAULT_MAIN_STACK)})
+     }
+ 
+     pub(super) fn bounded_boot_plan(&self,allowed:Range<usize>,max_mapped:usize)
+--- /dev/null
++++ b/abi/include/dunit/main-stack.h
+@@ -0,0 +1,46 @@
++#ifndef DUNIT_MAIN_STACK_H
++#define DUNIT_MAIN_STACK_H
++
++#include <stdint.h>
++
++#define DUNIT_MAIN_STACK_DEFAULT (64u * 1024u)
++#define DUNIT_MAIN_STACK_MAX (1024u * 1024u)
++#define DUNIT_MAIN_STACK_PAGE 4096u
++#define DUNIT_MAIN_STACK_NOTE_TYPE UINT32_C(0x4453544b)
++#define DUNIT_AT_STACK_VERSION UINT32_C(0x44550000)
++#define DUNIT_AT_STACK_BASE UINT32_C(0x44550001)
++#define DUNIT_AT_STACK_SIZE UINT32_C(0x44550002)
++#define DUNIT_AT_STACK_GUARD UINT32_C(0x44550003)
++#define DUNIT_MAIN_STACK_VERSION 1u
++
++#if defined(__cplusplus)
++#define DUNIT_STACK_STATIC_ASSERT(c, msg) static_assert(c, msg)
++#else
++#define DUNIT_STACK_STATIC_ASSERT(c, msg) _Static_assert(c, msg)
++#endif
++/* ELF64 little-endian v1 note: name and descriptor aligned to 4 bytes.
++ * This is independent of PT_GNU_STACK's worker-stack hint/permission flags.
++ * No format conversion or fallback to constructor-time stack resizing. */
++struct __attribute__((packed, aligned(4))) dunit_main_stack_note_v1 {
++    uint32_t namesz, descsz, type;
++    unsigned char name[8];
++    uint32_t version, reserved;
++    uint64_t bytes;
++};
++DUNIT_STACK_STATIC_ASSERT(sizeof(struct dunit_main_stack_note_v1) == 36,
++                          "Dunit v1 stack note size must be exact");
++/* Place exactly once at file scope in the application's main executable,
++ * not in a shared library, interpreter or reusable static library. The
++ * qualified compiler/linker must preserve this note in one PT_NOTE.
++ * Kernel validation is authoritative; this check is SDK ergonomics only. */
++#define DUNIT_REQUEST_MAIN_STACK_BYTES(n) \
++    DUNIT_STACK_STATIC_ASSERT((n) >= DUNIT_MAIN_STACK_DEFAULT && \
++        (n) <= DUNIT_MAIN_STACK_MAX && (n) % DUNIT_MAIN_STACK_PAGE == 0, \
++        "Dunit main stack must be page-aligned 64KiB..1MiB"); \
++    static const struct dunit_main_stack_note_v1 dunit_stack_request \
++    __attribute__((section(".note.dunit.stack"), aligned(4), used, retain)) = { \
++        6, 16, DUNIT_MAIN_STACK_NOTE_TYPE, {'D','U','N','I','T',0,0,0}, \
++        DUNIT_MAIN_STACK_VERSION, 0, (uint64_t)(n) \
++    }
++
++#endif
+--- /dev/null
++++ b/tools/test_main_stack_contract.rs
+@@ -0,0 +1,105 @@
++#![allow(dead_code)]
++#[path = "../kernel/src/exec_limits.rs"] mod exec_limits;
++#[path = "../kernel/src/elf/decoder.rs"] mod decoder;
++#[path = "../kernel/src/elf/initial_stack.rs"] mod initial_stack;
++use decoder::*;
++use initial_stack::*;
++const TOP:usize=0x0000_7fff_ffff_f000;
++const NOTE:usize=0x500;
++const PH:usize=64;
++const LEN:usize=56;
++fn u16(b:&mut [u8],i:usize,v:u16){b[i..i+2].copy_from_slice(&v.to_le_bytes());}
++fn u32(b:&mut [u8],i:usize,v:u32){b[i..i+4].copy_from_slice(&v.to_le_bytes());}
++fn u64(b:&mut [u8],i:usize,v:u64){b[i..i+8].copy_from_slice(&v.to_le_bytes());}
++fn note(b:&mut [u8],i:usize,size:usize) {
++    u32(b,i,6);u32(b,i+4,16);u32(b,i+8,DUNIT_STACK_NOTE_TYPE);
++    b[i+12..i+18].copy_from_slice(b"DUNIT\0");
++    u32(b,i+20,1);u32(b,i+24,0);u64(b,i+28,size as u64);
++}
++fn image(request:Option<usize>)->Vec<u8>{
++    let mut b=vec![0u8;PAGE_SIZE];
++    b[..7].copy_from_slice(b"\x7fELF\x02\x01\x01");
++    u16(&mut b,16,ELF_TYPE_EXEC);u16(&mut b,18,ELF_MACHINE_X86_64);
++    u32(&mut b,20,1);u64(&mut b,24,0x400300);u64(&mut b,32,PH as u64);
++    u16(&mut b,52,64);u16(&mut b,54,LEN as u16);u16(&mut b,56,3);
++    u32(&mut b,PH,PT_LOAD);u32(&mut b,PH+4,PF_R|PF_X);
++    u64(&mut b,PH+16,0x400000);u64(&mut b,PH+24,0x400000);
++    u64(&mut b,PH+32,PAGE_SIZE as u64);u64(&mut b,PH+40,PAGE_SIZE as u64);u64(&mut b,PH+48,PAGE_SIZE as u64);
++    let st=PH+LEN;u32(&mut b,st,PT_GNU_STACK);u32(&mut b,st+4,PF_R|PF_W);
++    let nt=PH+2*LEN;u32(&mut b,nt,4);u32(&mut b,nt+4,PF_R);
++    u64(&mut b,nt+8,NOTE as u64);u64(&mut b,nt+16,0x400000+NOTE as u64);u64(&mut b,nt+24,0x400000+NOTE as u64);
++    u64(&mut b,nt+32,36);u64(&mut b,nt+40,36);u64(&mut b,nt+48,4);
++    if let Some(size)=request{note(&mut b,NOTE,size);}
++    else{note(&mut b,NOTE,DEFAULT_MAIN_STACK);u32(&mut b,NOTE+8,77);} // unknown note inert
++    b
++}
++fn decode(b:&[u8])->ElfDecoder<'_>{ElfDecoder::parse(b,Architecture::X86_64).unwrap()}
++#[test] fn default_and_explicit_sizes(){
++    for req in [None,Some(64*1024),Some(256*1024),Some(MAX_MAIN_STACK)]{
++        let b=image(req);let d=decode(&b);let size=req.unwrap_or(DEFAULT_MAIN_STACK);
++        assert_eq!(d.main_stack_request(),Ok(req));
++        assert_eq!(d.main_stack_range(TOP),Ok(TOP-size..TOP));
++        let p=d.validated_image(0,PAGE_SIZE..TOP-size-PAGE_SIZE).unwrap();
++        assert_eq!(p.main_stack_request(),req);
++        assert!(!p.executable_stack());
++    }
++}
++#[test] fn bounded_and_unique_requests(){
++    for size in [0,1,PAGE_SIZE,DEFAULT_MAIN_STACK+1,MAX_MAIN_STACK+PAGE_SIZE]{
++        let b=image(Some(size));assert_eq!(decode(&b).main_stack_request(),Err(ElfError::InvalidProgramHeader));
++    }
++    for (offset,val) in [(NOTE+20,2),(NOTE+24,1),(NOTE+4,12)]{
++        let mut b=image(Some(256*1024));u32(&mut b,offset,val);
++        assert_eq!(decode(&b).main_stack_request(),Err(ElfError::InvalidProgramHeader));
++    }
++    let mut b=image(Some(256*1024));note(&mut b,NOTE+36,256*1024);
++    let nt=PH+2*LEN;u64(&mut b,nt+32,72);u64(&mut b,nt+40,72);
++    assert_eq!(decode(&b).main_stack_request(),Err(ElfError::InvalidProgramHeader));
++}
++#[test] fn guard_and_nx_request_requirements(){
++    let mut b=image(Some(256*1024));
++    let guard=TOP-256*1024-PAGE_SIZE;
++    // Validated LOAD must stay entirely below the reserved lower guard.
++    u64(&mut b,PH+16,guard as u64);u64(&mut b,PH+24,guard as u64);u64(&mut b,24,(guard+0x300)as u64);
++    assert!(matches!(decode(&b).validated_image(0,PAGE_SIZE..guard),Err(ElfError::InvalidProgramHeader)));
++    let mut b=image(Some(256*1024));u32(&mut b,PH+LEN+4,PF_R|PF_W|PF_X);
++    assert!(matches!(decode(&b).validated_image(0,PAGE_SIZE..guard),Err(ElfError::InvalidProgramHeader)));
++}
++#[test] fn marked_image_never_accepts_ambiguous_second_note_segment(){
++    for req in [None,Some(256*1024)] {
++        for (off,filesz,alignment) in [(0x700,65537,4),(0x5000,36,4),(0x700,36,16)] {
++            let mut b=image(req);u16(&mut b,56,4);
++            let at=PH+3*LEN;u32(&mut b,at,4);u32(&mut b,at+4,PF_R);
++            u64(&mut b,at+8,off);u64(&mut b,at+32,filesz);u64(&mut b,at+40,filesz);u64(&mut b,at+48,alignment);
++            let actual=decode(&b).main_stack_request();
++            if req.is_some(){assert_eq!(actual,Err(ElfError::InvalidProgramHeader));}
++            else{assert_eq!(actual,Ok(None));}
++        }
++    }
++}
++#[test] fn marked_arm_remains_unsupported(){
++    let mut b=image(Some(256*1024));u16(&mut b,18,ELF_MACHINE_AARCH64);
++    let d=ElfDecoder::parse(&b,Architecture::Aarch64).unwrap();
++    assert_eq!(d.main_stack_request(),Err(ElfError::InvalidProgramHeader));
++}
++#[test] fn exact_verified_auxv_for_default_and_large_range(){
++    for size in [DEFAULT_MAIN_STACK,256*1024]{
++        let low=TOP-size;
++        let args=[b"app".as_slice()];let env=[b"A=B".as_slice()];
++        let headers=[0x55u8;56];let rnd=[0x44u8;16]; // host serializer only
++        let image=StackImage{entry:0x400300,phent:56,phnum:1,mapped_phdr:Some(0x400040),header_bytes:&headers,interpreter_base:Some(0x20000000)};
++        let p=plan_verified_x86_main(low..TOP,image,&args,&env,StackRandom::Trusted(&rnd)).unwrap();
++        let mut sink=vec![0u8;size];
++        let regs=p.write_to(&mut sink,|_,r|{assert!(r.start>=low&&r.end==TOP);Ok::<(),()>(())},|s,a,b|{
++            let i=a-low;s[i..i+b.len()].copy_from_slice(b);Ok(())}).unwrap();
++        let word=|a:usize|u64::from_le_bytes(sink[a-low..a-low+8].try_into().unwrap());
++        let mut at=regs.envp+16;let mut aux=std::collections::BTreeMap::new();
++        loop{let key=word(at);let val=word(at+8);at+=16;if key==0{assert_eq!(val,0);break;}assert!(aux.insert(key,val).is_none());}
++        assert_eq!(aux.len(),12);assert_eq!(aux[&7],0x20000000);
++        assert_eq!(aux[&AT_DUNIT_STACK_VERSION],1);
++        assert_eq!(aux[&AT_DUNIT_STACK_BASE],low as u64);
++        assert_eq!(aux[&AT_DUNIT_STACK_SIZE],size as u64);
++        assert_eq!(aux[&AT_DUNIT_STACK_GUARD],PAGE_SIZE as u64);
++        assert_eq!(regs.rsp%16,8);
++    }
++}

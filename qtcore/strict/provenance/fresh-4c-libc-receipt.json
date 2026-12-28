@@ -1,0 +1,24 @@
+{
+  "musl_source": "3e98ba4e37c6c00854d00fa7a041c9c17851bac4",
+  "old_libc_sha256": "f183d7fbd4167e97367371052d25b981a6a42ed90935dd73ff5d8c8ce6297bbc",
+  "fresh_libc_sha256": "4c018503f82c25b84898206260c2347ff4b5e54f61a284d550953e2e30b3a138",
+  "historical_strict_libc_sha256": "d6e36def19f352d15c37d1f866c6c2f2c22009e0073f6c63bc31e04fd25d543d",
+  "ordered_members": 1355,
+  "identical_members": 1354,
+  "changed_members": [
+    {
+      "member": "pthread_getattr_np.lo",
+      "old": "791e397aae75bfc913bd8d0dc981fe8e59e3791db30c970eab910c0efefaddc1",
+      "new": "072ff31f04922915c1cb8bae7a67ca898391ec5fabe091dfb0d41ad0bb3d8b03"
+    }
+  ],
+  "common_headers_identical": 217,
+  "crt_identical": [
+    "lib/Scrt1.o",
+    "lib/crt1.o",
+    "lib/crti.o",
+    "lib/crtn.o",
+    "lib/rcrt1.o"
+  ],
+  "scope": "Fresh separately identified static sysroot only. Historical strict binary hash not claimed; current exact source previously independently reproduced this fresh archive. New C++ runtime, shared and trusted QEMU replay not qualified."
+}
