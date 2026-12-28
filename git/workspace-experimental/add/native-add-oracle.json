@@ -1,0 +1,143 @@
+{
+  "native_export": {
+    "directories": [
+      "work",
+      "work/.git",
+      "work/.git/objects",
+      "work/.git/objects/1e",
+      "work/.git/objects/98",
+      "work/.git/objects/e6",
+      "work/.git/objects/info",
+      "work/.git/objects/pack",
+      "work/.git/refs",
+      "work/.git/refs/heads",
+      "work/.git/refs/tags"
+    ],
+    "files": {
+      "work/.git/objects/1e/d71d432bbf3f20fb8c32ae4fff031c200539cb": {
+        "size": 58,
+        "sha256": "4fad98e98c7a8e7c51c39914bffbb24d9525e6fa6d37b50b8a904f6b41812501"
+      },
+      "work/.git/objects/98/b4d44399b6dc503c86eda5e4da7ddbe35803f3": {
+        "size": 24,
+        "sha256": "91ae78c4e723896735dc6696044ee8074cb643777ca0b16d894f094cd9121e39"
+      },
+      "work/.git/objects/e6/9de29bb2d1d6434b8b29ae775ad8c2e48c5391": {
+        "size": 15,
+        "sha256": "164c5fa8067facf1a43f09ce3d0e35ebf53a7f5723ecbf15a8667cfc53c26f6c"
+      },
+      "work/.git/config": {
+        "size": 111,
+        "sha256": "ff399a979951677457048a4112441f7262fbe8b69eb344592ff160259c44dd62"
+      },
+      "work/.git/HEAD": {
+        "size": 21,
+        "sha256": "28d25bf82af4c0e2b72f50959b2beb859e3e60b9630a5e8c603dad4ddb2b6e80"
+      },
+      "work/.git/index": {
+        "size": 320,
+        "sha256": "d16493836986fe49a240f6f1ec76a03d58b7d5569e8d227732bb1ed1a58b2cff"
+      },
+      "work/alpha.txt": {
+        "size": 42,
+        "sha256": "58eb91593a2609f218803a0e039f43ec8cecdd0699ebc7548436fabff66b1fb1"
+      },
+      "work/beta.bin": {
+        "size": 9,
+        "sha256": "6e9b7961fd25cef00a037eb8141e7644f0b585e37950aa2238a98f163020780d"
+      },
+      "work/same.txt": {
+        "size": 42,
+        "sha256": "58eb91593a2609f218803a0e039f43ec8cecdd0699ebc7548436fabff66b1fb1"
+      },
+      "work/empty": {
+        "size": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    }
+  },
+  "checks": [
+    {
+      "args": [
+        "cat-file",
+        "blob",
+        "1ed71d432bbf3f20fb8c32ae4fff031c200539cb"
+      ],
+      "stdout_sha256": "58eb91593a2609f218803a0e039f43ec8cecdd0699ebc7548436fabff66b1fb1",
+      "exit": 0
+    },
+    {
+      "args": [
+        "cat-file",
+        "blob",
+        "98b4d44399b6dc503c86eda5e4da7ddbe35803f3"
+      ],
+      "stdout_sha256": "6e9b7961fd25cef00a037eb8141e7644f0b585e37950aa2238a98f163020780d",
+      "exit": 0
+    },
+    {
+      "args": [
+        "cat-file",
+        "blob",
+        "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+      ],
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exit": 0
+    },
+    {
+      "args": [
+        "cat-file",
+        "blob",
+        "1ed71d432bbf3f20fb8c32ae4fff031c200539cb"
+      ],
+      "stdout_sha256": "58eb91593a2609f218803a0e039f43ec8cecdd0699ebc7548436fabff66b1fb1",
+      "exit": 0
+    },
+    {
+      "args": [
+        "ls-files",
+        "--stage"
+      ],
+      "stdout_sha256": "596f79c34a66d4a6b3b3a24be7e6e818e9c26a19c89dfda86bf58bd61323830a",
+      "exit": 0
+    },
+    {
+      "args": [
+        "diff",
+        "--cached",
+        "--name-status"
+      ],
+      "stdout_sha256": "e55c05d621ac2eb338b699ca5bf7ef10944937998ca51849a10cfce325c4596a",
+      "exit": 0
+    },
+    {
+      "args": [
+        "status",
+        "--porcelain"
+      ],
+      "stdout_sha256": "288e0a657c0473b135decb1745e277b288dbcb60b02281b9172eac0c7714921e",
+      "exit": 0
+    },
+    {
+      "args": [
+        "fsck",
+        "--full"
+      ],
+      "exit": 0,
+      "stderr": "notice: No default references"
+    }
+  ],
+  "index": {
+    "format": 2,
+    "entries": 4,
+    "checksum": "afd1bba04f8cc9a42b3c577a4c2a37a57aed707a",
+    "stat_cache": "unpopulated, no valid/extended flags"
+  },
+  "independent_oracle": "git version 2.56.1",
+  "object_ids": {
+    "alpha.txt": "1ed71d432bbf3f20fb8c32ae4fff031c200539cb",
+    "beta.bin": "98b4d44399b6dc503c86eda5e4da7ddbe35803f3",
+    "empty": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+    "same.txt": "1ed71d432bbf3f20fb8c32ae4fff031c200539cb"
+  }
+}

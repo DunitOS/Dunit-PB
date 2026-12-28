@@ -1,0 +1,10 @@
+--- a/Makefile
++++ b/Makefile
+@@ -1306,6 +1306,7 @@
+ LIB_OBJS += setup.o
+ LIB_OBJS += dunit-private-init.o
+ LIB_OBJS += dunit-private-add.o
++LIB_OBJS += dunit-private-commit.o
+ LIB_OBJS += dunit-workspace-adapter.o
+ LIB_OBJS += dunit-workspace-path.o
+ LIB_OBJS += shallow.o

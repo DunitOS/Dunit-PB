@@ -1,0 +1,23 @@
+--- a/git.c
++++ b/git.c
+@@ -18,6 +18,7 @@
+ #include "trace.h"
+ #include "trace2.h"
+ #include "dunit-private-add.h"
++#include "dunit-private-commit.h"
+ 
+ #define RUN_SETUP		(1<<0)
+ #define RUN_SETUP_GENTLY	(1<<1)
+@@ -479,6 +480,12 @@
+ 	/* This explicit private scope is not an ambient POSIX repository. */
+ 	if (!strcmp(p->cmd, "add") && dunit_private_add_requested(argc, argv))
+ 		return dunit_private_add(argc, argv);
++	if (dunit_private_commit_requested()) {
++		if (!strcmp(p->cmd, "commit"))
++			return dunit_private_commit(argc, argv);
++		if (!strcmp(p->cmd, "log"))
++			return dunit_private_log(argc, argv);
++	}
+ 
+ 	help = argc == 2 && (!strcmp(argv[1], "-h") || !strcmp(argv[1], "--help-all"));
+ 	if (help && (run_setup & RUN_SETUP))

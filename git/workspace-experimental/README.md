@@ -13,3 +13,5 @@ Export witness actually listed 15 native directories and read four actual files 
 Not yet Git add/commit/log, clone/fetch/push, ordinary ambient paths, full POSIX compatibility, arbitrary templates/config/hooks, persistence, ARM/physical hardware. Ordinary managed HTTPS ls-remote remains separately qualified; this exact CLI has not yet been replayed for transport. The private repo exists in the native volatile workspace, not a host or public repo.
 
 Qualified Git ELF SHA-256: `250ef26e0be59ec442c3554197741f6d1e8bc94459818fe9397394139e6f8451`; native probe: `2e349dbb9222186d2563fcd80552b86223fdb40e99809f7bba5dee1dc4613a17`.
+
+Subsequent scoped candidates: [initial index/add](add/README.md) and [first commit/log](commit/README.md), both validated against independently built upstream Git using exact native exported repository bytes. They remain experimental, not the ordinary recipe.

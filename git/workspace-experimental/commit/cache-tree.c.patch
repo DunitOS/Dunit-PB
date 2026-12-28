@@ -1,0 +1,41 @@
+--- a/cache-tree.c
++++ b/cache-tree.c
+@@ -45,6 +45,27 @@
+ 	*it_p = NULL;
+ }
+ 
++#include "dunit-private-commit.h"
++
++static void write_tree_entry_bytes(struct strbuf *buffer, unsigned mode,
++				   const char *name, int len, const unsigned char *oid, size_t rawsz)
++{
++	strbuf_grow(buffer, len + 100);
++	strbuf_addf(buffer, "%o %.*s%c", mode, len, name, '\0');
++	strbuf_add(buffer, oid, rawsz);
++}
++
++/* The same upstream tree entry framing used by cache-tree update-one, for
++ * the explicit native top-level index subset. */
++void dunit_private_build_tree(struct strbuf *buffer, struct cache_entry *const *entries, size_t nr)
++{
++	for (size_t i = 0; i < nr; i++) {
++		struct cache_entry *ce = entries[i];
++		write_tree_entry_bytes(buffer, ce->ce_mode, ce->name, ce_namelen(ce),
++				       ce->oid.hash, GIT_SHA1_RAWSZ);
++	}
++}
++
+ static int subtree_name_cmp(const char *one, int onelen,
+ 			    const char *two, int twolen)
+ {
+@@ -486,9 +507,7 @@
+ 		if (contains_ita && is_empty_tree_oid(oid, repo->hash_algo))
+ 			continue;
+ 
+-		strbuf_grow(&buffer, entlen + 100);
+-		strbuf_addf(&buffer, "%o %.*s%c", mode, entlen, path + baselen, '\0');
+-		strbuf_add(&buffer, oid->hash, repo->hash_algo->rawsz);
++		write_tree_entry_bytes(&buffer, mode, path + baselen, entlen, oid->hash, repo->hash_algo->rawsz);
+ 
+ #if DEBUG_CACHE_TREE
+ 		fprintf(stderr, "cache-tree update-one %o %.*s\n",

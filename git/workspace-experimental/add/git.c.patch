@@ -1,0 +1,21 @@
+--- a/git.c
++++ b/git.c
+@@ -17,6 +17,7 @@
+ #include "shallow.h"
+ #include "trace.h"
+ #include "trace2.h"
++#include "dunit-private-add.h"
+ 
+ #define RUN_SETUP		(1<<0)
+ #define RUN_SETUP_GENTLY	(1<<1)
+@@ -475,6 +476,10 @@
+ 	const char *prefix;
+ 	int run_setup = (p->option & (RUN_SETUP | RUN_SETUP_GENTLY));
+ 
++	/* This explicit private scope is not an ambient POSIX repository. */
++	if (!strcmp(p->cmd, "add") && dunit_private_add_requested(argc, argv))
++		return dunit_private_add(argc, argv);
++
+ 	help = argc == 2 && (!strcmp(argv[1], "-h") || !strcmp(argv[1], "--help-all"));
+ 	if (help && (run_setup & RUN_SETUP))
+ 		/* demote to GENTLY to allow 'git cmd -h' outside repo */

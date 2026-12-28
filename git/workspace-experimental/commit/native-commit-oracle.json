@@ -1,0 +1,208 @@
+{
+  "native_export": {
+    "directories": [
+      "work",
+      "work/.git",
+      "work/.git/logs",
+      "work/.git/logs/refs",
+      "work/.git/logs/refs/heads",
+      "work/.git/objects",
+      "work/.git/objects/1e",
+      "work/.git/objects/5f",
+      "work/.git/objects/97",
+      "work/.git/objects/98",
+      "work/.git/objects/e6",
+      "work/.git/objects/info",
+      "work/.git/objects/pack",
+      "work/.git/refs",
+      "work/.git/refs/heads",
+      "work/.git/refs/tags"
+    ],
+    "files": {
+      "work/.git/objects/1e/d71d432bbf3f20fb8c32ae4fff031c200539cb": {
+        "size": 58,
+        "sha256": "4fad98e98c7a8e7c51c39914bffbb24d9525e6fa6d37b50b8a904f6b41812501"
+      },
+      "work/.git/objects/98/b4d44399b6dc503c86eda5e4da7ddbe35803f3": {
+        "size": 24,
+        "sha256": "91ae78c4e723896735dc6696044ee8074cb643777ca0b16d894f094cd9121e39"
+      },
+      "work/.git/objects/e6/9de29bb2d1d6434b8b29ae775ad8c2e48c5391": {
+        "size": 15,
+        "sha256": "164c5fa8067facf1a43f09ce3d0e35ebf53a7f5723ecbf15a8667cfc53c26f6c"
+      },
+      "work/.git/objects/97/a2d841ba34d790cb351004f48c1a11ec74d4fc": {
+        "size": 125,
+        "sha256": "8efddf3f70491844639b5b22a6a3e51777f265acb66907328fc690d5c28740ad"
+      },
+      "work/.git/objects/5f/913dc1d15d02b4b0a93ac65b48bd4c75987186": {
+        "size": 149,
+        "sha256": "ffdfb952263c265d081ee14a7f15306fb0b497b4e6463b7c68a411371793723d"
+      },
+      "work/.git/refs/heads/main": {
+        "size": 41,
+        "sha256": "59f07dd007957fc10ae713cdf914958b2e0018e7fce4f66ee4f6433e24319977"
+      },
+      "work/.git/config": {
+        "size": 111,
+        "sha256": "ff399a979951677457048a4112441f7262fbe8b69eb344592ff160259c44dd62"
+      },
+      "work/.git/HEAD": {
+        "size": 21,
+        "sha256": "28d25bf82af4c0e2b72f50959b2beb859e3e60b9630a5e8c603dad4ddb2b6e80"
+      },
+      "work/.git/index": {
+        "size": 320,
+        "sha256": "d16493836986fe49a240f6f1ec76a03d58b7d5569e8d227732bb1ed1a58b2cff"
+      },
+      "work/.git/logs/refs/heads/main": {
+        "size": 189,
+        "sha256": "d1ea26c89ddf485d7347dcb79d8ca8e0120f9331c87f7dfcbb962a649ae3cd9f"
+      },
+      "work/.git/logs/HEAD": {
+        "size": 189,
+        "sha256": "d1ea26c89ddf485d7347dcb79d8ca8e0120f9331c87f7dfcbb962a649ae3cd9f"
+      },
+      "work/alpha.txt": {
+        "size": 42,
+        "sha256": "58eb91593a2609f218803a0e039f43ec8cecdd0699ebc7548436fabff66b1fb1"
+      },
+      "work/beta.bin": {
+        "size": 9,
+        "sha256": "6e9b7961fd25cef00a037eb8141e7644f0b585e37950aa2238a98f163020780d"
+      },
+      "work/same.txt": {
+        "size": 42,
+        "sha256": "58eb91593a2609f218803a0e039f43ec8cecdd0699ebc7548436fabff66b1fb1"
+      },
+      "work/empty": {
+        "size": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    }
+  },
+  "checks": [
+    {
+      "args": [
+        "cat-file",
+        "blob",
+        "1ed71d432bbf3f20fb8c32ae4fff031c200539cb"
+      ],
+      "stdout_sha256": "58eb91593a2609f218803a0e039f43ec8cecdd0699ebc7548436fabff66b1fb1",
+      "exit": 0
+    },
+    {
+      "args": [
+        "cat-file",
+        "blob",
+        "98b4d44399b6dc503c86eda5e4da7ddbe35803f3"
+      ],
+      "stdout_sha256": "6e9b7961fd25cef00a037eb8141e7644f0b585e37950aa2238a98f163020780d",
+      "exit": 0
+    },
+    {
+      "args": [
+        "cat-file",
+        "blob",
+        "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+      ],
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exit": 0
+    },
+    {
+      "args": [
+        "cat-file",
+        "blob",
+        "1ed71d432bbf3f20fb8c32ae4fff031c200539cb"
+      ],
+      "stdout_sha256": "58eb91593a2609f218803a0e039f43ec8cecdd0699ebc7548436fabff66b1fb1",
+      "exit": 0
+    },
+    {
+      "args": [
+        "ls-files",
+        "--stage"
+      ],
+      "stdout_sha256": "596f79c34a66d4a6b3b3a24be7e6e818e9c26a19c89dfda86bf58bd61323830a",
+      "exit": 0
+    },
+    {
+      "args": [
+        "ls-tree",
+        "HEAD"
+      ],
+      "stdout_sha256": "938c4a8e775244c4a4c58a65a6ac2754cd0312b55282212dfe4e62bb3a803a39",
+      "exit": 0
+    },
+    {
+      "args": [
+        "rev-parse",
+        "HEAD"
+      ],
+      "stdout_sha256": "59f07dd007957fc10ae713cdf914958b2e0018e7fce4f66ee4f6433e24319977",
+      "exit": 0
+    },
+    {
+      "args": [
+        "log",
+        "-1",
+        "--format=%H%n%s"
+      ],
+      "stdout_sha256": "58b462067de9b7d06aba8734020320e74870cb8efa956c7994b28ec6d21066db",
+      "exit": 0
+    },
+    {
+      "args": [
+        "log",
+        "-1",
+        "--format=%an%n%ae%n%at%n%ai%n%cn%n%ce%n%ct%n%ci"
+      ],
+      "stdout_sha256": "a766f65afe5894d702054de876ecefc29875ab396fe71f4c672550fd8c8edb93",
+      "exit": 0
+    },
+    {
+      "args": [
+        "reflog",
+        "show",
+        "--format=%H%x09%gs"
+      ],
+      "stdout_sha256": "5458ba7d3a9a0712b2fe0fd7a731f9d9ab8fb286a11d6101d9d611988c44e9fe",
+      "exit": 0
+    },
+    {
+      "args": [
+        "status",
+        "--porcelain"
+      ],
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exit": 0
+    },
+    {
+      "args": [
+        "fsck",
+        "--full",
+        "--strict"
+      ],
+      "exit": 0,
+      "stderr": ""
+    }
+  ],
+  "index": {
+    "format": 2,
+    "entries": 4,
+    "checksum": "afd1bba04f8cc9a42b3c577a4c2a37a57aed707a"
+  },
+  "commit": "5f913dc1d15d02b4b0a93ac65b48bd4c75987186",
+  "independent_oracle": "git version 2.56.1",
+  "independently_generated": {
+    "tree": "97a2d841ba34d790cb351004f48c1a11ec74d4fc",
+    "commit": "5f913dc1d15d02b4b0a93ac65b48bd4c75987186"
+  },
+  "object_ids": {
+    "alpha.txt": "1ed71d432bbf3f20fb8c32ae4fff031c200539cb",
+    "beta.bin": "98b4d44399b6dc503c86eda5e4da7ddbe35803f3",
+    "empty": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+    "same.txt": "1ed71d432bbf3f20fb8c32ae4fff031c200539cb"
+  },
+  "tree": "97a2d841ba34d790cb351004f48c1a11ec74d4fc"
+}

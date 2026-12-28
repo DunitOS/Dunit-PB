@@ -1,0 +1,27 @@
+--- a/commit.c
++++ b/commit.c
+@@ -3,6 +3,7 @@
+ #include "git-compat-util.h"
+ #include "tag.h"
+ #include "commit.h"
++#include "dunit-private-commit.h"
+ #include "commit-graph.h"
+ #include "environment.h"
+ #include "gettext.h"
+@@ -1717,6 +1718,16 @@
+ 	strbuf_add(buffer, msg, msg_len);
+ }
+ 
++/* Native caller already verified and published the actual tree object. */
++void dunit_private_build_root_commit(struct strbuf *buffer, const char *msg,
++				     size_t len, const struct object_id *tree,
++				     const char *author, const char *committer)
++{
++	write_commit_tree(buffer, msg, len, tree, NULL, 0, author, committer, NULL);
++	if (!ensure_utf8(buffer))
++		die("private commit requires valid UTF-8");
++}
++
+ int commit_tree_extended(const char *msg, size_t msg_len,
+ 			 const struct object_id *tree,
+ 			 const struct commit_list *parents, struct object_id *ret,

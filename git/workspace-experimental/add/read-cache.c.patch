@@ -1,0 +1,50 @@
+--- a/read-cache.c
++++ b/read-cache.c
+@@ -47,6 +47,7 @@
+ #include "progress.h"
+ #include "sparse-index.h"
+ #include "csum-file.h"
++#include "dunit-private-add.h"
+ #include "promisor-remote.h"
+ #include "hook.h"
+ #include "submodule.h"
+@@ -2715,6 +2716,39 @@
+ 	return 0;
+ }
+ 
++/* Explicit private native backend: serialize real Git cache entries to a
++ * caller-owned native FD. Entries are populated like cacheinfo, with no stat
++ * cache; no fabricated POSIX timestamps or uid and no assertion of freshness. */
++int dunit_private_write_index_v2(int fd, struct cache_entry *const *entries, size_t nr)
++{
++	struct hashfile *f;
++	struct cache_header hdr;
++	struct ondisk_cache_entry ondisk;
++	const struct stat_data absent_stat = { 0 };
++	if (the_repository->hash_algo != &hash_algos[GIT_HASH_SHA1] || !nr || nr > 16)
++		return -1;
++	for (size_t i = 0; i < nr; i++) {
++		struct cache_entry *ce = entries[i];
++		if (!ce || ce->ce_flags || ce->ce_mode != 0100644 ||
++		    is_null_oid(&ce->oid) ||
++		    memcmp(&ce->ce_stat_data, &absent_stat, sizeof absent_stat) ||
++		    (i && strcmp(entries[i - 1]->name, ce->name) >= 0))
++			return -1;
++	}
++	f = hashfd(the_repository->hash_algo, fd, "private workspace index.lock");
++	hdr.hdr_signature = htonl(CACHE_SIGNATURE);
++	hdr.hdr_version = htonl(2);
++	hdr.hdr_entries = htonl(nr);
++	hashwrite(f, &hdr, sizeof(hdr));
++	for (size_t i = 0; i < nr; i++)
++		if (ce_write_entry(f, entries[i], NULL, &ondisk) < 0) {
++			free_hashfile(f);
++			return -1;
++		}
++	/* The workspace is volatile, not a filesystem with fsync durability. */
++	return finalize_hashfile(f, NULL, FSYNC_COMPONENT_INDEX, CSUM_HASH_IN_STREAM | CSUM_CLOSE);
++}
++
+ /*
+  * Whether the index file is still the one whose stat data was recorded
+  * when the index was read or written. This stands in for the checksum

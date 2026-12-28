@@ -1,0 +1,115 @@
+--- a/dunit-private-add.c
++++ b/dunit-private-add.c
+@@ -2,6 +2,8 @@
+ #include "git-compat-util.h"
+ #include "repository.h"
+ #include "object-file.h"
++#include "odb.h"
++#include "dunit-private-storage.h"
+ #include "read-cache-ll.h"
+ #include "hex.h"
+ #include "refs.h"
+@@ -25,13 +27,13 @@
+     const char *global=getenv("GIT_CONFIG_GLOBAL"),*nosystem=getenv("GIT_CONFIG_NOSYSTEM");
+     if(!global||strcmp(global,"/dev/null")||!nosystem||strcmp(nosystem,"1"))die("private workspace add requires explicit GIT_CONFIG_GLOBAL=/dev/null and GIT_CONFIG_NOSYSTEM=1 in this profile");
+ }
+-static int missing(struct dunit_ws_scope *s,const char *p){
++int dunit_private_missing(struct dunit_ws_scope *s,const char *p){
+     struct dunit_ws_meta m;
+     if(dunit_ws_scope_meta(s,p,&m)==0)return 0;
+     if(errno==ENOENT)return 1;
+     die_errno("cannot inspect private path '%s'",p);
+ }
+-static unsigned char *read_bytes(struct dunit_ws_scope *s,const char *p,size_t max,size_t *len){
++unsigned char *dunit_private_read_bytes(struct dunit_ws_scope *s,const char *p,size_t max,size_t *len){
+     int fd=dunit_ws_scope_open(s,p,O_RDONLY|O_CLOEXEC,0);
+     struct dunit_ws_meta m,after;
+     if(fd<0)die_errno("cannot open private file '%s'",p);
+@@ -43,14 +45,17 @@
+     if(tail!=0||dunit_ws_meta_fd(fd,&after)<0||after.inode!=m.inode||after.owner!=m.owner||after.size!=m.size||after.mode!=m.mode)die("private file changed during read '%s'",p);
+     if(close(fd)<0)die_errno("cannot close private file '%s'",p);out[*len]=0;return out;
+ }
++void dunit_private_validate_repo_config(struct dunit_ws_scope *s){
++    size_t n;unsigned char *cfg=dunit_private_read_bytes(s,".git/config",4096,&n);
++    if(n!=sizeof(private_config)-1||memcmp(cfg,private_config,n))die("private repository requires the exact native init configuration; filters and alternate config are unsupported");free(cfg);
++}
+ static void validate_repository(struct dunit_ws_scope *s){
+-    size_t n;unsigned char *cfg=read_bytes(s,".git/config",4096,&n);
+-    if(n!=sizeof(private_config)-1||memcmp(cfg,private_config,n))die("private add requires the exact native init configuration; filters and alternate config are unsupported");free(cfg);
+-    unsigned char *head=read_bytes(s,".git/HEAD",1024,&n);
++    dunit_private_validate_repo_config(s);
++    size_t n; unsigned char *head=dunit_private_read_bytes(s,".git/HEAD",1024,&n);
+     if(n<17||head[n-1]!='\n'||memcmp(head,"ref: refs/heads/",16)||memchr(head,0,n))die("private add requires an ordinary symbolic HEAD");
+     head[n-1]=0;if(check_refname_format((char*)head+5,0)<0)die("invalid private HEAD");free(head);
+-    if(!missing(s,".git/index")||!missing(s,".git/index.lock"))die("private add currently supports a new index only");
+-    if(!missing(s,".gitignore")||!missing(s,".gitattributes")||!missing(s,".git/info/exclude")||!missing(s,".git/info/attributes"))die("private add profile does not support ignore or attributes rules");
++    if(!dunit_private_missing(s,".git/index")||!dunit_private_missing(s,".git/index.lock"))die("private add currently supports a new index only");
++    if(!dunit_private_missing(s,".gitignore")||!dunit_private_missing(s,".gitattributes")||!dunit_private_missing(s,".git/info/exclude")||!dunit_private_missing(s,".git/info/attributes"))die("private add profile does not support ignore or attributes rules");
+ }
+ static int input_cmp(const void *a,const void *b){return strcmp(((const struct input*)a)->name,((const struct input*)b)->name);}
+ static void full_write(int fd,const void *buf,size_t len,const char *name){
+@@ -58,22 +63,24 @@
+     while(off<len){ssize_t n=write(fd,p+off,len-off);if(n<0&&errno==EINTR)continue;if(n<=0)die_errno("cannot write private file '%s'",name);off+=(size_t)n;}
+ }
+ static void verify_existing_object(struct dunit_ws_scope *s,const char *p,const unsigned char *expected,size_t expected_len){
+-    size_t n;unsigned char *compressed=read_bytes(s,p,MAX_BLOB+4096,&n);unsigned char *actual=xmalloc(expected_len+1);
++    size_t n;unsigned char *compressed=dunit_private_read_bytes(s,p,MAX_BLOB+4096,&n);unsigned char *actual=xmalloc(expected_len+1);
+     uLongf actual_len=expected_len+1;uLong compressed_len=n;
+     int rc=uncompress2(actual,&actual_len,compressed,&compressed_len);
+     if(rc!=Z_OK||actual_len!=expected_len||compressed_len!=n||memcmp(actual,expected,expected_len))die("private object collision or malformed existing loose object '%s'",p);
+     free(actual);free(compressed);
+ }
+-static void publish_blob(struct dunit_ws_scope *s,const struct input *in){
++void dunit_private_publish_object(struct dunit_ws_scope *s,enum object_type type,const void *bytes,size_t len,struct object_id *out){
++    if(len>MAX_BLOB)die("private object too large");
++    hash_object_file(&hash_algos[GIT_HASH_SHA1],bytes,len,type,out);
+     char oid[GIT_MAX_HEXSZ+1],dir[32],path[96],lock[104],hdr[MAX_HEADER_LEN];
+-    oid_to_hex_r(oid,&in->ce->oid);
++    oid_to_hex_r(oid,out);
+     xsnprintf(dir,sizeof dir,".git/objects/%.2s",oid);
+     xsnprintf(path,sizeof path,"%s/%s",dir,oid+2);
+     xsnprintf(lock,sizeof lock,"%s.lock",path);
+     if(dunit_ws_scope_mkdir(s,dir,0700)<0){struct dunit_ws_meta m;if(errno!=EEXIST||dunit_ws_scope_meta(s,dir,&m)<0||m.kind!=DUNIT_WS_DIRECTORY||m.owner!=s->owner)die_errno("cannot create private object directory '%s'",dir);}
+-    int hlen=format_object_header(hdr,sizeof hdr,OBJ_BLOB,in->len);size_t raw_len=(size_t)hlen+in->len;
+-    unsigned char *raw=xmalloc(raw_len);memcpy(raw,hdr,(size_t)hlen);memcpy(raw+hlen,in->bytes,in->len);
+-    if(!missing(s,path)){verify_existing_object(s,path,raw,raw_len);free(raw);return;}
++    int hlen=format_object_header(hdr,sizeof hdr,type,len);size_t raw_len=(size_t)hlen+len;
++    unsigned char *raw=xmalloc(raw_len);memcpy(raw,hdr,(size_t)hlen);if(len)memcpy(raw+hlen,bytes,len);
++    if(!dunit_private_missing(s,path)){verify_existing_object(s,path,raw,raw_len);free(raw);return;}
+     uLongf compressed_len=compressBound(raw_len);unsigned char *compressed=xmalloc(compressed_len);
+     if(compress2(compressed,&compressed_len,raw,raw_len,Z_BEST_SPEED)!=Z_OK)die("cannot compress private blob");
+     int fd=dunit_ws_scope_open(s,lock,O_WRONLY|O_CREAT|O_EXCL|O_CLOEXEC,0600);
+@@ -111,7 +118,7 @@
+     struct cache_entry *entries[MAX_FILES];
+     for(size_t i=0;i<nr;i++){
+         struct object_id oid;
+-        in[i].bytes=read_bytes(&scope,in[i].name,MAX_BLOB,&in[i].len);
++        in[i].bytes=dunit_private_read_bytes(&scope,in[i].name,MAX_BLOB,&in[i].len);
+         hash_object_file(&hash_algos[GIT_HASH_SHA1],in[i].bytes,in[i].len,OBJ_BLOB,&oid);
+         in[i].ce=make_transient_cache_entry(REGMODE,&oid,in[i].name,0,NULL);
+         if(!in[i].ce)die("invalid Git index entry '%s'",in[i].name);
+@@ -120,9 +127,23 @@
+     /* Exclusive new-index transaction; never replace an existing index. */
+     int fd=dunit_ws_scope_open(&scope,".git/index.lock",O_CREAT|O_EXCL|O_WRONLY|O_CLOEXEC,0600);
+     if(fd<0)die_errno("cannot acquire private index lock");
+-    for(size_t i=0;i<nr;i++)publish_blob(&scope,&in[i]);
++    for(size_t i=0;i<nr;i++){struct object_id actual;dunit_private_publish_object(&scope,OBJ_BLOB,in[i].bytes,in[i].len,&actual);if(!oideq(&actual,&in[i].ce->oid))die("private object hash mismatch");}
+     if(dunit_private_write_index_v2(fd,entries,nr)<0)die("cannot serialize private index");
+     if(dunit_ws_scope_publish(&scope,".git/index.lock",".git/index")<0)die_errno("cannot publish private index");
+     for(size_t i=0;i<nr;i++){discard_cache_entry(in[i].ce);free(in[i].bytes);}
+     return 0;
+ }
++
++unsigned char *dunit_private_read_object(struct dunit_ws_scope *s,const struct object_id *oid,enum object_type type,size_t *len){
++    char hex[GIT_MAX_HEXSZ+1],path[96];oid_to_hex_r(hex,oid);xsnprintf(path,sizeof path,".git/objects/%.2s/%s",hex,hex+2);
++    size_t compressed_len;unsigned char *compressed=dunit_private_read_bytes(s,path,MAX_BLOB+4096,&compressed_len);
++    uLongf raw_len=MAX_BLOB+MAX_HEADER_LEN;uLong consumed=compressed_len;unsigned char *raw=xmalloc(raw_len+1);
++    int rc=uncompress2(raw,&raw_len,compressed,&consumed);free(compressed);
++    if(rc!=Z_OK||consumed!=compressed_len)die("invalid private loose object '%s'",path);
++    unsigned char *nul=memchr(raw,0,raw_len);if(!nul||nul-raw>=MAX_HEADER_LEN)die("invalid private object header '%s'",path);
++    enum object_type found;size_t declared=0;struct object_info oi=OBJECT_INFO_INIT;oi.typep=&found;oi.sizep=&declared;
++    if(parse_loose_header((char*)raw,&oi)<0||found!=type||declared!=raw_len-(size_t)(nul+1-raw)||declared>MAX_BLOB)die("private loose object type or size mismatch '%s'",path);
++    struct object_id actual;hash_object_file(&hash_algos[GIT_HASH_SHA1],nul+1,declared,type,&actual);
++    if(!oideq(&actual,oid))die("private loose object hash mismatch '%s'",path);
++    *len=declared;memmove(raw,nul+1,declared);raw[declared]=0;return raw;
++}

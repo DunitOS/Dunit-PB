@@ -1,0 +1,65 @@
+--- a/read-cache.c
++++ b/read-cache.c
+@@ -48,6 +48,7 @@
+ #include "sparse-index.h"
+ #include "csum-file.h"
+ #include "dunit-private-add.h"
++#include "dunit-private-commit.h"
+ #include "promisor-remote.h"
+ #include "hook.h"
+ #include "submodule.h"
+@@ -1907,6 +1908,54 @@
+ 	return ce;
+ }
+ 
++/* Strict extension-free native cacheinfo-style index, checksum mandatory.
++ * Bound every on-disk read before the shared upstream entry decoder. */
++int dunit_private_read_index_v2(const unsigned char *buf, size_t len,
++			       struct cache_entry **entries, struct mem_pool *pool)
++{
++	unsigned char sum[GIT_MAX_RAWSZ];
++	struct git_hash_ctx ctx;
++	if (the_repository->hash_algo != &hash_algos[GIT_HASH_SHA1] || len < 32 ||
++	    get_be32(buf) != CACHE_SIGNATURE || get_be32(buf + 4) != 2)
++		return -1;
++	unsigned nr = get_be32(buf + 8);
++	if (!nr || nr > 16)
++		return -1;
++	git_hash_init(&ctx, the_hash_algo);
++	git_hash_update(&ctx, buf, len - 20);
++	git_hash_final(sum, &ctx);
++	if (memcmp(sum, buf + len - 20, 20))
++		return -1;
++	size_t pos = 12, end = len - 20;
++	for (unsigned i = 0; i < nr; i++) {
++		if (end - pos < 64)
++			return -1;
++		const unsigned char *raw = buf + pos;
++		unsigned name_len = get_be16(raw + 60);
++		if (!name_len || name_len > 64)
++			return -1;
++		size_t entry_size = (62 + name_len + 8) & ~(size_t)7;
++		if (entry_size > end - pos || memchr(raw + 62, 0, name_len))
++			return -1;
++		for (size_t j = 62 + name_len; j < entry_size; j++)
++			if (raw[j])
++				return -1;
++		for (unsigned j = 0; j < 10; j++)
++			if (get_be32(raw + 4*j) != (j == 6 ? 0100644 : 0))
++				return -1;
++		unsigned long consumed = 0;
++		struct cache_entry *ce = create_from_disk(pool, 2, (const char *)raw, &consumed, NULL);
++		if (consumed != entry_size || ce->ce_flags || is_null_oid(&ce->oid) ||
++		    strchr(ce->name, '/') || !verify_path(ce->name, ce->ce_mode) ||
++		    (i && strcmp(entries[i-1]->name, ce->name) >= 0))
++			return -1;
++		entries[i] = ce;
++		pos += entry_size;
++	}
++	return pos == end ? (int)nr : -1;
++}
++
++
+ static void check_ce_order(struct index_state *istate)
+ {
+ 	unsigned int i;
