@@ -1,0 +1,27 @@
+--- a/transport-helper.c
++++ b/transport-helper.c
+@@ -126,6 +126,10 @@
+ 
+ static void standard_options(struct transport *t);
+ 
++#ifdef DUNIT_NATIVE_HTTPS_HELPER
++int start_dunit_managed_https_command(struct child_process *cmd);
++#endif
++
+ static struct child_process *get_helper(struct transport *transport)
+ {
+ 	struct helper_data *data = transport->data;
+@@ -154,7 +158,12 @@
+ 
+ 	helper->trace2_child_class = helper->args.v[0]; /* "remote-<name>" */
+ 
+-	code = start_command(helper);
++#ifdef DUNIT_NATIVE_HTTPS_HELPER
++	if (!strcmp(data->name, "https") && starts_with(helper->args.v[2], "https://"))
++		code = start_dunit_managed_https_command(helper);
++	else
++#endif
++		code = start_command(helper);
+ 	if (code < 0 && errno == ENOENT)
+ 		die(_("unable to find remote helper for '%s'"), data->name);
+ 	else if (code != 0)

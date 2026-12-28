@@ -17,3 +17,7 @@ Three private native QEMU lanes directly launch the exact same helper from a pri
 Kernel, helper and independently rebuilt stock netd are identified in `proofs/x86_64-direct-helper.json`; serial transcript digests are retained; raw transcripts stay out of the public repository. The private init patch is an isolated test configuration only, not a production service change. `proofs/live.py` records the fixture driver; its inputs are the private boot images, exact Dunit code and generated local test CA/repository. Generated certificates and private keys are deliberately not published; fresh local test identity must be generated for a fresh replay. The older strict kernel emits an optional unknown-syscall probe at startup; it does not prevent the qualified operations and is not claimed to have a warning-free trace.
 
 **Not full Git:** no ordinary `git ls-remote` subprocess grant transfer, clone/fetch/push, Git repository mutation, global CA trust store, public networking, proxy behavior, SSH, credentials, hooks, ARM or hardware qualification. The transport helper may be installed by a future verified launcher only when deliberate granted-child scope and native file semantics are available. No grant identifier is copied through environment variables, and no additional default network authority is granted.
+
+The [managed CLI candidate](managed-cli/README.md) additionally passes real
+`git ls-remote --symref` over the explicit single-use helper lease on an
+isolated candidate kernel; it is not installed or merged into the OS main.

@@ -1,0 +1,182 @@
+{
+  "scope": "native x86-64 managed helper contract, private ordinary parent local QEMU; no stock supervisor or ordinary Git CLI integration",
+  "base_os": "f0af05756796987526bb121d88ab2e067dfe2b97",
+  "candidate_patch_sha256": "d2542ac6659e35f693a5cb8ffac7440df43e50bf79a086d850cd532d6f38091b",
+  "kernel_sha256": "6b4187a07a54c095debbdbcfc98a4353ebd9d3c80b9429974f78ac5076f4d0bf",
+  "git_helper_sha256": "8f15af7d7b54b7c04938ab9d4d98adddbe778dd6f92e70042d1887bf24b6d4a5",
+  "stock_netd_sha256": "b7e17f4f3754f063c832ebc101a1607d970829ffe630b1c53a63803cd9942af9",
+  "primary_private_init_sha256": "edcba528aa6c5c9d97fb07871f8575e64ed95f42c0fc200c5bbea1b2bea159fb",
+  "primary_parent_fixture_sha256": "275c183e5f52daae290cca715abfd17cecfa6870fdbd86894869be65640a0087",
+  "scope_private_init_sha256": "005e92a1b667fe2966dce156786fcb4d891aaa7d1bc6966fe60b55c63b71eb30",
+  "scope_parent_fixture_sha256": "3ef9b589a046158e671e938507b59a5513614f7af3f3ef058e201d03f116f41d",
+  "scope_claim_probe_sha256": "cc9f79a2f664c0bb4faf567287ecc20fde1fdb5b4db103d55ab210067893b939",
+  "lanes": {
+    "trusted": {
+      "status": "PASS",
+      "lane": "trusted",
+      "expected_ref": "0db2ca3b2cc54db7f1e6b820c69a5ce2a124fc9c",
+      "iso": "b7f453f78cd0758708fcd5768ebdcbe5bd70e1f428f2cc7b4a7253ff6316d704",
+      "serial": "768ea26388acdd43a9f8b7cc808084be3e6323a52ae6cd1527d967260473a72f",
+      "wire": {
+        "ok": true,
+        "packets": 20,
+        "bytes": 1860,
+        "responses": 10,
+        "errors": [],
+        "transport": "localhost-tcp-qemu-socket",
+        "protocols": [
+          "ARP",
+          "UDP",
+          "DNS",
+          "TCP",
+          "TLS 1.3 (OpenSSL)",
+          "HTTP/1.1"
+        ],
+        "stages": [
+          "dns_resolved",
+          "git_advertisement_sent",
+          "tls_handshake_ok"
+        ],
+        "requests": [
+          [
+            "GET",
+            "/repository.git/info/refs?service=git-upload-pack"
+          ]
+        ]
+      }
+    },
+    "unrelated": {
+      "status": "PASS",
+      "lane": "unrelated",
+      "expected_ref": "0db2ca3b2cc54db7f1e6b820c69a5ce2a124fc9c",
+      "iso": "24cd4dceefeee732c05a168e81bd0e2ec2a0544078b1bfff6349e4e978e012cf",
+      "serial": "acafb37b59fb765e1f81f5e424e833569780db32c19f59fcc773b29d31427b91",
+      "wire": {
+        "ok": true,
+        "packets": 14,
+        "bytes": 1168,
+        "responses": 7,
+        "errors": [],
+        "transport": "localhost-tcp-qemu-socket",
+        "protocols": [
+          "ARP",
+          "UDP",
+          "DNS",
+          "TCP",
+          "TLS 1.3 (OpenSSL)",
+          "HTTP/1.1"
+        ],
+        "stages": [
+          "dns_resolved"
+        ],
+        "requests": []
+      }
+    },
+    "mismatch": {
+      "status": "PASS",
+      "lane": "mismatch",
+      "expected_ref": "0db2ca3b2cc54db7f1e6b820c69a5ce2a124fc9c",
+      "iso": "9da22b32967f1332251c13fa3591847888df4d0e8432967faa38ebaf1844d0b5",
+      "serial": "3d215bb1ddd00277dc1e7824a8276693049e6f1f694552f3b38879554cd5ff17",
+      "wire": {
+        "ok": true,
+        "packets": 0,
+        "bytes": 0,
+        "responses": 0,
+        "errors": [],
+        "transport": "localhost-tcp-qemu-socket",
+        "protocols": [
+          "ARP",
+          "UDP",
+          "DNS",
+          "TCP",
+          "TLS 1.3 (OpenSSL)",
+          "HTTP/1.1"
+        ],
+        "stages": [],
+        "requests": []
+      }
+    },
+    "expired": {
+      "status": "PASS",
+      "lane": "expired",
+      "expected_ref": "0db2ca3b2cc54db7f1e6b820c69a5ce2a124fc9c",
+      "iso": "adddaacda17662bea3590ee82918017f601b80416ddc29143222c8846067cb91",
+      "serial": "786537a5cc7757286f2866b8481aa31aa314ae2ae3928d54d378d9adcdde02c0",
+      "wire": {
+        "ok": true,
+        "packets": 0,
+        "bytes": 0,
+        "responses": 0,
+        "errors": [],
+        "transport": "localhost-tcp-qemu-socket",
+        "protocols": [
+          "ARP",
+          "UDP",
+          "DNS",
+          "TCP",
+          "TLS 1.3 (OpenSSL)",
+          "HTTP/1.1"
+        ],
+        "stages": [],
+        "requests": []
+      }
+    },
+    "cancelled": {
+      "status": "PASS",
+      "lane": "cancelled",
+      "expected_ref": "0db2ca3b2cc54db7f1e6b820c69a5ce2a124fc9c",
+      "iso": "a63275b6fe7e542bb8bfb4029289582805146017b60755b932bfed6215be93a6",
+      "serial": "a2e55a2a16592043928131d44b3467d2ddeaec6c02ba15a6bddfa900221b496d",
+      "wire": {
+        "ok": true,
+        "packets": 0,
+        "bytes": 0,
+        "responses": 0,
+        "errors": [],
+        "transport": "localhost-tcp-qemu-socket",
+        "protocols": [
+          "ARP",
+          "UDP",
+          "DNS",
+          "TCP",
+          "TLS 1.3 (OpenSSL)",
+          "HTTP/1.1"
+        ],
+        "stages": [],
+        "requests": []
+      }
+    },
+    "scope": {
+      "status": "PASS",
+      "lane": "scope",
+      "expected_ref": "0db2ca3b2cc54db7f1e6b820c69a5ce2a124fc9c",
+      "iso": "289317c662099d543ff6035177363b54fcf35a1a8abc49178fc7b072e0ccada6",
+      "serial": "ec1787482891a88e0cd635c2a7844fee1d8ab55e521afe5697221914b861638a",
+      "wire": {
+        "ok": true,
+        "packets": 0,
+        "bytes": 0,
+        "responses": 0,
+        "errors": [],
+        "transport": "localhost-tcp-qemu-socket",
+        "protocols": [
+          "ARP",
+          "UDP",
+          "DNS",
+          "TCP",
+          "TLS 1.3 (OpenSSL)",
+          "HTTP/1.1"
+        ],
+        "stages": [],
+        "requests": []
+      }
+    }
+  },
+  "limits": [
+    "Single attempt, expiry before grant commit (not network session deadline), explicit cancellation before commit; fixed outbound TCP/DNS grant belongs to exact child until close/exit",
+    "Host local peer and generated CA only; no ordinary Git ls-remote/clone/fetch/push, repository mutation, public trust, credentials, proxy, stock launcher, hardware or ARM claim",
+    "Existing preexisting exact f0af initial_stack::plan warning not fixed in this candidate; release warning patch separate",
+    "Private boot fixture uses explicit supervisor test policy; source-only production patch does not change stock init or default grant catalog"
+  ]
+}

@@ -1,0 +1,19 @@
+--- a/remote-curl.c
++++ b/remote-curl.c
+@@ -1613,10 +1613,14 @@
+ 
+ #ifdef DUNIT_NATIVE_HTTPS_HELPER
+ 	/* Use only this helper's own supervisor-authorized grant. */
+-	if (dunit_curl_network(&net_grant)) {
+-		error_errno("Dunit network grant unavailable");
++	/* Kernel-attested one-time managed spawn claim, never an env ID. */
++	long claimed = syscall(SYS_NET_HELPER_CLAIM, 0L, 0L, 0L, 0L, 0L, 0L);
++	if (claimed <= 0 || claimed > UINT32_MAX ||
++	    dunit_socket_use_grant((uint32_t)claimed)) {
++		error_errno("Dunit managed helper authorization unavailable");
+ 		goto cleanup;
+ 	}
++	net_grant = (uint32_t)claimed;
+ #endif
+ 	http_init(remote, url.buf, 0);
+ 

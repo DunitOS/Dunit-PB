@@ -1,0 +1,123 @@
+--- a/run-command.c
++++ b/run-command.c
+@@ -17,6 +17,9 @@
+ #include "config.h"
+ #include "packfile.h"
+ #include "compat/nonblock.h"
++#ifdef DUNIT_NATIVE_HTTPS_HELPER
++#include <dunit/syscall.h>
++#endif
+ 
+ void child_process_init(struct child_process *child)
+ {
+@@ -674,6 +677,110 @@
+ 	strbuf_release(&buf);
+ }
+ 
++#ifdef DUNIT_NATIVE_HTTPS_HELPER
++/* Only the verified managed HTTPS helper path uses this narrow native spawn.
++ * Ordinary Git subprocesses retain upstream fork behavior (not emulated). */
++#define DUNIT_MANAGED_HTTPS_PATH "/system/libexec/git-remote-https"
++static void dunit_helper_action(struct strbuf *block, uint32_t tag,
++                               uint32_t dst, uint32_t src)
++{
++	uint32_t fields[] = { tag, dst, src, 0, 0, 0 };
++	for (size_t i = 0; i < ARRAY_SIZE(fields); i++) {
++		unsigned char b[4];
++		for (unsigned j = 0; j < 4; j++)
++			b[j] = (unsigned char)(fields[i] >> (8 * j));
++		strbuf_add(block, b, sizeof(b));
++	}
++}
++int start_dunit_managed_https_command(struct child_process *cmd)
++{
++	int in[2] = {-1,-1}, out[2] = {-1,-1};
++	int saved_errno, traced = 0;
++	long pid;
++	char **env = NULL;
++	struct strbuf block = STRBUF_INIT;
++	size_t boundary, env_count = 0;
++	/* This first contract is strictly the remote helper's duplex pipes. */
++	if (cmd->in != -1 || cmd->out != -1 || cmd->err != 0 || cmd->dir ||
++	    cmd->no_stdin || cmd->no_stdout || cmd->no_stderr || cmd->stdout_to_stderr ||
++	    cmd->use_shell || cmd->close_fd_above_stderr || cmd->odb_to_close ||
++	    !cmd->git_cmd || cmd->args.nr != 3 || strcmp(cmd->args.v[0], "remote-https") ||
++	    !starts_with(cmd->args.v[2], "https://")) {
++		errno = EOPNOTSUPP;
++		goto fail;
++	}
++	trace2_child_start(cmd);
++	trace_run_command(cmd);
++	traced = 1;
++	fflush(NULL);
++	if (pipe2(in, O_CLOEXEC) < 0 || pipe2(out, O_CLOEXEC) < 0)
++		goto fail;
++	if (in[0] < 3 || in[1] < 3 || out[0] < 3 || out[1] < 3) {
++		errno = EOPNOTSUPP;
++		goto fail;
++	}
++	strbuf_add(&block, DUNIT_MANAGED_HTTPS_PATH, sizeof(DUNIT_MANAGED_HTTPS_PATH));
++	for (size_t i = 1; i < cmd->args.nr; i++) {
++		if (strlen(cmd->args.v[i]) > 128) { errno = E2BIG; goto fail; }
++		strbuf_add(&block, cmd->args.v[i], strlen(cmd->args.v[i]) + 1);
++	}
++	env = prep_childenv(cmd->env.v);
++	for (char **entry = env; *entry; entry++) {
++		/* No bootstrap/supervisor identifiers are passed to this child;
++		 * claim is exclusively kernel-attested by the marked spawn. */
++		if (starts_with(*entry, "DUNIT_NET_"))
++			continue;
++		if (++env_count > 16 || strlen(*entry) > 128) {
++			errno = E2BIG;
++			goto fail;
++		}
++		strbuf_add(&block, *entry, strlen(*entry) + 1);
++	}
++	boundary = block.len;
++	dunit_helper_action(&block, 2, 0, in[0]);
++	dunit_helper_action(&block, 2, 1, out[1]);
++	dunit_helper_action(&block, 1, in[0], 0);
++	dunit_helper_action(&block, 1, in[1], 0);
++	dunit_helper_action(&block, 1, out[0], 0);
++	dunit_helper_action(&block, 1, out[1], 0);
++	/* Native action6 is the explicit lease operation; the kernel rejects
++	 * missing, stale or mismatched authorization before child publication. */
++	dunit_helper_action(&block, 6, 0, 0);
++	pid = syscall(SYS_SPAWN_ARGS, DUNIT_MANAGED_HTTPS_PATH,
++	              (long)strlen(DUNIT_MANAGED_HTTPS_PATH), block.buf,
++	              (long)(block.len | (UINT64_C(1) << 63)), (long)cmd->args.nr,
++	              (long)boundary);
++	if (pid < 0)
++		goto fail;
++	cmd->pid = (pid_t)pid;
++	cmd->in = in[1];
++	cmd->out = out[0];
++	close(in[0]);
++	close(out[1]);
++	/* Git may die while reading the helper protocol. Preserve the existing
++	 * upstream cleanup/wait mechanism for this owned native subprocess. */
++	cmd->clean_on_exit = 1;
++	cmd->wait_after_clean = 1;
++	mark_child_for_cleanup(cmd->pid, cmd);
++	free(env);
++	strbuf_release(&block);
++	return 0;
++fail:
++	saved_errno = errno;
++	for (size_t i = 0; i < 2; i++) {
++		if (in[i] >= 0) close(in[i]);
++		if (out[i] >= 0) close(out[i]);
++	}
++	free(env);
++	strbuf_release(&block);
++	cmd->pid = -1;
++	if (traced) trace2_child_exit(cmd, -1);
++	child_process_clear(cmd);
++	errno = saved_errno;
++	return -1;
++}
++#endif
++
+ int start_command(struct child_process *cmd)
+ {
+ 	int need_in, need_out, need_err;

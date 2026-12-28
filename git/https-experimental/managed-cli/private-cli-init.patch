@@ -1,0 +1,52 @@
+--- a/userspace/system_apps/init/src/main.rs
++++ b/userspace/system_apps/init/src/main.rs
+@@ -257,7 +257,8 @@
+             || !executable
+                 .bytes()
+                 .all(|byte| byte.is_ascii_alphanumeric() || matches!(byte, b'.' | b'-' | b'_'))
+-            || (!net_devices.is_empty() == net_connect.is_some())
++            || ((!net_devices.is_empty() == net_connect.is_some())
++                && !((name == "git-lease-fixture-parent" || name == "git-cli-fixture") && net_devices.is_empty() && net_connect.is_none()))
+             || (net_service && net_devices.is_empty())
+             || fallback.is_some()
+         {
+@@ -356,6 +357,39 @@
+ // ---- supervision -----------------------------------------------------------
+ 
+ fn spawn_service(svc: &Service) -> dunit::Result<Child> {
++    if svc.name == "git-cli-fixture" {
++        let root = dunit::env::var("DUNIT_NET_ROOT")?.as_deref().and_then(parse_u32)
++            .filter(|&h| h != 0).ok_or(dunit::Error(libdunit::EACCES))?;
++        let mut child = Child::spawn_with_env(&svc.exec,
++            &["git", "-c", "protocol.version=0", "ls-remote", "--symref", "https://https.du.net.test/repository.git"],
++            &["DUNIT_NET_ROOT=", "GIT_SSL_CAINFO=/system/boot-services/git-test-ca.pem", "GIT_CONFIG_NOSYSTEM=1", "HOME=/data", "GIT_TERMINAL_PROMPT=0"])?;
++        let digest: [u8;32] = [0x8f, 0x15, 0xaf, 0x7d, 0x7b, 0x54, 0xb7, 0xc0, 0x49, 0x38, 0xab, 0x9d, 0x4d, 0x98, 0xad, 0xdd, 0xbe, 0x77, 0x8d, 0xd6, 0xf9, 0x2e, 0x70, 0x04, 0x2d, 0x18, 0x87, 0xbf, 0x24, 0xb6, 0xd4, 0xa5];
++        let issue = libdunit::syscall6(libdunit::SYSCALL_NET_HELPER_LEASE, root as usize, child.id() as usize, 1, digest.as_ptr() as usize, digest.len(), 20000);
++        if issue != 0 { let _ = child.terminate_and_wait(); return Err(dunit::Error(issue)); }
++        log_svc(&svc.name, "explicit helper lease configured for ordinary git");
++        return Ok(child);
++    }
++    if svc.name == "git-lease-fixture-parent" {
++        // Private fixture policy only. The ordinary parent receives no NET_ROOT
++        // or NET_CONNECT grant; it gets this exact verified helper lease.
++        let root = dunit::env::var("DUNIT_NET_ROOT")?.as_deref().and_then(parse_u32)
++            .filter(|&h| h != 0).ok_or(dunit::Error(libdunit::EACCES))?;
++        let mode = fs::read_to_string("/system/boot-services/git-lease-mode")?;
++        let mode = mode.trim();
++        let mut child = Child::spawn_with_env(&svc.exec, &[&svc.exec, mode], &["DUNIT_NET_ROOT="])?;
++        let digest: [u8;32] = [0x8f, 0x15, 0xaf, 0x7d, 0x7b, 0x54, 0xb7, 0xc0, 0x49, 0x38, 0xab, 0x9d, 0x4d, 0x98, 0xad, 0xdd, 0xbe, 0x77, 0x8d, 0xd6, 0xf9, 0x2e, 0x70, 0x04, 0x2d, 0x18, 0x87, 0xbf, 0x24, 0xb6, 0xd4, 0xa5];
++        let digest = if mode == "scope" { [0xcc, 0x9f, 0x79, 0xa2, 0xf6, 0x64, 0xc0, 0xbb, 0x4f, 0xaf, 0x56, 0x72, 0x87, 0xec, 0xc2, 0x0f, 0xde, 0x1f, 0xdb, 0x5b, 0x4d, 0xb1, 0x03, 0xd5, 0x5a, 0xb2, 0x10, 0x06, 0x78, 0x93, 0xb9, 0x39] } else { digest };
++        let ttl = if mode == "expired" { 1 } else { 20000 };
++        let issue = libdunit::syscall6(libdunit::SYSCALL_NET_HELPER_LEASE, root as usize, child.id() as usize, 1, digest.as_ptr() as usize, digest.len(), ttl);
++        if issue != 0 { let _ = child.terminate_and_wait(); return Err(dunit::Error(issue)); }
++        if mode == "cancelled" {
++            let cancel = libdunit::syscall6(libdunit::SYSCALL_NET_HELPER_LEASE, root as usize, child.id() as usize, 2, 0, 0, 0);
++            if cancel != 0 { let _ = child.terminate_and_wait(); return Err(dunit::Error(cancel)); }
++        }
++        if libdunit::ipc_send(child.id(), &[1]) != 1 { let _ = child.terminate_and_wait(); return Err(dunit::Error(libdunit::EIO)); }
++        log_svc(&svc.name, "explicit helper lease configured");
++        return Ok(child);
++    }
+     if svc.net_devices.is_empty() && svc.net_connect.is_none() {
+         return Child::spawn(&svc.exec);
+     }
