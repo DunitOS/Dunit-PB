@@ -31,3 +31,6 @@ qualifies native QPrinter output of a generated two-page PDF.
 
 [Native QFileDialog local file witness](file-dialog-witness/README.md)
 qualifies actual file listing, user selection and exact QFile read/remove.
+
+[Native static CMake consumer workflow](cmake-consumer/README.md) uses official
+Qt6 find_package targets, CMake AUTOMOC/AUTORCC, and explicit Dunit QPA.

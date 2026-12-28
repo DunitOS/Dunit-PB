@@ -1,0 +1,47 @@
+{
+  "status": "PASS",
+  "iso_sha256": "f1144189e81048503e8c8655c57f0f492a0142c7cfe97169137049b498bc6764",
+  "serial_sha256": "e868146683b5eca857d8c3187de195ee1d716738838ead78a0a66f0ceb558e7d",
+  "root": [
+    300,
+    134,
+    420,
+    220
+  ],
+  "changed_label_pixels": 1703,
+  "screenshots": {
+    "clicked.png": "f7577d348f421cc6ae26d20f7cd3f23e2018dee7c90206cb84766e5a297ec8f1",
+    "closed.png": "4014e32275dc4f9f18673bc56e55874226cddd7ed53715581d1cf931662e9846",
+    "initial.png": "84b2e2df062ac5eb1d1d523b5d6e17ea2f64e133ba55ce562c86a211e5f81b1a"
+  },
+  "cmake_version": "3.31.6",
+  "qt_version": "6.12.1",
+  "llvm_version": "23.1.5",
+  "sdk_native_runtime_source_sha256": "fb50b1eac93ddeb3aa8dab4cfe324dff74f4a9c2bdee6160c9e36188f8d06a6e",
+  "os_qpa_sdk_revision": "d570521eab28c8109678738f56878054e30bb439",
+  "kernel_source_revision": "a7603c2e329b67a14c099d9d68acbd5ec20f869c",
+  "wm_source_revision": "c7a787762472ce8dcdf7e498dbc8509ca1b083ad",
+  "kernel_elf_sha256": "57a3ac6da3f25ae32a587a102063f6df7c90619218d0376cd90d216f417c6f89",
+  "wm_elf_sha256": "144394bcf72b9283959d65eb7a918889ea890a38971a03f080ac16a4247dc99a",
+  "init_elf_sha256": "96b0a7a9672bf9bc6c5a692dff12ecb5c52bafb67b62b7324d642b1251217503",
+  "peer_elf_sha256": "3b5578dea995aa9d98384c3ecdd4bb198c3a40435794d23af9042d19632701ba",
+  "limine_revision": "aad3edd370955449717a334f0289dee10e2c5f01",
+  "template_manifest_sha256": "0ceeba6fa70b6bb1bf37efddaacce1c49241ebf519ee2e2036d25ee6a15cf549",
+  "root_archive_sha256": "d67194e32585daf26a346ce610cfa4c2df17408b2ea12033971ecb0ed44f4813",
+  "desktop_config_sha256": "7bca406abec7edb042d51695bb9b4eca1bceaf836b4bf06d56acfa8180b49180",
+  "qpa_plugin_sha256": "c296b898122c4931fcf1beba97b1e13d441892650fc6474780a74e4b4024bfad",
+  "qpa_bridge_sha256": "72440cc9b7e23e23ac7d6e5d51ea56482b4f70d639ddf6cb1c00076b585b946a",
+  "fixture_elf_sha256": "d0731930d6caa19c92b4a836415aa9aba6d0ea18e7c886419556de389ccb1a9e",
+  "independent_builds_byte_identical": 2,
+  "elf_load_segments": 4,
+  "elf_symbols": 66441,
+  "moc": "actual CMake AUTOMOC object and generated slot invoked",
+  "rcc": "actual CMake AUTORCC object and exact QResource bytes",
+  "official_qt_static_resource_objects": 6,
+  "clean_exit": {
+    "pid": 5,
+    "code": 0,
+    "reaped": true
+  },
+  "scope": "native x86 static QtBase build-tree CMake consumer; exact new rebuilt source base, not old historical binary hashes; not installed SDK or full third-party app compatibility"
+}

@@ -9,6 +9,7 @@ installable PBC package, production security, AArch64, or physical hardware.
 |---|---|---|
 | [QtCore](qtcore/README.md) | QCoreApplication, queued callback/timer, ordinary file/data APIs; [QThreadPool/QPromise/QFuture](qtcore/threadpool/README.md), 64 tasks on two native worker threads | [QtConcurrent](qtcore/concurrent-blocker/README.md) disabled in frozen QtBase; needs new configuration and requalification |
 | [QtGui](qtgui/README.md) | CPU raster, QPainter, generated PNG exact pixels | No native GPU/EGL/Vulkan qualification |
+| [QtWidgets CMake consumer](qtwidgets/cmake-consumer/README.md) | Official generated find_package/targets, native static QPA, actual AUTOMOC/AUTORCC and generated slot in QEMU | Exact completed build tree only, no installed/relocatable SDK or broad third-party ABI claim |
 | [QtWidgets + native QPA](qtgui/qpa/modal/README.md) | Two top-level windows, scoped input/resize, Qt menus, native popup, window/application-modal dialogs, stable Qt identity distinct from native IDs | Mapped role immutability, explicit parent required, no blanket Qt window-system claim |
 | [Scoped clipboard QPA](qtgui/qpa/clipboard/README.md) | Real Qt Ctrl+C/V across two ordinary opted-in native processes, exact UTF-8, owner exit clears | Text only, 192-byte cap, no legacy interop or background clipboard claim |
 | [Native title QPA](qtgui/qpa/title/README.md) | Initial/update title; scoped sibling unchanged; real Peg-E New Game chrome | Only tested titlebar semantics |
@@ -41,7 +42,7 @@ installable PBC package, production security, AArch64, or physical hardware.
   transparently. Preserve fail-closed behavior whenever native functionality
   is unavailable.
 - The PBC recipe/container format, native dynamic/shared library loading,
-  public SDK CMake exports and AArch64 builds require their own reproducible
+  installed/relocatable SDK CMake exports and AArch64 builds require their own reproducible
   artifacts and qualification. Do not mix host libraries into Dunit binaries
   or equate a compiled archive with an installed package.
 

@@ -1,0 +1,8 @@
+cmake_minimum_required(VERSION 3.31)
+project(DunitQtConsumer LANGUAGES CXX)
+set(CMAKE_AUTOMOC ON)
+set(CMAKE_AUTORCC ON)
+find_package(Qt6 6.12.1 EXACT REQUIRED COMPONENTS Core Gui Widgets)
+include("${DUNIT_QT_PLATFORM_FILE}")
+add_executable(qt_consumer main.cpp panel.h fixture.qrc)
+target_link_libraries(qt_consumer PRIVATE Qt6::Core Qt6::Gui Qt6::Widgets DunitQt::Platform)
