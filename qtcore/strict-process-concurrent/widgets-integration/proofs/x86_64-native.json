@@ -1,0 +1,35 @@
+{
+  "status": "PASS",
+  "entropy": "trusted=ready source=virtio",
+  "strict_initial_stack": 1048576,
+  "strict_guard": 4096,
+  "initial_qthread_main": true,
+  "native_wid_stable": true,
+  "iso_sha256": "426b4dd0c249903e38519d6c1765f7ab0ab83bc2ddd6d9172ffbddfc1669f91d",
+  "serial_sha256": "ad4626f5af4a408d82265b87512113d017da64c6eb59fc0b3343a11cb97cfd02",
+  "root": [
+    300,
+    134,
+    420,
+    220
+  ],
+  "changed_label_pixels": 1703,
+  "screenshots": {
+    "clicked.png": "f7577d348f421cc6ae26d20f7cd3f23e2018dee7c90206cb84766e5a297ec8f1",
+    "closed.png": "4014e32275dc4f9f18673bc56e55874226cddd7ed53715581d1cf931662e9846",
+    "initial.png": "84b2e2df062ac5eb1d1d523b5d6e17ea2f64e133ba55ce562c86a211e5f81b1a"
+  },
+  "serial_at_acceptance_sha256": "ad4626f5af4a408d82265b87512113d017da64c6eb59fc0b3343a11cb97cfd02",
+  "serial_bytes": 9291,
+  "app_sha256": "2b29a2b635d51fa62b4f0a39122e3a54c8fa7138337acd661c7642e0d87c728c",
+  "qpa_sha256": "c296b898122c4931fcf1beba97b1e13d441892650fc6474780a74e4b4024bfad",
+  "bridge_sha256": "72440cc9b7e23e23ac7d6e5d51ea56482b4f70d639ddf6cb1c00076b585b946a",
+  "core_sha256": "e9e39f83ae3b71c076ce9acb4b50327b0683805dea0bb09fe144fe54beec36eb",
+  "concurrent_sha256": "bbe8d2106916ff156f4d64e32da8dd9feb5b4cc0c6d344ca8077920cdd504709",
+  "gui_sha256": "629681d279b2b85b08ebddeacbf9192899e286af6da1a034e4aebad60070f5ed",
+  "widgets_sha256": "954810e987215849255fd92a4ab8837656c8609d70fe93eebdcb3545b74da0b7",
+  "libc_sha256": "4c018503f82c25b84898206260c2347ff4b5e54f61a284d550953e2e30b3a138",
+  "kernel_sha256": "eb598f1407338a7b0af5baf4ee99339a3a4be8af415016709d263c9080368e93",
+  "wm_sha256": "144394bcf72b9283959d65eb7a918889ea890a38971a03f080ac16a4247dc99a",
+  "scope": "Fresh strict process/concurrent Core plus complete GUI/Widgets/resources, actual rebuilt strict QPA, separate ordinary trusted-provider native CMake widget sample. Process/Concurrent actual separate apps previously tested; no combined app with all APIs, crypto, no-provider, GPU or ARM claim."
+}

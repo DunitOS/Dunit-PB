@@ -1,0 +1,5 @@
+f5523f6c4a447051798bffc505cdea36a91546e745c711020753c2a97401fc6a  src/corelib/global/qconfig.h
+c329c3b2a9c19d7b07feb2307a708cb8c92fee6aeded6539125e4a1d151c5892  src/corelib/qtcore-config.h
+2946c505d31bd83269ff701a9d22bf82fa2dee35a7e6c21578e96191456a4925  src/corelib/qtcore-config_p.h
+b729e8d528d8d7f0cd22da948f56a2072da4f54ca52f89971bf4fee739f46f62  src/gui/qtgui-config.h
+a45e731f5bada0f1ce52bff05444f8f9e62ba167b4cdec793a1cff92120f3f1f  src/widgets/qtwidgets-config.h
