@@ -1,0 +1,18 @@
+format = 1
+name = "libwebpdemux"
+version = "1.6.0"
+description = "Native static WebP container parser and animation decoder for DunitOS"
+license = "BSD-3-Clause AND LicenseRef-WebM-Project-Patent"
+package_type = "library"
+commands = []
+artifacts = ["system/lib/libwebpdemux.a", "system/include/webp/demux.h", "system/include/webp/mux_types.h", "system/lib/pkgconfig/libwebpdemux.pc", "system/lib/pkgconfig/libwebp.pc", "system/lib/pkgconfig/libsharpyuv.pc", "system/share/licenses/libwebpdemux/COPYING", "system/share/licenses/libwebpdemux/PATENTS", "system/share/licenses/libwebpdemux/AUTHORS"]
+[source]
+kind = "archive"
+url = "https://storage.googleapis.com/downloads.webmproject.org/releases/webp/libwebp-1.6.0.tar.gz"
+sha256 = "e4ab7009bf0629fd11982d4c2aa83964cf244cffba7347ecd39019a9e38c4564"
+[build]
+mode = "musl-static"
+script = "build.sh"
+host_dependencies = ["curl", "tar", "gzip", "gcc", "binutils", "coreutils", "sed"]
+target_dependencies = ["libwebp"]
+targets = ["x86_64"]

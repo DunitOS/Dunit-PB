@@ -1,0 +1,32 @@
+{
+  "ok": true,
+  "reason": "completed",
+  "booted": true,
+  "command": "exec /app/webpdemux-native",
+  "serial_output": "\n[EXEC] loading /app/webpdemux-native\n[ENTROPY] AT_RANDOM compatibility-only; no trusted stack entropy\n[ELF-TEST] userspace app started\n[SYSCALL] invalid syscall number: 1145307140\n[SYSCALL] invalid syscall number: 1145307140\n[STDOUT] WEBPDEMUX_NATIVE_METADATA_FRAGMENTS_PASS\n[STDOUT] \n[STDOUT] WEBPDEMUX_NATIVE_ANIMATION_PASS frames=2 reset=1 rgba_bytes=768\n[PROCESS-RUN] exited pid=2 code=0\n[EXEC] /app/webpdemux-native returned code=0\n[PROCESS-RUN] VFS handles clean\nroot@dunit:~# ",
+  "kernel_sha256": "74bb69c9736f2eaee754a7a30f4fd22b1288bf39c20af470717110bedfeea87d",
+  "native_elf_sha256": "25059a8b9811bd87f64b2a6c84079b0b5437142a93bc861d052e71646d8d341b",
+  "native_elf_bytes": 415576,
+  "native_base_webp_sha256": "6cc28e96b0e8b3f2f9240ccd8d0d618e2cefe1dbf3c6f98b6f71efcbb6023f88",
+  "native_sharpyuv_sha256": "7c45184581370ee5ec40ee86dfbfc4fbf8cb8c603e48eaf095b38e001f95789f",
+  "native_demux_sha256": "3aa86a9c64bf8167c60b474f8636a8f6dc26edf92c1e41f9f5d128649eed0a4f",
+  "demux_replay_sha256": "3aa86a9c64bf8167c60b474f8636a8f6dc26edf92c1e41f9f5d128649eed0a4f",
+  "native_demux_bytes": 22634,
+  "native_demux_x86_64_et_rel_members": 2,
+  "fixture": {
+    "width": 8,
+    "height": 6,
+    "frames": 2,
+    "frame_duration_ms": [
+      70,
+      110
+    ],
+    "cumulative_timestamp_ms": [
+      70,
+      180
+    ],
+    "loop_count": 3,
+    "reset_replay": true,
+    "exact_rgba_bytes_across_two_passes": 768
+  }
+}
