@@ -1,0 +1,20 @@
+{
+  "artifact_sha256": "94313595c6b4902061a86254e090d2f613f8a101372db97c88d7d46c226f327f",
+  "artifact_size": 45424,
+  "commands": [
+    {
+      "command": "exec /app/direct-driver-probe",
+      "duration_s": 2.42,
+      "serial_output": "\n[EXEC] loading /app/direct-driver-probe\n[ENTROPY] AT_RANDOM compatibility-only; no trusted stack entropy\n[ELF-TEST] userspace app started\n[STDOUT] DUNIT_DRIVER_LINK_PLAN_PASS=42\n[STDOUT] \n[PROCESS-RUN] exited pid=2 code=0\n[EXEC] /app/direct-driver-probe returned code=0\n[PROCESS-RUN] VFS handles clean\nroot@dunit:~# ",
+      "timed_out": false
+    }
+  ],
+  "elf_gate": "PASS; 4 load segments R, RE, RW, RW; no PT_INTERP; GNU_STACK RW",
+  "forbidden_hits": [],
+  "kernel_sha256": "74bb69c9736f2eaee754a7a30f4fd22b1288bf39c20af470717110bedfeea87d",
+  "libc_archive_sha256": "4c018503f82c25b84898206260c2347ff4b5e54f61a284d550953e2e30b3a138",
+  "libcxx_archive_sha256": "ca76e4cb5d4fff73a29cc6b7776859c4034edeb70fdb8642a6d1d20118e03c39",
+  "missing_markers": [],
+  "same_bytes_with_both_mmap_output_flags": true,
+  "scope": "Direct host cross compiler and direct host LLD invocation equivalent to candidate link argument plan. Actual target ELF executed in current Dunit QEMU. NOT patched driver execution, native cc1, or native LLD."
+}

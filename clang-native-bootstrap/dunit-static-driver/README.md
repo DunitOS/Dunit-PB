@@ -39,6 +39,17 @@ see proofs/native-objects.json. The patched compiler has not yet been linked
 or executed; tests/driver-plan.sh is a prospective dry-run/negative witness,
 not a completed acceptance result.
 
+The equivalent argument sequence was independently exercised by invoking
+the pinned host LLD directly on a real host-cross-compiled C++20 object,
+against the exact strict merged SDK and localized runtime archives. Result
+94313595c6b4902061a86254e090d2f613f8a101372db97c88d7d46c226f327f
+passed the loader ELF gate and current Dunit QEMU: DUNIT_DRIVER_LINK_PLAN_PASS=42,
+exit code 0, VFS handles clean. Both mmap-output options produced identical ELF
+bytes on the host. FileOutputBuffer.cpp source, not a traced syscall path,
+establishes which option selects the anonymous output buffer; Options.td's help
+is misleading for this pinned implementation. This is not a successful patched
+driver invocation. See proofs/direct-link-plan-qemu.json and tests/direct-driver-probe.cpp.
+
 Native Clang still needs integrated cc1 and a real authorized process/argument
 or response-file contract for invoking LLD; the initial target's bounded
 argv and file operations are not assumed to be compatible. Qualification

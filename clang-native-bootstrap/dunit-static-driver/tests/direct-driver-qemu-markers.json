@@ -1,0 +1,2 @@
+{"description":"Direct host LLD argument-plan equivalent static Dunit ELF, not native driver execution","run":{"cmd":["exec /app/direct-driver-probe"],"command_actions":{"exec /app/direct-driver-probe":[{"wait_marker":"DUNIT_DRIVER_LINK_PLAN_PASS=42","timeout":50},{"wait_marker":"[EXEC] /app/direct-driver-probe returned code=0","timeout":50},{"wait_marker":"[PROCESS-RUN] VFS handles clean","timeout":50}]}},
+"required":["DUNIT_DRIVER_LINK_PLAN_PASS=42","[EXEC] /app/direct-driver-probe returned code=0","[PROCESS-RUN] VFS handles clean"],"forbidden":["[PAGEFAULT]","[PANIC]"]}
