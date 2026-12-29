@@ -1,0 +1,22 @@
+========================================================================
+ISO       : icu-witness.iso
+Booted    : True
+Result    : OK (completed)
+Serial log: icu-qemu-run/qemu-serial.full.log (4814 bytes)
+Markers   : OK (marker budget satisfied)
+------------------------------------------------------------------------
+[1] $ exec /app/icu-witness  (2.24s)
+[EXEC] loading /app/icu-witness
+[ENTROPY] AT_RANDOM compatibility-only; no trusted stack entropy
+[ELF-TEST] userspace app started
+[SYSCALL] invalid syscall number: 1145307140
+[SYSCALL] invalid syscall number: 1145307140
+[STDOUT] ICU_NATIVE_IDNA_PASS xn--bcher-kva.example
+[STDOUT] 
+[STDOUT] ICU_NATIVE_NFC_PASS
+ICU_NATIVE_HARFBUZZ_PASS
+[PROCESS-RUN] exited pid=2 code=0
+[EXEC] /app/icu-witness returned code=0
+[PROCESS-RUN] VFS handles clean
+root@dunit:~# 
+========================================================================

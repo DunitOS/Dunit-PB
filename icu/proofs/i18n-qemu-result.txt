@@ -1,0 +1,21 @@
+========================================================================
+ISO       : i18n-witness2.iso
+Booted    : True
+Result    : OK (completed)
+Serial log: i18n-qemu-run2/qemu-serial.full.log (4782 bytes)
+Markers   : OK (marker budget satisfied)
+------------------------------------------------------------------------
+[1] $ exec /app/i18n-witness  (5.66s)
+[EXEC] loading /app/i18n-witness
+[ENTROPY] AT_RANDOM compatibility-only; no trusted stack entropy
+[ELF-TEST] userspace app started
+[SYSCALL] invalid syscall number: 1145307140
+[SYSCALL] invalid syscall number: 1145307140
+[STDOUT] ICU_I18N_NUMBER_PASS 1,234.50
+[STDOUT] 
+[STDOUT] ICU_I18N_COLLATION_PASS
+[PROCESS-RUN] exited pid=2 code=0
+[EXEC] /app/i18n-witness returned code=0
+[PROCESS-RUN] VFS handles clean
+root@dunit:~# 
+========================================================================

@@ -1,0 +1,10 @@
+prefix=/system
+exec_prefix=${prefix}
+libdir=${exec_prefix}/lib
+includedir=${prefix}/include
+Name: harfbuzz-icu
+Description: HarfBuzz ICU integration (native static Dunit target candidate)
+Version: 15.2.0
+Requires: harfbuzz icu-uc
+Libs: -L${libdir} -lharfbuzz-icu
+Cflags: -I${includedir}/harfbuzz

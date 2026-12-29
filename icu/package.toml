@@ -1,0 +1,20 @@
+format = 1
+name = "icu"
+version = "79.1"
+description = "Native ICU common/internationalization static SDK libraries and exact release data build artifacts; runtime qualification limited to recorded resource profiles"
+license = "Unicode-3.0"
+package_type = "library"
+commands = []
+artifacts = ["system/lib/libicuuc.a", "system/lib/libicui18n.a", "system/lib/libicudata.a", "system/lib/pkgconfig/icu-uc.pc", "system/lib/pkgconfig/icu-i18n.pc", "system/include/unicode/utypes.h", "system/include/unicode/uidna.h", "system/include/unicode/unum.h", "system/share/licenses/icu/LICENSE"]
+
+[source]
+kind = "archive"
+url = "https://github.com/unicode-org/icu/releases/download/release-79.1/icu4c-79.1-sources.tgz"
+sha256 = "06fa63ecb521048f8082f12ad988f6b678d90cbd88aafce24cbc94902b191d99"
+
+[build]
+mode = "musl-static"
+script = "build.sh"
+host_dependencies = ["curl", "tar", "make", "gcc", "binutils", "coreutils", "python3", "clang", "lld"]
+target_dependencies = []
+targets = ["x86_64"]

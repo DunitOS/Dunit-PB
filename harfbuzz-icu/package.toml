@@ -1,0 +1,20 @@
+format = 1
+name = "harfbuzz-icu"
+version = "15.2.0"
+description = "Native HarfBuzz ICU integration adapter"
+license = "MIT"
+package_type = "library"
+commands = []
+artifacts = ["system/lib/libharfbuzz-icu.a", "system/include/harfbuzz/hb-icu.h", "system/lib/pkgconfig/harfbuzz-icu.pc", "system/share/licenses/harfbuzz-icu/COPYING"]
+
+[source]
+kind = "archive"
+url = "https://github.com/harfbuzz/harfbuzz/releases/download/15.2.0/harfbuzz-15.2.0.tar.xz"
+sha256 = "e2ec49090744383cdbe7df808c1cedaafba06a97be8dc4211fe546ba585f12cb"
+
+[build]
+mode = "musl-static"
+script = "build.sh"
+host_dependencies = ["curl", "tar", "xz", "coreutils", "clang", "binutils"]
+target_dependencies = ["harfbuzz", "icu", "freetype"]
+targets = ["x86_64"]

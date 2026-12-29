@@ -1,0 +1,15 @@
+========================================================================
+ISO       : full-data/full-icu2.iso
+Booted    : False
+Result    : FAIL (boot marker '[TERM-007] Starting main loop' not seen in 60s; marker budget failed: 5 missing, 0 forbidden)
+Serial log: full-data/qemu-run2/qemu-serial.full.log (0 bytes)
+Markers   : FAIL
+  MISSING required: 'ICU_FULL_SHA256_BYTES_PASS 33558160'
+  MISSING required: 'ICU_FULL_LOCALE_PASS count='
+  MISSING required: 'ICU_FULL_DATA_RELEASE_PASS'
+  MISSING required: '[EXEC] /app/icu-full-witness returned code=0'
+  MISSING required: '[PROCESS-RUN] VFS handles clean'
+------------------------------------------------------------------------
+BOOT SERIAL (tail):
+
+========================================================================
