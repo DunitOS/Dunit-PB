@@ -1,0 +1,25 @@
+{
+  "description": "Actual pinned target nghttp2 HPACK normal header roundtrip, no network",
+  "run": {
+    "cmd": [
+      "exec /app/nghttp2-native"
+    ],
+    "command_actions": {
+      "exec /app/nghttp2-native": [
+        {
+          "wait_marker": "[EXEC] /app/nghttp2-native returned code=0",
+          "timeout": 50
+        }
+      ]
+    }
+  },
+  "required": [
+    "NGHTTP2_NATIVE_PASS version=1.72.0",
+    "headers=10 rounds=2 dynamic=1",
+    "[EXEC] /app/nghttp2-native returned code=0",
+    "[PROCESS-RUN] VFS handles clean"
+  ],
+  "forbidden": [
+    "[PANIC]"
+  ]
+}

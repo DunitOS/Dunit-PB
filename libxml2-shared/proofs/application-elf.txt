@@ -1,0 +1,55 @@
+
+Elf file type is DYN (Position-Independent Executable file)
+Entry point 0x1000
+There are 10 program headers, starting at offset 64
+
+Program Headers:
+  Type           Offset   VirtAddr           PhysAddr           FileSiz  MemSiz   Flg Align
+  PHDR           0x000040 0x0000000000000040 0x0000000000000040 0x000230 0x000230 R   0x8
+  INTERP         0x000270 0x0000000000000270 0x0000000000000270 0x000020 0x000020 R   0x1
+      [Requesting program interpreter: /system/lib/ld-musl-x86_64.so.1]
+  LOAD           0x000000 0x0000000000000000 0x0000000000000000 0x000a5c 0x000a5c R   0x1000
+  LOAD           0x001000 0x0000000000001000 0x0000000000001000 0x000450 0x000450 R E 0x1000
+  LOAD           0x002000 0x0000000000002000 0x0000000000002000 0x0001f8 0x001000 RW  0x1000
+  LOAD           0x003000 0x0000000000003000 0x0000000000003000 0x000004 0x000004 RW  0x1000
+  DYNAMIC        0x002000 0x0000000000002000 0x0000000000002000 0x000150 0x000150 RW  0x8
+  GNU_RELRO      0x002000 0x0000000000002000 0x0000000000002000 0x0001f8 0x001000 R   0x1
+  GNU_EH_FRAME   0x0009fc 0x00000000000009fc 0x00000000000009fc 0x000014 0x000014 R   0x4
+  GNU_STACK      0x000000 0x0000000000000000 0x0000000000000000 0x000000 0x000000 RW  0
+
+ Section to Segment mapping:
+  Segment Sections...
+   00     
+   01     .interp 
+   02     .interp .dynsym .gnu.hash .hash .dynstr .rela.dyn .rela.plt .rodata .eh_frame_hdr .eh_frame 
+   03     .text .init .fini .plt 
+   04     .dynamic .got .got.plt .relro_padding 
+   05     .data 
+   06     .dynamic 
+   07     .dynamic .got .got.plt .relro_padding 
+   08     .eh_frame_hdr 
+   09     
+
+Dynamic section at offset 0x2000 contains 21 entries:
+  Tag        Type                         Name/Value
+ 0x0000000000000001 (NEEDED)             Shared library: [libxml2.so.16]
+ 0x0000000000000001 (NEEDED)             Shared library: [libc.so]
+ 0x000000000000001e (FLAGS)              BIND_NOW
+ 0x000000006ffffffb (FLAGS_1)            Flags: NOW PIE
+ 0x0000000000000015 (DEBUG)              0x0
+ 0x0000000000000007 (RELA)               0x698
+ 0x0000000000000008 (RELASZ)             24 (bytes)
+ 0x0000000000000009 (RELAENT)            24 (bytes)
+ 0x0000000000000017 (JMPREL)             0x6b0
+ 0x0000000000000002 (PLTRELSZ)           408 (bytes)
+ 0x0000000000000003 (PLTGOT)             0x2158
+ 0x0000000000000014 (PLTREL)             RELA
+ 0x0000000000000006 (SYMTAB)             0x290
+ 0x000000000000000b (SYMENT)             24 (bytes)
+ 0x0000000000000005 (STRTAB)             0x55c
+ 0x000000000000000a (STRSZ)              315 (bytes)
+ 0x000000006ffffef5 (GNU_HASH)           0x488
+ 0x0000000000000004 (HASH)               0x4ac
+ 0x000000000000000c (INIT)               0x131b
+ 0x000000000000000d (FINI)               0x131e
+ 0x0000000000000000 (NULL)               0x0

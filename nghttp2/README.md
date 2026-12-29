@@ -1,0 +1,7 @@
+# nghttp2 1.72.0 — native Dunit static library candidate
+
+Official upstream release asset `https://github.com/nghttp2/nghttp2/releases/download/v1.72.0/nghttp2-1.72.0.tar.xz`, SHA-256 `19c0d906518f5bdd83d15a682380c5feada51af719ba80060d0d8b770ee7ef6e` (official GitHub release digest). The sole source patch extends config.sub's accepted target OS names to include Dunit. Build only the upstream C library, not its applications, HPACK tools, examples, or HTTP/3. No synthetic HTTP implementation.
+
+Actual static archive SHA-256 `f997391d598dfbf3bf3b8464d3a2879ad15267e6b7ce328f1f9f3a52ef5290a3`. Built with GCC 14.2.0, native SDK libc SHA-256 `4c018503f82c25b84898206260c2347ff4b5e54f61a284d550953e2e30b3a138`, explicit x86_64-unknown-dunit configure host, `-O2 -ffunction-sections -fdata-sections`. Actual native ELF witness SHA-256 `5b69b925a31da1c312595cb9d4fd084311a085a49242646f3337700cebdf7756`; QEMU on kernel SHA-256 `74bb69c9736f2eaee754a7a30f4fd22b1288bf39c20af470717110bedfeea87d` passed exact valid HTTP header encoding/decoding (two rounds, ten headers, dynamic table compression, process exit0, VFS handles clean). No network, TLS, HTTP/2 session, ARM, hardware, broad protocol correctness or security qualification claim.
+
+Independent packaged replay from the same verified release reproduced the qualified static archive byte-for-byte (`f997391d598dfbf3bf3b8464d3a2879ad15267e6b7ce328f1f9f3a52ef5290a3`).

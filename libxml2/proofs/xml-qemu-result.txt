@@ -1,0 +1,22 @@
+========================================================================
+ISO       : xml-witness.iso
+Booted    : True
+Result    : OK (completed)
+Serial log: xml-qemu-run/qemu-serial.full.log (4799 bytes)
+Markers   : OK (marker budget satisfied)
+------------------------------------------------------------------------
+[1] $ exec /app/xml-witness  (3.12s)
+[EXEC] loading /app/xml-witness
+[ENTROPY] AT_RANDOM compatibility-only; no trusted stack entropy
+[ELF-TEST] userspace app started
+[SYSCALL] invalid syscall number: 1145307140
+[SYSCALL] invalid syscall number: 1145307140
+[STDOUT] XML_NATIVE_XPATH_ENCODING_PASS
+[STDOUT] 
+[STDOUT] XML_NATIVE_HTML_PASS
+XML_NATIVE_PUSH_PASS
+[PROCESS-RUN] exited pid=2 code=0
+[EXEC] /app/xml-witness returned code=0
+[PROCESS-RUN] VFS handles clean
+root@dunit:~# 
+========================================================================
