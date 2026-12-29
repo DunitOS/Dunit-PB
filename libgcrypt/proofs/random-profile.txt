@@ -1,0 +1,6 @@
+/* #undef ENABLE_JENT_SUPPORT */
+/* #undef HAVE_DEV_RANDOM */
+/* #undef USE_RNDEGD */
+#define USE_RNDGETENTROPY 1
+/* #undef USE_RNDOLDLINUX */
+/* #undef USE_RNDUNIX */

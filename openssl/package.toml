@@ -1,0 +1,18 @@
+format = 1
+name = "openssl"
+version = "3.5.10"
+description = "Experimental native OpenSSL TLS1.3 and crypto static SDK"
+license = "Apache-2.0"
+package_type = "library"
+commands = []
+artifacts = ["system/lib/libcrypto.a", "system/lib/libssl.a", "system/include/openssl", "system/lib/pkgconfig/openssl.pc", "system/lib/pkgconfig/libcrypto.pc", "system/lib/pkgconfig/libssl.pc", "system/lib/cmake/OpenSSL", "system/share/licenses/openssl"]
+[source]
+kind = "archive"
+url = "https://github.com/openssl/openssl/releases/download/openssl-3.5.10/openssl-3.5.10.tar.gz"
+sha256 = "809c73022dfbda5dc7c6c6908cb838d59cbbace61c02f4e6b5cbf0b3c456ca03"
+[build]
+mode = "musl-static"
+script = "build.sh"
+host_dependencies = ["curl", "tar", "patch", "clang", "llvm", "perl", "make", "coreutils"]
+target_dependencies = []
+targets = ["x86_64"]

@@ -1,0 +1,20 @@
+format = 1
+name = "libgcrypt"
+version = "1.12.5"
+description = "Native static Libgcrypt generic software profile with getentropy-only randomness"
+license = "LGPL-2.1-or-later"
+package_type = "library"
+commands = []
+artifacts = ["system/lib/libgcrypt.a", "system/include/gcrypt.h", "system/lib/pkgconfig/libgcrypt.pc", "system/share/licenses/libgcrypt/COPYING.LIB"]
+
+[source]
+kind = "archive"
+url = "https://gnupg.org/ftp/gcrypt/libgcrypt/libgcrypt-1.12.5.tar.bz2"
+sha256 = "e44f3071bd66b6b06b7982af42bef28001984f7ea240f9fa74b575202686cbdd"
+
+[build]
+mode = "musl-static"
+script = "build.sh"
+host_dependencies = ["curl", "tar", "bzip2", "make", "gcc", "binutils", "clang", "lld", "coreutils", "python3"]
+target_dependencies = ["libgpg-error"]
+targets = ["x86_64"]

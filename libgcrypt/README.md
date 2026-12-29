@@ -1,0 +1,7 @@
+# Native Libgcrypt 1.12.5
+
+Official stable release with genuine Dunit x86-64 generic software implementation, pinned source and native libgpg-error. The target config selects only the upstream `getentropy` random module; `/dev/random`, jitter, hardware RNG and optional architecture assembly/instruction accelerations disabled. No fallback to compatibility bytes, old Linux, Unix or EGD entropy source. Dunit musl getentropy delegates to its real getrandom ABI.
+
+Actual native QEMU deterministic SHA256(`abc`) and AES128 public known-answer encryption/decryption passed with two target pthreads sharing a libgpg-error lock (2,000 increments, clean exit0). The distinct trusted-entropy fixture used actual libgcrypt `gcry_randomize(GCRY_STRONG_RANDOM)` twice following native getentropy, with nonzero/distinct output and exit0. The ordinary no-trusted-entropy guest separately returned getentropy EAGAIN/11 and exited without attempting a fallback; this is not a statistical entropy proof or FIPS certification. Existing libc unsupported brk/getpid probes are retained in raw logs; no fake POSIX identity or secure-random fallback was added.
+
+The packaged archive removes debug sections deterministically (`strip -g -D`), tested SHA256 `21ccaee2bf4f8e2b23fba32f41b2cb2a4b9bc08e029ff2c70ee673888315ad8d`. Native stripped archive passed the three recorded guest lanes. An independent clean source-only recipe replay reproduced this exact stripped archive byte-for-byte. No complete cryptographic suite, asymmetric verification, WebKit/HTTPS or third-party site qualification yet.

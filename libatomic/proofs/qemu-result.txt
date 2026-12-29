@@ -1,0 +1,24 @@
+========================================================================
+ISO       : atomic/atomic.iso
+Booted    : True
+Result    : OK (completed)
+Serial log: atomic/qemu-run/qemu-serial.full.log (4874 bytes)
+Markers   : OK (marker budget satisfied)
+------------------------------------------------------------------------
+[1] $ exec /app/atomic-witness  (3.73s)
+[EXEC] loading /app/atomic-witness
+[ENTROPY] AT_RANDOM compatibility-only; no trusted stack entropy
+[ELF-TEST] userspace app started
+[THREAD] ready tid=3 pid=2
+[THREAD] ready tid=4 pid=2
+[THREAD] exited tid=4 pid=2 code=0
+[THREAD] exited tid=3 pid=2 code=0
+[THREAD] joined tid=3 kind=0 code=0
+[THREAD] joined tid=4 kind=0 code=0
+[STDOUT] NATIVE_ATOMIC128_PASS count=20000 lockfree=0
+[STDOUT] 
+[PROCESS-RUN] exited pid=2 code=0
+[EXEC] /app/atomic-witness returned code=0
+[PROCESS-RUN] VFS handles clean
+root@dunit:~# 
+========================================================================

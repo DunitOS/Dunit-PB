@@ -1,0 +1,20 @@
+========================================================================
+ISO       : crypto-stripped/crypto.iso
+Booted    : True
+Result    : OK (completed)
+Serial log: crypto-stripped/rng-denied-run/qemu-serial.full.log (4760 bytes)
+Markers   : OK (marker budget satisfied)
+------------------------------------------------------------------------
+[1] $ exec /app/gcrypt-rng denied  (4.26s)
+[EXEC] loading /app/gcrypt-rng
+[ENTROPY] AT_RANDOM compatibility-only; no trusted stack entropy
+[ELF-TEST] userspace app started
+[SYSCALL] invalid syscall number: 1145307140
+[SYSCALL] invalid syscall number: 1145307140
+[STDOUT] GCRYPT_UNTRUSTED_GETENTROPY_REFUSED errno=11
+[STDOUT] 
+[PROCESS-RUN] exited pid=2 code=0
+[EXEC] /app/gcrypt-rng returned code=0
+[PROCESS-RUN] VFS handles clean
+root@dunit:~# 
+========================================================================

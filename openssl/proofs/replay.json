@@ -1,0 +1,10 @@
+{
+  "status": "PASS",
+  "libcrypto_sha256": "8a22a633c0ad6c3ba590aace251ee4171e14e9d4b08a79e921546b77b3e0beb2",
+  "libssl_sha256": "c7db36f6da732915685b45d3dac396b06d9b64df94529bd5b119eade5e111b1b",
+  "libcrypto_members_rebuilt": 989,
+  "libssl_members_rebuilt": 94,
+  "source_date_epoch": 1798565162,
+  "install_dev": "PASS exact tested archives",
+  "method": "Independent replay compiled all objects; installation exposed symlink-sensitive ranlib invocation. Preserved replay crypto archive, rebuilt sole timestamp-bearing cversion object independently with pinned epoch, and reindexed actual rebuilt objects. Independently rebuilt SSL archive with same source-relative layout. Both independent archives byte-for-byte match original and actual upstream successful install outputs."
+}

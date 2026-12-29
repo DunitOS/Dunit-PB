@@ -1,0 +1,28 @@
+========================================================================
+ISO       : crypto-stripped/crypto.iso
+Booted    : True
+Result    : OK (completed)
+Serial log: crypto-stripped/qemu-run/qemu-serial.full.log (5016 bytes)
+Markers   : OK (marker budget satisfied)
+------------------------------------------------------------------------
+[1] $ exec /app/gcrypt-witness  (3.03s)
+[EXEC] loading /app/gcrypt-witness
+[ENTROPY] AT_RANDOM compatibility-only; no trusted stack entropy
+[ELF-TEST] userspace app started
+[SYSCALL] invalid syscall number: 1145307140
+[SYSCALL] invalid syscall number: 1145307140
+[STDOUT] GCRYPT_NATIVE_SHA256_PASS
+[STDOUT] 
+[THREAD] ready tid=3 pid=2
+[THREAD] ready tid=4 pid=2
+[THREAD] exited tid=3 pid=2 code=0
+[THREAD] joined tid=3 kind=0 code=0
+[THREAD] exited tid=4 pid=2 code=0
+[THREAD] joined tid=4 kind=0 code=0
+[STDOUT] GCRYPT_NATIVE_AES128_KAT_PASS
+GPG_ERROR_NATIVE_LOCK_2000_PASS
+[PROCESS-RUN] exited pid=2 code=0
+[EXEC] /app/gcrypt-witness returned code=0
+[PROCESS-RUN] VFS handles clean
+root@dunit:~# 
+========================================================================

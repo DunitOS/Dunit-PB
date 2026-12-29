@@ -1,0 +1,21 @@
+========================================================================
+ISO       : crypto-stripped/crypto.iso
+Booted    : True
+Result    : OK (completed)
+Serial log: crypto-stripped/rng-trusted-run/qemu-serial.full.log (4833 bytes)
+Markers   : OK (marker budget satisfied)
+------------------------------------------------------------------------
+[1] $ exec /app/gcrypt-rng  (5.91s)
+[EXEC] loading /app/gcrypt-rng
+[ELF-TEST] userspace app started
+[SYSCALL] invalid syscall number: 1145307140
+[SYSCALL] invalid syscall number: 1145307140
+[SYSCALL] invalid syscall number: 1145307213
+[SYSCALL] invalid syscall number: 1145307213
+[STDOUT] GCRYPT_TRUSTED_RANDOM_API_PASS
+[STDOUT] 
+[PROCESS-RUN] exited pid=2 code=0
+[EXEC] /app/gcrypt-rng returned code=0
+[PROCESS-RUN] VFS handles clean
+root@dunit:~# 
+========================================================================

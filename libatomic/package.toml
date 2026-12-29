@@ -1,0 +1,20 @@
+format = 1
+name = "libatomic"
+version = "23.1.5"
+description = "Native compiler-rt atomic operations fallback using Dunit pthread locks"
+license = "Apache-2.0 WITH LLVM-exception"
+package_type = "library"
+commands = []
+artifacts = ["system/lib/libatomic.a", "system/share/licenses/libatomic/LICENSE.TXT"]
+
+[source]
+kind = "archive"
+url = "https://github.com/llvm/llvm-project/releases/download/llvmorg-23.1.5/llvm-project-23.1.5.src.tar.xz"
+sha256 = "fb50b1eac93ddeb3aa8dab4cfe324dff74f4a9c2bdee6160c9e36188f8d06a6e"
+
+[build]
+mode = "musl-static"
+script = "build.sh"
+host_dependencies = ["curl", "tar", "xz", "coreutils", "clang", "binutils"]
+target_dependencies = []
+targets = ["x86_64"]
