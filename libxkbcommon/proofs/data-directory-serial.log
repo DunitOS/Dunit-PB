@@ -1,0 +1,143 @@
+[BOOT] START
+[BOOT] hhdm OK
+[BOOT] memmap START
+[BOOT] memmap OK
+[BOOT] firmware=BIOS
+[BOOT] terminal mode OK
+[BOOT] framebuffer OK
+[BOOT] initrd payload OK
+[BOOT] installer payload unavailable
+[BOOT] BIOS payload unavailable
+[BOOT] kernel handoff START
+[KERNEL] START
+[KERNEL] START
+[KERNEL] HHDM setup
+[KERNEL] framebuffer ready
+[KERNEL] screen log ready
+
+
+=== Dunit OS Boot Sequence ===
+
+[ .. ] Starting Dunit OS (Green Tea)
+[ .. ] Boot protocol: Limine v5.0
+[ OK ] Bootloader handoff complete
+[ .. ] Detecting hardware configuration
+[ OK ] CPU: x86_64 architecture detected
+[ OK ] Framebuffer: 1024x768x32 initialized
+[ .. ] Initializing Hardware Abstraction Layer
+[ .. ] Setting up Global Descriptor Table
+[HAL] START
+[ .. ] [HAL] START
+[HAL] OK
+[ OK ] [HAL] OK
+[ OK ] GDT loaded
+[ .. ] Setting up Interrupt Descriptor Table
+[ OK ] IDT loaded with 256 entries
+[ OK ] Exception handlers registered
+[ OK ] Hardware Abstraction Layer ready
+[ .. ] Initializing memory management
+[ .. ] Starting Physical Memory Manager
+[KERNEL] memory START
+[PMM] init start
+[PMM] scanning regions
+[PMM] regions copied
+[PMM] pool ready
+[PMM] enabling usable regions
+[PMM] usable regions ready
+[PMM] OK
+[VMM] START
+[VMM] OK
+[HEAP] START
+[HEAP] OK (PMM-backed, per-CPU slab, growable)
+[KERNEL] memory OK
+[ OK ] Physical memory: 495 MiB usable
+[ OK ] Memory management subsystem operational
+[SMP] apic_mode=xapic-mmio
+[ .. ] Terminal mode: Minimal initialization
+[ .. ] Initializing scheduler foundation
+[SCHED] UP round-robin init: timer-preemption=on fpu=fxsave smp=off
+[ OK ] Scheduler: cooperative foundation initialized
+[ OK ] Scheduler: cooperative context switch ready (save/restore + yield)
+[ OK ] Scheduler: timer preemption enabled (round-robin, FPU/SSE saved)
+[ .. ] Initializing IPC
+[IPC] manager ready: bounded byte message queues (lazy per-PID)
+[ OK ] IPC: byte message queues ready (0 active, 0 queued)
+[ .. ] IPC: shared memory prototype (0 regions, no syscall surface yet)
+[ .. ] Loading initial ramdisk
+[ OK ] Initrd: 301 file(s) loaded
+[ .. ] Initializing VFS
+[VFS] init START
+[MEMFS] mounted as /
+[DEVFS] mounted as /dev
+[VFS] init OK
+[ OK ] VFS ready
+[ .. ] Initializing input drivers
+[DRV] Calling drivers::init()...
+[PCI] devices detected=6 usb=0 net=1 msi=2 msix=1
+[DISPLAY] backend: bochs-vbe
+[NET] pci nic 00:02.0 vendor=8086 device=10d3 kind=e1000
+[NET:e1000] mmio=feb80000 status=00080283 mac=52:54:00:12:34:56
+[NET] net0 pci=00:02.0
+[NET] discovery ready nics=1 supported=1 mmio-ready=1 mac-ready=1
+[I2C] DesignWare controllers=0 acpi_hid_cands=0
+[I2C-HID] active=0
+[USB] initializing xHCI host controllers
+[USB:xHCI] controllers found=0 initialized=0
+[AHCI] controller 00:1f.2 vendor=8086 device=2922
+[AHCI] BIOS handoff not required
+[AHCI] verified ABAR bytes=4096 inherited master=on; reset, master-off and port pointers clear
+[AHCI] ABAR=00000000febd5000 version=00010000 ports=0000003f dma64=yes
+[AHCI] port=2 ssts=00000113 sig=eb140101
+[AHCI] port stopped; DMA retired
+[AHCI] port 2 skipped: non-ATA device
+[AHCI] controllers found=1 initialized=1 disks=0
+[VIRTIO-BLK] no supported virtio-blk device
+[DRV] drivers::init() returned
+[ OK ] Keyboard driver ready
+[ OK ] Mouse input driver ready
+[ .. ] Configuring interrupt handlers
+[CLOCK] source=hpet resolution_ns=10 event=pit-100hz
+[ENTROPY] csprng=chacha20 rdseed=0 rdrand=0 trusted=not-ready source=none
+[ OK ] Clocksource: HPET; timer events: PIT 100 Hz
+[IRQ] Terminal: IRQ0 PIT, IRQ1 keyboard, IRQ12 mouse enabled
+[ OK ] IRQ 0: PIT timer enabled (~100 Hz)
+[ OK ] IRQ 1: Keyboard interrupt enabled
+[ OK ] IRQ 12: PS/2 mouse wheel interrupt enabled
+[ OK ] Hardware interrupts configured
+[BOOT-GPT] unavailable reason=no-boot-gpt
+[SMP] cpu=0 apic=0 ready=1 ipi=0 timer=2 work=0
+[CLOCK-SMP] bracketed_cpus=1
+[SMP] hardware_online=1 scheduler=up dispatch_cpus=1 APs=parked
+[ OK ] System initialization complete
+[ OK ] Dunit OS (Green Tea) ready
+[KERNEL] OK
+[KERNEL] mode select START
+[BOOT] Starting terminal mode
+[ .. ] Starting terminal mode
+[ OK ] Framebuffer reference obtained
+[ .. ] Calling terminal::init()
+[ OK ] terminal::init() returned
+[ .. ] Getting console instance
+[ OK ] Console instance obtained
+terminal: theme=green_tea fg=0xA6E3A1 bg=0x0B0F14
+Dunit OS 1.0.0 (Green Tea) tty1
+
+kernel terminal user: root
+login records: unavailable
+root@dunit:~# [TERM-007] Starting main loop
+
+[EXEC] loading /app/xkb-rules
+
+[ENTROPY] AT_RANDOM compatibility-only; no trusted stack entropy
+[ELF-TEST] userspace app started
+[SYSCALL] invalid syscall number: 1145307140
+[SYSCALL] invalid syscall number: 1145307140
+[STDERR] xkbcommon: INFO: 
+[STDERR] Include path failed: "/system/share/xkeyboard-config" (Permission denied)
+[STDOUT] XKB_NATIVE_DATA_DIRECTORY_UNAVAILABLE
+[STDOUT] 
+[PROCESS-RUN] exited pid=2 code=1
+[EXEC] /app/xkb-rules returned code=1
+[PROCESS-RUN] VFS handles clean
+exec: /app/xkb-rules exited 1
+root@dunit:~# 

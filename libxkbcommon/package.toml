@@ -1,0 +1,18 @@
+format = 1
+name = "libxkbcommon"
+version = "1.13.2"
+description = "Native XKB keysym, keymap and compose library"
+license = "MIT AND MIT-open-group AND HPND AND HPND-sell-variant AND LicenseRef-digital-equipment-corporation"
+package_type = "library"
+commands = []
+artifacts = ["system/lib/libxkbcommon.a", "system/include/xkbcommon", "system/lib/pkgconfig/xkbcommon.pc", "system/share/licenses/libxkbcommon/LICENSE"]
+[source]
+kind = "archive"
+url = "https://codeload.github.com/xkbcommon/libxkbcommon/tar.gz/refs/tags/xkbcommon-1.13.2"
+sha256 = "acc4d5f7c3cbba5f9f8d08d8bdbeede84ecede46792f47929aa9321873385528"
+[build]
+mode = "musl-static"
+script = "build.sh"
+host_dependencies = ["curl", "tar", "gzip", "meson", "ninja", "bison", "m4", "pkg-config", "coreutils", "clang", "lld"]
+target_dependencies = []
+targets = ["x86_64"]

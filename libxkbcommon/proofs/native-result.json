@@ -1,0 +1,10 @@
+{
+  "ok": true,
+  "reason": "completed",
+  "booted": true,
+  "command": "exec /app/xkb-native",
+  "serial_output": "\n[EXEC] loading /app/xkb-native\n[ENTROPY] AT_RANDOM compatibility-only; no trusted stack entropy\n[ELF-TEST] userspace app started\n[STDOUT] XKB_NATIVE_KEYSYMS_PASS\n[STDOUT] \n[SYSCALL] invalid syscall number: 1145307140\n[SYSCALL] invalid syscall number: 1145307140\n[STDOUT] XKB_NATIVE_KEYMAP_STATE_PASS\nXKB_NATIVE_SERIALIZE_COMPOSE_PASS\n[PROCESS-RUN] exited pid=2 code=0\n[EXEC] /app/xkb-native returned code=0\n[PROCESS-RUN] VFS handles clean\nroot@dunit:~# ",
+  "kernel_sha256": "74bb69c9736f2eaee754a7a30f4fd22b1288bf39c20af470717110bedfeea87d",
+  "native_elf_sha256": "2319bfd235ae122ef83c50bad262b0de60d130f159b63471f6e2a8cdf4fbcaef",
+  "archive_sha256": "11a371f9b98fdbfebf145a992ba701c39483ef1f1b389558028eb4b4ab6447c7"
+}
