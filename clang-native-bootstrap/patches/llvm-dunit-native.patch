@@ -95,3 +95,154 @@
  
  bool IsSingleCodeUnitUTF8Codepoint(unsigned V) { return V <= 0x7F; }
  
+--- a/llvm/lib/Support/CachePruning.cpp
++++ b/llvm/lib/Support/CachePruning.cpp
+@@ -109,7 +109,7 @@
+       Policy.MaxSizePercentageOfAvailableSpace = Size;
+     } else if (Key == "cache_size_bytes") {
+       uint64_t Mult = 1;
+-      switch (tolower(Value.back())) {
++      switch (llvm::toLower(Value.back())) {
+       case 'k':
+         Mult = 1024;
+         Value = Value.drop_back();
+--- a/llvm/include/llvm/Support/ExponentialBackoff.h
++++ b/llvm/include/llvm/Support/ExponentialBackoff.h
+@@ -57,7 +57,9 @@
+   duration MinWait;
+   duration MaxWait;
+   time_point EndTime;
++#if !defined(__DUNIT__)
+   std::random_device RandDev;
++#endif
+   int64_t CurrentMultiplier = 1;
+ };
+ 
+--- a/llvm/lib/Support/ExponentialBackoff.cpp
++++ b/llvm/lib/Support/ExponentialBackoff.cpp
+@@ -8,6 +8,9 @@
+ 
+ #include "llvm/Support/ExponentialBackoff.h"
+ #include <thread>
++#if defined(__DUNIT__)
++#include <unistd.h>
++#endif
+ 
+ using namespace llvm;
+ 
+@@ -17,11 +20,25 @@
+     return false;
+ 
+   duration CurMaxWait = std::min(MinWait * CurrentMultiplier, MaxWait);
++#if defined(__DUNIT__)
++  // This is scheduling jitter, never an entropy API. If the optional native
++  // entropy source is absent, use the bounded upper wait without jitter.
++  uint64_t Sample;
++  duration Wait = CurMaxWait;
++  if (getentropy(&Sample, sizeof(Sample)) == 0) {
++    std::mt19937_64 Generator(Sample);
++    std::uniform_int_distribution<uint64_t> Dist(MinWait.count(),
++                                                 CurMaxWait.count());
++    Wait = duration(Dist(Generator));
++  }
++  duration WaitDuration = std::min(Wait, EndTime - Now);
++#else
+   std::uniform_int_distribution<uint64_t> Dist(MinWait.count(),
+                                                CurMaxWait.count());
+   // Use random_device directly instead of a PRNG as uniform_int_distribution
+   // often only takes a few samples anyway.
+   duration WaitDuration = std::min(duration(Dist(RandDev)), EndTime - Now);
++#endif
+   if (CurMaxWait < MaxWait)
+     CurrentMultiplier *= 2;
+   std::this_thread::sleep_for(WaitDuration);
+--- a/llvm/lib/Support/Mustache.cpp
++++ b/llvm/lib/Support/Mustache.cpp
+@@ -9,6 +9,7 @@
+ #include "llvm/ADT/SmallVector.h"
+ #include "llvm/Support/Debug.h"
+ #include "llvm/Support/raw_ostream.h"
++#include "llvm/Support/Format.h"
+ #include <cctype>
+ #include <sstream>
+ 
+@@ -675,9 +676,15 @@
+     return;
+   case json::Value::Number: {
+     auto Num = *Data.getAsNumber();
++#if defined(__DUNIT__)
++    // Match default general floating formatting (precision six) using LLVM's
++    // raw stream; this static bootstrap deliberately omits C++ iostreams.
++    OS << llvm::format("%.6g", Num);
++#else
+     std::ostringstream SS;
+     SS << Num;
+     OS << SS.str();
++#endif
+     return;
+   }
+   case json::Value::String: {
+--- a/llvm/lib/Support/CMakeLists.txt
++++ b/llvm/lib/Support/CMakeLists.txt
+@@ -141,6 +141,14 @@
+ endif()
+ 
+ add_subdirectory(BLAKE3)
++
++# The Dunit static bootstrap libc++ profile has localization disabled and
++# cannot implement the std::ostream adapter; LLVM raw streams remain enabled.
++set(LLVM_SUPPORT_STD_STREAMS raw_os_ostream.cpp)
++if(LLVM_HOST_TRIPLE MATCHES "-dunit$")
++  set(LLVM_SUPPORT_STD_STREAMS)
++  list(APPEND LLVM_OPTIONAL_SOURCES raw_os_ostream.cpp)
++endif()
+ 
+ add_llvm_component_library(LLVMSupport
+   ABIBreak.cpp
+@@ -290,7 +298,7 @@
+   WithColor.cpp
+   YAMLParser.cpp
+   YAMLTraits.cpp
+-  raw_os_ostream.cpp
++  ${LLVM_SUPPORT_STD_STREAMS}
+   raw_ostream.cpp
+   raw_ostream_proxy.cpp
+   raw_socket_stream.cpp
+--- a/llvm/lib/Support/MemoryBuffer.cpp
++++ b/llvm/lib/Support/MemoryBuffer.cpp
+@@ -288,6 +288,16 @@
+   if (!FDOrErr)
+     return errorToErrorCode(FDOrErr.takeError());
+   sys::fs::file_t FD = *FDOrErr;
++#if defined(__DUNIT__)
++  // A freshly opened whole-file descriptor can be read sequentially without
++  // requiring pread or file-backed mmap. Do not change caller-owned FD or
++  // range-read semantics, and retain the explicit alignment path.
++  if (MapSize == uint64_t(-1) && Offset == 0 && !Alignment) {
++    auto Buffer = getMemoryBufferForStream(FD, Filename);
++    sys::fs::closeFile(FD);
++    return Buffer;
++  }
++#endif
+   auto Ret = getOpenFileImpl<MB>(FD, Filename, /*FileSize=*/-1, MapSize, Offset,
+                                  RequiresNullTerminator, IsVolatile, Alignment);
+   sys::fs::closeFile(FD);
+--- a/llvm/lib/TargetParser/ARMTargetParserCommon.cpp
++++ b/llvm/lib/TargetParser/ARMTargetParserCommon.cpp
+@@ -12,6 +12,7 @@
+ 
+ #include "llvm/TargetParser/ARMTargetParserCommon.h"
+ #include "llvm/ADT/SmallVector.h"
++#include "llvm/ADT/StringExtras.h"
+ #include "llvm/ADT/StringSwitch.h"
+ 
+ using namespace llvm;
+@@ -97,7 +98,7 @@
+   // Only match non-marketing names
+   if (offset != StringRef::npos) {
+     // Must start with 'vN'.
+-    if (A.size() >= 2 && (A[0] != 'v' || !std::isdigit(A[1])))
++    if (A.size() >= 2 && (A[0] != 'v' || !llvm::isDigit(A[1])))
+       return Error;
+     // Can't have an extra 'eb'.
+     if (A.contains("eb"))

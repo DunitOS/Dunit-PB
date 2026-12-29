@@ -64,3 +64,28 @@ ARM64, arbitrary native workloads, shared libraries, plugins, and full
 C++23 standard-library completeness remain unqualified.
 
 Fresh current-main d5b2f9c kernel replay also passed the real LLVM Support witness and exited 0 with clean VFS handles. Native cross CMake configure succeeded with the exact strict 4c018503 libc. Native Support compilation exposed Dunit's missing machine/endian.h fallback, transitive cctype dependency, and wide-string convenience interfaces on the deliberately no-wide libc++ profile. Candidate source patch addresses those scoped incompatibilities; full native compiler build/run remains unqualified. Host TableGen and native build should use separate source trees or apply the native patch only after the host tools finish.
+
+## Stage 1: actual LLVMSupport and LLVMDemangle
+
+The host TableGen tools both completed their genuine upstream build and
+reported version 23.1.5. Native target LLVMSupport and LLVMDemangle archives
+were built. The precise target profile omits the unused std::ostream adapter
+because the pinned libc++ has localization disabled; raw LLVM streams remain.
+Cache/ARM architecture digit tests use LLVM ASCII helpers. The Mustache
+numeric formatting uses the equivalent six-significant-digit LLVM formatter.
+ExponentialBackoff uses real getentropy only for optional scheduling jitter;
+without entropy it waits the bounded upper interval, never falsely reporting
+random bytes. Only the expired-timeout path was exercised by this fixture.
+The fresh-descriptor whole-file MemoryBuffer path uses upstream read-to-EOF
+when no offset/explicit alignment was requested; range reads and caller-owned
+descriptor semantics are not changed. The previous native fixture returned
+code 1 because pread is unsupported by this target. After this change the
+same real support library witness passed the exact current kernel: own ELF
+read, SHA256("abc"), Mustache JSON rendering with number, path and demangle,
+expired backoff, exit 0 and clean VFS handles. Dunit libc fell back from
+unsupported brk and mremap calls; no syscall support is inferred.
+See proofs/llvm-support-current.json. The proof library was assembled from
+the completed CMake archive by replacing the one rebuilt MemoryBuffer object
+using the exact CMake command. The source patch is ready for an ordinary
+fresh archive rebuild; this recipe has not independently replayed the whole
+compiler build. Native Clang/LLD remains in progress.

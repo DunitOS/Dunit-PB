@@ -1,0 +1,18 @@
+{
+  "kernel_source": "d5b2f9cc5ac157a24132929414e6e201c3fa940e",
+  "kernel_sha256": "74bb69c9736f2eaee754a7a30f4fd22b1288bf39c20af470717110bedfeea87d",
+  "libc_sha256": "4c018503f82c25b84898206260c2347ff4b5e54f61a284d550953e2e30b3a138",
+  "support_sha256": "a44d5bb35917542747567f16c0008d0f179bae6d1c8f28d1bb0aba90a111a5cb",
+  "demangle_sha256": "2a0e9b5af3db55022238730b4c7303fbd62e421f088c981353b3d82bfd4c61c5",
+  "elf_sha256": "c8137cadd429bb605aa10fac701a64c9be98c1d9a536db6c5af035656f795994",
+  "iso_sha256": "fa1d6f4d1c25981643ac111e30f0d7d3cc6ff6c45649cac0fe066f36b9d71d17",
+  "ok": true,
+  "reason": "completed",
+  "exit_code": 0,
+  "missing_markers": [],
+  "forbidden_hits": [],
+  "serial_marker": "LLVM_FULL_SUPPORT_PASS file=ELF sha256=abc mustache=Dunit/1.23457 path=1 demangle=1 backoff=expired",
+  "guest_exit": 0,
+  "vfs_handles_clean": true,
+  "notes": "fresh current x86 QEMU; no trusted entropy, no compiler executable; archive from CMake build with exact MemoryBuffer object replacement; brk/mremap unsupported and libc fallback"
+}
