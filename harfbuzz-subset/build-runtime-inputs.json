@@ -1,0 +1,39 @@
+{
+  "inputs": {
+    "libcxx_headers_sha256": "1bb0f3f1d802877c82296ae1869a7bac47f8570de1a81a0f680e316d0d313a3a",
+    "llvm_headers_sha256": "76c5ffb67ac308070a8a4647dc5982741c43d7b28cc86d0b5316ad2c61537a93",
+    "musl_headers_sha256": "892870a7f0cff79466808a6904355bc29739c22c75bdcfe6353efc8e28574f9b",
+    "package_inputs": {
+      "builtins": {
+        "archive_sha256": "510e2761d5daef95e1471638cc59062e848461755715c26cb8be0c2113fb8030",
+        "receipt_sha256": "b4c9df91137e378d7fe475bf800c4dc3f3a6098a31eca1918ee59988973f2d65"
+      },
+      "libcxx": {
+        "archive_sha256": "b22910627ab854bc65ea970de2ce256d88ac1ffe366b9b3769f1f68facc88cdb",
+        "receipt_sha256": "4d32fce945e2d450bcd45cf2f4bd297fee8204c19d5d1291a13c4bcc9f98d988"
+      },
+      "libcxxabi": {
+        "archive_sha256": "e5b6659a35ba61eb5eebcb73af610e330c3cd20119cd1912a44c0c6f1fa15f85",
+        "receipt_sha256": "19dfe01b2d24e19b7391e7c419a9651576c4543e6eea0c64dc681ecaf3b11985"
+      },
+      "libunwind": {
+        "archive_sha256": "22522e0defadcef10f2e4a506747e56e08fa8a8d4b2944dc03b13b7da534a6bf",
+        "receipt_sha256": "f2249ce4c9c06fe414f1e218b1fb8fd0c8e40991ee18d221fa598beb4a8f54b4"
+      }
+    },
+    "sysroot_inputs": {
+      "include/dunit/syscall.h": "0bdbeec4aa5a9d7028f68a2f076602ffc439c45dbd966511aa4d01f859beb03c",
+      "include/stdio.h": "f158cf8fed586a99533f0d16de2f5e0b4678a3b5bd2aac619c1d277e7bc2811b",
+      "include/string.h": "714a7724b0051be159c0fb7ec7f97c4ff9dd16c22e1be926c957f747cc6a8906",
+      "lib/crt1.o": "0bf7d10e84d9503a9790717c993f6b0a3da8e664c4b95afe1ac8b1c80288f9a1",
+      "lib/crti.o": "00741e79ec4076ba78d36f47ad34875a22d744bd587dcdf2dc40ecd898211826",
+      "lib/crtn.o": "8ed7acba3a8365b6a7290bf6d3e220185c538961dbb1118e170d7699789d832d",
+      "lib/libc.a": "f183d7fbd4167e97367371052d25b981a6a42ed90935dd73ff5d8c8ce6297bbc"
+    }
+  },
+  "llvm_version": "23.1.5",
+  "mode": "static",
+  "profile": "dunit-cxx20-runtime-project",
+  "source_sha256": "fb50b1eac93ddeb3aa8dab4cfe324dff74f4a9c2bdee6160c9e36188f8d06a6e",
+  "target": "x86_64-unknown-dunit"
+}

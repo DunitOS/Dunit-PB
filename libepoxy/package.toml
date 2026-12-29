@@ -1,0 +1,20 @@
+format = 1
+name = "libepoxy"
+version = "1.5.10"
+description = "Experimental native static libepoxy dispatch with no GL/EGL runtime provider; CPU Cairo GTK profile"
+license = "MIT AND Apache-2.0"
+package_type = "library"
+commands = []
+artifacts = ["system/lib/libepoxy.a", "system/include/epoxy", "system/include/EGL/eglplatform.h", "system/include/KHR/khrplatform.h", "system/lib/pkgconfig/epoxy.pc", "system/share/licenses/libepoxy"]
+
+[source]
+kind = "archive"
+url = "https://codeload.github.com/anholt/libepoxy/tar.gz/c84bc9459357a40e46e2fec0408d04fbdde2c973"
+sha256 = "f12bdba216b7188717376212e524ee03264a643563d71cc1b71bfa93a6f5c024"
+
+[build]
+mode = "musl-static"
+script = "build.sh"
+host_dependencies = ["curl", "tar", "gzip", "gcc", "binutils", "coreutils", "python3"]
+target_dependencies = []
+targets = ["x86_64"]

@@ -1,0 +1,19 @@
+{
+  "scope": "Upstream Itanium demangling component with real self-file open/read and monotonic clock. Historical runtime/kernel. NOT native Clang cc1, LLD, or Dunit main qualification.",
+  "upstream_llvm_version": "23.1.5",
+  "upstream_source_sha256": "fb50b1eac93ddeb3aa8dab4cfe324dff74f4a9c2bdee6160c9e36188f8d06a6e",
+  "architecture": "x86_64",
+  "kernel_sha256": "4379b10c46aa89621e577db7f8b8598505640804010b56d85b671ea325149320",
+  "libc_archive_sha256": "f183d7fbd4167e97367371052d25b981a6a42ed90935dd73ff5d8c8ce6297bbc",
+  "artifact_sha256": "86a19c709d49ccacae10c3bc12b164cad88d9b0168d2353b3cc8ac16b7f27c20",
+  "artifact_size": 465216,
+  "booted": true,
+  "ok": true,
+  "command": {
+    "command": "exec /app/clang-support-probe",
+    "serial_output": "\n[EXEC] loading /app/clang-support-probe\n[ENTROPY] AT_RANDOM compatibility-only; no trusted stack entropy\n[ELF-TEST] userspace app started\n[STDOUT] LLVM_PROBE_BEGIN\n[STDOUT] LLVM_PROBE_DEMANGLE_BEGIN\n[SYSCALL] invalid syscall number: 1145307140\n[SYSCALL] invalid syscall number: 1145307140\n[STDOUT] LLVM_PROBE_DEMANGLE_RETURN\n[STDOUT] LLVM_PROBE_DEMANGLE_BEGIN\n[STDOUT] LLVM_PROBE_DEMANGLE_RETURN\n[STDOUT] LLVM_PROBE_DEMANGLE_DONE\n[STDOUT] LLVM_PROBE_CLOCK_DONE\n[STDOUT] LLVM_PROBE_OPEN_DONE\n[STDOUT] LLVM_SUPPORT_PROBE_PASS demangle=3 open/read=4 clock=monotonic\n[STDOUT] \n[PROCESS-RUN] exited pid=2 code=0\n[EXEC] /app/clang-support-probe returned code=0\n[PROCESS-RUN] VFS handles clean\nroot@dunit:~# ",
+    "duration_s": 11.36,
+    "timed_out": false
+  },
+  "note": "Initial short-budget run timed out marker collection. This instrumented run completed. Unsupported brk syscall was observed twice; allocation nevertheless returned and all tests passed. No claim of brk implementation or trusted entropy."
+}
