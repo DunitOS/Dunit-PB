@@ -1,0 +1,18 @@
+format = 1
+name = "libwpe"
+version = "1.16.3"
+description = "Experimental native upstream libwpe library; static view contract, no EGL provider"
+license = "BSD-2-Clause AND LGPL-2.0-or-later"
+package_type = "library"
+commands = []
+artifacts = ["system/lib/libwpe-1.0.a", "system/include/wpe-1.0/wpe", "system/lib/pkgconfig/wpe-1.0.pc", "system/share/licenses/libwpe"]
+[source]
+kind = "archive"
+url = "https://wpewebkit.org/releases/libwpe-1.16.3.tar.xz"
+sha256 = "c880fa8d607b2aa6eadde7d6d6302b1396ebc38368fe2332fa20e193c7ee1420"
+[build]
+mode = "musl-static"
+script = "build.sh"
+host_dependencies = ["curl", "tar", "xz", "python3", "coreutils"]
+target_dependencies = ["libepoxy"]
+targets = ["x86_64"]
