@@ -1,0 +1,9 @@
+{"description":"Actual locale and libc++ iostream native Dunit fixture",
+"run":{"cmd":["exec /app/locale-probe"],"command_actions":{"exec /app/locale-probe":[
+{"wait_marker":"LOCALE_C_API_PASS","timeout":50},
+{"wait_marker":"LOCALE_STRINGSTREAM_PASS","timeout":50},
+{"wait_marker":"DUNIT_REAL_IOSTREAM_PASS ascii=UTF-8 text=value=2a 19.25 input=42 green","timeout":50},
+{"wait_marker":"[EXEC] /app/locale-probe returned code=0","timeout":50},
+{"wait_marker":"[PROCESS-RUN] VFS handles clean","timeout":50}
+]}},
+"required":["LOCALE_C_API_PASS","LOCALE_STRINGSTREAM_PASS","DUNIT_REAL_IOSTREAM_PASS ascii=UTF-8 text=value=2a 19.25 input=42 green","[EXEC] /app/locale-probe returned code=0","[PROCESS-RUN] VFS handles clean"],"forbidden":["[PAGEFAULT]","[PANIC]"]}

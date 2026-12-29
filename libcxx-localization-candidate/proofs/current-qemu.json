@@ -1,0 +1,43 @@
+{
+  "archive_sha256": "ca76e4cb5d4fff73a29cc6b7776859c4034edeb70fdb8642a6d1d20118e03c39",
+  "archive_size": 1844518,
+  "artifact_size": 567224,
+  "builtins_sha256": "510e2761d5daef95e1471638cc59062e848461755715c26cb8be0c2113fb8030",
+  "compile_commands": 53,
+  "cxxabi_sha256": "a889143a74082f18d566e179b2a0cc4b540550b4418a9b096012361f06c93e2f",
+  "filesystem": true,
+  "kernel_sha256": "74bb69c9736f2eaee754a7a30f4fd22b1288bf39c20af470717110bedfeea87d",
+  "llvm_version": "23.1.5",
+  "locale_patch_sha256": "8277f4063cbd89a29b2cfd626bce189937ea10c1afb0f533adeac49adc089271",
+  "locale_scope": "C++ classic C locale narrow stream and C API built-in C/C.UTF-8 only; external named locale data unqualified",
+  "localization": true,
+  "profile": "experimental opt-in narrow localization static libc++ on Dunit musl",
+  "qemu_proof": {
+    "commands": [
+      {
+        "command": "exec /app/locale-probe",
+        "duration_s": 2.5,
+        "serial_output": "\n[EXEC] loading /app/locale-probe\n[ENTROPY] AT_RANDOM compatibility-only; no trusted stack entropy\n[ELF-TEST] userspace app started\n[STDOUT] LOCALE_START\n[STDOUT] LOCALE_C_API_PASS\n[STDOUT] LOCALE_STRINGSTREAM_PASS\n[STDOUT] DUNIT_REAL_IOSTREAM_PASS ascii=UTF-8 text=value=2a 19.25 input=42 green\n[STDOUT] \n[PROCESS-RUN] exited pid=2 code=0\n[EXEC] /app/locale-probe returned code=0\n[PROCESS-RUN] VFS handles clean\nroot@dunit:~# ",
+        "timed_out": false
+      }
+    ],
+    "forbidden_hits": [],
+    "missing_markers": [],
+    "ok": true
+  },
+  "smoke_sha256": "ddf24cc548efe37505d47e71832852fb3d69ddd04c2eda9003114d9feaacee63",
+  "source_patch": "patches/libcxx-dunit-locale.patch",
+  "source_sha256": "fb50b1eac93ddeb3aa8dab4cfe324dff74f4a9c2bdee6160c9e36188f8d06a6e",
+  "sysroot_inputs": {
+    "include/dunit/syscall.h": "0bdbeec4aa5a9d7028f68a2f076602ffc439c45dbd966511aa4d01f859beb03c",
+    "include/stdio.h": "f158cf8fed586a99533f0d16de2f5e0b4678a3b5bd2aac619c1d277e7bc2811b",
+    "include/string.h": "714a7724b0051be159c0fb7ec7f97c4ff9dd16c22e1be926c957f747cc6a8906",
+    "lib/crt1.o": "0bf7d10e84d9503a9790717c993f6b0a3da8e664c4b95afe1ac8b1c80288f9a1",
+    "lib/crti.o": "00741e79ec4076ba78d36f47ad34875a22d744bd587dcdf2dc40ecd898211826",
+    "lib/crtn.o": "8ed7acba3a8365b6a7290bf6d3e220185c538961dbb1118e170d7699789d832d",
+    "lib/libc.a": "4c018503f82c25b84898206260c2347ff4b5e54f61a284d550953e2e30b3a138"
+  },
+  "target": "x86_64-unknown-dunit",
+  "unwind_sha256": "22522e0defadcef10f2e4a506747e56e08fa8a8d4b2944dc03b13b7da534a6bf",
+  "wide_characters": false
+}
