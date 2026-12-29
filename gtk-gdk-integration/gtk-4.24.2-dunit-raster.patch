@@ -1,0 +1,325 @@
+--- a/meson.options
++++ b/meson.options
+@@ -33,6 +33,11 @@
+        type: 'boolean',
+        value: true,
+        description : 'Enable the Android gdk backend (only when building on Android)')
++
++option('dunit-backend', type: 'boolean', value: false,
++       description: 'Experimental native Dunit raster-only GDK backend (not a complete GTK platform)')
++option('dunit-native-bridge', type: 'string', value: '',
++       description: 'Exact linked Dunit native multi-surface bridge archive')
+ 
+ # Media backends
+ # For distros: GTK guarantees support for WebM video (VP8 and VP9), so a supported build
+--- a/meson.build
++++ b/meson.build
+@@ -118,6 +118,10 @@
+ macos_enabled    = get_option('macos-backend')
+ win32_enabled    = get_option('win32-backend')
+ android_enabled  = get_option('android-backend')
++dunit_enabled = get_option('dunit-backend')
++if dunit_enabled and host_machine.system() != 'dunit'
++  error('dunit-backend requires the native Dunit target')
++endif
+ vulkan_enabled   = get_option('vulkan')
+ 
+ os_unix   = false
+@@ -537,7 +541,7 @@
+ foreach backend: [ ['cairo-xlib', cairo_req, x11_enabled],
+                    ['cairo-win32', cairo_req, win32_enabled],
+                    ['cairo-quartz', cairo_req, macos_enabled],
+-                   ['cairo', cairo_req, broadway_enabled or wayland_enabled], ]
++                   ['cairo', cairo_req, broadway_enabled or wayland_enabled or dunit_enabled], ]
+  backend_enabled = backend.get(2)
+  cairo_backend_req = backend.get(1)
+  cairo_backend = backend.get(0)
+@@ -956,7 +960,7 @@
+ gtk_packages = [ 'gio-2.0 @0@'.format(glib_req) ]
+ 
+ enabled_backends = []
+-foreach backend: [ 'android', 'broadway', 'macos', 'wayland', 'win32', 'x11', ]
++foreach backend: [ 'android', 'broadway', 'macos', 'wayland', 'win32', 'x11', 'dunit', ]
+   if get_variable('@0@_enabled'.format(backend))
+     enabled_backends += backend
+   endif
+--- a/gdk/meson.build
++++ b/gdk/meson.build
+@@ -188,6 +188,7 @@
+ gdkconfig_cdata.set('GDK_WINDOWING_WIN32', win32_enabled)
+ gdkconfig_cdata.set('GDK_WINDOWING_BROADWAY', broadway_enabled)
+ gdkconfig_cdata.set('GDK_WINDOWING_MACOS', macos_enabled)
++gdkconfig_cdata.set('GDK_WINDOWING_DUNIT', dunit_enabled)
+ gdkconfig_cdata.set('GDK_RENDERING_CAIRO', true)
+ gdkconfig_cdata.set('GDK_RENDERING_GL', true)
+ gdkconfig_cdata.set('GDK_RENDERING_VULKAN', have_vulkan)
+@@ -276,7 +277,7 @@
+ 
+ gdk_backends = []
+ gdk_backends_gen_headers = []  # non-public generated headers
+-foreach backend : ['android', 'broadway', 'wayland', 'win32', 'x11', 'macos']
++foreach backend : ['android', 'broadway', 'wayland', 'win32', 'x11', 'macos', 'dunit']
+   if get_variable('@0@_enabled'.format(backend))
+     subdir(backend)
+     gdk_deps += get_variable('gdk_@0@_deps'.format(backend))
+--- a/gdk/gdkconfig.h.meson
++++ b/gdk/gdkconfig.h.meson
+@@ -10,6 +10,7 @@
+ G_BEGIN_DECLS
+ 
+ 
++#mesondefine GDK_WINDOWING_DUNIT
+ #mesondefine GDK_WINDOWING_X11
+ #mesondefine GDK_WINDOWING_ANDROID
+ #mesondefine GDK_WINDOWING_BROADWAY
+--- a/gdk/gdkdisplaymanager.c
++++ b/gdk/gdkdisplaymanager.c
+@@ -30,6 +30,10 @@
+ #include "gdkkeysprivate.h"
+ #include "gdkprivate.h"
+ #include <glib/gi18n-lib.h>
++
++#ifdef GDK_WINDOWING_DUNIT
++#include "dunit/gdkdunitprivate.h"
++#endif
+ 
+ #ifdef GDK_WINDOWING_X11
+ #include "x11/gdkx.h"
+@@ -266,6 +270,9 @@
+ G_GNUC_BEGIN_IGNORE_DEPRECATIONS
+ 
+ static GdkBackend gdk_backends[] = {
++#ifdef GDK_WINDOWING_DUNIT
++  { "dunit", _gdk_dunit_display_open },
++#endif
+ #ifdef GDK_WINDOWING_ANDROID
+   { "android", _gdk_android_display_open },
+ #endif
+--- /dev/null
++++ b/gdk/dunit/meson.build
+@@ -0,0 +1,11 @@
++bridge = get_option('dunit-native-bridge')
++if bridge == '' or not fs.is_absolute(bridge) or not fs.is_file(bridge)
++  error('An exact absolute Dunit native GUI bridge archive is required')
++endif
++gdk_dunit_deps = [declare_dependency(link_args: [bridge])]
++libgdk_dunit = static_library('gdk-dunit',
++  sources: ['gdkdunit.c', 'native_raster.c', gdk_gen_headers],
++  include_directories: [confinc, gdkinc],
++  c_args: ['-DGTK_COMPILATION', '-DG_LOG_DOMAIN="Gdk"'] + common_cflags,
++  dependencies: gdk_deps,
++  gnu_symbol_visibility: symbol_visibility)
+--- /dev/null
++++ b/gdk/dunit/gdkdunit.c
+@@ -0,0 +1,204 @@
++/* SPDX-License-Identifier: LGPL-2.1-or-later */
++/* Initial native GDK raster bridge. Input seat/keymap and compositor control
++ * contracts are not supplied by this rendering-only milestone. */
++#include "config.h"
++#include "gdkdunitprivate.h"
++#include "native_raster.h"
++#include "gdkprivate.h"
++#include "gdksurfaceprivate.h"
++#include "gdktoplevelprivate.h"
++#include "gdkpopupprivate.h"
++#include "gdkcairocontextprivate.h"
++#include "gdkcolorstateprivate.h"
++#include "gdkdrawcontextprivate.h"
++#include "gdkmonitorprivate.h"
++#include "gdkeventsprivate.h"
++#include "gdkframeclockidleprivate.h"
++#include "gdkkeysprivate.h"
++#include <errno.h>
++#include <string.h>
++
++typedef struct { GdkDisplay parent; DunitGdkSession native; GHashTable *surfaces; GListStore *monitors; GSource *source; gulong serial; } GdkDunitDisplay;
++typedef struct { GdkDisplayClass parent; } GdkDunitDisplayClass;
++typedef struct { GdkSurface parent; DunitGdkSurface native; gboolean geometry_known, retired; int root_x,root_y; } GdkDunitSurface;
++typedef struct { GdkSurfaceClass parent; } GdkDunitSurfaceClass;
++typedef struct { GdkDunitSurface parent; char *title; char *startup_id; gboolean decorated,deletable; GdkGravity gravity; } GdkDunitToplevel;
++typedef struct { GdkDunitSurfaceClass parent; } GdkDunitToplevelClass;
++typedef struct { GdkDunitSurface parent; } GdkDunitPopup;
++typedef struct { GdkDunitSurfaceClass parent; } GdkDunitPopupClass;
++typedef struct { GdkCairoContext parent; cairo_surface_t *image; } GdkDunitCairoContext;
++typedef struct { GdkCairoContextClass parent; } GdkDunitCairoContextClass;
++static void gdk_dunit_toplevel_iface_init (GdkToplevelInterface *iface);
++static void gdk_dunit_popup_iface_init (GdkPopupInterface *iface);
++GType gdk_dunit_display_get_type (void);
++GType gdk_dunit_surface_get_type (void);
++GType gdk_dunit_toplevel_get_type (void);
++GType gdk_dunit_popup_get_type (void);
++GType gdk_dunit_cairo_context_get_type (void);
++G_DEFINE_TYPE (GdkDunitDisplay, gdk_dunit_display, GDK_TYPE_DISPLAY)
++G_DEFINE_ABSTRACT_TYPE (GdkDunitSurface, gdk_dunit_surface, GDK_TYPE_SURFACE)
++G_DEFINE_TYPE_WITH_CODE (GdkDunitToplevel, gdk_dunit_toplevel, gdk_dunit_surface_get_type (), G_IMPLEMENT_INTERFACE (GDK_TYPE_TOPLEVEL, gdk_dunit_toplevel_iface_init))
++G_DEFINE_TYPE_WITH_CODE (GdkDunitPopup, gdk_dunit_popup, gdk_dunit_surface_get_type (), G_IMPLEMENT_INTERFACE (GDK_TYPE_POPUP, gdk_dunit_popup_iface_init))
++G_DEFINE_TYPE (GdkDunitCairoContext, gdk_dunit_cairo_context, GDK_TYPE_CAIRO_CONTEXT)
++
++static GdkDunitDisplay *display_of (GdkSurface *surface) { return (GdkDunitDisplay *) gdk_surface_get_display (surface); }
++static void register_surface (GdkDunitSurface *s) { guint64 *id = g_new (guint64, 1); *id = s->native.id; g_hash_table_insert (display_of (GDK_SURFACE (s))->surfaces, id, s); }
++static void unregister_surface (GdkDunitSurface *s, guint64 id) { if (id) g_hash_table_remove (display_of (GDK_SURFACE (s))->surfaces, &id); }
++static void update_size (GdkDunitSurface *s) {
++  GdkSurface *surface = GDK_SURFACE (s);
++  if (surface->width != (int)s->native.size.width || surface->height != (int)s->native.size.height) {
++    surface->width = (int)s->native.size.width; surface->height = (int)s->native.size.height;
++    _gdk_surface_update_size (surface); gdk_surface_request_layout (surface); gdk_surface_queue_render (surface);
++  }
++}
++static void update_monitor (GdkDunitDisplay *display) {
++  GdkMonitor *monitor = g_list_model_get_item (G_LIST_MODEL (display->monitors), 0);
++  if (!monitor) { monitor = gdk_monitor_new (GDK_DISPLAY (display)); g_list_store_append (display->monitors, monitor); }
++  dunit_qpa_rect_t n = display->native.screen.screen;
++  if (n.width <= G_MAXINT && n.height <= G_MAXINT) { GdkRectangle r = { n.x,n.y,(int)n.width,(int)n.height }; gdk_monitor_set_geometry (monitor, &r); gdk_monitor_set_scale_factor (monitor, 1); }
++  /* Native contract does not report physical size, EDID or refresh rate. */
++  g_object_unref (monitor);
++}
++static void display_queue_events (GdkDisplay *base) {
++  GdkDunitDisplay *display = (GdkDunitDisplay *)base;
++  if (!display->native.connected) return;
++  for (unsigned i=0;i<64;i++) {
++    dunit_qpa_multi_event_t e; int rc = dunit_gdk_next_event (&display->native, &e);
++    if (rc == 0) break;
++    if (rc < 0) { g_warning ("Dunit native event error %d", rc); break; }
++    if (e.kind == DUNIT_MULTI_SCREEN) { update_monitor (display); continue; }
++    GdkDunitSurface *s = g_hash_table_lookup (display->surfaces, &e.surface);
++    if (!s) continue;
++    GdkSurface *surface = GDK_SURFACE (s);
++    switch (e.kind) {
++    case DUNIT_MULTI_RESIZE:
++      if (dunit_gdk_refresh (&display->native,&s->native)==0) update_size (s);
++      break;
++    case DUNIT_MULTI_GEOMETRY:
++      s->root_x=e.geometry.x; s->root_y=e.geometry.y; s->geometry_known=TRUE;
++      if (surface->parent) { GdkDunitSurface *parent=(GdkDunitSurface *)surface->parent; if (parent->geometry_known) { surface->x=s->root_x-parent->root_x; surface->y=s->root_y-parent->root_y; } }
++      if (dunit_gdk_refresh (&display->native,&s->native)==0) update_size (s);
++      break;
++    case DUNIT_MULTI_CLOSE:
++      _gdk_event_queue_append (base, gdk_delete_event_new (surface));
++      break;
++    default:
++      /* Rendering-only candidate: no fabricated GDK keymap/seat, input
++       * translation is the next explicit contract, not a synthetic event. */
++      break;
++    }
++  }
++}
++static gboolean dispatch (gpointer data) {
++  GdkDisplay *display=data;
++  for (unsigned i=0;i<64;i++) { GdkEvent *event=gdk_display_get_event(display); if(!event) break; _gdk_event_emit(event);gdk_event_unref(event); }
++  return G_SOURCE_CONTINUE;
++}
++static const char *display_get_name (GdkDisplay *display) { (void)display; return "Dunit"; }
++static GListModel *display_get_monitors (GdkDisplay *display) { return G_LIST_MODEL(((GdkDunitDisplay *)display)->monitors); }
++static gulong display_serial (GdkDisplay *display) { return ++((GdkDunitDisplay *)display)->serial; }
++static gboolean display_get_setting (GdkDisplay *display,const char *name,GValue *value) { (void)display;(void)name;(void)value;return FALSE; }
++static void display_flush (GdkDisplay *display) { (void)display; /* transport presents synchronously */ }
++static GdkKeymap *display_keymap(GdkDisplay *display){(void)display;return NULL;}
++static void display_beep(GdkDisplay *display){(void)display;g_warning("Dunit native beep unsupported");}
++static void display_dispose (GObject *object) {
++  GdkDunitDisplay *d=(GdkDunitDisplay *)object;
++  if(d->source){g_source_destroy(d->source);g_clear_pointer(&d->source,g_source_unref);}
++  if(d->native.connected){int rc=dunit_gdk_disconnect(&d->native);if(rc)g_warning("Dunit display disconnect: %d",rc);}
++  if(d->surfaces){GHashTableIter iter;gpointer value;g_hash_table_iter_init(&iter,d->surfaces);while(g_hash_table_iter_next(&iter,NULL,&value)){GdkDunitSurface *s=value;memset(&s->native,0,sizeof(s->native));}g_hash_table_remove_all(d->surfaces);}
++  g_clear_pointer(&d->surfaces,g_hash_table_unref);g_clear_object(&d->monitors);
++  G_OBJECT_CLASS(gdk_dunit_display_parent_class)->dispose(object);
++}
++static void gdk_dunit_display_init (GdkDunitDisplay *d) { d->surfaces=g_hash_table_new_full(g_int64_hash,g_int64_equal,g_free,NULL);d->monitors=g_list_store_new(GDK_TYPE_MONITOR); }
++static void gdk_dunit_display_class_init (GdkDunitDisplayClass *klass) {
++  GObjectClass *object=G_OBJECT_CLASS(klass);GdkDisplayClass *display=GDK_DISPLAY_CLASS(klass);
++  object->dispose=display_dispose;display->toplevel_type=gdk_dunit_toplevel_get_type();display->popup_type=gdk_dunit_popup_get_type();display->cairo_context_type=gdk_dunit_cairo_context_get_type();
++  display->get_keymap=display_keymap;display->beep=display_beep;display->get_name=display_get_name;display->get_monitors=display_get_monitors;display->queue_events=display_queue_events;display->get_next_serial=display_serial;display->get_setting=display_get_setting;display->sync=display_flush;display->flush=display_flush;
++}
++GdkDisplay *_gdk_dunit_display_open (const char *name) {
++  if(name && *name && strcmp(name,"Dunit")!=0) return NULL;
++  GdkDunitDisplay *d=g_object_new(gdk_dunit_display_get_type(),NULL);
++  int rc=dunit_gdk_connect(&d->native);if(rc){g_object_unref(d);return NULL;}
++  if(d->native.screen.screen.width>G_MAXINT||d->native.screen.screen.height>G_MAXINT){g_object_unref(d);return NULL;}
++  update_monitor(d);gdk_display_set_rgba(GDK_DISPLAY(d),FALSE);gdk_display_set_composited(GDK_DISPLAY(d),FALSE);gdk_display_set_input_shapes(GDK_DISPLAY(d),FALSE);gdk_display_set_shadow_width(GDK_DISPLAY(d),FALSE);
++  d->source=g_timeout_source_new(8);g_source_set_name(d->source,"Dunit native event pump");g_source_set_callback(d->source,dispatch,d,NULL);g_source_attach(d->source,g_main_context_default());
++  gdk_display_emit_opened(GDK_DISPLAY(d));return GDK_DISPLAY(d);
++}
++
++static void surface_get_geometry (GdkSurface *s,int *x,int *y,int *w,int *h) { if(x)*x=s->x;if(y)*y=s->y;if(w)*w=s->width;if(h)*h=s->height; }
++static void surface_get_root_coords (GdkSurface *base,int x,int y,int *rx,int *ry) { GdkDunitSurface *s=(GdkDunitSurface*)base; if(!s->geometry_known){*rx=0;*ry=0;g_warning("Dunit native surface origin unavailable before geometry event");return;}*rx=(int)CLAMP((gint64)s->root_x+x,G_MININT,G_MAXINT);*ry=(int)CLAMP((gint64)s->root_y+y,G_MININT,G_MAXINT); }
++static gboolean surface_device_state (GdkSurface *s,GdkDevice *device,double *x,double *y,GdkModifierType *mod) { (void)s;(void)device;*x=0;*y=0;*mod=0;return FALSE; }
++static void surface_input_region (GdkSurface *s,cairo_region_t *region){(void)s;if(region)g_warning("Dunit native input regions are not supported");}
++static void surface_drop_id (GdkDunitSurface *s,gboolean foreign) {
++  guint64 id=s->native.id;if(!id)return;GdkDunitDisplay *d=display_of(GDK_SURFACE(s));
++  if(!foreign && d->native.connected){int rc=dunit_gdk_destroy(&d->native,&s->native);if(rc){g_warning("Dunit surface destroy failed %d; disconnecting display",rc);dunit_gdk_disconnect(&d->native);}}
++  unregister_surface(s,id);memset(&s->native,0,sizeof(s->native));s->geometry_known=FALSE;
++}
++static void surface_destroy (GdkSurface *s,gboolean foreign){surface_drop_id((GdkDunitSurface*)s,foreign);}
++static void surface_hide (GdkSurface *s){if(((GdkDunitSurface*)s)->native.id){g_warning("Dunit native hide retires the surface; create a new GdkSurface to present again");((GdkDunitSurface*)s)->retired=TRUE;surface_drop_id((GdkDunitSurface*)s,FALSE);}gdk_surface_set_is_mapped(s,FALSE);}
++static double surface_scale (GdkSurface *s){(void)s;return 1.0;}
++static void gdk_dunit_surface_init (GdkDunitSurface *s){(void)s;}
++static void gdk_dunit_surface_class_init (GdkDunitSurfaceClass *klass){GdkSurfaceClass *s=GDK_SURFACE_CLASS(klass);s->hide=surface_hide;s->get_geometry=surface_get_geometry;s->get_root_coords=surface_get_root_coords;s->get_device_state=surface_device_state;s->set_input_region=surface_input_region;s->destroy=surface_destroy;s->get_scale=surface_scale;}
++
++#define PROP_OFFSET 1
++static void toplevel_constructed (GObject *object){GdkFrameClock *clock=_gdk_frame_clock_idle_new();gdk_surface_set_frame_clock(GDK_SURFACE(object),clock);g_object_unref(clock);G_OBJECT_CLASS(gdk_dunit_toplevel_parent_class)->constructed(object);}
++static void toplevel_finalize (GObject *object){GdkDunitToplevel*t=(GdkDunitToplevel*)object;GdkSurface*transient=GDK_SURFACE(object)->transient_for;g_free(t->title);g_free(t->startup_id);G_OBJECT_CLASS(gdk_dunit_toplevel_parent_class)->finalize(object);g_clear_object(&transient);}
++static void toplevel_get (GObject *object,guint id,GValue *v,GParamSpec *pspec){GdkSurface*s=GDK_SURFACE(object);GdkDunitToplevel*t=(GdkDunitToplevel*)object;switch(id-PROP_OFFSET){
++case GDK_TOPLEVEL_PROP_STATE:g_value_set_flags(v,s->state);break; case GDK_TOPLEVEL_PROP_TITLE:g_value_set_string(v,t->title);break;case GDK_TOPLEVEL_PROP_STARTUP_ID:g_value_set_string(v,t->startup_id);break;
++case GDK_TOPLEVEL_PROP_TRANSIENT_FOR:g_value_set_object(v,s->transient_for);break;case GDK_TOPLEVEL_PROP_MODAL:g_value_set_boolean(v,s->modal_hint);break;case GDK_TOPLEVEL_PROP_ICON_LIST:g_value_set_pointer(v,NULL);break;case GDK_TOPLEVEL_PROP_DECORATED:g_value_set_boolean(v,t->decorated);break;case GDK_TOPLEVEL_PROP_DELETABLE:g_value_set_boolean(v,t->deletable);break;
++case GDK_TOPLEVEL_PROP_SHORTCUTS_INHIBITED:g_value_set_boolean(v,FALSE);break;case GDK_TOPLEVEL_PROP_CAPABILITIES:g_value_set_flags(v,0);break;case GDK_TOPLEVEL_PROP_GRAVITY:g_value_set_enum(v,t->gravity);break;case GDK_TOPLEVEL_PROP_FULLSCREEN_MODE:g_value_set_enum(v,s->fullscreen_mode);break;default:G_OBJECT_WARN_INVALID_PROPERTY_ID(object,id,pspec);break;}}
++static void toplevel_set (GObject *object,guint id,const GValue*v,GParamSpec*pspec){GdkSurface*s=GDK_SURFACE(object);GdkDunitToplevel*t=(GdkDunitToplevel*)object;switch(id-PROP_OFFSET){
++case GDK_TOPLEVEL_PROP_TITLE:g_free(t->title);t->title=g_value_dup_string(v);break;case GDK_TOPLEVEL_PROP_STARTUP_ID:g_free(t->startup_id);t->startup_id=g_value_dup_string(v);break;
++case GDK_TOPLEVEL_PROP_TRANSIENT_FOR:{GdkSurface*parent=g_value_get_object(v);if(t->parent.native.id||parent==s||(parent&&gdk_surface_get_display(parent)!=gdk_surface_get_display(s))){g_warning("Dunit refused unsupported transient relationship");return;}g_set_object(&s->transient_for,parent);break;}
++case GDK_TOPLEVEL_PROP_MODAL:if(t->parent.native.id){g_warning("Dunit cannot change a mapped modal relationship");return;}s->modal_hint=g_value_get_boolean(v);break;
++case GDK_TOPLEVEL_PROP_ICON_LIST:if(g_value_get_pointer(v))g_warning("Dunit native icon request unsupported");return;
++case GDK_TOPLEVEL_PROP_DECORATED:if(!g_value_get_boolean(v)){g_warning("Dunit native compositor owns decorations");return;}break;
++case GDK_TOPLEVEL_PROP_DELETABLE:if(!g_value_get_boolean(v)){g_warning("Dunit native compositor owns close policy");return;}break;
++case GDK_TOPLEVEL_PROP_GRAVITY:t->gravity=g_value_get_enum(v);break;case GDK_TOPLEVEL_PROP_FULLSCREEN_MODE:s->fullscreen_mode=g_value_get_enum(v);break;default:G_OBJECT_WARN_INVALID_PROPERTY_ID(object,id,pspec);return;}
++g_object_notify_by_pspec(object,pspec);}
++static void toplevel_present (GdkToplevel *top,GdkToplevelLayout *layout){GdkSurface*surface=GDK_SURFACE(top);GdkDunitSurface*s=(GdkDunitSurface*)top;GdkDunitDisplay*d=display_of(surface);gboolean requested;
++  if(!d->native.connected||s->retired||GDK_SURFACE_DESTROYED(surface))return;
++  if((gdk_toplevel_layout_get_maximized(layout,&requested)&&requested)||(gdk_toplevel_layout_get_fullscreen(layout,&requested)&&requested)){g_warning("Dunit native programmatic maximize/fullscreen unavailable");return;}
++  if(s->native.id){gdk_surface_request_layout(surface);return;}
++  dunit_qpa_rect_t bounds=d->native.screen.work_area;if(bounds.width>G_MAXINT||bounds.height>G_MAXINT)return;
++  GdkToplevelSize size;gdk_toplevel_size_init(&size,bounds.width,bounds.height);gdk_toplevel_notify_compute_size(top,&size);
++  if(size.width<=0||size.height<=0||size.width>4096||size.height>4096){g_warning("Dunit requested surface size is not admitted");return;}
++  int rc;if(surface->transient_for){GdkDunitSurface*parent=(GdkDunitSurface*)surface->transient_for;rc=dunit_gdk_create_related(&d->native,&s->native,&parent->native,surface->modal_hint?DUNIT_RELATED_WINDOW_MODAL:DUNIT_RELATED_TRANSIENT,0,0,size.width,size.height);}else if(surface->modal_hint){g_warning("Dunit requires a parent for a modal surface");return;}else rc=dunit_gdk_create(&d->native,&s->native,size.width,size.height);
++  if(rc){g_warning("Dunit create surface: %d",rc);return;}register_surface(s);update_size(s);gdk_surface_set_is_mapped(surface,TRUE);gdk_surface_request_layout(surface);gdk_surface_queue_render(surface);
++}
++static void gdk_dunit_toplevel_iface_init(GdkToplevelInterface*iface){iface->present=toplevel_present;}
++static void gdk_dunit_toplevel_init(GdkDunitToplevel*t){t->decorated=TRUE;t->deletable=TRUE;t->gravity=GDK_GRAVITY_NORTH_WEST;}
++static void gdk_dunit_toplevel_class_init(GdkDunitToplevelClass*klass){GObjectClass*c=G_OBJECT_CLASS(klass);c->constructed=toplevel_constructed;c->finalize=toplevel_finalize;c->get_property=toplevel_get;c->set_property=toplevel_set;gdk_toplevel_install_properties(c,PROP_OFFSET);}
++
++static void popup_get(GObject*object,guint id,GValue*v,GParamSpec*pspec){GdkSurface*s=GDK_SURFACE(object);switch(id-PROP_OFFSET){case GDK_POPUP_PROP_PARENT:g_value_set_object(v,s->parent);break;case GDK_POPUP_PROP_AUTOHIDE:g_value_set_boolean(v,s->autohide);break;default:G_OBJECT_WARN_INVALID_PROPERTY_ID(object,id,pspec);}}
++static void popup_set(GObject*object,guint id,const GValue*v,GParamSpec*pspec){GdkSurface*s=GDK_SURFACE(object);switch(id-PROP_OFFSET){case GDK_POPUP_PROP_PARENT:s->parent=g_value_dup_object(v);if(s->parent)s->parent->children=g_list_prepend(s->parent->children,s);break;case GDK_POPUP_PROP_AUTOHIDE:s->autohide=g_value_get_boolean(v);break;default:G_OBJECT_WARN_INVALID_PROPERTY_ID(object,id,pspec);}}
++static void popup_finalize(GObject*object){GdkSurface*parent=GDK_SURFACE(object)->parent;G_OBJECT_CLASS(gdk_dunit_popup_parent_class)->finalize(object);g_clear_object(&parent);}
++static void popup_constructed(GObject*object){GdkSurface*s=GDK_SURFACE(object);if(s->parent)gdk_surface_set_frame_clock(s,gdk_surface_get_frame_clock(s->parent));G_OBJECT_CLASS(gdk_dunit_popup_parent_class)->constructed(object);}
++static gboolean popup_present(GdkPopup*popup,int width,int height,GdkPopupLayout*layout){GdkSurface*surface=GDK_SURFACE(popup);GdkDunitSurface*s=(GdkDunitSurface*)popup;GdkDunitDisplay*d=display_of(surface);GdkDunitSurface*parent=(GdkDunitSurface*)surface->parent;
++ if(!d->native.connected||s->retired||!parent||!parent->native.id||!parent->geometry_known||surface->autohide||GDK_SURFACE_DESTROYED(surface))return FALSE;
++ if(s->native.id){g_warning("Dunit popup reposition requires an explicit native contract");return FALSE;}
++ GdkMonitor*monitor=g_list_model_get_item(G_LIST_MODEL(d->monitors),0);if(!monitor)return FALSE;dunit_qpa_rect_t w=d->native.screen.work_area;if(w.width>G_MAXINT||w.height>G_MAXINT){g_object_unref(monitor);return FALSE;}GdkRectangle bounds={w.x,w.y,w.width,w.height},rect;gdk_surface_layout_popup_helper(surface,width,height,0,0,0,0,monitor,&bounds,layout,GDK_SURFACE_LAYOUT_POPUP_HELPER_DEFAULT,&rect);g_object_unref(monitor);
++ if(rect.width<=0||rect.height<=0||rect.width>4096||rect.height>4096)return FALSE;
++ int rc=dunit_gdk_create_related(&d->native,&s->native,&parent->native,DUNIT_RELATED_POPUP,rect.x,rect.y,rect.width,rect.height);if(rc)return FALSE;
++ register_surface(s);surface->x=rect.x;surface->y=rect.y;update_size(s);gdk_surface_set_is_mapped(surface,TRUE);gdk_surface_queue_render(surface);return TRUE;
++}
++static GdkGravity popup_surface_anchor(GdkPopup*p){return GDK_SURFACE(p)->popup.surface_anchor;}
++static GdkGravity popup_rect_anchor(GdkPopup*p){return GDK_SURFACE(p)->popup.rect_anchor;}
++static int popup_x(GdkPopup*p){return GDK_SURFACE(p)->x;}static int popup_y(GdkPopup*p){return GDK_SURFACE(p)->y;}
++static void gdk_dunit_popup_iface_init(GdkPopupInterface*i){i->present=popup_present;i->get_surface_anchor=popup_surface_anchor;i->get_rect_anchor=popup_rect_anchor;i->get_position_x=popup_x;i->get_position_y=popup_y;}
++static void gdk_dunit_popup_init(GdkDunitPopup*p){(void)p;}
++static void gdk_dunit_popup_class_init(GdkDunitPopupClass*klass){GObjectClass*c=G_OBJECT_CLASS(klass);c->constructed=popup_constructed;c->finalize=popup_finalize;c->get_property=popup_get;c->set_property=popup_set;gdk_popup_install_properties(c,PROP_OFFSET);}
++
++static void cairo_dispose(GObject*object){GdkDunitCairoContext*c=(GdkDunitCairoContext*)object;g_clear_pointer(&c->image,cairo_surface_destroy);G_OBJECT_CLASS(gdk_dunit_cairo_context_parent_class)->dispose(object);}
++static void cairo_begin(GdkDrawContext*context,gpointer data,cairo_region_t*region,GdkColorState**color,GdkMemoryDepth*depth){(void)data;GdkDunitCairoContext*c=(GdkDunitCairoContext*)context;GdkDunitSurface*s=(GdkDunitSurface*)gdk_draw_context_get_surface(context);GdkDunitDisplay*d=display_of(GDK_SURFACE(s));g_clear_pointer(&c->image,cairo_surface_destroy);*color=GDK_COLOR_STATE_SRGB;*depth=gdk_color_state_get_depth(*color);
++ c->image=dunit_gdk_begin_frame(&d->native,&s->native);if(!c->image){g_warning("Dunit Cairo frame unavailable");c->image=cairo_image_surface_create(CAIRO_FORMAT_RGB24,-1,-1);return;}
++ update_size(s);cairo_rectangle_int_t rect={0,0,s->native.size.width,s->native.size.height};cairo_region_t*full=cairo_region_create_rectangle(&rect);cairo_region_union(region,full);cairo_region_destroy(full);
++}
++static cairo_t *cairo_create_context(GdkCairoContext*context){GdkDunitCairoContext*c=(GdkDunitCairoContext*)context;return cairo_create(c->image);}
++static gboolean retire_surface(gpointer object){_gdk_surface_destroy(GDK_SURFACE(object),TRUE);return G_SOURCE_REMOVE;}
++static void cairo_end(GdkDrawContext*context,gpointer data,cairo_region_t*painted){(void)data;(void)painted;GdkDunitCairoContext*c=(GdkDunitCairoContext*)context;GdkDunitSurface*s=(GdkDunitSurface*)gdk_draw_context_get_surface(context);GdkSurface*surface=GDK_SURFACE(s);GdkDunitDisplay*d=display_of(surface);guint64 id=s->native.id;
++ if(c->image&&cairo_surface_status(c->image)==CAIRO_STATUS_SUCCESS){int rc=dunit_gdk_present(&d->native,&s->native,c->image);if(rc==1){if(dunit_gdk_refresh(&d->native,&s->native)==0){update_size(s);gdk_surface_queue_render(surface);}}else if(rc==2){s->retired=TRUE;unregister_surface(s,id);g_idle_add_full(G_PRIORITY_DEFAULT,retire_surface,g_object_ref(surface),g_object_unref);}else if(rc<0)g_warning("Dunit native present failed: %d",rc);}
++ g_clear_pointer(&c->image,cairo_surface_destroy);
++}
++static void gdk_dunit_cairo_context_init(GdkDunitCairoContext*c){(void)c;}
++static void gdk_dunit_cairo_context_class_init(GdkDunitCairoContextClass*klass){GObjectClass*object=G_OBJECT_CLASS(klass);GdkDrawContextClass*draw=GDK_DRAW_CONTEXT_CLASS(klass);GdkCairoContextClass*cairo=GDK_CAIRO_CONTEXT_CLASS(klass);object->dispose=cairo_dispose;draw->begin_frame=cairo_begin;draw->end_frame=cairo_end;cairo->cairo_create=cairo_create_context;}
+--- /dev/null
++++ b/gdk/dunit/gdkdunitprivate.h
+@@ -0,0 +1,4 @@
++/* SPDX-License-Identifier: LGPL-2.1-or-later */
++#pragma once
++#include "gdkdisplayprivate.h"
++GdkDisplay *_gdk_dunit_display_open (const char *name);

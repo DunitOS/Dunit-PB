@@ -1,0 +1,196 @@
+--- a/llvm/lib/Support/Unix/Path.inc
++++ b/llvm/lib/Support/Unix/Path.inc
+@@ -194,7 +194,13 @@
+ std::string getMainExecutable(const char *argv0, void *MainAddr) {
+   auto BypassSandbox = sandbox::scopedDisable();
+ 
+-#if defined(__APPLE__)
++#if defined(__DUNIT__)
++  // Dunit's bootstrap ABI has no authoritative /proc/self/exe. argv0 is
++  // used solely for executable-relative resources, never for authorization.
++  if (argv0 && llvm::sys::path::is_absolute(argv0) &&
++      llvm::sys::fs::exists(argv0))
++    return std::string(argv0);
++#elif defined(__APPLE__)
+   // On OS X the executable path is saved to the stack by dyld. Reading it
+   // from there is much faster than calling dladdr, especially for large
+   // binaries with symbols.
+@@ -568,6 +574,9 @@
+ #elif defined(__MVS__)
+   // The file system can have an arbitrary structure on z/OS; must go with the
+   // conservative answer.
++  return false;
++#elif defined(__DUNIT__)
++  // Dunit does not expose a trusted mount locality classification.
+   return false;
+ #else
+   return !!(STATVFS_F_FLAG(Vfs) & MNT_LOCAL);
+--- a/llvm/include/llvm/ADT/bit.h
++++ b/llvm/include/llvm/ADT/bit.h
+@@ -28,7 +28,7 @@
+ #include <cstdlib>  // for _byteswap_{ushort,ulong,uint64}
+ #endif
+ 
+-#if defined(__linux__) || defined(__GNU__) || defined(__HAIKU__) ||            \
++#if defined(__DUNIT__) || defined(__linux__) || defined(__GNU__) || defined(__HAIKU__) ||            \
+     defined(__Fuchsia__) || defined(__EMSCRIPTEN__) || defined(__NetBSD__) ||  \
+     defined(__OpenBSD__) || defined(__DragonFly__) || defined(__managarm__)
+ #include <endian.h>
+--- a/llvm/lib/Support/APFloat.cpp
++++ b/llvm/lib/Support/APFloat.cpp
+@@ -12,6 +12,7 @@
+ //===----------------------------------------------------------------------===//
+ 
+ #include "llvm/ADT/APFloat.h"
++#include <cctype>
+ #include "llvm/ADT/APSInt.h"
+ #include "llvm/ADT/ArrayRef.h"
+ #include "llvm/ADT/FloatingPointMode.h"
+@@ -3121,7 +3122,7 @@
+     // Determine the payload number's radix.
+     unsigned Radix = 10;
+     if (str[0] == '0') {
+-      if (str.size() > 1 && tolower(str[1]) == 'x') {
++      if (str.size() > 1 && std::tolower(static_cast<unsigned char>(str[1])) == 'x') {
+         str = str.drop_front(2);
+         Radix = 16;
+       } else {
+--- a/llvm/include/llvm/Support/ConvertUTF.h
++++ b/llvm/include/llvm/Support/ConvertUTF.h
+@@ -237,6 +237,8 @@
+ LLVM_ABI bool ConvertUTF8toWide(unsigned WideCharWidth, llvm::StringRef Source,
+                                 char *&ResultPtr, const UTF8 *&ErrorPtr);
+ 
++// The native bootstrap libc++ profile deliberately has no wide string library.
++#if !defined(__DUNIT__)
+ /**
+ * Converts a UTF-8 StringRef to a std::wstring.
+ * \return true on success.
+@@ -254,6 +256,8 @@
+  * \return true on success.
+  */
+ LLVM_ABI bool convertWideToUTF8(std::wstring_view Source, std::string &Result);
++#endif // !__DUNIT__
++
+ 
+ /**
+  * Convert an Unicode code point to UTF8 sequence.
+--- a/llvm/lib/Support/ConvertUTFWrapper.cpp
++++ b/llvm/lib/Support/ConvertUTFWrapper.cpp
+@@ -235,6 +235,8 @@
+   return true;
+ }
+ 
++// Keep the raw UTF conversion functions; these host wide-string convenience APIs are not part of this bootstrap profile.
++#if !defined(__DUNIT__)
+ static_assert(sizeof(wchar_t) == 1 || sizeof(wchar_t) == 2 ||
+                   sizeof(wchar_t) == 4,
+               "Expected wchar_t to be 1, 2, or 4 bytes");
+@@ -303,6 +305,8 @@
+         "Control should never reach this point; see static_assert further up");
+   }
+ }
++#endif // !__DUNIT__
++
+ 
+ bool IsSingleCodeUnitUTF8Codepoint(unsigned V) { return V <= 0x7F; }
+ 
+--- a/llvm/lib/Support/CachePruning.cpp
++++ b/llvm/lib/Support/CachePruning.cpp
+@@ -109,7 +109,7 @@
+       Policy.MaxSizePercentageOfAvailableSpace = Size;
+     } else if (Key == "cache_size_bytes") {
+       uint64_t Mult = 1;
+-      switch (tolower(Value.back())) {
++      switch (llvm::toLower(Value.back())) {
+       case 'k':
+         Mult = 1024;
+         Value = Value.drop_back();
+--- a/llvm/include/llvm/Support/ExponentialBackoff.h
++++ b/llvm/include/llvm/Support/ExponentialBackoff.h
+@@ -57,7 +57,9 @@
+   duration MinWait;
+   duration MaxWait;
+   time_point EndTime;
++#if !defined(__DUNIT__)
+   std::random_device RandDev;
++#endif
+   int64_t CurrentMultiplier = 1;
+ };
+ 
+--- a/llvm/lib/Support/ExponentialBackoff.cpp
++++ b/llvm/lib/Support/ExponentialBackoff.cpp
+@@ -8,6 +8,9 @@
+ 
+ #include "llvm/Support/ExponentialBackoff.h"
+ #include <thread>
++#if defined(__DUNIT__)
++#include <unistd.h>
++#endif
+ 
+ using namespace llvm;
+ 
+@@ -17,11 +20,25 @@
+     return false;
+ 
+   duration CurMaxWait = std::min(MinWait * CurrentMultiplier, MaxWait);
++#if defined(__DUNIT__)
++  // This is scheduling jitter, never an entropy API. If the optional native
++  // entropy source is absent, use the bounded upper wait without jitter.
++  uint64_t Sample;
++  duration Wait = CurMaxWait;
++  if (getentropy(&Sample, sizeof(Sample)) == 0) {
++    std::mt19937_64 Generator(Sample);
++    std::uniform_int_distribution<uint64_t> Dist(MinWait.count(),
++                                                 CurMaxWait.count());
++    Wait = duration(Dist(Generator));
++  }
++  duration WaitDuration = std::min(Wait, EndTime - Now);
++#else
+   std::uniform_int_distribution<uint64_t> Dist(MinWait.count(),
+                                                CurMaxWait.count());
+   // Use random_device directly instead of a PRNG as uniform_int_distribution
+   // often only takes a few samples anyway.
+   duration WaitDuration = std::min(duration(Dist(RandDev)), EndTime - Now);
++#endif
+   if (CurMaxWait < MaxWait)
+     CurrentMultiplier *= 2;
+   std::this_thread::sleep_for(WaitDuration);
+--- a/llvm/lib/Support/MemoryBuffer.cpp
++++ b/llvm/lib/Support/MemoryBuffer.cpp
+@@ -288,6 +288,16 @@
+   if (!FDOrErr)
+     return errorToErrorCode(FDOrErr.takeError());
+   sys::fs::file_t FD = *FDOrErr;
++#if defined(__DUNIT__)
++  // A freshly opened whole-file descriptor can be read sequentially without
++  // requiring pread or file-backed mmap. Do not change caller-owned FD or
++  // range-read semantics, and retain the explicit alignment path.
++  if (MapSize == uint64_t(-1) && Offset == 0 && !Alignment) {
++    auto Buffer = getMemoryBufferForStream(FD, Filename);
++    sys::fs::closeFile(FD);
++    return Buffer;
++  }
++#endif
+   auto Ret = getOpenFileImpl<MB>(FD, Filename, /*FileSize=*/-1, MapSize, Offset,
+                                  RequiresNullTerminator, IsVolatile, Alignment);
+   sys::fs::closeFile(FD);
+--- a/llvm/lib/TargetParser/ARMTargetParserCommon.cpp
++++ b/llvm/lib/TargetParser/ARMTargetParserCommon.cpp
+@@ -12,6 +12,7 @@
+ 
+ #include "llvm/TargetParser/ARMTargetParserCommon.h"
+ #include "llvm/ADT/SmallVector.h"
++#include "llvm/ADT/StringExtras.h"
+ #include "llvm/ADT/StringSwitch.h"
+ 
+ using namespace llvm;
+@@ -97,7 +98,7 @@
+   // Only match non-marketing names
+   if (offset != StringRef::npos) {
+     // Must start with 'vN'.
+-    if (A.size() >= 2 && (A[0] != 'v' || !std::isdigit(A[1])))
++    if (A.size() >= 2 && (A[0] != 'v' || !llvm::isDigit(A[1])))
+       return Error;
+     // Can't have an extra 'eb'.
+     if (A.contains("eb"))

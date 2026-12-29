@@ -1,0 +1,19 @@
+[STDOUT] gui_server: cross-process shared buffer OK
+[SYSCALL] invalid syscall number: 1145307140
+[SYSCALL] invalid syscall number: 1145307140
+[SYSCALL] invalid syscall number: 1145307272
+[SYSCALL] invalid syscall number: 1145307272
+[SYSCALL] invalid syscall number: 1145307217
+[SYSCALL] invalid syscall number: 1145307217
+(process:5): GLib-WARNING **: 15:21:35.440: getpwuid_r(): failed due to unknown user id (4294967258)
+[SYSCALL] invalid syscall number: 1145307217
+(process:5): GLib-WARNING **: 15:21:35.445: Could not find home directory: $HOME is not set, and user database could not be read.
+[STDOUT] UPSTREAM_GDK_DISPLAY 1024x768
+[STDOUT] [GUI-PRESENT] app=raster_witness
+[STDOUT] UPSTREAM_GDK_RENDER_SUBMITTED 320x200
+[STDOUT] UPSTREAM_GDK_RENDER_SUBMITTED 1022x628
+[STDOUT] UPSTREAM_GDK_NATIVE_DELETE
+[STDOUT] UPSTREAM_GDK_CAIRO_CLOSE_PASS
+[WAIT] pid=5 kind=0 code=0
+[STDOUT] [GUI-EXIT] app=raster_witness kind=0 code=0
+[STDOUT] gui_server: reaped client pid=5 clients=0 (spawn slot freed)

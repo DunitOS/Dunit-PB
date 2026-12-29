@@ -1,0 +1,108 @@
+{
+  "date": "2026-12-29",
+  "scope": "genuine upstream GTK 4.24.2 GDK/GSK internal renderer-only native Dunit backend test; not Gtk widget runtime",
+  "gtk_upstream_sha256": "05561abc25d1b1400136bf79ab68830cb4b053d1922ae97e551b3f19755bf3cb",
+  "os_source": "d5b2f9cc5ac157a24132929414e6e201c3fa940e",
+  "dwm_source_prefix": "12d7702",
+  "verdict": "PASS",
+  "missing_markers": [],
+  "forbidden_hits": [],
+  "exit_code": 0,
+  "native_monitor": "1024x768",
+  "native_surface": "320x200 to 1022x628 acknowledged compositor maximize",
+  "renderer": "genuine upstream attached GskCairoRenderer, two Gsk color nodes, no GPU",
+  "close": "native GDK_DELETE event; witness exit0/reaped with clients=0",
+  "hashes": {
+    "kernel": "74bb69c9736f2eaee754a7a30f4fd22b1288bf39c20af470717110bedfeea87d",
+    "initrd": "82db6ef93990905cdbc95341da7ea82b8fa7c2caa6fc49b3676345fe8d02bf1d",
+    "iso": "e6147bff5152567226fe8804045de4312c3f7a92bc3298fde71b7598ecf8a71a",
+    "witness": "f89bfd278abbf7fc2295947df6e57e0e43e821c8f7c40eb94585a2cb71078551",
+    "witness_object": "764f3cfb168caeafa009665c0ed63b8535650ad38ac92db0e44e2117db4c693d",
+    "witness_source": "10bee10f75630efcb55643691176b9078ad91ed94abf29a0d759940b303c0e37",
+    "gui_server": "e8a9420c249c87aa15dabaa07d25b27540a4b2654e7493f6b64aeaf829db2a19",
+    "init": "fbeff90ff9fbf57a878f91569c08a8e140b274356d1c7fd2d3ccd0edcce5444b",
+    "gui_shbuf_peer": "e8feb2c561513235df21eaa06d1f7de7c455db4d6af7d81beb41ce09e2b9d19e",
+    "sealed_gui_bridge": "980fede4310f47d640e2a8e054b6f3a67ee69cb8d657573dd2d6ffc9c7d22dd8",
+    "result": "67cd79d37dcbfd97344f3c0071aa40fe2a7b6cd99162841e6dd05b3619fe8fd3",
+    "serial": "ca9e4c6069c2e6286edb682e935ca6790fbf9b49322852179b7715e5b620cc1c",
+    "marker_manifest": "db7ef48f9f5a5f9c8473337f7905db8c490383be11c1a282685efe9a1d4f011f",
+    "proof_excerpt": "32c8ce279108b207cd7fedb569ffc6037bcf3cdf78bfec33edd555790527e402",
+    "upstream_patch": "adf7c19d415261a851e5c0288618f353288cd0f385794f78d8c5ce933682a0c7",
+    "regular_archive_manifest": "53b26e6e5804a80f9afa5d76eb7a4defa30203340d6a5907ad13d3ecb78e18d8",
+    "gtk_snapshot_object": "f37f047f5b9b55ffcb16c099ec2a3fcb0eeaa60a69288e3fd4ea22ef2dec4c01",
+    "gtk_debug_object": "90010c4da74062417aa6799ba5d730b071a3b40e7dfb05464a238634fd06a827",
+    "gtk_rendernodepaintable_object": "faf3d2178a336456665ddbc6eca6c378e584a80e17d45df3e5ad263873afb6ab"
+  },
+  "regular_archives": {
+    "libgdk-dunit.a": {
+      "sha256": "3926df970a2143cc3b59405837457dd157f5def934d553d17fc5cbda327c9fd2",
+      "bytes": 39026,
+      "count": 2
+    },
+    "libgdk.a": {
+      "sha256": "bb82360afd70a9aa184fd0bfbe5390f8ca354df9e56a9fba53d392b2d0dcd774",
+      "bytes": 1538852,
+      "count": 78
+    },
+    "libgsk.a": {
+      "sha256": "98c37c772164b5dfe3c15918101bb9aba4a48701818b5a28cea11a40a230fdce",
+      "bytes": 2773358,
+      "count": 131
+    },
+    "libgtk_css.a": {
+      "sha256": "a039318ca2b5cbe27e68222da96f8d180df737c35fdd32c71fb8ac987b7e34a8",
+      "bytes": 100788,
+      "count": 8
+    },
+    "libgtk_svg.a": {
+      "sha256": "83af203c5441c7fa3a63dfa7e168ba3ac6b3f9ef1ccb0be579b2fc8c191f00c7",
+      "bytes": 1074428,
+      "count": 1
+    }
+  },
+  "screenshots": [
+    {
+      "phase": "present",
+      "width": 1024,
+      "height": 768,
+      "exact_rgb_33cc66_pixels": 3200,
+      "bounds": [
+        316,
+        149,
+        395,
+        188
+      ],
+      "ppm_sha256": "6961fc0e7309bd8a77437a7891be7d6a6cea07b201714d508130a5876f574863",
+      "png_sha256": "01bf1793ac80cf855a51cfa2fac2afa9a5e9880e9cc7ced3f705858e91d65ba0"
+    },
+    {
+      "phase": "resized",
+      "width": 1024,
+      "height": 768,
+      "exact_rgb_33cc66_pixels": 3200,
+      "bounds": [
+        17,
+        75,
+        96,
+        114
+      ],
+      "ppm_sha256": "c44580501159c41beb7c6e61b25979334603333a97cc5aff2af94030e1b0d905",
+      "png_sha256": "420eac13ba88c8bc7515b0131171da5137acaccaab7826b1819bb4fa73196d58"
+    },
+    {
+      "phase": "closed",
+      "width": 1024,
+      "height": 768,
+      "exact_rgb_33cc66_pixels": 0,
+      "bounds": null,
+      "ppm_sha256": "6b7c67a05f5455b7f301e392b33dad8075a30faf89cb71f6e6869e6651f13971",
+      "png_sha256": "de5bb65c84de73d25706440b5c0fd685f384ce0aeab33daf5354169d84370642"
+    }
+  ],
+  "notes": [
+    "Private internal test uses exact upstream gdk_pre_parse, gdk_event_init_types, gsk_ensure_resources, gsk_render_node_init_types, and attached renderer path used by GTK; public gtk_init/widget runtime not qualified.",
+    "Keyboard shortcuts were handled by the compositor itself; GDK seat/keymap/IME, pointer events, autohide popup, client-driven constraints/resize/fullscreen/minimize, clipboard, and other features remain unqualified or unsupported.",
+    "First direct test rejected by genuine upstream GTK initializer guard. Second test rendered/resize but failed event-type registration at close. Final test calls actual upstream initializers and passes unchanged strict gate with no USER-FAULT.",
+    "Old-musl brk/thread/UID ENOSYS probes and GLib UID/home warnings are observed and documented; no fabricated user ID, home directory or syscall success."
+  ]
+}

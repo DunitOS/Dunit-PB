@@ -104,3 +104,19 @@ The MC pseudo-probe and macro nesting diagnostic sources also compile using
 LLVM raw string streams instead of the unavailable standard iostream layer;
 no diagnostic limit has been removed. This is native IR infrastructure, not
 yet C/C++ parsing, generated machine code, native Clang or LLD.
+
+## Localized opt-in compiler candidate
+
+The separate [libc++ localization candidate](../libcxx-localization-candidate)
+qualifies actual narrow locale and iostream on Dunit. To avoid needless LLVM
+source changes, the opt-in compiler build uses this exact runtime and restores
+upstream Mustache, raw_os_ostream, MC pseudo-probe and macro diagnostic
+implementations. It retains only necessary native compatibility patches and
+applies the dedicated Dunit static driver candidate. The original strict
+nonlocalized bootstrap remains unchanged. Use
+build-localized-candidate.sh with the localized libc++ archive and matching
+strict ABI/unwind/builtins. The separately configured build has passed
+native cross-configuration and is compiling actual target components;
+the full build script and guest compilation/linking are not yet qualified.
+Integrated cc1 is explicitly enabled; native LLD process/argv/response-file
+semantics still require real execution validation.
