@@ -1,0 +1,14 @@
+[PROCESS-RUN] exited pid=4 code=0
+[STDOUT] gui_server: cross-process shared buffer OK
+[WAIT] pid=4 kind=0 code=0
+[SYSCALL] invalid syscall number: 1145307140
+[SYSCALL] invalid syscall number: 1145307140
+[STDOUT] GDK_RASTER_PRESENT_PASS surface=2 size=320x200
+[STDOUT] GDK_RASTER_INPUT kind=12 value=4
+[STDOUT] GDK_RASTER_INPUT kind=12 value=4
+[STDOUT] GDK_RASTER_RESIZE size=1022x628
+[STDOUT] GDK_RASTER_INPUT_CLOSE_PASS
+[PROCESS-RUN] exited pid=5 code=0
+[WAIT] pid=5 kind=0 code=0
+[STDOUT] [GUI-EXIT] app=raster_witness kind=0 code=0
+[STDOUT] gui_server: reaped client pid=5 clients=0 (spawn slot freed)

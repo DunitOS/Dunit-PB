@@ -1,0 +1,70 @@
+{
+  "date": "2026-12-29",
+  "scope": "Dunit native Cairo raster boundary, actual GUI; not upstream GTK widget runtime",
+  "os_source": "d5b2f9cc5ac157a24132929414e6e201c3fa940e",
+  "dwm_source_prefix": "12d7702",
+  "verdict": "PASS",
+  "missing_markers": [],
+  "forbidden_hits": [],
+  "app_exit_code": 0,
+  "physical_keyboard_test": "QMP key a, native HID usage 4",
+  "resize": "320x200 to 1022x628 through native compositor maximize; repaint acknowledged",
+  "close": "native compositor close; witness exits0, reaped clients=0",
+  "hashes": {
+    "kernel": "74bb69c9736f2eaee754a7a30f4fd22b1288bf39c20af470717110bedfeea87d",
+    "initrd": "bcdbd2a7365a66f5daacca513d2fa291f91e3de86a6e1c04b9f9b19b08987afd",
+    "iso": "265df4b369a756e80744df727baed58e9916a4f2fb63561ae05a3702967a72e3",
+    "witness": "536ff850642d585f942ae2def6b82def7773accd463094c7da9337aa4ab0c5ec",
+    "gui_server": "e8a9420c249c87aa15dabaa07d25b27540a4b2654e7493f6b64aeaf829db2a19",
+    "init": "fbeff90ff9fbf57a878f91569c08a8e140b274356d1c7fd2d3ccd0edcce5444b",
+    "gui_shbuf_peer": "e8feb2c561513235df21eaa06d1f7de7c455db4d6af7d81beb41ce09e2b9d19e",
+    "sealed_gui_bridge": "980fede4310f47d640e2a8e054b6f3a67ee69cb8d657573dd2d6ffc9c7d22dd8",
+    "result": "f9f97ffa9afa1ebcc2d6d512ad38336a3385fa72cac06a5938020b19b8a34dfd",
+    "serial": "7afbc20b8d38186967bafc2330061388a339fe01582229f897f8065a63145ee8",
+    "marker_manifest": "2655ca263b0d7e4704878a06e0809433f9ce061789ef079224e27778778099eb",
+    "proof_excerpt": "fe7ad7ba7b6121812424d1a4d7d82ad0b36dad8a968b38a5d9dae63da42ac963"
+  },
+  "screenshots": [
+    {
+      "phase": "present",
+      "width": 1024,
+      "height": 768,
+      "exact_rgb_33cc66_pixels": 3200,
+      "bounds": [
+        316,
+        149,
+        395,
+        188
+      ],
+      "ppm_sha256": "0f17a458014db9efc10afc5614fce6d5920d4afbdd3ab2199da9f7ffd8f31f34",
+      "png_sha256": "e6858caefca2b64af43ff113f09a24c107c8a0ab92570e8888fb68982606863a"
+    },
+    {
+      "phase": "resized",
+      "width": 1024,
+      "height": 768,
+      "exact_rgb_33cc66_pixels": 3200,
+      "bounds": [
+        17,
+        75,
+        96,
+        114
+      ],
+      "ppm_sha256": "c80f9e766e076c89ce2ee3223247e018dd9702d706fb32fdbd14e548de1bb2ce",
+      "png_sha256": "1d4b5a7f1f0c70cdc50e8e93c1f6cde893d61e2534e8bfa36feb9245be5247f0"
+    },
+    {
+      "phase": "closed",
+      "width": 1024,
+      "height": 768,
+      "exact_rgb_33cc66_pixels": 0,
+      "bounds": null,
+      "ppm_sha256": "acba2d919c3f104b3c9ea3f6fa3b43247ed8ede9a855a9cb62fdf3bc37138057",
+      "png_sha256": "876fe34c27dcb886020141b73ae0806d77fcddd7d136631aea7730d76be02f44"
+    }
+  ],
+  "notes": [
+    "Two documented old musl brk sentinel ENOSYS probes were observed (no fake brk; allocator proceeds with mmap).",
+    "First run omitted actual DWM shared-buffer peer, then reran with peer and unchanged strict forbidden gate."
+  ]
+}

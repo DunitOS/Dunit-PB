@@ -1,0 +1,26 @@
+{
+  "kernel_source": "d5b2f9cc5ac157a24132929414e6e201c3fa940e",
+  "kernel_sha256": "74bb69c9736f2eaee754a7a30f4fd22b1288bf39c20af470717110bedfeea87d",
+  "libc_sha256": "4c018503f82c25b84898206260c2347ff4b5e54f61a284d550953e2e30b3a138",
+  "archives": {
+    "LLVMAsmParser": "c6e854cdd769b280e8d09e52dd11a214c2b4d3cf5d8393e1cb5af8c9439ceef5",
+    "LLVMCore": "0126705aedfb8660adf733e4ed61ef757630318f64e6c32a2e8ed3cc987a8ce9",
+    "LLVMRemarks": "7edad1cb03a2affcb23b56f2c92790e727b5583503c6755faa1acd2beeec24df",
+    "LLVMBitstreamReader": "6f5656535c7ea03f813d65bd10fa722fe2e78e7f18951345e5c8262784ae515f",
+    "LLVMTargetParser": "7df2ea9cfd3aa65872a0a43ddbffc4788668d5a6fb63da933e5912b5527f90f7",
+    "LLVMBinaryFormat": "2a4b693116b5d19869a168ff812e24c4d06ec2b8258669728251fe6cec5bee26",
+    "LLVMSupport": "a44d5bb35917542747567f16c0008d0f179bae6d1c8f28d1bb0aba90a111a5cb",
+    "LLVMDemangle": "2a0e9b5af3db55022238730b4c7303fbd62e421f088c981353b3d82bfd4c61c5"
+  },
+  "elf_sha256": "610bd97e63478bdd712f6b5bb033f4ce419147507a6c1e267de9837b652cdd0d",
+  "iso_sha256": "a86288ad22fbd6e18c07f42166ffc5d841cefdd1aca33f7ed4dd0ebf7b4131da",
+  "ok": true,
+  "reason": "completed",
+  "exit_code": 0,
+  "missing_markers": [],
+  "forbidden_hits": [],
+  "serial_marker": "LLVM_IR_NATIVE_PASS parse=1 verify=1 target=x86_64-unknown-dunit add=17 print=1 invalid=refused",
+  "guest_exit": 0,
+  "vfs_handles_clean": true,
+  "notes": "actual native LLVM IR parser/verifier/printing; not Clang C/C++ frontend, code generation or LLD"
+}

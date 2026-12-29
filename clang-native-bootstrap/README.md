@@ -89,3 +89,18 @@ the completed CMake archive by replacing the one rebuilt MemoryBuffer object
 using the exact CMake command. The source patch is ready for an ordinary
 fresh archive rebuild; this recipe has not independently replayed the whole
 compiler build. Native Clang/LLD remains in progress.
+
+## Stage 2: native LLVM IR
+
+The ordinary CMake rebuild of LLVMSupport (including MemoryBuffer) exactly
+reproduced the previously native-qualified archive SHA-256
+a44d5bb35917542747567f16c0008d0f179bae6d1c8f28d1bb0aba90a111a5cb.
+Actual LLVMCore, LLVMAsmParser, LLVMTargetParser and dependency archives were
+compiled for Dunit and linked into a native ELF. QEMU parsed textual LLVM IR,
+verified the module, read the target triple, traversed the real function IR
+and constant 17, printed the IR, and refused invalid input. Exit 0 and clean
+VFS handles. See proofs/llvm-ir-current.json and tests/build-ir-native-probe.sh.
+The MC pseudo-probe and macro nesting diagnostic sources also compile using
+LLVM raw string streams instead of the unavailable standard iostream layer;
+no diagnostic limit has been removed. This is native IR infrastructure, not
+yet C/C++ parsing, generated machine code, native Clang or LLD.

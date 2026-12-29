@@ -246,3 +246,39 @@
        return Error;
      // Can't have an extra 'eb'.
      if (A.contains("eb"))
+--- a/llvm/lib/MC/MCPseudoProbe.cpp
++++ b/llvm/lib/MC/MCPseudoProbe.cpp
+@@ -300,7 +300,8 @@
+ 
+ std::string MCDecodedPseudoProbe::getInlineContextStr(
+     const GUIDProbeFunctionMap &GUID2FuncMAP) const {
+-  std::ostringstream OContextStr;
++  std::string Context;
++  raw_string_ostream OContextStr(Context);
+   SmallVector<MCPseudoProbeFrameLocation, 16> ContextStack;
+   getInlineContext(ContextStack, GUID2FuncMAP);
+   for (auto &Cxt : ContextStack) {
+--- a/llvm/lib/MC/MCParser/AsmParser.cpp
++++ b/llvm/lib/MC/MCParser/AsmParser.cpp
+@@ -2826,7 +2826,8 @@
+   // eliminate this, although we should protect against infinite loops.
+   unsigned MaxNestingDepth = AsmMacroMaxNestingDepth;
+   if (ActiveMacros.size() == MaxNestingDepth) {
+-    std::ostringstream MaxNestingDepthError;
++    std::string MaxNestingDepthMessage;
++    raw_string_ostream MaxNestingDepthError(MaxNestingDepthMessage);
+     MaxNestingDepthError << "macros cannot be nested more than "
+                          << MaxNestingDepth << " levels deep."
+                          << " Use -asm-macro-max-nesting-depth to increase "
+--- a/llvm/lib/MC/MCParser/MasmParser.cpp
++++ b/llvm/lib/MC/MCParser/MasmParser.cpp
+@@ -2749,7 +2749,8 @@
+   // eliminate this, although we should protect against infinite loops.
+   unsigned MaxNestingDepth = AsmMacroMaxNestingDepth;
+   if (ActiveMacros.size() == MaxNestingDepth) {
+-    std::ostringstream MaxNestingDepthError;
++    std::string MaxNestingDepthMessage;
++    raw_string_ostream MaxNestingDepthError(MaxNestingDepthMessage);
+     MaxNestingDepthError << "macros cannot be nested more than "
+                          << MaxNestingDepth << " levels deep."
+                          << " Use -asm-macro-max-nesting-depth to increase "
