@@ -1,0 +1,310 @@
+--- a/clang/lib/Driver/Driver.cpp
++++ b/clang/lib/Driver/Driver.cpp
+@@ -12,6 +12,7 @@
+ #include "ToolChains/AVR.h"
+ #include "ToolChains/Arch/RISCV.h"
+ #include "ToolChains/BareMetal.h"
++#include "ToolChains/Dunit.h"
+ #include "ToolChains/CSKYToolChain.h"
+ #include "ToolChains/Clang.h"
+ #include "ToolChains/CrossWindows.h"
+@@ -7102,6 +7103,8 @@
+                                       const llvm::Triple &Target) const {
+ 
+   auto &TC = ToolChains[Target.str()];
++  if (!TC && Target.getOSName() == "dunit")
++    TC = std::make_unique<toolchains::Dunit>(*this, Target, Args);
+   if (!TC) {
+     switch (Target.getOS()) {
+     case llvm::Triple::AIX:
+--- a/clang/lib/Driver/CMakeLists.txt
++++ b/clang/lib/Driver/CMakeLists.txt
+@@ -55,6 +55,7 @@
+   ToolChains/AMDGPU.cpp
+   ToolChains/AVR.cpp
+   ToolChains/BareMetal.cpp
++  ToolChains/Dunit.cpp
+   ToolChains/Clang.cpp
+   ToolChains/CommonArgs.cpp
+   ToolChains/CrossWindows.cpp
+--- /dev/null
++++ b/clang/lib/Driver/ToolChains/Dunit.h
+@@ -0,0 +1,66 @@
++//===--- Dunit.h - Dunit native static ELF tool chain ------------*- C++ -*-===//
++//
++// Part of the LLVM Project, under the Apache License v2.0 with LLVM Exceptions.
++// See https://llvm.org/LICENSE.txt for license information.
++// SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
++//
++//===----------------------------------------------------------------------===//
++
++#ifndef LLVM_CLANG_LIB_DRIVER_TOOLCHAINS_DUNIT_H
++#define LLVM_CLANG_LIB_DRIVER_TOOLCHAINS_DUNIT_H
++
++#include "clang/Driver/Tool.h"
++#include "clang/Driver/ToolChain.h"
++
++namespace clang::driver {
++namespace toolchains {
++class LLVM_LIBRARY_VISIBILITY Dunit final : public ToolChain {
++public:
++  Dunit(const Driver &, const llvm::Triple &, const llvm::opt::ArgList &);
++  bool isCrossCompiling() const override { return true; }
++  bool HasNativeLLVMSupport() const override { return true; }
++  bool isPICDefault() const override { return false; }
++  bool isPIEDefault(const llvm::opt::ArgList &) const override { return false; }
++  bool isPICDefaultForced() const override { return false; }
++  bool SupportsProfiling() const override { return false; }
++  RuntimeLibType GetDefaultRuntimeLibType() const override {
++    return RLT_CompilerRT;
++  }
++  CXXStdlibType GetDefaultCXXStdlibType() const override { return CST_Libcxx; }
++  UnwindLibType GetUnwindLibType(const llvm::opt::ArgList &) const override {
++    return UNW_CompilerRT;
++  }
++  UnwindTableLevel
++  getDefaultUnwindTableLevel(const llvm::opt::ArgList &) const override {
++    return UnwindTableLevel::Asynchronous;
++  }
++  SanitizerMask
++  getSupportedSanitizers(BoundArch BA,
++                         Action::OffloadKind DeviceOffloadKind) const override {
++    return {};
++  }
++  void AddClangSystemIncludeArgs(const llvm::opt::ArgList &,
++                                 llvm::opt::ArgStringList &) const override;
++  void AddClangCXXStdlibIncludeArgs(const llvm::opt::ArgList &,
++                                    llvm::opt::ArgStringList &) const override;
++  void addClangTargetOptions(const llvm::opt::ArgList &,
++                             llvm::opt::ArgStringList &, BoundArch,
++                             Action::OffloadKind) const override;
++  const char *getDefaultLinker() const override { return "ld.lld"; }
++protected:
++  Tool *buildLinker() const override;
++};
++}
++namespace tools::dunit {
++class LLVM_LIBRARY_VISIBILITY Linker final : public Tool {
++public:
++  Linker(const ToolChain &TC) : Tool("dunit::Linker", "ld.lld", TC) {}
++  bool isLinkJob() const override { return true; }
++  bool hasIntegratedCPP() const override { return false; }
++  void ConstructJob(Compilation &, const JobAction &, const InputInfo &,
++                    const InputInfoList &, const llvm::opt::ArgList &,
++                    const char *) const override;
++};
++}
++}
++#endif
+--- /dev/null
++++ b/clang/lib/Driver/ToolChains/Dunit.cpp
+@@ -0,0 +1,209 @@
++//===--- Dunit.cpp - Dunit native static ELF tool chain -------------------===//
++//
++// Part of the LLVM Project, under the Apache License v2.0 with LLVM Exceptions.
++// See https://llvm.org/LICENSE.txt for license information.
++// SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
++//
++//===----------------------------------------------------------------------===//
++
++#include "Dunit.h"
++#include "clang/Basic/DiagnosticDriver.h"
++#include "clang/Driver/CommonArgs.h"
++#include "clang/Driver/Compilation.h"
++#include "clang/Driver/Driver.h"
++#include "clang/Driver/InputInfo.h"
++#include "clang/Options/Options.h"
++#include "llvm/ADT/SmallString.h"
++#include "llvm/Option/ArgList.h"
++#include "llvm/Support/Path.h"
++#include "llvm/Support/VirtualFileSystem.h"
++
++using namespace clang;
++using namespace clang::driver;
++using namespace clang::driver::toolchains;
++using namespace llvm::opt;
++
++static std::string appendPath(StringRef Base, StringRef Relative) {
++  SmallString<128> Path(Base);
++  llvm::sys::path::append(Path, Relative);
++  return std::string(Path);
++}
++
++static bool requireSysRoot(const Driver &D) {
++  if (!D.SysRoot.empty() && llvm::sys::path::is_absolute(D.SysRoot) &&
++      llvm::sys::path::has_root_directory(D.SysRoot) &&
++      D.getVFS().exists(D.SysRoot))
++    return true;
++  D.Diag(diag::err_drv_invalid_value) << "--sysroot" << D.SysRoot;
++  return false;
++}
++
++static void reject(const Driver &D, const llvm::Triple &T, const ArgList &Args,
++                   const Arg *A) {
++  D.Diag(diag::err_drv_unsupported_opt_for_target)
++      << A->getAsString(Args) << T.str();
++}
++
++Dunit::Dunit(const Driver &D, const llvm::Triple &T, const ArgList &Args)
++    : ToolChain(D, T, Args) {
++  // Unlike Generic_GCC, there is no search for a GCC installation or host
++  // default system library path. A sysroot is the complete explicit ABI.
++  getFilePaths().clear();
++  getLibraryPaths().clear();
++  getProgramPaths().clear();
++  if (llvm::sys::path::is_absolute(D.SysRoot))
++    getFilePaths().push_back(appendPath(D.SysRoot, "lib"));
++  if (T.getArch() != llvm::Triple::x86_64 || !T.isOSBinFormatELF())
++    D.Diag(diag::err_drv_unsupported_opt_for_target) << "--target" << T.str();
++  if (const Arg *A = Args.getLastArg(options::OPT_fno_integrated_as))
++    reject(D, T, Args, A);
++  if (const Arg *A = Args.getLastArg(options::OPT_fuse_ld_EQ))
++    if (StringRef(A->getValue()) != "lld")
++      reject(D, T, Args, A);
++  if (const Arg *A = Args.getLastArg(options::OPT_ld_path_EQ))
++    reject(D, T, Args, A);
++  if (const Arg *A = Args.getLastArg(options::OPT_rtlib_EQ))
++    if (StringRef(A->getValue()) != "compiler-rt")
++      reject(D, T, Args, A);
++  if (const Arg *A = Args.getLastArg(options::OPT_stdlib_EQ))
++    if (StringRef(A->getValue()) != "libc++")
++      reject(D, T, Args, A);
++  if (const Arg *A = Args.getLastArg(options::OPT_unwindlib_EQ))
++    if (StringRef(A->getValue()) != "libunwind")
++      reject(D, T, Args, A);
++}
++
++void Dunit::AddClangSystemIncludeArgs(const ArgList &Args,
++                                     ArgStringList &CC1Args) const {
++  if (Args.hasArg(options::OPT_nostdinc))
++    return;
++  const Driver &D = getDriver();
++  if (!Args.hasArg(options::OPT_nostdlibinc) && requireSysRoot(D))
++    addExternCSystemInclude(Args, CC1Args, appendPath(D.SysRoot, "include"));
++  if (!Args.hasArg(options::OPT_nobuiltininc))
++    addSystemInclude(Args, CC1Args, appendPath(D.ResourceDir, "include"));
++}
++
++void Dunit::AddClangCXXStdlibIncludeArgs(const ArgList &Args,
++                                        ArgStringList &CC1Args) const {
++  if (Args.hasArg(options::OPT_nostdinc, options::OPT_nostdincxx,
++                  options::OPT_nostdlibinc))
++    return;
++  const Driver &D = getDriver();
++  if (requireSysRoot(D))
++    addSystemInclude(Args, CC1Args, appendPath(D.SysRoot, "include/c++/v1"));
++}
++
++void Dunit::addClangTargetOptions(const ArgList &, ArgStringList &CC1Args,
++                                 BoundArch, Action::OffloadKind) const {
++  CC1Args.push_back("-D__DUNIT__=1");
++}
++
++Tool *Dunit::buildLinker() const { return new tools::dunit::Linker(*this); }
++
++void tools::dunit::Linker::ConstructJob(Compilation &C, const JobAction &JA,
++                                        const InputInfo &Output,
++                                        const InputInfoList &Inputs,
++                                        const ArgList &Args,
++                                        const char *) const {
++  const ToolChain &TC = getToolChain();
++  const Driver &D = TC.getDriver();
++  const llvm::Triple &T = TC.getTriple();
++  // First bootstrap profile: static ET_EXEC only. Arbitrary linker
++  // passthrough is deliberately not offered until native link qualification.
++  if (const Arg *A = Args.getLastArg(
++          options::OPT_shared, options::OPT_pie, options::OPT_static_pie,
++          options::OPT_r, options::OPT_rdynamic, options::OPT_Wl_COMMA,
++          options::OPT_Xlinker, options::OPT_T_Group, options::OPT_z,
++          options::OPT_rpath, options::OPT_Zlinker_input)) {
++    reject(D, T, Args, A);
++    return;
++  }
++  // Only ordinary object/archive filenames and explicit -l inputs are
++  // admitted by this initial driver profile. There is no arbitrary linker
++  // switch translation through an indirect input argument.
++  for (const InputInfo &II : Inputs)
++    if (!II.isFilename() && !II.isNothing() &&
++        !II.getInputArg().getOption().matches(options::OPT_l)) {
++      reject(D, T, Args, &II.getInputArg());
++      return;
++    }
++  if (!requireSysRoot(D))
++    return;
++  std::string LLD = appendPath(D.Dir, "ld.lld");
++  if (!llvm::sys::path::is_absolute(LLD) || !D.getVFS().exists(LLD)) {
++    D.Diag(diag::err_drv_no_such_file) << LLD;
++    return;
++  }
++  const std::string Lib = appendPath(D.SysRoot, "lib");
++  ArgStringList CmdArgs;
++  CmdArgs.push_back("-m");
++  CmdArgs.push_back("elf_x86_64");
++  CmdArgs.push_back("-static");
++  CmdArgs.push_back("--no-dynamic-linker");
++  // In LLVM 23.1.5 this selects the upstream anonymous-memory/write
++  // output buffer, avoiding reliance on writable file-backed mmap.
++  CmdArgs.push_back("--mmap-output-file");
++  CmdArgs.push_back("--no-undefined");
++  CmdArgs.push_back("--gc-sections");
++  CmdArgs.push_back("--eh-frame-hdr");
++  CmdArgs.push_back("-z");
++  CmdArgs.push_back("separate-loadable-segments");
++  CmdArgs.push_back("-z");
++  CmdArgs.push_back("noexecstack");
++  CmdArgs.push_back("-z");
++  CmdArgs.push_back("relro");
++  CmdArgs.push_back("-z");
++  CmdArgs.push_back("now");
++  CmdArgs.push_back(Args.MakeArgString("--sysroot=" + D.SysRoot));
++  CmdArgs.push_back(Args.MakeArgString("-L" + Lib));
++  Args.addAllArgs(CmdArgs, {options::OPT_L, options::OPT_s, options::OPT_t});
++  Args.ClaimAllArgs(options::OPT_static);
++  Args.ClaimAllArgs(options::OPT_fuse_ld_EQ);
++  Args.ClaimAllArgs(options::OPT_stdlib_EQ);
++  Args.ClaimAllArgs(options::OPT_rtlib_EQ);
++  Args.ClaimAllArgs(options::OPT_unwindlib_EQ);
++  Args.ClaimAllArgs(options::OPT_pthread);
++  if (Output.isFilename()) {
++    CmdArgs.push_back("-o");
++    CmdArgs.push_back(Output.getFilename());
++  }
++  // Archive/startup paths are exact: a missing target file fails instead of
++  // silently searching outside the sysroot. Existing files are still ordinary
++  // untrusted inputs; this is not a package authenticity check.
++  bool Missing = false;
++  auto Add = [&](StringRef Name) {
++    std::string Path = appendPath(Lib, Name);
++    if (!D.getVFS().exists(Path)) {
++      D.Diag(diag::err_drv_no_such_file) << Path;
++      Missing = true;
++    }
++    CmdArgs.push_back(Args.MakeArgString(Path));
++  };
++  bool Start = !Args.hasArg(options::OPT_nostdlib, options::OPT_nostartfiles);
++  bool DefaultLibs = !Args.hasArg(options::OPT_nostdlib,
++                                  options::OPT_nodefaultlibs);
++  if (Start) {
++    Add("crt1.o");
++    Add("crti.o");
++  }
++  tools::AddLinkerInputs(TC, Inputs, Args, CmdArgs, JA);
++  if (DefaultLibs) {
++    CmdArgs.push_back("--start-group");
++    if (D.CCCIsCXX() && TC.ShouldLinkCXXStdlib(Args)) {
++      Add("libc++.a");
++      Add("libc++abi.a");
++      Add("libunwind.a");
++    }
++    Add("libclang_rt.builtins-x86_64.a");
++    Add("libc.a");
++    CmdArgs.push_back("--end-group");
++  }
++  if (Start)
++    Add("crtn.o");
++  if (Missing)
++    return;
++  C.addCommand(std::make_unique<Command>(
++      JA, *this, ResponseFileSupport::AtFileUTF8(), Args.MakeArgString(LLD),
++      CmdArgs, Inputs, Output));
++}

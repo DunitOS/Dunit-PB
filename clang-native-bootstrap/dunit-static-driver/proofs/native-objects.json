@@ -1,0 +1,23 @@
+{
+  "build": "Exact localized compiler build compile commands; separate copied source and generated TableGen headers; no active source mutation",
+  "objects": [
+    {
+      "format": "ELF64 x86_64 ET_REL",
+      "name": "Dunit.o",
+      "sha256": "fe5148d7aea0e9d2c8f716ff5050f9b8fee47d9df4b736805667049c7476f11d",
+      "size": 67256
+    },
+    {
+      "format": "ELF64 x86_64 ET_REL",
+      "name": "Driver.o",
+      "sha256": "7d0ba5d7dca18c68f6bc75799261d2d83c0a00f1e4e2077b7ca6f14db5b7a307",
+      "size": 588080
+    }
+  ],
+  "patch_sha256": "0c0ba0987e150dabe74ae039020c41d997816828bb4aa087b88d420ad1106bf7",
+  "runtime_libc_sha256": "4c018503f82c25b84898206260c2347ff4b5e54f61a284d550953e2e30b3a138",
+  "runtime_libcxx_sha256": "ca76e4cb5d4fff73a29cc6b7776859c4034edeb70fdb8642a6d1d20118e03c39",
+  "scope": "Object compilation only, no linked driver or native cc1/LLD execution.",
+  "target": "x86_64-unknown-dunit",
+  "upstream_source_sha256": "fb50b1eac93ddeb3aa8dab4cfe324dff74f4a9c2bdee6160c9e36188f8d06a6e"
+}
