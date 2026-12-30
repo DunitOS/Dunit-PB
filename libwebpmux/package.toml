@@ -1,0 +1,18 @@
+format = 1
+name = "libwebpmux"
+version = "1.6.0"
+description = "Native static WebP container and animation encoder for DunitOS"
+license = "BSD-3-Clause AND LicenseRef-WebM-Project-Patent"
+package_type = "library"
+commands = []
+artifacts = ["system/lib/libwebpmux.a", "system/include/webp/mux.h", "system/lib/pkgconfig/libwebpmux.pc", "system/share/licenses/libwebpmux/COPYING", "system/share/licenses/libwebpmux/PATENTS", "system/share/licenses/libwebpmux/AUTHORS"]
+[source]
+kind = "archive"
+url = "https://storage.googleapis.com/downloads.webmproject.org/releases/webp/libwebp-1.6.0.tar.gz"
+sha256 = "e4ab7009bf0629fd11982d4c2aa83964cf244cffba7347ecd39019a9e38c4564"
+[build]
+mode = "musl-static"
+script = "build.sh"
+host_dependencies = ["curl", "tar", "gzip", "gcc", "binutils", "coreutils", "sed"]
+target_dependencies = ["libwebp", "libwebpdemux"]
+targets = ["x86_64"]

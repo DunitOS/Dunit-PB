@@ -1,0 +1,56 @@
+{
+  "target": "x86_64-unknown-dunit",
+  "scope": "GNU baseline upstream WebP 1.6.0 static mux, ordinary generated still and animation inputs only",
+  "source_sha256": "e4ab7009bf0629fd11982d4c2aa83964cf244cffba7347ecd39019a9e38c4564",
+  "archive": {
+    "bytes": 90216,
+    "sha256": "2b1c1c30ed6a099a9975c29620b27b1dc41f2bc3c47140000c3f680c8dc256e1",
+    "members": [
+      "anim_encode.o",
+      "muxedit.o",
+      "muxinternal.o",
+      "muxread.o"
+    ],
+    "independent_builds": 2,
+    "byte_identical": true
+  },
+  "dependencies": {
+    "libwebp.a": "6cc28e96b0e8b3f2f9240ccd8d0d618e2cefe1dbf3c6f98b6f71efcbb6023f88",
+    "libwebpdemux.a": "3aa86a9c64bf8167c60b474f8636a8f6dc26edf92c1e41f9f5d128649eed0a4f",
+    "libsharpyuv.a": "7c45184581370ee5ec40ee86dfbfc4fbf8cb8c603e48eaf095b38e001f95789f"
+  },
+  "elf": {
+    "bytes": 360264,
+    "sha256": "000196784e9a4d4d6996fdc2518ba347212ac64f4ffbe128c7bce7d08b6de7d2",
+    "static": true
+  },
+  "guest": {
+    "kernel_sha256": "727a66de290257591fc9731113889fb308255731cc53627df7d97ab53ab779cd",
+    "ram_mib": 256,
+    "machine": "q35 BIOS TCG",
+    "booted": true,
+    "exit_code": 0,
+    "ok": true,
+    "missing_markers": [],
+    "forbidden_hits": [],
+    "vfs_handles_clean": true,
+    "two_frames_rgba_bytes_compared": 280,
+    "still_rgba_bytes_compared": 140,
+    "compatibility_only_at_random": true,
+    "unsupported_probe": 1145307140
+  },
+  "serial_excerpt": [
+    "[EXEC] loading /app/webpmux-native",
+    "[ENTROPY] AT_RANDOM compatibility-only; no trusted stack entropy",
+    "[ELF-TEST] userspace app started",
+    "[SYSCALL] invalid syscall number: 1145307140",
+    "[SYSCALL] invalid syscall number: 1145307140",
+    "[STDOUT] WEBPMUX_NATIVE_STILL_METADATA_PASS",
+    "[STDOUT] ",
+    "[STDOUT] WEBPMUX_NATIVE_ANIMATION_PASS frames=2 rgba_bytes=280",
+    "[PROCESS-RUN] exited pid=2 code=0",
+    "[EXEC] /app/webpmux-native returned code=0",
+    "[PROCESS-RUN] VFS handles clean",
+    "root@dunit:~#"
+  ]
+}
