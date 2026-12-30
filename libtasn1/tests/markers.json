@@ -1,0 +1,59 @@
+{
+  "description": "Guest libtasn1 known DER and release self-tests",
+  "run": {
+    "cmd": [
+      "exec /app/tasn1_witness",
+      "exec /app/tasn1_version",
+      "exec /app/tasn1_Test_strings",
+      "exec /app/tasn1_Test_errors",
+      "exec /app/tasn1_object-id-encoding"
+    ],
+    "command_actions": {
+      "exec /app/tasn1_witness": [
+        {
+          "wait_marker": "[EXEC] /app/tasn1_witness returned code=0",
+          "timeout": 60
+        }
+      ],
+      "exec /app/tasn1_version": [
+        {
+          "wait_marker": "[EXEC] /app/tasn1_version returned code=0",
+          "timeout": 60
+        }
+      ],
+      "exec /app/tasn1_Test_strings": [
+        {
+          "wait_marker": "[EXEC] /app/tasn1_Test_strings returned code=0",
+          "timeout": 60
+        }
+      ],
+      "exec /app/tasn1_Test_errors": [
+        {
+          "wait_marker": "[EXEC] /app/tasn1_Test_errors returned code=0",
+          "timeout": 60
+        }
+      ],
+      "exec /app/tasn1_object-id-encoding": [
+        {
+          "wait_marker": "[EXEC] /app/tasn1_object-id-encoding returned code=0",
+          "timeout": 60
+        }
+      ]
+    }
+  },
+  "required": [
+    "[TERM-007] Starting main loop",
+    "TASN1_PASS version=4.21.0 der=04036400ff truncated=rejected",
+    "[EXEC] /app/tasn1_witness returned code=0",
+    "[EXEC] /app/tasn1_version returned code=0",
+    "[EXEC] /app/tasn1_Test_strings returned code=0",
+    "[EXEC] /app/tasn1_Test_errors returned code=0",
+    "[EXEC] /app/tasn1_object-id-encoding returned code=0",
+    "[PROCESS-RUN] VFS handles clean"
+  ],
+  "forbidden": [
+    "[PANIC]",
+    "[USER-FAULT]",
+    "TASN1_FAIL"
+  ]
+}

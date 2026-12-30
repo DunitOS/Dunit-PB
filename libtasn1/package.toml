@@ -1,0 +1,20 @@
+format = 1
+name = "libtasn1"
+version = "4.21.0"
+description = "Native static GNU ASN.1 and DER library with C headers and pkg-config metadata"
+license = "LGPL-2.1-or-later"
+package_type = "library"
+commands = []
+artifacts = ["system/lib/libtasn1.a", "system/include/libtasn1.h", "system/lib/pkgconfig/libtasn1.pc", "system/share/licenses/libtasn1"]
+
+[source]
+kind = "archive"
+url = "https://ftp.gnu.org/gnu/libtasn1/libtasn1-4.21.0.tar.gz"
+sha256 = "1d8a444a223cc5464240777346e125de51d8e6abf0b8bac742ac84609167dc87"
+
+[build]
+mode = "musl-static"
+script = "build.sh"
+host_dependencies = ["curl", "tar", "gzip", "patch", "make", "gcc", "binutils", "coreutils", "pkg-config"]
+target_dependencies = []
+targets = ["x86_64"]

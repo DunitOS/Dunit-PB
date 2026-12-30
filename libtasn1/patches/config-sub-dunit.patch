@@ -1,0 +1,6 @@
+--- a/build-aux/config.sub
++++ b/build-aux/config.sub
+@@ -2006 +2006,2 @@
+-	| drops* \
++	| drops* \
++	| dunit* \

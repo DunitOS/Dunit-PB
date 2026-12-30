@@ -1,0 +1,129 @@
+{
+  "format": 1,
+  "package": "libtasn1",
+  "version": "4.21.0",
+  "target": "x86_64",
+  "mode": "musl-static",
+  "source_url": "https://ftp.gnu.org/gnu/libtasn1/libtasn1-4.21.0.tar.gz",
+  "source_archive": {
+    "bytes": 1816537,
+    "sha256": "1d8a444a223cc5464240777346e125de51d8e6abf0b8bac742ac84609167dc87"
+  },
+  "checksum_provenance": "SHA-256 matches publisher checksum in GNU release announcement; no signature claim.",
+  "config_sub_patch_sha256": "e22de3477efea4140b46b74fb0412ae9045f171ba3a1a6af2862bebe1ddb0b3b",
+  "patched_config_sub_sha256": "a45a42e183733a6dc187491ee098b083d8ed5e325506a00fcbf0d77b79cde73b",
+  "os_revision": "734d401529847a450d260bd95e20eb71a627680f",
+  "musl_revision": "cd16d84424a4ee360659853b979c895868b6ecfe",
+  "sdk_source_compiler_fingerprint": "f4ceb1d0d1432cd662abe1675a2758704e97062a9c098bc66da763582fa47673",
+  "musl_libc_a_sha256": "4c018503f82c25b84898206260c2347ff4b5e54f61a284d550953e2e30b3a138",
+  "toolchain": {
+    "compiler": "GCC 14.2.0 (Debian 14.2.0-19), SDK dunit-cc through tools/dunit-native-cc; x86-64 baseline",
+    "native_cc_sha256": "ec820144e3d218d31b9d6230dac7c2ccb510d57ef54f899a260c7bc0899ed88a",
+    "sdk_cc_sha256": "57ae6db6d3ccd89ac83403fca4ce9cea41cbb9d65acf09a55b34158661513932",
+    "linker": "GNU ld 2.44 (package); Dunit SDK CRT and libc",
+    "build_triplet": "x86_64-pc-linux-gnu",
+    "target_triplet": "x86_64-unknown-dunit",
+    "build_script_sha256": "57d294f49f70dd82d50771e61d3b0e10c81459abf0f8b33a3f0fed7a64e39996"
+  },
+  "reproducibility": {
+    "two_clean_private_builds": true,
+    "archive1": {
+      "bytes": 138962,
+      "sha256": "930e363bd47050f96a8e6091380c44c9d8be0ff5a3447c5975713b46a317855f"
+    },
+    "archive2": {
+      "bytes": 138962,
+      "sha256": "930e363bd47050f96a8e6091380c44c9d8be0ff5a3447c5975713b46a317855f"
+    },
+    "archive_cmp": "identical",
+    "entire_stages_compared": "all five installed files identical",
+    "archive_members": "14 ELF64 little-endian x86-64 relocatable objects",
+    "whole_archive_pic_probe": "Link-only against Dunit sysroot: shared link with --no-undefined succeeds, no TEXTREL. No DSO runtime claim."
+  },
+  "stage": {
+    "system/include/libtasn1.h": {
+      "bytes": 18034,
+      "sha256": "bc559605c9937a397057cbdac3c8237b46fab0d75bb0b73d09e4cd28917bceab"
+    },
+    "system/lib/libtasn1.a": {
+      "bytes": 138962,
+      "sha256": "930e363bd47050f96a8e6091380c44c9d8be0ff5a3447c5975713b46a317855f"
+    },
+    "system/lib/pkgconfig/libtasn1.pc": {
+      "bytes": 1032,
+      "sha256": "9c64fa7b9674caac0a401b3186641a7809a88e820f4e0f847315d42148d53367"
+    },
+    "system/share/licenses/libtasn1/AUTHORS": {
+      "bytes": 456,
+      "sha256": "34384e8860c713e31e9339a5d4eb0727a9a93d2a5bb74b36053d9a66920bff9e"
+    },
+    "system/share/licenses/libtasn1/COPYING.LESSERv2": {
+      "bytes": 26419,
+      "sha256": "20e50fe7aae3e56378ebf0417d9de904f55a0e61e4df315333e632a4d3555d95"
+    }
+  },
+  "guest": {
+    "profile": "development Minimal BIOS/TCG; x86_64, 512 MiB, QEMU 10.0.13",
+    "runner": "dunit-os/tools/qemu_test.py",
+    "harness_exit": 0,
+    "markers_sha256": "813c19fb5b7d96ff202a23de942c90f6942948088f8f2555bb38f2d024c01689",
+    "required_markers": 8,
+    "forbidden_markers_seen": 0,
+    "witness_output": "TASN1_PASS version=4.21.0 der=04036400ff truncated=rejected",
+    "tests": {
+      "tasn1_witness": {
+        "bytes": 101848,
+        "sha256": "d11cb261add006ba24fc7173bc76087b2348572ceee9d15784cbebe94ed7ba42",
+        "observed_exit": 0,
+        "vfs_handles_clean": true,
+        "brk_sentinel_count": 0
+      },
+      "tasn1_version": {
+        "bytes": 50392,
+        "sha256": "b1c21680979e16ea4f2828327dc34e5cad06d73f14d019880f3cc5d8a8be63be",
+        "observed_exit": 0,
+        "vfs_handles_clean": true,
+        "brk_sentinel_count": 0
+      },
+      "tasn1_Test_strings": {
+        "bytes": 105672,
+        "sha256": "a23b5c203236284f9efa38410fa8a7d44f05931b4978821a3a93e045cfb42c69",
+        "observed_exit": 0,
+        "vfs_handles_clean": true,
+        "brk_sentinel_count": 2
+      },
+      "tasn1_Test_errors": {
+        "bytes": 49632,
+        "sha256": "3cba53c7409bc205aee21ebff871fb51af6bc86ad66a76975727097313450995",
+        "observed_exit": 0,
+        "vfs_handles_clean": true,
+        "brk_sentinel_count": 0
+      },
+      "tasn1_object-id-encoding": {
+        "bytes": 105648,
+        "sha256": "5f2ee1dd1ff401aebfc8df2efddf7c7eba7b6e0190a50f20fd20d36ee5e91741",
+        "observed_exit": 0,
+        "vfs_handles_clean": true,
+        "brk_sentinel_count": 2
+      }
+    },
+    "tools_check_userspace_elf": "all five static ET_EXEC accepted; four LOAD segments each",
+    "overlay_validation": "Each ELF extracted from actual boot ISO matched its input byte for byte.",
+    "kernel_sha256": "f1cf5e92590a8dbf92f797f0dabe318a977e669ba981b128b1e933c8cd8361e2",
+    "iso_sha256": "b407ba4e58e02007442f42d8f2eb509cdf591eae863434ee274805e853ce11c9",
+    "root_archive_sha256": "1d63c815b2d519f41e4d7541ff17844f2adab1ff86e5fc9f41f098e70073ec15",
+    "serial_qemu_full": {
+      "bytes": 5969,
+      "sha256": "7e5ef7ef3b15131c3ede8cd77ccc3f97788366bfe6e747dc0bd1ac68b6223a06"
+    }
+  },
+  "diagnostics": [
+    "Four invalid syscall diagnostics 1145307140 (0x44440004; __NR_brk sentinel in the pinned Dunit musl). Two each in Test_strings and object-id-encoding; both completed. No syscall or fallback was added by this recipe.",
+    "Kernel printed compatibility-only AT_RANDOM once; no trusted stack entropy claimed.",
+    "Eight upstream GCC declaration/analyzer warnings in the reference build. Configure warns about unprefixed cross tools and missing gtk-doc for make dist. Warnings were not suppressed."
+  ],
+  "limits": [
+    "Library-only, static/PIC, x86-64. No shared-library runtime, upstream CLI, full upstream test suite, hostile-input qualification, TLS or WebKit runtime demonstrated.",
+    "Earlier reported 155378-byte archive was not supplied; not identified as, or byte-compared with, these builds."
+  ]
+}
