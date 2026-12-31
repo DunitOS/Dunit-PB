@@ -4,7 +4,7 @@ version = "3.55.0"
 description = "Native SQLite command line and static embedded SQL library for DunitOS"
 license = "blessing"
 commands = ["sqlite3"]
-artifacts = ["app/sqlite3", "system/lib/libsqlite3.a", "system/include/sqlite3.h", "system/include/sqlite3ext.h", "system/share/licenses/sqlite/README.txt", "system/share/licenses/sqlite/LICENSE"]
+artifacts = ["app/sqlite3", "system/lib/libsqlite3.a", "system/include/sqlite3.h", "system/include/sqlite3ext.h", "system/lib/pkgconfig/sqlite3.pc", "system/share/licenses/sqlite/README.txt", "system/share/licenses/sqlite/LICENSE"]
 
 [source]
 kind = "archive"

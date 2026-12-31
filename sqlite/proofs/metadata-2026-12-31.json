@@ -1,0 +1,34 @@
+{
+  "build_exit": 0,
+  "date": "2026-12-31",
+  "exact_all_previous_outputs_match": true,
+  "format": 1,
+  "historical_sysroot_libc_sha256": "4c018503f82c25b84898206260c2347ff4b5e54f61a284d550953e2e30b3a138",
+  "limitation": "No new runtime test: this metadata-only change preserves byte-identical prior package outputs. The historical x86_64 runtime receipt remains as originally qualified.",
+  "scope": "SQLite 3.55.0 static archive pkg-config metadata only; previous native memory witness unchanged; no file database support claim.",
+  "source_tar_sha256": "1d9c4569215c99f8e8e1c4a8aa405a89105de45bb1ce010a6bfba9dfa74049e8",
+  "staged_artifacts": {
+    "app/sqlite3": "bc5244e4c1f195dc519e352b96afffbb3380934198bda624d6cfc1e4415ac465",
+    "system/include/sqlite3.h": "40f64c4288bb9ec835d5f8926bfcbb610e715af625d4041a4d82beaaa3945ed6",
+    "system/include/sqlite3ext.h": "48963abfefb41ac329ef9d706acb5eadba952a99a748285c9ded6b5e0942721b",
+    "system/lib/libsqlite3.a": "12f48dd58e6c5097bfea49a0710cdaad50a5e18f1183d1c104da5e988364d1ac",
+    "system/lib/pkgconfig/sqlite3.pc": "2ad5e1d13f202b4e8956b595e3c2d4f72c3adf7431a758a54a0a10705bbb7b36",
+    "system/share/licenses/sqlite/LICENSE": "6e8ef07d41500027908f8c75237e87683f3845f4004319c2ece1f227949a4cb2",
+    "system/share/licenses/sqlite/README.txt": "6c2c52310aebc296b779d1d4f2094566394f7c184bd7e53f1d7346492528ffb7"
+  },
+  "status": "passed",
+  "target_libversion_link_probe": {
+    "elf_sha256": "a2e6b3157f3added586522d824a49926c746d9e404949e68698431dca843edba",
+    "guest_run": false,
+    "native_elf_verified": true,
+    "source_sha256": "ed90f77caa506de6eb73fe79c37e88eb56680e272b4f584f45cf827952b7fde0"
+  },
+  "target_pkg_config": {
+    "cflags": "-I<target-root>/system/include",
+    "environment": "PKG_CONFIG_PATH empty, PKG_CONFIG_LIBDIR target system/lib/pkgconfig, PKG_CONFIG_SYSROOT_DIR target root",
+    "libs_static": "-L<target-root>/system/lib -lsqlite3 -lm -pthread",
+    "name": "sqlite3",
+    "version": "3.55.0"
+  },
+  "upstream_pc_template_sha256": "c5467367b8b16ba116960c97f7120a6e3ef88896617afc2d4db44faeac574cad"
+}

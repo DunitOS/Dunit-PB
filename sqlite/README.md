@@ -41,3 +41,13 @@ See [x86_64 receipt](proofs/x86_64.json). Tests are opt-in private
 fixtures, not installed program payload. The memory CLI witness passes
 multiple normal SQL arguments of at most 128 bytes each, honoring the
 existing native SpawnArgs contract.
+
+The package also stages `system/lib/pkgconfig/sqlite3.pc`, generated from the
+exact upstream release template with the actual native static configuration
+(`/system` prefix, `-lsqlite3`, private `-lm -pthread`; no optional zlib,
+dlopen or ICU linkage). This metadata names the same real archive/header;
+it does not enable any additional SQLite feature or change the prior native
+in-memory qualification. Use a target-only pkg-config root rather than host
+SQLite metadata when consuming the library.
+
+See [metadata-only exact rebuild receipt](proofs/metadata-2026-12-31.json).

@@ -51,10 +51,29 @@ flags='-O2 -D_FILE_OFFSET_BITS=64 -ffunction-sections -fdata-sections -DSQLITE_T
 "$DUNIT_SYSROOT/bin/x86_64-dunit-ar" rcsD libsqlite3.a sqlite3.o
 # shellcheck disable=SC2086
 "$work/target-cc" $flags shell.c libsqlite3.a -pthread -lm -Wl,--gc-sections -o sqlite3
-install -d "$DESTDIR/app" "$DESTDIR/system/lib" "$DESTDIR/system/include" "$DESTDIR/system/share/licenses/sqlite"
+install -d "$DESTDIR/app" "$DESTDIR/system/lib/pkgconfig" "$DESTDIR/system/include" "$DESTDIR/system/share/licenses/sqlite"
 install -m 755 sqlite3 "$DESTDIR/app/sqlite3"
 install -m 644 libsqlite3.a "$DESTDIR/system/lib/libsqlite3.a"
 install -m 644 sqlite3.h sqlite3ext.h "$DESTDIR/system/include/"
+# Generate the upstream pkg-config template for the actual native static
+# configuration above: math and pthread, no optional zlib/dlopen/ICU link.
+python3 - sqlite3.pc.in "$DESTDIR/system/lib/pkgconfig/sqlite3.pc" <<'PC'
+import sys
+from pathlib import Path
+text = Path(sys.argv[1]).read_text()
+values = {"@prefix@": "/system", "@exec_prefix@": "${prefix}",
+          "@libdir@": "${exec_prefix}/lib", "@includedir@": "${prefix}/include",
+          "@PACKAGE_VERSION@": "3.55.0", "@LDFLAGS_MATH@": "-lm",
+          "@LDFLAGS_ZLIB@": "", "@LDFLAGS_DLOPEN@": "",
+          "@LDFLAGS_PTHREAD@": "-pthread", "@LDFLAGS_ICU@": ""}
+for key, value in values.items():
+    if text.count(key) != 1:
+        raise ValueError(f"unexpected SQLite upstream pc template: {key}")
+    text = text.replace(key, value)
+if "@" in text:
+    raise ValueError("unexpanded SQLite upstream pc template variable")
+Path(sys.argv[2]).write_text("\n".join(line.rstrip() for line in text.splitlines()) + "\n")
+PC
 install -m 644 README.txt "$DESTDIR/system/share/licenses/sqlite/README.txt"
 # Preserve the original public-domain dedication from the upstream header.
 sed -n '2,9p' sqlite3.h > "$work/LICENSE"
