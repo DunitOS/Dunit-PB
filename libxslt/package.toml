@@ -1,0 +1,20 @@
+format = 1
+name = "libxslt"
+version = "1.1.45"
+description = "Native static XSLT and EXSLT transformation libraries"
+license = "MIT"
+package_type = "library"
+commands = []
+artifacts = ["system/lib/libxslt.a", "system/lib/libexslt.a", "system/lib/pkgconfig/libxslt.pc", "system/lib/pkgconfig/libexslt.pc", "system/lib/cmake/libxslt-1.1.45/libxslt-config.cmake", "system/include/libxslt/transform.h", "system/include/libxslt/security.h", "system/include/libexslt/exslt.h", "system/share/licenses/libxslt/Copyright"]
+
+[source]
+kind = "archive"
+url = "https://download.gnome.org/sources/libxslt/1.1/libxslt-1.1.45.tar.xz"
+sha256 = "9acfe68419c4d06a45c550321b3212762d92f41465062ca4ea19e632ee5d216e"
+
+[build]
+mode = "musl-static"
+script = "build.sh"
+host_dependencies = ["bash", "curl", "tar", "xz", "cmake", "ninja", "coreutils", "pkg-config", "binutils", "clang", "lld"]
+target_dependencies = ["libxml2", "zlib"]
+targets = ["x86_64"]

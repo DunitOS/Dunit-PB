@@ -1,0 +1,16 @@
+Native x86-64 Dunit QEMU, 256 MiB, NIC none
+Booted: True
+Result: OK (completed)
+Exit: 0
+[EXEC] loading /app/xslt-witness
+[ENTROPY] AT_RANDOM compatibility-only; no trusted stack entropy
+[ELF-TEST] userspace app started
+[SYSCALL] invalid syscall number: 1145307140
+[SYSCALL] invalid syscall number: 1145307140
+[STDOUT] XSLT_NATIVE_SORT_UTF8_PASS
+[STDOUT] 
+[STDOUT] EXSLT_NATIVE_NODESET_PASS
+[PROCESS-RUN] exited pid=2 code=0
+[EXEC] /app/xslt-witness returned code=0
+[PROCESS-RUN] VFS handles clean
+root@dunit:~#

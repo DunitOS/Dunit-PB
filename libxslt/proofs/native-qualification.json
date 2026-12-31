@@ -1,0 +1,52 @@
+{
+  "artifacts": {
+    "libexslt": {
+      "bytes": 138498,
+      "native_elf64_x86_64_et_rel_members": 10,
+      "sha256": "cc37beb8ff2e58744d7115e52d679d6b0889f73a534ad87114fc98ed0ba16dba",
+      "two_builds_byte_identical": true
+    },
+    "libxslt": {
+      "bytes": 417378,
+      "native_elf64_x86_64_et_rel_members": 19,
+      "sha256": "1bebdadf2468da596b5f5e60c8ac1fb27ad2fa305b329f5d9a889a7c51c8a9ca",
+      "two_builds_byte_identical": true
+    }
+  },
+  "kernel_sha256": "727a66de290257591fc9731113889fb308255731cc53627df7d97ab53ab779cd",
+  "libxml2": "2.15.4",
+  "libxml2_archive_sha256": "da7492aeaa196df20037efb28c1ed9526ef8894e6260d79762797b4f879bb738",
+  "native_replay": [
+    {
+      "booted": true,
+      "command_serial": "[EXEC] loading /app/xslt-witness\n[ENTROPY] AT_RANDOM compatibility-only; no trusted stack entropy\n[ELF-TEST] userspace app started\n[SYSCALL] invalid syscall number: 1145307140\n[SYSCALL] invalid syscall number: 1145307140\n[STDOUT] XSLT_NATIVE_SORT_UTF8_PASS\n[STDOUT] \n[STDOUT] EXSLT_NATIVE_NODESET_PASS\n[PROCESS-RUN] exited pid=2 code=0\n[EXEC] /app/xslt-witness returned code=0\n[PROCESS-RUN] VFS handles clean\nroot@dunit:~#",
+      "exit_code": 0,
+      "forbidden_hits": [],
+      "index": 1,
+      "markers_checked": true,
+      "missing_markers": [],
+      "qemu_result": "completed",
+      "witness_bytes": 1827344,
+      "witness_sha256": "197daea708947f7e40c68b0f5a1303a6558dd3c1f03105a3d579d498c0a01201"
+    },
+    {
+      "booted": true,
+      "command_serial": "[EXEC] loading /app/xslt-witness\n[ENTROPY] AT_RANDOM compatibility-only; no trusted stack entropy\n[ELF-TEST] userspace app started\n[SYSCALL] invalid syscall number: 1145307140\n[SYSCALL] invalid syscall number: 1145307140\n[STDOUT] XSLT_NATIVE_SORT_UTF8_PASS\n[STDOUT] \n[STDOUT] EXSLT_NATIVE_NODESET_PASS\n[PROCESS-RUN] exited pid=2 code=0\n[EXEC] /app/xslt-witness returned code=0\n[PROCESS-RUN] VFS handles clean\nroot@dunit:~#",
+      "exit_code": 0,
+      "forbidden_hits": [],
+      "index": 2,
+      "markers_checked": true,
+      "missing_markers": [],
+      "qemu_result": "completed",
+      "witness_bytes": 1827344,
+      "witness_sha256": "197daea708947f7e40c68b0f5a1303a6558dd3c1f03105a3d579d498c0a01201"
+    }
+  ],
+  "qemu_memory_mib": 256,
+  "qemu_nic": "none",
+  "scope": "trusted generated in-memory XSLT/EXSLT, exact text only, not complete WPE",
+  "source": "https://download.gnome.org/sources/libxslt/1.1/libxslt-1.1.45.tar.xz",
+  "source_sha256": "9acfe68419c4d06a45c550321b3212762d92f41465062ca4ea19e632ee5d216e",
+  "toolchain": "Clang 23.1.5 x86_64-unknown-dunit, native static freestanding sysroot wrapper with actual target link probes",
+  "zlib_archive_sha256": "16eb40b0363fbf80da187a3a8b937e664e88a0ec345ec73c38612c8689828209"
+}
