@@ -1,0 +1,23 @@
+{
+  "description": "Native static libgpg-error 1.62 explicit upstream static/non-weak POSIX lock profile; actual two pthread contention/trylock/join through genuine gpgrt API, not WebKit or cancellation support.",
+  "run": {
+    "config": "limine_sdk_terminal.conf",
+    "cmd": ["exec /app/gpgrt_lock_witness"],
+    "command_actions": {
+      "exec /app/gpgrt_lock_witness": [
+        {"wait_marker": "DUNIT_GPGLCK actual native direct mutex init/lock/busy/unlock/destroy"},
+        {"wait_marker": "DUNIT_GPGLCK_PASS actual gpgrt busy=32787 blocked-until-release shared=25252525 two-threads-joined"},
+        {"wait_marker": "[EXEC] /app/gpgrt_lock_witness returned code=0"},
+        {"wait_marker": "[PROCESS-RUN] VFS handles clean"}
+      ]
+    }
+  },
+  "required": [
+    "[TERM-007] Starting main loop",
+    "DUNIT_GPGLCK actual native direct mutex init/lock/busy/unlock/destroy",
+    "DUNIT_GPGLCK_PASS actual gpgrt busy=32787 blocked-until-release shared=25252525 two-threads-joined",
+    "[EXEC] /app/gpgrt_lock_witness returned code=0",
+    "[PROCESS-RUN] VFS handles clean"
+  ],
+  "forbidden": ["[PANIC]", "DUNIT_GPGLCK_FAIL", {"marker": "[USER-FAULT]", "after": "[TERM-007] Starting main loop"}]
+}

@@ -1,0 +1,3 @@
+old-weak-negative e49e5908dbda3dc23ade502f91b6f05299c07482f74bd41bac631181a6167e7f file-backed GOT[0x233390]=0x0 no-op branch if 0; real mutex branch otherwise
+old-force-provider 75b3df2a947c229d62e77a27be455b74d07743945be0cde99b7de56723befb44 file-backed GOT[0x233388]=0x22fd00 no-op branch if 0; real mutex branch otherwise
+Metadata/instruction audit only. Neither old candidate was launched by this witness; old weak ELF fails official static checker.

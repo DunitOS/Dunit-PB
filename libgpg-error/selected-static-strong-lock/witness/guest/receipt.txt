@@ -1,0 +1,29 @@
+Corrected native libgpg-error 1.62 explicit upstream static/non-weak POSIX lock profile; actual native mutex and two pthread contention/trylock/join through genuine gpgrt API. Not cancellation, crypto, WPE or browser qualification.
+OS 821d808d5701a4f0cd996497fe7c384cfc6aa225
+ISO SHA256 3a82616923c6ac1bebbc85f6fe657e6f62599acacaa7b24f147fbff58da18dd8 bytes 76419072
+Live archive 434731 9f438f1aa2bdc0d30fe1908c552a81ea0121be1eaba228cec5350a96830234cb 7 entries
+Kernel 4997728 77d4868ee278825228198bf43b0bd8a1735fb07f1a959fcb6c2a580bd9ebd3af
+/app/gpgrt_lock_witness 262160 99a0dd1c71561bc97b7e2c789f9f0db32a3f02d3ff68bd0a144e3e7908a7cb63 EXACT MATCH
+Harness exit: 0 Serial SHA256 eeef0f9cc2fecdd57dfb4a308e2c262e7360de9132389ad7affe9fcfe2e9c06c Missing [] Forbidden []
+Marker file SHA d44306f9b0ed423b94703ddfcf29a986da50f7f2df37cdaa6f1ac9db3837930a required 5 forbidden 3
+Actual native threads ready/exited/joined same tids/one pid: [('3', '2'), ('4', '2')] [('3', '2'), ('4', '2')] ['3', '4']
+[EXEC] loading /app/gpgrt_lock_witness
+[ENTROPY] AT_RANDOM compatibility-only; no trusted stack entropy
+[STDOUT] DUNIT_GPGLCK actual native direct mutex init/lock/busy/unlock/destroy
+[THREAD] ready tid=3 pid=2
+[THREAD] ready tid=4 pid=2
+[THREAD] exited tid=3 pid=2 code=0
+[THREAD] exited tid=4 pid=2 code=0
+[THREAD] joined tid=3 kind=0 code=0
+[THREAD] joined tid=4 kind=0 code=0
+[STDOUT] DUNIT_GPGLCK_PASS actual gpgrt busy=32787 blocked-until-release shared=25252525 two-threads-joined
+[PROCESS-RUN] exited pid=2 code=0
+[EXEC] /app/gpgrt_lock_witness returned code=0
+[PROCESS-RUN] VFS handles clean
+99a0dd1c71561bc97b7e2c789f9f0db32a3f02d3ff68bd0a144e3e7908a7cb63  DUNITOS_ROOT/.browser-work/qemu-gpg-lock-corrected-native/overlay/app/gpgrt_lock_witness
+d44306f9b0ed423b94703ddfcf29a986da50f7f2df37cdaa6f1ac9db3837930a  DUNITOS_ROOT/.browser-work/qemu-gpg-lock-corrected-native/markers.json
+33200ffdecd7ea356cc702695b46d878c70ab7c6ebd6eec3ded3752c07dc48c8  DUNITOS_ROOT/.browser-work/sdk/gpg-lock-witness/corrected-native/libgpg-error.a
+5aed434830fed982cd9cd2f350daf8a76ba7b35feb81830387d4253ed9692269  DUNITOS_ROOT/.browser-work/sdk/gpg-lock-witness/corrected-native/gpgrt-lock-witness.map
+d16e7ab131b20e1a0d403978aa3cc111ffdf4378564f4fc7dd023e6de35545ab  DUNITOS_ROOT/.browser-work/sdk/gpg-lock-witness/corrected-native/../gpgrt-lock-witness.c
+
+No trusted entropy requested; no TLS/crypto/cancellation qualification. Correction uses real strong POSIX mutex providers and no -u injection; old invalid weak ET_EXEC deliberately not executed.

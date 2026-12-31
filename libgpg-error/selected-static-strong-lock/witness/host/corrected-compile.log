@@ -1,0 +1,14 @@
+clang version 23.1.5 (https://github.com/llvm/llvm-project 392dfff97d29b59d77e5cac6d4b6ef2585fe7117)
+Target: x86_64-unknown-dunit
+Thread model: posix
+InstalledDir: DUNITOS_ROOT/.browser-work/sdk/llvm-host/llvm/LLVM-23.1.5-Linux-X64/bin
+ (in-process)
+ "DUNITOS_ROOT/.browser-work/sdk/llvm-host/llvm/LLVM-23.1.5-Linux-X64/bin/clang-23" -cc1 -triple x86_64-unknown-dunit -O2 -emit-obj -disable-free -clear-ast-before-backend -disable-llvm-verifier -discard-value-names -main-file-name gpgrt-lock-witness.c -mrelocation-model pic -pic-level 2 -fhalf-no-semantic-interposition -mframe-pointer=all -fmath-errno -ffp-contract=on -fno-rounding-math -mconstructor-aliases -funwind-tables=2 -target-cpu x86-64 -tune-cpu generic -debugger-tuning=gdb -fdebug-compilation-dir=DUNITOS_ROOT -v -ffunction-sections -fdata-sections -fcoverage-compilation-dir=DUNITOS_ROOT -nostdsysteminc -nobuiltininc -resource-dir DUNITOS_ROOT/.browser-work/sdk/llvm-host/llvm/LLVM-23.1.5-Linux-X64/lib/clang/23 -isystem DUNITOS_ROOT/.browser-work/sdk/sysroot-strict-sdk/include -isystem DUNITOS_ROOT/.browser-work/sdk/llvm-host/llvm/LLVM-23.1.5-Linux-X64/lib/clang/23/include -D __DUNIT__=1 -D _GNU_SOURCE -I DUNITOS_ROOT/.browser-work/sdk/webkit-native-work/native-abi-include -I DUNITOS_ROOT/.browser-work/sdk/gpg-error-selected-strong-lock-candidate/stage/system/include -isysroot DUNITOS_ROOT/.browser-work/sdk/sysroot-strict-sdk -Wall -Wextra -Werror -std=c17 -ferror-limit 19 -fgnuc-version=4.2.1 -fskip-odr-check-in-gmf -fno-color-diagnostics -vectorize-loops -vectorize-slp -faddrsig -fdwarf2-cfi-asm -o DUNITOS_ROOT/.browser-work/sdk/gpg-lock-witness/corrected-native/gpgrt-lock-witness.o -x c DUNITOS_ROOT/.browser-work/sdk/gpg-lock-witness/gpgrt-lock-witness.c
+clang -cc1 version 23.1.5 based upon LLVM 23.1.5 default target x86_64-unknown-linux-gnu
+#include "..." search starts here:
+#include <...> search starts here:
+ DUNITOS_ROOT/.browser-work/sdk/webkit-native-work/native-abi-include
+ DUNITOS_ROOT/.browser-work/sdk/gpg-error-selected-strong-lock-candidate/stage/system/include
+ DUNITOS_ROOT/.browser-work/sdk/sysroot-strict-sdk/include
+ DUNITOS_ROOT/.browser-work/sdk/llvm-host/llvm/LLVM-23.1.5-Linux-X64/lib/clang/23/include
+End of search list.

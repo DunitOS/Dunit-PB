@@ -1,0 +1,49 @@
+{
+  "actual_object_sha256": "418ae038d1323c59e68e0820357c74e1dee1f3a21040f5ef8ed8f57040d5f5cc",
+  "corrected": {
+    "actual_fresh_replay_exact_elf": true,
+    "elf_bytes": 262160,
+    "elf_sha256": "99a0dd1c71561bc97b7e2c789f9f0db32a3f02d3ff68bd0a144e3e7908a7cb63",
+    "guest_execution": {
+      "archive_sha256": "9f438f1aa2bdc0d30fe1908c552a81ea0121be1eaba228cec5350a96830234cb",
+      "busy_code": 32787,
+      "embedded_elf_exact": true,
+      "entropy": "AT_RANDOM compatibility-only, no trusted entropy required",
+      "forbidden_hits": 0,
+      "guest_exit": 0,
+      "harness_exit": 0,
+      "iso_sha256": "3a82616923c6ac1bebbc85f6fe657e6f62599acacaa7b24f147fbff58da18dd8",
+      "kernel_sha256": "77d4868ee278825228198bf43b0bd8a1735fb07f1a959fcb6c2a580bd9ebd3af",
+      "marker_sha256": "d44306f9b0ed423b94703ddfcf29a986da50f7f2df37cdaa6f1ac9db3837930a",
+      "pid": 2,
+      "raw_serial_sha256": "eeef0f9cc2fecdd57dfb4a308e2c262e7360de9132389ad7affe9fcfe2e9c06c",
+      "required_passed": 5,
+      "sentinel": "25252525",
+      "tested": true,
+      "threads": [
+        3,
+        4
+      ],
+      "vfs_clean": true
+    },
+    "host_checker_pass": true,
+    "kernel_phdr_oracle_load_bytes": 221184,
+    "map_sha256": "5aed434830fed982cd9cd2f350daf8a76ba7b35feb81830387d4253ed9692269"
+  },
+  "corrected_archive_sha256": "33200ffdecd7ea356cc702695b46d878c70ab7c6ebd6eec3ded3752c07dc48c8",
+  "format": 1,
+  "old_force_metadata_only": {
+    "actual_file_got_value": "0x22fd00",
+    "elf_sha256": "75b3df2a947c229d62e77a27be455b74d07743945be0cde99b7de56723befb44",
+    "guest_tested": false
+  },
+  "old_pic_archive_sha256": "e2d3e146ca0dbdaf707b913796ed784c8b9bf12bde52452065c7549fdb4cf4c4",
+  "old_weak_rejected": {
+    "actual_file_got_value": 0,
+    "elf_sha256": "e49e5908dbda3dc23ade502f91b6f05299c07482f74bd41bac631181a6167e7f",
+    "guest_tested": false
+  },
+  "original_source_sha256": "d83366a8b18ed79fcd8225bf5711bf7091edde40728b6a490b8ad0a7c012efd7",
+  "scope": "selected static actual native gpgrt mutex contention only, no cancellation/crypto/WPE/browser claim",
+  "witness_source_sha256": "d16e7ab131b20e1a0d403978aa3cc111ffdf4378564f4fc7dd023e6de35545ab"
+}

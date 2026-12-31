@@ -1,0 +1,11 @@
+DUNITOS_ROOT/.browser-work/sdk/gpg-lock-witness/corrected-native/libgpg-error.a:libgpg_error_la-posix-lock.o:                  U _gpg_err_code_from_errno
+DUNITOS_ROOT/.browser-work/sdk/gpg-lock-witness/corrected-native/libgpg-error.a:libgpg_error_la-posix-lock.o:                  U _gpgrt_abort
+DUNITOS_ROOT/.browser-work/sdk/gpg-lock-witness/corrected-native/libgpg-error.a:libgpg_error_la-posix-lock.o:                  U _gpgrt_post_syscall
+DUNITOS_ROOT/.browser-work/sdk/gpg-lock-witness/corrected-native/libgpg-error.a:libgpg_error_la-posix-lock.o:                  U _gpgrt_pre_syscall
+DUNITOS_ROOT/.browser-work/sdk/gpg-lock-witness/corrected-native/libgpg-error.a:libgpg_error_la-posix-lock.o:                  U fwrite
+DUNITOS_ROOT/.browser-work/sdk/gpg-lock-witness/corrected-native/libgpg-error.a:libgpg_error_la-posix-lock.o:                  U pthread_mutex_destroy
+DUNITOS_ROOT/.browser-work/sdk/gpg-lock-witness/corrected-native/libgpg-error.a:libgpg_error_la-posix-lock.o:                  U pthread_mutex_init
+DUNITOS_ROOT/.browser-work/sdk/gpg-lock-witness/corrected-native/libgpg-error.a:libgpg_error_la-posix-lock.o:                  U pthread_mutex_lock
+DUNITOS_ROOT/.browser-work/sdk/gpg-lock-witness/corrected-native/libgpg-error.a:libgpg_error_la-posix-lock.o:                  U pthread_mutex_trylock
+DUNITOS_ROOT/.browser-work/sdk/gpg-lock-witness/corrected-native/libgpg-error.a:libgpg_error_la-posix-lock.o:                  U pthread_mutex_unlock
+DUNITOS_ROOT/.browser-work/sdk/gpg-lock-witness/corrected-native/libgpg-error.a:libgpg_error_la-posix-lock.o:                  U stderr

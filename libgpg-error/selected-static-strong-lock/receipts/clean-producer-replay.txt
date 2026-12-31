@@ -1,0 +1,9 @@
+DUNITOS_ROOT/.browser-work/assembly/sources/libgpg-error-d83366a8b18e.archive: OK
+DUNITOS_ROOT/Dunit-PB/libgpg-error/source/target-cc: OK
+DUNITOS_ROOT/.browser-work/sdk/sysroot-strict-sdk/lib/libc.a: OK
+DUNITOS_ROOT/.browser-work/sdk/runtime/packages/builtins/libclang_rt.builtins-x86_64.a: OK
+82c0258212edc703d0a93514bd611f96ede3965fb411cca9bf7db9dd241d88b4  ./system/include/gpg-error.h
+82c0258212edc703d0a93514bd611f96ede3965fb411cca9bf7db9dd241d88b4  ./system/include/gpgrt.h
+33200ffdecd7ea356cc702695b46d878c70ab7c6ebd6eec3ded3752c07dc48c8  ./system/lib/libgpg-error.a
+c69860323972070ce70d023631de9fd723d369f6fd159e22c5e6a4adab37874f  ./system/lib/pkgconfig/gpg-error.pc
+a9bdde5616ecdd1e980b44f360600ee8783b1f99b8cc83a2beb163a0a390e861  ./system/share/licenses/libgpg-error/COPYING.LIB

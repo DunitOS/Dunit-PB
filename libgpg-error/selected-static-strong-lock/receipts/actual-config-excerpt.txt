@@ -1,0 +1,9 @@
+checking whether imported symbols can be declared weak... no
+checking whether POSIX threads API is available... yes
+checking for multithreading API to use... posix
+checking size of pthread_mutex_t... 40
+checking for sys/single_threaded.h... no
+#define SIZEOF_PTHREAD_MUTEX_T 40
+#define USE_POSIX_THREADS 1
+/* #undef USE_POSIX_THREADS_FROM_LIBC */
+/* #undef USE_POSIX_THREADS_WEAK */

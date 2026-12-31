@@ -1,0 +1,11 @@
+0000000000215a30 t _gpgrt_lock_destroy
+0000000000215880 t _gpgrt_lock_init
+00000000002158f0 t _gpgrt_lock_lock
+0000000000215970 t _gpgrt_lock_trylock
+00000000002159d0 t _gpgrt_lock_unlock
+000000000022fd00 T pthread_cancel
+0000000000230a93 T pthread_mutex_destroy
+0000000000230aae T pthread_mutex_init
+0000000000230acd W pthread_mutex_lock
+0000000000230e7d W pthread_mutex_trylock
+0000000000230e97 W pthread_mutex_unlock

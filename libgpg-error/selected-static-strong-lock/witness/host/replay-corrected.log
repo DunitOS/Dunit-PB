@@ -1,0 +1,31 @@
+DUNITOS_ROOT/.browser-work/sdk/gpg-lock-witness/gpgrt-lock-witness.c: OK
+DUNITOS_ROOT/.browser-work/sdk/gpg-error-selected-strong-lock-candidate/stage/system/lib/libgpg-error.a: OK
+DUNITOS_ROOT/.browser-work/sdk/gpg-error-selected-strong-lock-candidate/stage/system/include/gpg-error.h: OK
+DUNITOS_ROOT/.browser-work/sdk/gpg-error-selected-strong-lock-candidate/stage/system/include/gpgrt.h: OK
+DUNITOS_ROOT/.browser-work/sdk/sysroot-strict-sdk/lib/libc.a: OK
+DUNITOS_ROOT/.browser-work/sdk/sysroot-strict-sdk/lib/crt1.o: OK
+DUNITOS_ROOT/.browser-work/sdk/sysroot-strict-sdk/lib/crti.o: OK
+DUNITOS_ROOT/.browser-work/sdk/sysroot-strict-sdk/lib/crtn.o: OK
+DUNITOS_ROOT/.browser-work/sdk/runtime/packages/builtins/libclang_rt.builtins-x86_64.a: OK
+DUNITOS_ROOT/.browser-work/sdk/full-wpe-assembly-work/shared-toolchain/driver.py: OK
+DUNITOS_ROOT/.browser-work/sdk/llvm-host/llvm/LLVM-23.1.5-Linux-X64/bin/clang: OK
+DUNITOS_ROOT/.browser-work/sdk/llvm-host/llvm/LLVM-23.1.5-Linux-X64/bin/ld.lld: OK
+DUNITOS_ROOT/.browser-work/sdk/sysroot-strict-sdk/include/pthread.h: OK
+DUNITOS_ROOT/.browser-work/sdk/sysroot-strict-sdk/include/time.h: OK
+DUNITOS_ROOT/.browser-work/sdk/sysroot-strict-sdk/include/errno.h: OK
+DUNITOS_ROOT/dunit-os/tools/check_userspace_elf.py: OK
+DUNITOS_ROOT/.browser-work/sdk/gpg-lock-witness/replay-corrected/libgpg-error.a: OK
+DUNITOS_ROOT/.browser-work/sdk/gpg-lock-witness/replay-corrected/gpgrt-lock-witness.o: OK
+DUNITOS_ROOT/.browser-work/sdk/gpg-lock-witness/replay-corrected/gpgrt-lock-witness.elf: OK
+[ELF] OK DUNITOS_ROOT/.browser-work/sdk/gpg-lock-witness/replay-corrected/gpgrt-lock-witness.elf loads=4 symbols=1217
+DUNITOS_ROOT/.browser-work/sdk/gpg-lock-witness/replay-corrected/libgpg-error.a:libgpg_error_la-posix-lock.o:                  U pthread_mutex_init
+DUNITOS_ROOT/.browser-work/sdk/gpg-lock-witness/replay-corrected/libgpg-error.a:libgpg_error_la-posix-lock.o:                  U pthread_mutex_lock
+DUNITOS_ROOT/.browser-work/sdk/gpg-lock-witness/replay-corrected/libgpg-error.a:libgpg_error_la-posix-lock.o:                  U pthread_mutex_trylock
+DUNITOS_ROOT/.browser-work/sdk/gpg-lock-witness/replay-corrected/libgpg-error.a:libgpg_error_la-posix-lock.o:                  U pthread_mutex_unlock
+DUNITOS_ROOT/.browser-work/sdk/gpg-lock-witness/replay-corrected/libgpg-error.a:libgpg_error_la-posix-lock.o:                  U pthread_mutex_destroy
+  2158fb: e8 4d b0 01 00               	callq	0x23094d <pthread_mutex_lock>
+  21595e: e8 9a b3 01 00               	callq	0x230cfd <pthread_mutex_trylock>
+  2159ae: e8 64 b3 01 00               	callq	0x230d17 <pthread_mutex_unlock>
+DUNITOS_ROOT/.browser-work/sdk/gpg-lock-witness/replay-corrected/markers.json: OK
+DUNITOS_ROOT/.browser-work/sdk/gpg-lock-witness/replay-corrected/overlay/app/gpgrt_lock_witness: OK
+Native link replay exact; no guest run by this script.

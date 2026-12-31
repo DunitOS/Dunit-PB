@@ -1,0 +1,94 @@
+
+DUNITOS_ROOT/.browser-work/sdk/gpg-lock-witness/old-weak-negative.elf:	file format elf64-x86-64
+
+Disassembly of section .text:
+
+00000000002158f0 <_gpgrt_lock_lock>:
+  2158f0: 55                           	pushq	%rbp
+  2158f1: 48 89 e5                     	movq	%rsp, %rbp
+  2158f4: 53                           	pushq	%rbx
+  2158f5: 50                           	pushq	%rax
+  2158f6: 48 83 3f 01                  	cmpq	$0x1, (%rdi)
+  2158fa: 75 41                        	jne	0x21593d <_gpgrt_lock_lock+0x4d>
+  2158fc: 48 83 3d 8c da 01 00 00      	cmpq	$0x0, 0x1da8c(%rip)     # 0x233390 <pthread_cancel+0x233390>
+  215904: 74 23                        	je	0x215929 <_gpgrt_lock_lock+0x39>
+  215906: 48 89 fb                     	movq	%rdi, %rbx
+  215909: e8 92 66 00 00               	callq	0x21bfa0 <_gpgrt_pre_syscall>
+  21590e: 48 83 c3 08                  	addq	$0x8, %rbx
+  215912: 48 89 df                     	movq	%rbx, %rdi
+  215915: e8 73 b0 01 00               	callq	0x23098d <pthread_mutex_lock>
+  21591a: 85 c0                        	testl	%eax, %eax
+  21591c: 74 0f                        	je	0x21592d <_gpgrt_lock_lock+0x3d>
+  21591e: 89 c7                        	movl	%eax, %edi
+  215920: e8 9b 9e ff ff               	callq	0x20f7c0 <_gpg_err_code_from_errno>
+  215925: 89 c3                        	movl	%eax, %ebx
+  215927: eb 06                        	jmp	0x21592f <_gpgrt_lock_lock+0x3f>
+  215929: 31 db                        	xorl	%ebx, %ebx
+  21592b: eb 07                        	jmp	0x215934 <_gpgrt_lock_lock+0x44>
+  21592d: 31 db                        	xorl	%ebx, %ebx
+  21592f: e8 8c 66 00 00               	callq	0x21bfc0 <_gpgrt_post_syscall>
+  215934: 89 d8                        	movl	%ebx, %eax
+  215936: 48 83 c4 08                  	addq	$0x8, %rsp
+  21593a: 5b                           	popq	%rbx
+  21593b: 5d                           	popq	%rbp
+  21593c: c3                           	retq
+  21593d: 48 8d 05 1c da 01 00         	leaq	0x1da1c(%rip), %rax     # 0x233360 <stderr>
+  215944: 48 8b 08                     	movq	(%rax), %rcx
+  215947: 48 8d 3d cf aa fe ff         	leaq	-0x15531(%rip), %rdi    # 0x20041d <__fini_array_start+0x41d>
+  21594e: be 27 00 00 00               	movl	$0x27, %esi
+  215953: ba 01 00 00 00               	movl	$0x1, %edx
+  215958: e8 fd 48 01 00               	callq	0x22a25a <fwrite_unlocked>
+  21595d: e8 0e a8 ff ff               	callq	0x210170 <_gpgrt_abort>
+  215962: 66 66 66 66 66 2e 0f 1f 84 00 00 00 00 00    	nopw	%cs:(%rax,%rax)
+
+0000000000215970 <_gpgrt_lock_trylock>:
+  215970: 55                           	pushq	%rbp
+  215971: 48 89 e5                     	movq	%rsp, %rbp
+  215974: 48 83 3f 01                  	cmpq	$0x1, (%rdi)
+  215978: 75 23                        	jne	0x21599d <_gpgrt_lock_trylock+0x2d>
+  21597a: 48 83 3d 0e da 01 00 00      	cmpq	$0x0, 0x1da0e(%rip)     # 0x233390 <pthread_cancel+0x233390>
+  215982: 74 15                        	je	0x215999 <_gpgrt_lock_trylock+0x29>
+  215984: 48 83 c7 08                  	addq	$0x8, %rdi
+  215988: e8 b0 b3 01 00               	callq	0x230d3d <pthread_mutex_trylock>
+  21598d: 85 c0                        	testl	%eax, %eax
+  21598f: 74 08                        	je	0x215999 <_gpgrt_lock_trylock+0x29>
+  215991: 89 c7                        	movl	%eax, %edi
+  215993: 5d                           	popq	%rbp
+  215994: e9 27 9e ff ff               	jmp	0x20f7c0 <_gpg_err_code_from_errno>
+  215999: 31 c0                        	xorl	%eax, %eax
+  21599b: 5d                           	popq	%rbp
+  21599c: c3                           	retq
+  21599d: 48 8d 05 bc d9 01 00         	leaq	0x1d9bc(%rip), %rax     # 0x233360 <stderr>
+  2159a4: 48 8b 08                     	movq	(%rax), %rcx
+  2159a7: 48 8d 3d 6f aa fe ff         	leaq	-0x15591(%rip), %rdi    # 0x20041d <__fini_array_start+0x41d>
+  2159ae: be 27 00 00 00               	movl	$0x27, %esi
+  2159b3: ba 01 00 00 00               	movl	$0x1, %edx
+  2159b8: e8 9d 48 01 00               	callq	0x22a25a <fwrite_unlocked>
+  2159bd: e8 ae a7 ff ff               	callq	0x210170 <_gpgrt_abort>
+  2159c2: 66 66 66 66 66 2e 0f 1f 84 00 00 00 00 00    	nopw	%cs:(%rax,%rax)
+
+00000000002159d0 <_gpgrt_lock_unlock>:
+  2159d0: 55                           	pushq	%rbp
+  2159d1: 48 89 e5                     	movq	%rsp, %rbp
+  2159d4: 48 83 3f 01                  	cmpq	$0x1, (%rdi)
+  2159d8: 75 23                        	jne	0x2159fd <_gpgrt_lock_unlock+0x2d>
+  2159da: 48 83 3d ae d9 01 00 00      	cmpq	$0x0, 0x1d9ae(%rip)     # 0x233390 <pthread_cancel+0x233390>
+  2159e2: 74 15                        	je	0x2159f9 <_gpgrt_lock_unlock+0x29>
+  2159e4: 48 83 c7 08                  	addq	$0x8, %rdi
+  2159e8: e8 6a b3 01 00               	callq	0x230d57 <pthread_mutex_unlock>
+  2159ed: 85 c0                        	testl	%eax, %eax
+  2159ef: 74 08                        	je	0x2159f9 <_gpgrt_lock_unlock+0x29>
+  2159f1: 89 c7                        	movl	%eax, %edi
+  2159f3: 5d                           	popq	%rbp
+  2159f4: e9 c7 9d ff ff               	jmp	0x20f7c0 <_gpg_err_code_from_errno>
+  2159f9: 31 c0                        	xorl	%eax, %eax
+  2159fb: 5d                           	popq	%rbp
+  2159fc: c3                           	retq
+  2159fd: 48 8d 05 5c d9 01 00         	leaq	0x1d95c(%rip), %rax     # 0x233360 <stderr>
+  215a04: 48 8b 08                     	movq	(%rax), %rcx
+  215a07: 48 8d 3d 0f aa fe ff         	leaq	-0x155f1(%rip), %rdi    # 0x20041d <__fini_array_start+0x41d>
+  215a0e: be 27 00 00 00               	movl	$0x27, %esi
+  215a13: ba 01 00 00 00               	movl	$0x1, %edx
+  215a18: e8 3d 48 01 00               	callq	0x22a25a <fwrite_unlocked>
+  215a1d: e8 4e a7 ff ff               	callq	0x210170 <_gpgrt_abort>
+  215a22: 66 66 66 66 66 2e 0f 1f 84 00 00 00 00 00    	nopw	%cs:(%rax,%rax)
