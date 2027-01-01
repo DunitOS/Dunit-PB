@@ -1,0 +1,81 @@
+{
+  "artifacts": {
+    "builtins": {
+      "bytes": 233936,
+      "sha256": "510e2761d5daef95e1471638cc59062e848461755715c26cb8be0c2113fb8030"
+    },
+    "clang": {
+      "bytes": 68510600,
+      "sha256": "92833b69842380f9c8dd0368ed230e67238c76e51b118949d246bd8bb7bdec20"
+    },
+    "libc": {
+      "bytes": 2567978,
+      "sha256": "4c018503f82c25b84898206260c2347ff4b5e54f61a284d550953e2e30b3a138"
+    },
+    "libcxx": {
+      "bytes": 1844518,
+      "sha256": "ca76e4cb5d4fff73a29cc6b7776859c4034edeb70fdb8642a6d1d20118e03c39"
+    },
+    "libcxxabi": {
+      "bytes": 723464,
+      "sha256": "a889143a74082f18d566e179b2a0cc4b540550b4418a9b096012361f06c93e2f"
+    },
+    "libunwind": {
+      "bytes": 117338,
+      "sha256": "22522e0defadcef10f2e4a506747e56e08fa8a8d4b2944dc03b13b7da534a6bf"
+    },
+    "lld": {
+      "bytes": 41485960,
+      "sha256": "089254bc755cdceffda157952251a126abef01ea27b59bac41eaf69171ad8273"
+    },
+    "llvm_ar": {
+      "bytes": 8273928,
+      "sha256": "a7100803612c2ea99b91477fbaf84059b525cbbab5a724a3d945738bcbabf06e"
+    },
+    "markers": {
+      "bytes": 733,
+      "sha256": "6c699357fe2cd6842902ba37972a23e8962f1bfb4b4ad0a6ce901b851650a6a5"
+    },
+    "wrapper": {
+      "bytes": 56360,
+      "sha256": "8d75cb4c9e5d1fab4c4cbfe9df21ae13cd0e0fdf5676e9cc8aeb9e25888e48a3"
+    },
+    "wrapper_source": {
+      "bytes": 6196,
+      "sha256": "0fdc755f4065fbd376c862d7b3038ecc5671a66008db89188d6f14c2d5c54791"
+    }
+  },
+  "date_utc": "2027-01-01",
+  "iso_sha256": "d33402780b54b195cc0e1fd8b6e20d28b591e9c103d81ce27fe658e2a290f28c",
+  "kernel_sha256": "ef3ee49944550b72746676bd83010151565b1962a5bd473695e1e51471ac4d6e",
+  "kernel_source": "d97725334312b136ee18c8b85113765494756205",
+  "llvm_version": "23.1.5",
+  "runs": {
+    "bios": {
+      "command": "exec /app/clang-cxx-exception-guest",
+      "duration_s": 10.09,
+      "forbidden_hits": [],
+      "missing_markers": [],
+      "ok": true,
+      "program_exit": 43,
+      "serial_sha256": "7bb41ee1e0db50ae2d7c3ee870f0633c3abb0355d82464c20d5297b40267fcb4",
+      "vfs_handles_clean": true,
+      "wrapper_exit": 0
+    },
+    "uefi": {
+      "command": "exec /app/clang-cxx-exception-guest",
+      "duration_s": 10.24,
+      "forbidden_hits": [],
+      "missing_markers": [],
+      "ok": true,
+      "program_exit": 43,
+      "serial_sha256": "38adc895faa99da752d325b4b0bae8318d57e4dab353a5308dbaf6a4b9c9878b",
+      "vfs_handles_clean": true,
+      "wrapper_exit": 0
+    }
+  },
+  "scope": "isolated actual QEMU TCG 2 vCPU/2 GiB; C wrapper only host-cross bootstrapped; both C++ units created in guest; native static exception across archive, rethrow, RAII; no dynamic unwind or broad ABI claim; optional unsupported native libc probes observed",
+  "sdk_inventory_canonical_sha256": "12955f582754713ff9558d39892664b841eb07593ae1a469f5e8f4fc2e31d650",
+  "sdk_inventory_entries": 2252,
+  "target": "x86_64-unknown-dunit"
+}

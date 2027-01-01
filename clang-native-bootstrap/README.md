@@ -197,3 +197,27 @@ This is working native compiler/linker evidence for those tested static
 profiles, not qualification of arbitrary packages, existing final output
 replacement, all language/runtime API coverage, native Rust/Cargo or a
 complete rolling release.
+
+## Stage 5: static C++ exception and archive witness
+
+2027-01-01: an additional fresh guest test generated two independent C++20
+translation units inside `/tmp`, compiled both to native x86-64 ET_REL files,
+created a static library with native LLVM ar, and linked the ordinary native
+Clang/LLD driver against the exact localized C++ SDK. The ELF had a nonempty
+PT_GNU_EH_FRAME, RX/RW load segments, no WX segment or dynamic interpreter,
+and a nonexecutable stack. The actual program threw a `std::runtime_error`
+across the archive boundary, checked `what()`, rethrew, and verified exactly
+two RAII destructor calls. It exited 43, the C witness wrapper returned 0,
+and the private scratch directory was removed with clean VFS handles.
+
+The same isolated image passed official QEMU TCG gates separately under
+SeaBIOS and OVMF (2 vCPUs, 2 GiB), with all required markers and no panic or
+user fault. The existing native tools still issue unsupported optional libc
+probes; this is static exception qualification, not complete ABI, dynamic
+DSO unwind, fstream/thread, or Rust/Cargo qualification. The outer C wrapper
+alone was host-cross-bootstrapped; the C++ units and package archive were
+created and compiled inside Dunit. See [receipt](proofs/native-cxx-exception-current.json),
+[wrapper](tests/clang-cxx-exception-guest.c), [build](tests/build-cxx-exception-guest.sh)
+and [gate](tests/cxx-exception-markers.json). Stage the exact 2252 SDK entries,
+native Clang, LLD and LLVM ar under `/clang-sdk`, `/clang-res` and `/app`, with
+only the wrapper added to a fresh isolated non-installing terminal image.
