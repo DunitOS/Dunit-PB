@@ -1,0 +1,34 @@
+{
+  "description": "Native libvpx software VP8 and VP9 ordinary generated frame witness",
+  "run": {
+    "cmd": [
+      "exec /app/libvpx_native_decode"
+    ],
+    "command_actions": {
+      "exec /app/libvpx_native_decode": [
+        {
+          "wait_marker": "[EXEC] /app/libvpx_native_decode returned code=0"
+        }
+      ]
+    },
+    "trusted_entropy": true
+  },
+  "required": [
+    "[TERM-007] Starting main loop",
+    "trusted=ready source=",
+    "[VPX-NATIVE] version=v1.17.0",
+    "[VPX-NATIVE] vp8 threads=1 frames=8 samples=147456",
+    "[VPX-NATIVE] vp9 threads=1 frames=8 samples=147456",
+    "[VPX-NATIVE] vp8 threads=2 frames=8 samples=147456",
+    "[VPX-NATIVE] vp9 threads=2 frames=8 samples=147456",
+    "[VPX-NATIVE] synthetic VP8/VP9 pixel oracle PASS",
+    "[EXEC] /app/libvpx_native_decode returned code=0",
+    "[PROCESS-RUN] VFS handles clean"
+  ],
+  "forbidden": [
+    "[PANIC]",
+    "[USER-FAULT]",
+    "[VPX-NATIVE] FAIL",
+    "AT_RANDOM compatibility-only"
+  ]
+}

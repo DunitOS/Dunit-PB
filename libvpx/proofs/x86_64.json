@@ -1,0 +1,266 @@
+{
+  "format": 1,
+  "package": "libvpx",
+  "version": "1.17.0",
+  "date": "2027-01-01",
+  "license": "BSD-3-Clause; upstream PATENTS grant preserved",
+  "source": {
+    "url": "https://github.com/webmproject/libvpx/archive/refs/tags/v1.17.0.tar.gz",
+    "upstream_release": "https://chromium.googlesource.com/webm/libvpx/+/refs/tags/v1.17.0",
+    "stable_release_commit": "6df3ec34557879fff673706f4a1d9fbd0f3a6f0e",
+    "bytes": 5670546,
+    "sha256": "1020f184046187baa2985dbde38e0691f49c44088bca7a1842b0236c6081dc0a"
+  },
+  "target": "x86_64",
+  "mode": "musl-static",
+  "sdk_os_revision": "11dba33a6b84521d70632439bb29e1238e294103",
+  "musl_revision": "ecf96b8b191b2ce741bdaa476242c57d4c31b1b2",
+  "musl_libc_a_sha256": "eb29b923b8aa88ef19c141c26805a790a09a7e25929e4aa4237f76b35d2fcd53",
+  "compiler": "native musl wrapper, GCC 14.2.0 baseline x86_64, no host libc headers/libraries",
+  "archive_format": "82 ELF64 REL x86_64 object members",
+  "build_options": "upstream generic-gnu portable PIC static C, VP8 and VP9 8-bit decoder-only, pthread-enabled, no optional assembly/intrinsics/runtime dispatch or container I/O",
+  "reproducibility": "two independent clean recipe builds: entire staged install byte-identical",
+  "target_artifacts": [
+    {
+      "path": "system/include/vpx/vp8.h",
+      "bytes": 4248,
+      "sha256": "8bd4f03ef5771d7f08b103733f09bd5fdb665c0b1a0f039a5ca1b9c4fbd0bdb8"
+    },
+    {
+      "path": "system/include/vpx/vp8dx.h",
+      "bytes": 7398,
+      "sha256": "f3d98bda5d043879b8e37f01ee2fcfe9419461367a277c34eaef7811680f4021"
+    },
+    {
+      "path": "system/include/vpx/vpx_codec.h",
+      "bytes": 16104,
+      "sha256": "713a1a1a82968c084f5aab4e7026891001e67b98af420ca3896c7fbdcb0c1890"
+    },
+    {
+      "path": "system/include/vpx/vpx_decoder.h",
+      "bytes": 15377,
+      "sha256": "aa784c3f27af14aa7a9e4d14386aee523eb3e50f957194e5c690bb83855eff43"
+    },
+    {
+      "path": "system/include/vpx/vpx_frame_buffer.h",
+      "bytes": 3206,
+      "sha256": "edc0bc4626e4c93e668a9d1ed6c58316df905c2187384480d58f47c44acfcb22"
+    },
+    {
+      "path": "system/include/vpx/vpx_image.h",
+      "bytes": 10583,
+      "sha256": "64266026294553542b6a894d1aa339dc6348aec87465cea48e6eb4043e067aae"
+    },
+    {
+      "path": "system/include/vpx/vpx_integer.h",
+      "bytes": 1203,
+      "sha256": "531c1ea958f1ad7e29cc95dd7bb1dc7ee4b2cde00c099883f05924e2e5930eb1"
+    },
+    {
+      "path": "system/lib/libvpx.a",
+      "bytes": 754242,
+      "sha256": "36521f355688a708e2e6ba09e5a10062480c903fc1293eb372fc52e7980248de"
+    },
+    {
+      "path": "system/lib/pkgconfig/vpx.pc",
+      "bytes": 304,
+      "sha256": "1a4cbcb05775b82aedbac59b926421719a082e2aa653542d1b9454d88185690e"
+    },
+    {
+      "path": "system/share/licenses/libvpx/LICENSE",
+      "bytes": 1537,
+      "sha256": "8267348d5af1262c11d1a08de2f5afc77457755f1ac658627dd9acf71011d615"
+    },
+    {
+      "path": "system/share/licenses/libvpx/PATENTS",
+      "bytes": 1436,
+      "sha256": "cc3273e0694ea5896145e0677699b53471b03ea43021ddc50e7923fbb9f5023c"
+    }
+  ],
+  "recipe_sources": [
+    {
+      "path": "package.toml",
+      "bytes": 670,
+      "sha256": "3c444faafb09882f0e00d0bd3c761b3cf2f738832131c1ef1eb42a1dc61bcaf5"
+    },
+    {
+      "path": "build.sh",
+      "bytes": 3117,
+      "sha256": "ab6e6694f9871b3245ce50bb160f0763420d10a698a3e02683f410c4f085bf50"
+    },
+    {
+      "path": "tests/generate_fixture.py",
+      "bytes": 3202,
+      "sha256": "2e58d2c506ceae44a3773331729ad8df2fca8b2ac6be4646bda3ed497cdaa13c"
+    },
+    {
+      "path": "tests/native_decode.c",
+      "bytes": 5865,
+      "sha256": "8992d9f3718315ac8b397ed32c40b816e5a0f50e55a28dc7d502a86f32c29b5b"
+    },
+    {
+      "path": "tests/native-markers.json",
+      "bytes": 994,
+      "sha256": "8e5a2a69e542e131f2f085b479774b9ad8a454b1f1594dd6efbe43b64ba0af04"
+    }
+  ],
+  "witness_elf": {
+    "path": "overlay/app/libvpx_native_decode",
+    "bytes": 515872,
+    "sha256": "d670b802564e8c2e6b8c657430dceca32edde8920bf60a448352f668031b232a"
+  },
+  "witness_link_map": {
+    "path": "native-decode.map",
+    "bytes": 473231,
+    "sha256": "6de2fa76f3737494d901ba8494d00755c5cd40198966fd23a664a41eea4aec4c"
+  },
+  "witness_elf_validation": {
+    "format": "static x86_64 ET_EXEC",
+    "load_segments": 4,
+    "symbols": 1166,
+    "undefined_symbols": 0,
+    "interpreter": false,
+    "dynamic_section": false,
+    "actual_dunit_elf_checker_passed": true
+  },
+  "generated_fixtures": {
+    "width": 128,
+    "height": 96,
+    "frames": 8,
+    "source_sha256": "58dd1e964950158911095b2c08960b33a9460cb42637b24081000ad6d4c82806",
+    "files": {
+      "vp8.ivf": {
+        "bytes": 1629,
+        "sha256": "0c0a9deb533f5212e75f1191486a5952ac758fe51ec6fbe571584d5444157707"
+      },
+      "vp8.yuv": {
+        "bytes": 147456,
+        "sha256": "bfd47025b9c3978ba9133ebd85d25d8346d2a453576f4d0378f04e49cb7e47e0"
+      },
+      "vp9.ivf": {
+        "bytes": 990,
+        "sha256": "e70efae68ace4f350ca0c8aa442754529ae55dc688565aa800985f07cfb2288c"
+      },
+      "vp9.yuv": {
+        "bytes": 147456,
+        "sha256": "081757972a4db5e75f2bcadf8f49891ae99a86afe9d93f24e806049f7859bcc0"
+      }
+    },
+    "ffmpeg": "ffmpeg version 7.1.6-0+deb13u1 Copyright (c) 2000-2026 the FFmpeg developers"
+  },
+  "fixture_manifest": {
+    "path": "fixture.json",
+    "bytes": 761,
+    "sha256": "7aeab6ecb3a96914245b42aeb9e5e29040a6c9bbb998d0f9b586b2c16985e7f4"
+  },
+  "host_verification": {
+    "native_ffmpeg_decoder_oracle": true,
+    "independent_host_build": "same upstream decoder feature profile, host libc (test only)",
+    "passed_cases": 4,
+    "guest_execution": false
+  },
+  "native_qemu": {
+    "os_revision": "4823dfa57f34622b99f161e6bfdd88cf4be26b46",
+    "machine": "q35",
+    "firmware": "BIOS",
+    "accel": "tcg",
+    "qemu_version": "10.0.13",
+    "vcpus": 2,
+    "mem_mib": 1024,
+    "official_harness": {
+      "path": "tools/qemu_test.py",
+      "bytes": 88142,
+      "sha256": "8cccc0fbf4e8f1a2340fc4e2c454159b689e1c33ec8e8e57c89a0ba2f54d9a07"
+    },
+    "image_profile": "minimal; test-only explicit initrd overlay",
+    "actual_boot_entropy_source": "rdseed=0 rdrand=0 trusted=ready source=virtio",
+    "booted": true,
+    "wrapper_result": "OK (completed)",
+    "marker_budget_satisfied": true,
+    "required_markers": 11,
+    "forbidden_markers": 4,
+    "missing": [],
+    "forbidden_hits": [],
+    "iso": {
+      "path": "libvpx-native-tcg.iso",
+      "bytes": 77000704,
+      "sha256": "a96e14491fb709173e941acee9abfe3e43a614212258fc89a2271db0fa11e2ff"
+    },
+    "kernel": {
+      "path": "boot/kernel.elf",
+      "bytes": 5027872,
+      "sha256": "ab8412f13c4a4686e013bfba4cc221e7b8cbf4d0f2940e83915a220bdadbce4c"
+    },
+    "root_archive": {
+      "path": "boot/root-archive.bin",
+      "bytes": 985908,
+      "sha256": "30d0d153d58d9d2d580e39dbbf640b640bed6e54ff408fce9021ed852695592c"
+    },
+    "root_archive_verification": {
+      "entry_count": 11,
+      "all_five_overlay_payloads_exact_in_extracted_iso": true
+    },
+    "serial": {
+      "path": "qemu-serial.full.log",
+      "bytes": 5279,
+      "sha256": "a78d0412883a98bd49e6bb4f1cf19bbee7d4f778914ace48ca1ba28a2581f283"
+    },
+    "raw_serial": {
+      "path": "qemu-serial.log",
+      "bytes": 5419,
+      "sha256": "3fff490da4513e94dbf9dc11cd6c472dc4ef309a06a6e56dee97c47ce96cade0"
+    },
+    "harness_log": {
+      "path": "libvpx-native-run.log",
+      "bytes": 8242,
+      "sha256": "5c5655c7a2b5e0e5fca35191338494e34c0f53c058c38376cf242cac45f7fcba"
+    },
+    "qemu_stderr": {
+      "path": "qemu-stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "observed_cases": [
+      {
+        "codec": "vp8",
+        "requested_threads": 1,
+        "frames": 8,
+        "visible_i420_samples": 147456,
+        "packet_bytes": 1501,
+        "passed": true
+      },
+      {
+        "codec": "vp9",
+        "requested_threads": 1,
+        "frames": 8,
+        "visible_i420_samples": 147456,
+        "packet_bytes": 862,
+        "passed": true
+      },
+      {
+        "codec": "vp8",
+        "requested_threads": 2,
+        "frames": 8,
+        "visible_i420_samples": 147456,
+        "packet_bytes": 1501,
+        "passed": true
+      },
+      {
+        "codec": "vp9",
+        "requested_threads": 2,
+        "frames": 8,
+        "visible_i420_samples": 147456,
+        "packet_bytes": 862,
+        "passed": true
+      }
+    ],
+    "actual_process_exit": 0,
+    "vfs_handles_clean": true,
+    "unsupported_syscall_sentinels": {
+      "1145307140 (brk)": 2,
+      "1145307319 (sched_getaffinity)": 2
+    },
+    "passed": true
+  },
+  "qualification": "Bounded ordinary generated VP8/VP9 pixel decode in the exact native x86_64 CPU TCG guest. No independent proof of actual worker count, codec conformance, arbitrary-input safety, high bitdepth, throughput, container demuxing, display, audio, GStreamer, ARM or browser integration."
+}
