@@ -6,6 +6,10 @@ is a native Dunit client and a transaction coordinator. It should make
 source-based packaging as convenient as an AUR helper while retaining the
 Dunit SDK, contracts, and native application model.
 
+Current host preview: `python3 tools/pbc.py -s QUERY` searches format-1
+recipes in explicitly named local trees. It does not authenticate sources,
+inspect installed state, install, or run natively in DunitOS.
+
 ## Command-line contract
 
 | Command | Meaning |

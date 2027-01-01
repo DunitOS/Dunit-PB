@@ -1,0 +1,80 @@
+#!/usr/bin/env python3
+"""PBC host-side search of explicitly selected, trusted local recipe trees."""
+import argparse
+import json
+from pathlib import Path
+import sys
+from check_recipes import NAME, verify
+
+
+def source_arg(value):
+    name, sep, path = value.partition("=")
+    if not sep or not NAME.fullmatch(name) or not path:
+        raise argparse.ArgumentTypeError("expected SOURCE_ID=LOCAL_DIRECTORY")
+    return name, Path(path)
+
+
+def index(sources):
+    rows = []
+    if len(sources) != len({name for name, _ in sources}):
+        raise ValueError("duplicate source ID")
+    for origin, root in sorted(sources):
+        for folder in sorted(root.iterdir()):
+            if folder.is_symlink() or not folder.is_dir():
+                continue
+            manifest = folder / "package.toml"
+            if not (manifest.exists() or manifest.is_symlink()):
+                continue
+            try:
+                meta = verify(folder)
+            except ValueError as exc:
+                raise ValueError(f"{origin}/{folder.name}: {exc}") from exc
+            rows.append((origin, meta))
+    return rows
+
+
+def search(rows, query):
+    needle = " ".join(query.casefold().split())
+    if not needle:
+        raise ValueError("empty search query")
+    words = needle.split()
+    hits = []
+    for origin, recipe in rows:
+        names = [recipe["name"], *recipe["commands"]]
+        keywords = recipe.get("keywords", [])
+        description = " ".join(recipe["description"].casefold().split())
+        if needle in names:
+            rank = 0
+        elif needle in keywords:
+            rank = 1
+        elif all(any(word in field for field in [*names, *keywords, description])
+                 for word in words):
+            rank = 2
+        else:
+            continue
+        hits.append((rank, origin, recipe["name"], {
+            "source": origin, "name": recipe["name"], "version": recipe["version"],
+            "description": recipe["description"], "targets": sorted(recipe["build"]["targets"]),
+            "availability": "recipe-only",
+        }))
+    return [row for _, _, _, row in sorted(hits, key=lambda hit: hit[:3])]
+
+
+def main(argv=None):
+    cli = argparse.ArgumentParser(description=__doc__)
+    cli.add_argument("-s", "--search", metavar="QUERY", required=True)
+    cli.add_argument("--source", type=source_arg, action="append", metavar="ID=DIR",
+                     help="local tree to scan (repeatable); default: this Dunit-PB checkout")
+    args = cli.parse_args(argv)
+    sources = args.source or [("dunit", Path(__file__).resolve().parents[1])]
+    try:
+        results = search(index(sources), args.search)
+    except (ValueError, OSError) as exc:
+        print(f"pbc: {exc}", file=sys.stderr)
+        return 1
+    print(json.dumps(results, indent=2, sort_keys=True))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

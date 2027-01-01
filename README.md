@@ -8,6 +8,9 @@ Compiled packages are separate artifacts, not checked into this repository.
 
 See [native Qt status](QT-PORT-STATUS.md) for verified module candidates, upstream applications and remaining gates.
 
+Search this checkout offline: `python3 tools/pbc.py -s ffprobe`. The output
+reports recipe metadata, not an installed or verified binary.
+
 The planned native package manager is [PBC](PBC-ROADMAP.md), including
 multi-source discovery, installation, removal, and coordinated upgrades.
 

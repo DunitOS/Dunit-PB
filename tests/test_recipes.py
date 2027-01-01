@@ -36,6 +36,13 @@ class RecipeTests(unittest.TestCase):
         return verify(self.folder)
     def test_valid(self):
         self.assertEqual(self.check(RECIPE)["commands"], ["fixture"])
+    def test_keywords(self):
+        import json
+        for good in ([], ["science", "command-line"]):
+            self.assertEqual(self.check("keywords = " + json.dumps(good) + "\n" + RECIPE)["keywords"], good)
+        for bad in (["Math"], ["кино"], ["two words"], ["a--b"], ["tag", "tag"], [1], ["x"*65], "text"):
+            with self.subTest(bad=bad), self.assertRaisesRegex(ValueError, "invalid search keywords"):
+                self.check("keywords = " + json.dumps(bad, ensure_ascii=False) + "\n" + RECIPE)
     def test_format_and_name(self):
         for recipe in (RECIPE.replace("format = 1", "format = true"),
                        RECIPE.replace('name = "fixture"', 'name = "another"')):

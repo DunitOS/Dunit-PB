@@ -46,9 +46,13 @@ metadata and recipe file presence; it does not fetch sources, execute build
 scripts, install packages, authenticate publishers or establish security
 properties.
 
-The [PBC design](PBC-ROADMAP.md) proposes optional English-only `keywords`
-for catalog search; this is planned metadata, not yet validated by the
-current format checker or an implemented search command.
+The optional top-level `keywords` array contains up to 32 distinct lowercase
+ASCII tags: words of letters separated by single hyphens, at most 64
+characters per tag. Omission is equivalent to an empty list. Host-side
+`python3 tools/pbc.py -s QUERY` searches a local working tree. Repeat
+`--source ID=DIR` to replace the default tree with named local trees. Results
+show metadata only: not authenticated snapshots, installed packages, verified
+downloads, or proof of native compatibility. No query executes recipes.
 
 A recipe is not a test result. Each architecture/mode must be qualified
 separately. A native acceptance receipt identifies source, toolchain,

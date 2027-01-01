@@ -34,6 +34,11 @@ def verify(folder: Path) -> dict:
     package_type = data.get("package_type", "application")
     require(package_type in ("application", "library"), "unknown package type")
     require(names(data.get("commands"), package_type == "library"), "invalid command list")
+    keywords = data.get("keywords", [])
+    require(isinstance(keywords, list) and len(keywords) <= 32
+            and all(isinstance(word, str) and len(word) <= 64
+                    and re.fullmatch(r"[a-z]+(?:-[a-z]+)*", word) for word in keywords)
+            and len(keywords) == len(set(keywords)), "invalid search keywords")
     artifacts = data.get("artifacts", [])
     def relative_artifact(value):
         if not isinstance(value, str) or not value or "\\" in value or "\0" in value:
