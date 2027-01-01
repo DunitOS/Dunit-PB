@@ -1,0 +1,42 @@
+{
+  "description": "Standalone native WPE media component API/linkage witness, no browser/URL/output",
+  "run": {
+    "trusted_entropy": true,
+    "cmd": [
+      "exec /app/gstwpedeps"
+    ],
+    "command_actions": {
+      "exec /app/gstwpedeps": [
+        {
+          "wait_marker": "[EXEC] /app/gstwpedeps returned code=",
+          "timeout": 100
+        },
+        {
+          "wait_marker": "[PROCESS-RUN] VFS handles clean",
+          "timeout": 10
+        }
+      ]
+    }
+  },
+  "required": [
+    "[VIRTIO-RNG] ready queue_size=",
+    "seeded=64B",
+    "trusted=ready source=virtio",
+    "[TERM-007] Starting main loop",
+    "[EXEC] /app/gstwpedeps returned code=0",
+    "[PROCESS-RUN] VFS handles clean",
+    "[GST-WPE-COMP] static registry caps parser and component APIs PASS",
+    "[GST-WPE-COMP] FFT forward and inverse exact PASS",
+    "[GST-WPE-COMP] appsrc appsink bytes and EOS PASS"
+  ],
+  "forbidden": [
+    "[PANIC]",
+    "[USER-FAULT]",
+    "[GST-WPE-COMP] FAIL",
+    "pipeline error:",
+    "AT_RANDOM compatibility-only",
+    "[VIRTIO-RNG] unavailable",
+    "[VIRTIO-RNG] device offline",
+    "GStreamer-CRITICAL"
+  ]
+}

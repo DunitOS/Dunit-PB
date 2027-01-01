@@ -1,0 +1,51 @@
+{
+  "description": "Ordinary user process writes decoded stereo PCM to Dunit /dev/audio. A separate QEMU WAV capture comparison is REQUIRED before claiming audible output.",
+  "run": {
+    "trusted_entropy": true,
+    "cmd": [
+      "exec /app/gsthda"
+    ],
+    "command_actions": {
+      "exec /app/gsthda": [
+        {
+          "wait_marker": "[EXEC] /app/gsthda returned code=",
+          "timeout": 100
+        },
+        {
+          "wait_marker": "[PROCESS-RUN] VFS handles clean",
+          "timeout": 10
+        }
+      ]
+    }
+  },
+  "required": [
+    "[VIRTIO-RNG] ready queue_size=",
+    "seeded=64B",
+    "trusted=ready source=virtio",
+    "[TERM-007] Starting main loop",
+    "[GST-AV] parser debug registry decoder caps PASS; dynamic plugins and installer disabled",
+    "[GST-AV] vp8+opus EOS I420=147456 bytes exact PCM=48000 mono S16 within tolerance PASS",
+    "[GST-AV] vp9+opus EOS I420=147456 bytes exact PCM=48000 mono S16 within tolerance PASS",
+    "[GST-AV] native WebM AV decode to memory PASS",
+    "[EXEC] /app/gsthda returned code=0",
+    "[PROCESS-RUN] VFS handles clean",
+    "[GST-HDA] vp8 decoded Opus: stereo frames=48000 write + fsync PASS",
+    "[GST-HDA] vp9 decoded Opus: stereo frames=48000 write + fsync PASS",
+    "[HDA] global reset, BME off, DMA bases clear; DMA retired"
+  ],
+  "forbidden": [
+    "[PANIC]",
+    "[USER-FAULT]",
+    "[GST-AV] FAIL",
+    "pipeline error:",
+    "AT_RANDOM compatibility-only",
+    "[VIRTIO-RNG] unavailable",
+    "[VIRTIO-RNG] device offline",
+    "GStreamer-CRITICAL",
+    "[HDA] DMA quarantined",
+    "[HDA] stream stopped",
+    "device PCM write:",
+    "guest PCM drain/write",
+    "open /dev/audio:"
+  ]
+}

@@ -1,0 +1,141 @@
+{
+  "scope": "trusted generated WebM A/V decode in ordinary x86_64 Dunit userspace; HDA output as distinct ordinary process only",
+  "machine": {
+    "os": "4823dfa57f34622b99f161e6bfdd88cf4be26b46",
+    "sdk": "11dba33a6b84521d70632439bb29e1238e294103",
+    "pb": "0adfc1b740f581c963d0c0abe94ac324b2ecaa9f",
+    "kernel_sha256": "ab8412f13c4a4686e013bfba4cc221e7b8cbf4d0f2940e83915a220bdadbce4c",
+    "tcg_cpus": 2,
+    "ram_mib": 1024
+  },
+  "upstream_archives": {
+    "gstreamer-1.28.10.tar.xz": "041320e1889a998af84084546dbc4028d977727c4b9e247e67b6716dc0e597f8",
+    "gst-plugins-base-1.28.10.tar.xz": "b8794b37bf24ab961444a32e4584d80718ef46f6172b5894a1cff472703520ab",
+    "gst-plugins-good-1.28.10.tar.xz": "1d5b4eadb355abebc73007431040802697331f50800b301369dcdbe1435ecd80"
+  },
+  "source_archive_signatures_checked": false,
+  "target_archives": {
+    "lib/gstreamer-1.0/libgstapp.a": "503689ac4b3cc36d05c4aab2d0f34f0facc4abcc5d23118487f1d96e5cfcdc02",
+    "lib/gstreamer-1.0/libgstcoreelements.a": "f0d9cbd86dcc23cfc410caf71ceff4bfa5d87b8ca6201a096e5710873cb6491a",
+    "lib/gstreamer-1.0/libgstmatroska.a": "b8538631bc294346ea75f3b66376ae5a2806ee9e1ffd147d848ef5f1cb7366f0",
+    "lib/gstreamer-1.0/libgstopus.a": "a5216887231661943abf6102464f67c39ef66fa7d494c6b743ef4bfe50d14d8e",
+    "lib/gstreamer-1.0/libgstvpx.a": "97e8afe2018cec4f8d6a11b57eb3497d626578261c27066172208cd9daab815d",
+    "lib/libffi-call.a": "8e8368c2d9625b2bef7b27add645efeff90c48fbe746a2bd4da8322e76ca7fcf",
+    "lib/libgio-2.0.a": "04b66a99f6d4f766ade86a7e563ce0f8f0cc88e984278eee85c011594f42287a",
+    "lib/libglib-2.0.a": "1781852ffdd8316e5cbb65e7d57aafc68432c6c9ed6ae3caa4c611d6e63a0425",
+    "lib/libgmodule-2.0.a": "b2ecd47370abebc7fbfbcbb0f0e2ffa643a03f289de0a23e80f9d997d0da5f3b",
+    "lib/libgobject-2.0.a": "4bbaaedbfb4cdd11cebdf06dc6d934dc35dba4872559df7acd0986352260cf9d",
+    "lib/libgstallocators-1.0.a": "6b8d2026995e9feb8f5e0f65050784d4894626b0b783c90ce66505b7b75d9bd1",
+    "lib/libgstapp-1.0.a": "37ea470468bc87178097c7c66d3880bc2d77bce4f84ad3a8d7c923ab83dcb283",
+    "lib/libgstaudio-1.0.a": "743fad6938ee788d010d467e0e96c7ccce76118770492a2dfd517183f053c383",
+    "lib/libgstbase-1.0.a": "3a452a5aa1478d5759b9ac2019b7b3848d03107b012df52a427a296ffdaaea06",
+    "lib/libgstpbutils-1.0.a": "5709a798fa4878dfc490f32a3032d771dc101fc49a8280add9dc01866d776e8e",
+    "lib/libgstreamer-1.0.a": "cb63838847b83355747d0eeb574082264a68e2460078518b264741da4ee27a7c",
+    "lib/libgstriff-1.0.a": "93afb73494617f4861c0ef399e2ea40c72602b90c175933ce47d6791c494c6c2",
+    "lib/libgsttag-1.0.a": "54ff31a2a73d0758908d0fb0c875dd8ad2d3038c2482cee3822025d55b838ac0",
+    "lib/libgstvideo-1.0.a": "47195abeca977c74d4ba57268619198e5de5ce03378d59a7f4d35a2e599122ce",
+    "lib/libgthread-2.0.a": "54b71fb8ac9386384de778f9be4feafbfb20af06514bc4d3b8cd1bad13ef52a8",
+    "lib/libopus.a": "b7a6e20ea163d19ea5791500b7323f29737e8b5b24c69e9fe532b0bc91533449",
+    "lib/libpcre2-8.a": "79a17e764e46803b54327ebbafe2ec16eb0578d0c862e6f7daccc4128aae67ed",
+    "lib/libpcre2-posix.a": "23e88264d31005dc1e847f94facfdae8a0554cb08fc9ea1a30e3442593ab2e2d",
+    "lib/libvpx.a": "a05aeda89b7fe753b385ec448e10de9686bff967794f3994854a5ade011a4cf8",
+    "lib/libz.a": "16eb40b0363fbf80da187a3a8b937e664e88a0ec345ec73c38612c8689828209"
+  },
+  "fixtures": {
+    "app/gstav": "8d7b0dca264308be2102c664eaeed60a5d2e3c463362357d149f663eb6b2aca7",
+    "tmp/gst-av/vp9.yuv": "081757972a4db5e75f2bcadf8f49891ae99a86afe9d93f24e806049f7859bcc0",
+    "tmp/gst-av/ref.pcm": "eaf9e744cbf28ec5161ef38e2c6bfca8100e6e93162a39a7c6b1bec325930f94",
+    "tmp/gst-av/vp8.webm": "59de978e9bb6b83b715b057b01017387d86510808661bb8cad312d2db757c754",
+    "tmp/gst-av/vp9.webm": "635966836e8cc79b2e0349265f613756acd8f5e71584d229bce072ffbaca751a",
+    "tmp/gst-av/vp8.yuv": "bfd47025b9c3978ba9133ebd85d25d8346d2a453576f4d0378f04e49cb7e47e0"
+  },
+  "independent_clean_replay": {
+    "complete_prefix_files_byte_identical": 600,
+    "gstav_elf_byte_identical": true,
+    "gsthda_elf_byte_identical": true,
+    "first_replay_note": "different relative source directory basenames changed debug literals; corrected recipe preserves official release directory names. No content/tolerances changed."
+  },
+  "runs": [
+    {
+      "name": "av-first",
+      "harness_result": "FAIL: two strict contiguous markers fragmented across stdout records; guest numerical checks and exit succeeded",
+      "iso_sha256": "8b4e93661b3255d3371d85e8f5eeb63b48adf54b081089c1a5230e1747944397",
+      "initrd_sha256": null,
+      "serial_sha256": "c00965586a878c98fa15ff07bead6840dbcb107603bd46596deabba194c1ca3b",
+      "elf_sha256": "fd47f990f8d4f549a4499f26133742c8dd9abffac755bb28f6e8a2f5c176de27",
+      "marker_sha256": "a642efc16fbf12427235c3d0643abd7c31b33f89482c86e6cccb5ba33d28db86",
+      "missing_markers": [
+        "[GST-AV] vp8+opus EOS I420=147456 bytes exact PCM=48000 mono S16 within tolerance PASS",
+        "[GST-AV] vp9+opus EOS I420=147456 bytes exact PCM=48000 mono S16 within tolerance PASS"
+      ],
+      "forbidden_hits": [],
+      "exit": 0,
+      "vfs_handles_clean": true,
+      "trusted_entropy": "virtio",
+      "remaining_unsupported_syscall_sentinels": {
+        "1145307140": 2,
+        "1145307186": 1,
+        "1145307272": 4,
+        "1145307319": 1
+      }
+    },
+    {
+      "name": "av-second",
+      "harness_result": "PASS",
+      "iso_sha256": "985c04e2346d7cdc0cb2b019a99c2b1e0214d16c698633378c20013917889e73",
+      "initrd_sha256": "94ef32201c0b2f5532431f8047b8936efd6eb2dea810902f4a84696a07e1a855",
+      "serial_sha256": "50d77265a12c27e0693e3b572760dc31308466b3692a8c42795f1d0a511ac6a9",
+      "elf_sha256": "8d7b0dca264308be2102c664eaeed60a5d2e3c463362357d149f663eb6b2aca7",
+      "marker_sha256": "a642efc16fbf12427235c3d0643abd7c31b33f89482c86e6cccb5ba33d28db86",
+      "missing_markers": [],
+      "forbidden_hits": [],
+      "exit": 0,
+      "vfs_handles_clean": true,
+      "trusted_entropy": "virtio",
+      "remaining_unsupported_syscall_sentinels": {
+        "1145307140": 2,
+        "1145307186": 1,
+        "1145307272": 4,
+        "1145307319": 1
+      }
+    },
+    {
+      "name": "ordinary-hda",
+      "harness_result": "PASS",
+      "iso_sha256": "2ac210aa5b8fc98a9590ed41016fabdb7f1f7f5f184abdd674951c46a86376ec",
+      "initrd_sha256": "9dfc82181543976a32829f00d6cea76b0cb945ae6204b4a7edc9ae26bbc666f7",
+      "serial_sha256": "e95d38bf3cecbf887c22c65028ab5edb8d99374b46da868489a6ae602875cd02",
+      "elf_sha256": "e33c302e1674aaac14459f826ec8816c71aeca09950baa532a48e5e8645309b1",
+      "marker_sha256": "6bd11acd367fae87c1ee333b079d4da61d93e6b77de9b323683879d548871ea8",
+      "missing_markers": [],
+      "forbidden_hits": [],
+      "exit": 0,
+      "vfs_handles_clean": true,
+      "trusted_entropy": "virtio",
+      "remaining_unsupported_syscall_sentinels": {
+        "1145307140": 2,
+        "1145307186": 1,
+        "1145307272": 4,
+        "1145307319": 1
+      }
+    }
+  ],
+  "independent_audio_capture": {
+    "file_sha256": "fac97af0890ca1b1af88a352e69ef4f26b08972990609726423e6b52b58c350e",
+    "bytes": 439576,
+    "reference_mono_s16le_sha256": "eaf9e744cbf28ec5161ef38e2c6bfca8100e6e93162a39a7c6b1bec325930f94",
+    "per_stream_stereo_frames": 48000,
+    "each_channel_equals_other": true,
+    "max_sample_abs_error": 1,
+    "sum_squared_error_per_channel_each_clip": 12,
+    "steady_frequency_hz": 523.02,
+    "naive_pitch_including_opus_ringing_on_oracle_and_capture_hz": 525.636,
+    "capture_comparison_includes_full_silent_edges_and_transients": true
+  },
+  "nonclaims": [
+    "no browser or WPE engine",
+    "no public networking or real YouTube",
+    "no display, DRM or MSE guarantee",
+    "no broader compatibility/security/physical hardware claim"
+  ]
+}

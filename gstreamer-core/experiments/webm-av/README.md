@@ -1,0 +1,25 @@
+# Static WebM development profile (not the core-only installed package)
+
+This separate development profile builds the real 1.28.10 GStreamer parser, debug system, core/base libraries, base media helpers, Matroska, decoder-only libvpx, and Opus components. Dunit registry factory/caps queries work in memory. Dynamic plugin loading/directory scanning, external plugin installation and a scanner subprocess are unavailable. No ORC/JIT, GL/DRM or GPU. The test only uses ordinary native app privileges; no OS/WebProcess, ACL, policy or ABI edits.
+
+## Rebuild
+
+- Supply the historical Dunit musl SDK and target compiler-rt/tool variables documented by the core package; host Meson 1.10.2, Ninja 1.12.1, GCC 14.2 and host GLib Python generators. For the real parser add Flex 2.6.4, GNU Bison 3.8.2 and GNU m4 1.4.19 (if extracted under a private prefix, set PATH, BISON_PKGDATADIR and M4 accordingly). No host GLib/libvpx/Opus files belong in the target prefix.
+- SOURCE_DIR: official gstreamer-1.28.10.tar.xz, gst-plugins-base-1.28.10.tar.xz and gst-plugins-good-1.28.10.tar.xz. All checked against publisher SHA-256; signatures not independently verified. Recipe includes maintained source diffs, not restricted binaries.
+- DUNIT_DEPS: merged target glib-core / gobject / gio + libffi-call, pcre2, zlib; DUNIT_VPX_STAGE and DUNIT_OPUS_STAGE: distinct native DESTDIR roots containing `system/`. Exact archives enforced.
+- Set BUILD_ROOT to a **new private directory**, optionally JOBS=2 and DUNIT_TEST_HDA=1, and run `bash build.sh`. `prefix/system/` is a private development SDK, **not an install overlay**. The parent core-only proof cannot be reused as approval of this different profile. Keep the existing app and browser prefixes untouched.
+
+## What was measured
+
+1. Filesrc → Matroska demux → VP8/VP9 video decoder + Opus audio decoder (one second per WebM). The two clips differ in video codec and share the same synthetic non-musical sine burst. Every I420 plane row of 8 × 128 × 96 frames matched the independent decoder's reference for each clip, including proper negotiated format and PTS progression. Per clip, all 48,000 mono S16 samples checked, with peak difference 1 and sum squared error 12 against FFmpeg's independent PCM. Bus EOS, process exit0, clean VFS and strict virtio entropy were required.
+2. The WPE-required parsed bin `tee name=audioTee`, linked decoder factory/caps queries, and debug backend work in this profile. These are framework-level prerequisites, not evidence that a WPE WebProcess can instantiate this pipeline.
+3. Separately, a native standalone test process sends the actual decoded Opus buffers to `/dev/audio` using ordinary nonblocking writes and fsync. It duplicates mono to stereo and qualifies the virtual HDA output via QEMU's WAV backend. It does **not** make a content process a device owner. HDA capture matches both independent full-length PCM references, left equals right, sample peak difference 1. The 523.02 Hz measurement uses the middle half of each synthetic tone: codec ringing skews zero crossings at onset/release even in the independent oracle. Both silent tails and transients are still included in the sample comparison.
+4. First guest run passed numeric checks but the strict harness did not accept two markers broken across separate stdout records by formatted writes. A second run with single-record writes passed the **same unmodified strict marker manifest**. All three native run identities, including the first failed harness decision and ENOSYS diagnostics, are in `proof.json`.
+
+## Run the native qualification
+
+Use libvpx candidate `tests/generate_fixture.py` for the deterministic raw IVF streams and reference YUV, then `FIX=/absolute/ivf-fixtures OUT=/new/fixtures bash tests/make-fixture.sh`. It uses host FFmpeg as test producer/oracle; it is not the native decoder. Copy only vp8.webm, vp9.webm, vp8.yuv, vp9.yuv and ref.pcm under `tmp/gst-av/` on the test-only overlay. Add only the test ELF (`app/gstav` or `app/gsthda`). Validate with dunit-os/tools/check_userspace_elf.py before boot. Run the official DunitOS tools/qemu_test.py CPU/TCG minimal-image workflow using `tests/markers.json` or `tests/device-markers.json`. For HDA, also attach the virtual controller, codec and WAV output in the project's `tools/test_audio_playback.py` profile, then run `python3 tests/verify-hda.py CAPTURE.wav fixtures/ref.pcm`. Guest markers alone do not prove audio output.
+
+## Not qualified
+
+No browser view, network stream, YouTube, adaptive/MSE playback, A/V sync under load, GPU, actual physical sound card, untrusted arbitrary inputs, process policy, AArch64 or video display output. The positive test occurs in an ordinary native caller. WebKit separately needs playbin3/decodebin3, suitable MSE parsers/append flow, safe audio/display handoff and a complete browser/engine build. The distinct CMake requirements for a static-full or component build must be satisfied by real libraries, never by aliases pretending components exist. Source licensing and static relinking obligations must be considered separately before any distribution.

@@ -1,0 +1,12 @@
+--- a/gst/gstcpuid.c
++++ b/gst/gstcpuid.c
+@@ -74,7 +74,9 @@
+ #ifdef GST_CPUID_CHECK_X86
+ #ifndef _MSC_VER
+ #include <cpuid.h>
++#if !defined(__dunit__)
+ #include <immintrin.h>
++#endif /* Dunit GCC uses inline xgetbv and cpuid.h, not Intel vector intrinsics. */
+ #endif
+ 
+ static inline guint32

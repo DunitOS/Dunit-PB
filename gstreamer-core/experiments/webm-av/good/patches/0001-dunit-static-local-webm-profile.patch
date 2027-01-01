@@ -1,0 +1,37 @@
+--- a/meson.build
++++ b/meson.build
+@@ -317,8 +317,10 @@
+ gstbase_dep = dependency('gstreamer-base-1.0', version : gst_req,
+   fallback : ['gstreamer', 'gst_base_dep'])
+ gstnet_dep = dependency('gstreamer-net-1.0', version : gst_req,
++  required : host_system != 'dunit',
+   fallback : ['gstreamer', 'gst_net_dep'])
+ gstcontroller_dep = dependency('gstreamer-controller-1.0', version : gst_req,
++  required : host_system != 'dunit',
+   fallback : ['gstreamer', 'gst_controller_dep'])
+ gstcheck_dep = dependency('gstreamer-check-1.0', version : gst_req,
+   required : get_option('tests'),
+@@ -328,18 +330,23 @@
+ gstallocators_dep = dependency('gstreamer-allocators-1.0', version : gst_req,
+     fallback : ['gst-plugins-base', 'allocators_dep'])
+ gstapp_dep = dependency('gstreamer-app-1.0', version : gst_req,
++  required : host_system != 'dunit',
+     fallback : ['gst-plugins-base', 'app_dep'])
+ gstaudio_dep = dependency('gstreamer-audio-1.0', version : gst_req,
+     fallback : ['gst-plugins-base', 'audio_dep'])
+ gstfft_dep = dependency('gstreamer-fft-1.0', version : gst_req,
++  required : host_system != 'dunit',
+     fallback : ['gst-plugins-base', 'fft_dep'])
+ gstriff_dep = dependency('gstreamer-riff-1.0', version : gst_req,
+     fallback : ['gst-plugins-base', 'riff_dep'])
+ gstrtp_dep = dependency('gstreamer-rtp-1.0', version : gst_req,
++  required : host_system != 'dunit',
+     fallback : ['gst-plugins-base', 'rtp_dep'])
+ gstrtsp_dep = dependency('gstreamer-rtsp-1.0', version : gst_req,
++  required : host_system != 'dunit',
+     fallback : ['gst-plugins-base', 'rtsp_dep'])
+ gstsdp_dep = dependency('gstreamer-sdp-1.0', version : gst_req,
++  required : host_system != 'dunit',
+     fallback : ['gst-plugins-base', 'sdp_dep'])
+ gsttag_dep = dependency('gstreamer-tag-1.0', version : gst_req,
+     fallback : ['gst-plugins-base', 'tag_dep'])

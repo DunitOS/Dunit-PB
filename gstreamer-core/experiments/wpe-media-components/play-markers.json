@@ -1,0 +1,6 @@
+{
+  "description": "Bounded native, CPU-only, local playbin3 VP8+Opus and VP9+Opus WebM autoplug decode to memory. Checks every pixel and independent PCM reference. Not a browser, network or device-output test.",
+  "run": {"trusted_entropy":true,"cmd":["exec /app/gstplay"],"command_actions":{"exec /app/gstplay":[{"wait_marker":"[EXEC] /app/gstplay returned code=","timeout":100},{"wait_marker":"[PROCESS-RUN] VFS handles clean","timeout":10}]}},
+  "required": ["[VIRTIO-RNG] ready queue_size=","seeded=64B","trusted=ready source=virtio","[TERM-007] Starting main loop","[GST-PLAYBIN3] parser debug registry decoder caps PASS; dynamic plugins and installer disabled","[GST-PLAYBIN3] vp8+opus EOS I420=147456 bytes exact PCM=48000 mono S16 within tolerance PASS","[GST-PLAYBIN3] vp9+opus EOS I420=147456 bytes exact PCM=48000 mono S16 within tolerance PASS","[GST-PLAYBIN3] local WebM autoplug playback to appsinks PASS","[EXEC] /app/gstplay returned code=0","[PROCESS-RUN] VFS handles clean"],
+  "forbidden": ["[PANIC]","[USER-FAULT]","[GST-PLAYBIN3] FAIL","pipeline error:","AT_RANDOM compatibility-only","[VIRTIO-RNG] unavailable","[VIRTIO-RNG] device offline","GStreamer-CRITICAL"]
+}

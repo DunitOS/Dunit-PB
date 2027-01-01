@@ -1,0 +1,89 @@
+--- a/media.c
++++ b/media.c
+@@ -9,6 +9,50 @@
+ #include <inttypes.h>
+ #include <math.h>
+ 
++/* Test process ONLY: this file must not be linked into WebProcess or shipped as a privileged helper. */
++#include <unistd.h>
++#include <fcntl.h>
++#include <errno.h>
++#include <time.h>
++static int audio_fd=-1, audio_failed=0;
++static unsigned submitted=0;
++static int64_t mono_ms(void) {
++    struct timespec ts;
++    if (clock_gettime(CLOCK_MONOTONIC,&ts)<0) return -1;
++    return (int64_t)ts.tv_sec*1000 + ts.tv_nsec/1000000;
++}
++static int wait_device(int64_t start) {
++    int64_t now=mono_ms();
++    if (now<0 || now-start>2500) {errno=ETIMEDOUT;return -1;}
++    struct timespec d={0,5000000};
++    while (nanosleep(&d,&d)<0) if (errno!=EINTR)return -1;
++    return 0;
++}
++static int submit_pcm(const guint8 *mono, size_t frames) {
++    int16_t stereo[2*1024];
++    int64_t start=mono_ms(); if (start<0) return -1;
++    if (frames>48000-submitted) {errno=EFBIG;return -1;}
++    while(frames) {
++        size_t block=frames>1024?1024:frames;
++        for(size_t i=0;i<block;i++)
++            stereo[2*i]=stereo[2*i+1]=(int16_t)GST_READ_UINT16_LE(mono+2*i);
++        const guint8 *b=(const guint8 *)stereo;size_t left=block*4;
++        while(left) {
++            ssize_t n=write(audio_fd,b,left);
++            if(n>0 && (size_t)n<=left && n%4==0) { b+=n;left-=(size_t)n;submitted+=(unsigned)n/4; }
++            else if(n<0 && (errno==EAGAIN||errno==EINTR)) {if(wait_device(start)<0) return -1;}
++            else {if(n>=0)errno=EIO;return -1;}
++        }
++        frames-=block; mono+=block*2;
++    }
++    return 0;
++}
++static int finish_device(void) {
++    int64_t start=mono_ms(); if(start<0)return -1;
++    while(fsync(audio_fd)<0) if((errno!=EAGAIN && errno!=EINTR) || wait_device(start)<0)return -1;
++    return 0;
++}
++
+ GST_PLUGIN_STATIC_DECLARE(coreelements);
+ GST_PLUGIN_STATIC_DECLARE(matroska);
+ GST_PLUGIN_STATIC_DECLARE(vpx);
+@@ -79,6 +123,7 @@
+         int delta=o-ref;unsigned ae=(unsigned)abs(delta);if (ae>r->maxerr) r->maxerr=ae;
+         r->sqerr+=(uint64_t)((int64_t)delta*delta);r->energy+=(uint64_t)((int64_t)ref*ref);
+     }
++    if (!audio_failed && submit_pcm(m.data,m.size/2)<0) { audio_failed=errno; fprintf(stderr,"device PCM write: %s\n",strerror(errno)); }
+     r->as+=(unsigned)(m.size/2);gst_buffer_unmap(buf,&m);
+ }
+ static gboolean factory_list_contains(const char *codec, const char *name) {
+@@ -106,6 +151,8 @@
+     gboolean linked=gst_element_link(src,demux)&&gst_element_link(s.vc,vsink)&&gst_element_link_filtered(s.ac,asink,acaps);
+     gst_caps_unref(acaps);if (!linked) return 12;
+     GstBus *bus=gst_element_get_bus(p);
++    audio_failed=0;submitted=0;audio_fd=open("/dev/audio",O_WRONLY|O_CLOEXEC|O_NONBLOCK);
++    if (audio_fd<0) {perror("open /dev/audio");return 17;}
+     if (gst_element_set_state(p,GST_STATE_PLAYING)==GST_STATE_CHANGE_FAILURE) return 13;
+     GstMessage *msg=gst_bus_timed_pop_filtered(bus,15*GST_SECOND,GST_MESSAGE_EOS|GST_MESSAGE_ERROR);
+     int rc=0; if (!msg) rc=14; else if (GST_MESSAGE_TYPE(msg)==GST_MESSAGE_ERROR) {
+@@ -114,6 +161,9 @@
+     }
+     if (msg) gst_message_unref(msg);
+     gst_element_set_state(p,GST_STATE_NULL);gst_object_unref(bus);gst_object_unref(p);
++    if (!rc && (audio_failed || submitted!=AS || finish_device()<0)) { perror("guest PCM drain/write"); rc=18; }
++    if (close(audio_fd)<0 && !rc) rc=19;
++    audio_fd=-1;
+     char line[256];
+     snprintf(line,sizeof line,"[GST-AV] %s video=%u audio=%u pads=%u,%u bad=%u sqerr=%" PRIu64 " energy=%" PRIu64 " peakdiff=%u",codec,s.vf,s.as,s.vl,s.al,s.bad,s.sqerr,s.energy,s.maxerr);
+     puts(line);
+@@ -122,6 +172,8 @@
+     if (s.bad || s.vf!=FRAMES || s.as!=AS || s.vl!=1 || s.al!=1 || s.energy<UINT64_C(10000000000) ||
+         s.sqerr>s.energy/10000 || s.maxerr>512) return 16;
+     snprintf(line,sizeof line,"[GST-AV] %s+opus EOS I420=147456 bytes exact PCM=48000 mono S16 within tolerance PASS",codec);
++    puts(line);
++    snprintf(line,sizeof line,"[GST-HDA] %s decoded Opus: stereo frames=%u write + fsync PASS",codec,submitted);
+     puts(line);return 0;
+ }
+ int main(void) {

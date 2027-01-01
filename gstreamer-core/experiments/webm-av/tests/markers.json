@@ -1,0 +1,6 @@
+{
+  "description": "Bounded native, CPU-only, local VP8+Opus and VP9+Opus WebM decode to memory. Checks every pixel and independent PCM reference. Not a browser, network or device-output test.",
+  "run": {"trusted_entropy":true,"cmd":["exec /app/gstav"],"command_actions":{"exec /app/gstav":[{"wait_marker":"[EXEC] /app/gstav returned code=","timeout":100},{"wait_marker":"[PROCESS-RUN] VFS handles clean","timeout":10}]}},
+  "required": ["[VIRTIO-RNG] ready queue_size=","seeded=64B","trusted=ready source=virtio","[TERM-007] Starting main loop","[GST-AV] parser debug registry decoder caps PASS; dynamic plugins and installer disabled","[GST-AV] vp8+opus EOS I420=147456 bytes exact PCM=48000 mono S16 within tolerance PASS","[GST-AV] vp9+opus EOS I420=147456 bytes exact PCM=48000 mono S16 within tolerance PASS","[GST-AV] native WebM AV decode to memory PASS","[EXEC] /app/gstav returned code=0","[PROCESS-RUN] VFS handles clean"],
+  "forbidden": ["[PANIC]","[USER-FAULT]","[GST-AV] FAIL","pipeline error:","AT_RANDOM compatibility-only","[VIRTIO-RNG] unavailable","[VIRTIO-RNG] device offline","GStreamer-CRITICAL"]
+}

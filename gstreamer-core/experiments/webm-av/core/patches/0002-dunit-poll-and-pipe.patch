@@ -1,0 +1,98 @@
+--- a/meson.build
++++ b/meson.build
+@@ -278,6 +278,10 @@
+ ]
+ 
+ foreach f : check_functions
++  # Headers expose upstream musl entry points; Dunit does not implement these calls.
++  if host_system == 'dunit' and f in ['ppoll', 'pselect']
++    continue
++  endif
+   if cc.has_function(f)
+     define = 'HAVE_' + f.underscorify().to_upper()
+     cdata.set(define, 1)
+@@ -551,12 +555,15 @@
+ endforeach
+ 
+ # Used by the gstutils test
+-gmp_dep = cc.find_library('gmp', required : false)
+-cdata.set('HAVE_GMP', gmp_dep.found())
+-gsl_dep = cc.find_library('gsl', required : false)
+-gslcblas_dep = cc.find_library('gslcblas', required : false)
+-cdata.set('HAVE_GSL', gsl_dep.found() and gslcblas_dep.found())
+-test_deps = [gmp_dep, gsl_dep, gslcblas_dep]
++test_deps = []
++if not get_option('tests').disabled()
++  gmp_dep = cc.find_library('gmp', required : false)
++  cdata.set('HAVE_GMP', gmp_dep.found())
++  gsl_dep = cc.find_library('gsl', required : false)
++  gslcblas_dep = cc.find_library('gslcblas', required : false)
++  cdata.set('HAVE_GSL', gsl_dep.found() and gslcblas_dep.found())
++  test_deps = [gmp_dep, gsl_dep, gslcblas_dep]
++endif
+ 
+ # Used by gstinfo.c
+ dl_dep = dependency('dl', required : false)
+@@ -609,8 +616,14 @@
+ # to link explicitly to this library.
+ # TODO: Once meson 1.7 is in use, this can be updated to
+ # dependency('atomic')
+-atomic_dep = cc.find_library('atomic', required: false)
+-platform_deps += atomic_dep
++if host_system == 'dunit'
++  # Not a Dunit package. Check actual native lock-free atomics instead.
++  if not cc.compiles('#include <stdatomic.h>\n_Static_assert(ATOMIC_LLONG_LOCK_FREE == 2, "native atomics required");')
++    error('Dunit requires native lock-free 64-bit C atomics')
++  endif
++else
++  platform_deps += cc.find_library('atomic', required: false)
++endif
+ 
+ gir = find_program('g-ir-scanner', required : get_option('introspection'),
+     default_options: {'cairo': 'disabled'})
+--- a/gst/gstpoll.c
++++ b/gst/gstpoll.c
+@@ -440,7 +440,9 @@
+   GstPollMode mode;
+ 
+   if (set->mode == GST_POLL_MODE_AUTO) {
+-#ifdef HAVE_PPOLL
++#if defined(__dunit__)
++    mode = GST_POLL_MODE_POLL;
++#elif defined(HAVE_PPOLL)
+     mode = GST_POLL_MODE_PPOLL;
+ #elif defined(HAVE_POLL)
+     if (!selectable_fds (set) || pollable_timeout (timeout)) {
+@@ -689,7 +691,13 @@
+   {
+     gint control_sock[2];
+ 
++#ifdef __dunit__
++    /* Only the read end and write end of this one-byte wakeup are used.
++     * Dunit has atomic CLOEXEC pipes, not Unix stream socketpairs. */
++    if (pipe2 (control_sock, O_CLOEXEC) < 0)
++#else
+     if (socketpair (PF_UNIX, SOCK_STREAM, 0, control_sock) < 0)
++#endif
+       goto no_socket_pair;
+ 
+     nset->control_read_fd.fd = control_sock[0];
+@@ -1479,7 +1487,18 @@
+         gint t;
+ 
+         if (timeout != GST_CLOCK_TIME_NONE) {
++#ifdef __dunit__
++          /* Millisecond resolution: never shorten a finite deadline, nor
++           * turn an out-of-range one into a negative (infinite) poll. */
++          GstClockTime ms = timeout / GST_MSECOND + (timeout % GST_MSECOND != 0);
++          if (ms > G_MAXINT) {
++            errno = EOVERFLOW;
++            break;
++          }
++          t = (gint) ms;
++#else
+           t = GST_TIME_AS_MSECONDS (timeout);
++#endif
+         } else {
+           t = -1;
+         }

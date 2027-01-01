@@ -1,0 +1,107 @@
+--- a/meson.build
++++ b/meson.build
+@@ -361,7 +361,9 @@
+ core_conf.set('HAVE_X11', x11_dep.found())
+ core_conf.set('HAVE_GIO_UNIX_2_0', giounix_dep.found())
+ 
+-if gio_dep.type_name() == 'pkgconfig'
++if get_option('gio').disabled()
++    # No filesystem GIO modules or module directory in this profile.
++elif gio_dep.type_name() == 'pkgconfig'
+     core_conf.set_quoted('GIO_MODULE_DIR',
+         gio_dep.get_variable('giomoduledir'))
+     core_conf.set_quoted('GIO_LIBDIR',
+@@ -386,11 +388,13 @@
+ gst_base_dep = dependency('gstreamer-base-1.0', version : gst_req,
+   fallback : ['gstreamer', 'gst_base_dep'])
+ gst_net_dep = dependency('gstreamer-net-1.0', version : gst_req,
++  required : host_system != 'dunit' or not get_option('tcp').disabled() or not get_option('tests').disabled() or not get_option('examples').disabled(),
+   fallback : ['gstreamer', 'gst_net_dep'])
+ gst_check_dep = dependency('gstreamer-check-1.0', version : gst_req,
+   required : get_option('tests'),
+   fallback : ['gstreamer', 'gst_check_dep'])
+ gst_controller_dep = dependency('gstreamer-controller-1.0', version : gst_req,
++  required : host_system != 'dunit' or not get_option('gl').disabled() or not get_option('tests').disabled() or not get_option('examples').disabled(),
+   fallback : ['gstreamer', 'gst_controller_dep'])
+ 
+ have_orcc = false
+@@ -417,9 +421,9 @@
+ # to link explicitly to this library.
+ # TODO: Once meson 1.7 is in use, this can be updated to
+ # dependency('atomic')
+-atomic_dep = cc.find_library('atomic', required: false)
+-
+-base_platform_dep += [atomic_dep]
++if host_system != 'dunit'
++  base_platform_dep += cc.find_library('atomic', required: false)
++endif
+ 
+ # Used to build SSE* things in audio-resampler
+ if cc.get_argument_syntax() == 'msvc'
+--- a/gst-libs/gst/pbutils/install-plugins.c
++++ b/gst-libs/gst/pbutils/install-plugins.c
+@@ -492,6 +492,7 @@
+     (GBoxedCopyFunc) gst_install_plugins_context_copy,
+     (GBoxedFreeFunc) gst_install_plugins_context_free);
+ 
++#ifndef __dunit__
+ static const gchar *
+ gst_install_plugins_get_helper (void)
+ {
+@@ -628,6 +629,8 @@
+   g_free (helper);
+ }
+ 
++#endif /* !__dunit__ */
++
+ /**
+  * gst_install_plugins_async:
+  * @details: (array zero-terminated=1) (transfer none): NULL-terminated array
+@@ -662,6 +665,9 @@
+     GstInstallPluginsContext * ctx, GstInstallPluginsResultFunc func,
+     gpointer user_data)
+ {
++#ifdef __dunit__
++  return GST_INSTALL_PLUGINS_HELPER_MISSING;
++#else
+   GstInstallPluginsAsyncHelper *helper;
+   GPid pid;
+ 
+@@ -686,6 +692,7 @@
+   g_child_watch_add (pid, gst_install_plugins_installer_exited, helper);
+ 
+   return GST_INSTALL_PLUGINS_STARTED_OK;
++#endif
+ }
+ 
+ /**
+@@ -709,6 +716,9 @@
+ gst_install_plugins_sync (const gchar * const *details,
+     GstInstallPluginsContext * ctx)
+ {
++#ifdef __dunit__
++  return GST_INSTALL_PLUGINS_HELPER_MISSING;
++#else
+   gint status;
+ 
+   g_return_val_if_fail (details != NULL, GST_INSTALL_PLUGINS_INTERNAL_FAILURE);
+@@ -725,6 +735,7 @@
+     return GST_INSTALL_PLUGINS_INTERNAL_FAILURE;
+ 
+   return gst_install_plugins_return_from_status (status);
++#endif
+ }
+ 
+ /**
+@@ -797,6 +808,10 @@
+ gboolean
+ gst_install_plugins_supported (void)
+ {
++#ifdef __dunit__
++  return FALSE;
++#else
+   return g_file_test (gst_install_plugins_get_helper (),
+       G_FILE_TEST_IS_EXECUTABLE);
+-}
++#endif
++}

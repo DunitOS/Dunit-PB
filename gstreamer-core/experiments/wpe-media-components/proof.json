@@ -1,0 +1,87 @@
+{
+  "scope": "native CMake component probe using WPE 2.54.5 FindGStreamer, not WebKit engine or network",
+  "WPE_sources": {
+    "FindGStreamer.cmake": "b7c79dee1d2b8a6b9575c74f9b78c7e32cf0bd0069c471dc6f8783c90caf805c",
+    "GStreamerChecks.cmake": "6430e59568060e89b183fd2df9fa607362db433e41578c442fc0541aa29c9863"
+  },
+  "feature_flags": {
+    "USE_GSTREAMER_FULL": false,
+    "USE_GSTREAMER_GL": false,
+    "USE_GSTREAMER_MPEGTS": false,
+    "ENABLE_VIDEO": true,
+    "ENABLE_WEB_AUDIO": true
+  },
+  "target_fft": "d42bf158b9f0faeb7d102de462490d09c0979e46570d6015a13bf0d04bfc0832",
+  "target_elf": "ddb6eed87aea09a840dd31af5d378b0f5dbaaf6d18704543161de17097c00d4a",
+  "wpe_checks_patch": "5da7560420dfa09f0d798fc25df042f079ef1b14df175f4a09d171475665c189",
+  "negative_find_failures": [
+    "unaltered 2.54.5 video checks request GL + MPEG-TS",
+    "USE_GSTREAMER_FULL=ON missing real full",
+    "USE_GSTREAMER_GL=ON missing real GL",
+    "USE_GSTREAMER_MPEGTS=ON missing real MPEG-TS"
+  ],
+  "clean_replay": {
+    "staged_files_identical": 609,
+    "elf_identical": true
+  },
+  "qemu": {
+    "passed": true,
+    "iso_sha256": "23b1b7bd68fcbab3cf93b618ceaf2856ad0ac5530e9006c75a9d3a25a5f64011",
+    "serial_sha256": "5b11cbd6598584b6e883422f4e01b52f17207e74a4f41bb9b14e1ca4948ca323",
+    "initrd_sha256": "432deeb8bb0b3366099fc98ba61e55c83b6c7201cfcc2d7783578e6382b60342",
+    "markers_sha256": "3c7c361037d9885a5317d3871842d9487a9ff10793b55f8eff495d14eabff3b8",
+    "required": 9,
+    "forbidden_hits": [],
+    "invalid_syscall_diagnostics": {
+      "1145307140": 2,
+      "1145307186": 1,
+      "1145307272": 4
+    }
+  },
+  "partial_failures_retained": [
+    "CMake initially passed its own driver into the nested CC environment; cc-driver.sh explicitly selects the pinned native backend and sysroot.",
+    "A manually called registration function was insufficient: the real 1.28 static core calls strong gst_init_static_plugins; providing the explicit registry TU resolved the actual link."
+  ],
+  "playbin3": {
+    "scope": "real static playbin3 automatic typefind/demux and software VP8/VP9+Opus decode of trusted bundled file URI to appsinks, not a browser or MSE",
+    "archive_hashes": {
+      "libgstapp.a": "503689ac4b3cc36d05c4aab2d0f34f0facc4abcc5d23118487f1d96e5cfcdc02",
+      "libgstaudioconvert.a": "5b700e552b66f50bab714ee901fa999af8ee79c36e7139a54d7f718fd1d1eb4d",
+      "libgstaudioresample.a": "bac1a14d90cb674ce32d14b3a10c14f16ef11b8a6fde5260f730691c97ccdfc3",
+      "libgstcoreelements.a": "f0d9cbd86dcc23cfc410caf71ceff4bfa5d87b8ca6201a096e5710873cb6491a",
+      "libgstmatroska.a": "b8538631bc294346ea75f3b66376ae5a2806ee9e1ffd147d848ef5f1cb7366f0",
+      "libgstopus.a": "a5216887231661943abf6102464f67c39ef66fa7d494c6b743ef4bfe50d14d8e",
+      "libgstplayback.a": "bd6543be7cf601d0e87fafebc4f69d667ae2297323a991b9e65d509f8e722017",
+      "libgsttypefindfunctions.a": "bb7c393d09a69e19b0eb6e4b3b4426c8146203ec6b025fc06a561ecc2f81c417",
+      "libgstvideoconvertscale.a": "f1c0b05cf78f088c90e6bcfe601cdd344ed51f819a59edae356fe35824793bfc",
+      "libgstvolume.a": "184e1c08180d7ea3fe01936d85c1c63e6d1372dcdf9f4de440bee9c82c1bccc0",
+      "libgstvpx.a": "97e8afe2018cec4f8d6a11b57eb3497d626578261c27066172208cd9daab815d"
+    },
+    "elf": "22dfd27f50293d8847baf0c4c9bdcb71ec2abfed3d1a9c7b24982ee83a2392d1",
+    "iso": "9b34ea6c68ccd8d53c30fe5d46a84f517b92c1a19f6a5bbbc8051322d9ac11cf",
+    "serial": "1b9c7c02689bba5afb65a3fd668067255f09c6feeb304350dbdcc1fdeff0ff84",
+    "initrd": "61f70b9eb7d4ab7fa2ce179511aafa65d8ee7f27169f780078c67b2d209d0d9f",
+    "markers": "814b6b8819ff9ee8a0152eeb3b1ebd87c39aee0fea6d38ca0b10466e03833efd",
+    "required": 10,
+    "forbidden_hits": [],
+    "each_clip": {
+      "matches_reference_I420_bytes": 147456,
+      "video_frames": 8,
+      "mono_S16_samples": 48000,
+      "each_expected_decoder_observed": 1,
+      "peak_abs_diff_vs_independent_ffmpeg": 1,
+      "sum_squared_error": 12,
+      "EOS": true
+    },
+    "invalid_syscall_diagnostics": {
+      "1145307140": 2,
+      "1145307186": 1,
+      "1145307272": 29,
+      "1145307319": 1
+    },
+    "clean_replay": {
+      "staged_files_identical": 621,
+      "elf_identical": true
+    }
+  }
+}

@@ -1,0 +1,119 @@
+--- a/meson.options
++++ b/meson.options
+@@ -2,6 +2,8 @@
+ option('gst_parse', type : 'boolean', value : true,
+        description: 'Enable pipeline string parser')
+ option('registry', type : 'boolean', value : true)
++option('dunit_static_plugins', type : 'boolean', value : false,
++       description : 'Register only linked plugins; never scan, spawn helpers, or load plugin files')
+ option('tracer_hooks', type : 'boolean', value : true, description: 'Enable tracer usage')
+ option('ptp-helper', type: 'feature', description: 'Build gst-ptp-helper')
+ option('ptp-helper-setuid-user', type : 'string',
+--- a/meson.build
++++ b/meson.build
+@@ -48,6 +48,12 @@
+ endif
+ 
+ cdata = configuration_data()
++if get_option('dunit_static_plugins')
++  if host_system != 'dunit' or not static_build or get_option('registry') or not get_option('gstreamer-static-full')
++    error('Dunit static plugins require a static Dunit build, registry=false and gstreamer-static-full=true')
++  endif
++  cdata.set('DUNIT_STATIC_PLUGINS', 1)
++endif
+ 
+ if cc.get_id() == 'msvc'
+   msvc_args = [
+--- a/gst/meson.build
++++ b/gst/meson.build
+@@ -164,7 +164,7 @@
+ 
+ if host_system == 'windows'
+   gst_sources += files('gstpluginloader-win32.c')
+-else
++elif not get_option('dunit_static_plugins')
+   gst_sources += files('gstpluginloader.c')
+ endif
+ 
+--- a/gst/gstregistry.c
++++ b/gst/gstregistry.c
+@@ -183,7 +183,11 @@
+ static GstRegistry *_gst_registry_default = NULL;
+ 
+ /* defaults */
++#ifdef DUNIT_STATIC_PLUGINS
++#define DEFAULT_FORK FALSE
++#else
+ #define DEFAULT_FORK TRUE
++#endif
+ 
+ /* control the behaviour of registry rebuild */
+ static gboolean _gst_enable_registry_fork = DEFAULT_FORK;
+@@ -1104,6 +1108,7 @@
+   return plugin;
+ }
+ 
++#ifndef DUNIT_STATIC_PLUGINS
+ typedef enum
+ {
+   REGISTRY_SCAN_HELPER_NOT_STARTED = 0,
+@@ -1434,6 +1439,8 @@
+   return changed;
+ }
+ 
++#endif /* !DUNIT_STATIC_PLUGINS */
++
+ /**
+  * gst_registry_scan_path:
+  * @registry: the registry to add found plugins to
+@@ -1447,6 +1454,10 @@
+ gboolean
+ gst_registry_scan_path (GstRegistry * registry, const gchar * path)
+ {
++#ifdef DUNIT_STATIC_PLUGINS
++  /* No filesystem discovery: this registry contains only linked plugins. */
++  return FALSE;
++#else
+   GstRegistryScanContext context;
+   gboolean result;
+ 
+@@ -1461,6 +1472,7 @@
+   result |= context.changed;
+ 
+   return result;
++#endif
+ }
+ 
+ static gboolean
+@@ -2016,7 +2028,9 @@
+ void
+ gst_registry_fork_set_enabled (gboolean enabled)
+ {
++#ifndef DUNIT_STATIC_PLUGINS
+   _gst_enable_registry_fork = enabled;
++#endif
+ }
+ 
+ /**
+--- a/gst/gstplugin.c
++++ b/gst/gstplugin.c
+@@ -811,6 +811,11 @@
+ _priv_gst_plugin_load_file_for_registry (const gchar * filename,
+     GstRegistry * registry, GError ** error)
+ {
++#ifdef DUNIT_STATIC_PLUGINS
++  g_set_error_literal (error, GST_PLUGIN_ERROR, GST_PLUGIN_ERROR_MODULE,
++      "Plugin files are disabled in this static Dunit build");
++  return NULL;
++#else
+   const GstPluginDesc *desc;
+   GstPlugin *plugin;
+   gchar *symname;
+@@ -1013,6 +1018,7 @@
+     g_rec_mutex_unlock (&gst_plugin_loading_mutex);
+     return NULL;
+   }
++#endif
+ }
+ 
+ static void
