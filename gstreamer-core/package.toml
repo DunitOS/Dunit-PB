@@ -1,0 +1,20 @@
+format = 1
+name = "gstreamer-core"
+version = "1.28.10"
+description = "Native static GStreamer core, base classes and linked coreelements; bounded local-byte pipeline only"
+license = "LGPL-2.1-or-later"
+package_type = "library"
+commands = []
+artifacts = ["system/lib/libgstreamer-1.0.a", "system/lib/libgstbase-1.0.a", "system/lib/gstreamer-1.0/libgstcoreelements.a", "system/include/gstreamer-1.0/gst", "system/lib/pkgconfig/gstreamer-1.0.pc", "system/lib/pkgconfig/gstreamer-base-1.0.pc", "system/lib/gstreamer-1.0/pkgconfig/gstcoreelements.pc", "system/share/licenses/gstreamer-core"]
+
+[source]
+kind = "archive"
+url = "https://gstreamer.freedesktop.org/src/gstreamer/gstreamer-1.28.10.tar.xz"
+sha256 = "041320e1889a998af84084546dbc4028d977727c4b9e247e67b6716dc0e597f8"
+
+[build]
+mode = "musl-static"
+script = "build.sh"
+host_dependencies = ["gcc", "binutils", "coreutils", "tar", "xz", "patch", "meson", "ninja", "pkg-config", "python3"]
+target_dependencies = ["glib-core", "gobject", "gio"]
+targets = ["x86_64"]

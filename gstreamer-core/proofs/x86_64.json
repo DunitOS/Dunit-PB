@@ -1,0 +1,496 @@
+{
+  "format": 1,
+  "package": "gstreamer-core",
+  "version": "1.28.10",
+  "target": "x86_64",
+  "mode": "musl-static",
+  "source_sha256": "041320e1889a998af84084546dbc4028d977727c4b9e247e67b6716dc0e597f8",
+  "source_digest_matches_publisher": true,
+  "signature_verified": false,
+  "native_sysroot_libc_sha256": "eb29b923b8aa88ef19c141c26805a790a09a7e25929e4aa4237f76b35d2fcd53",
+  "pb_checkout": "0adfc1b740f581c963d0c0abe94ac324b2ecaa9f",
+  "sysroot_checkout": "11dba33a6b84521d70632439bb29e1238e294103",
+  "patches": {
+    "0001-dunit-static-plugins-no-scanner.patch": "051aa3a06501f86d85f8c65e03e2d69d0ddc1444bce6f9951bff5305ebecd099",
+    "0002-dunit-poll-and-pipe.patch": "d0b4da7cb5f32f6c84d6826bf6cbd73f5faac6746452d13c3f2f7231f2e91ae8",
+    "0003-cpuid-compiler-resource.patch": "9dea454121c971a83f0a86b823a70cc9ea839c4589f9b3561d63bdb1ea1897bd"
+  },
+  "glib_pb_qualified_files": {
+    "glib-core": 103,
+    "gobject": 39,
+    "gio": 189
+  },
+  "staged_files_reproducible": 106,
+  "statically_linked_witness_reproducible": true,
+  "test_elf_sha256": "87c0ca43f7f8e47397d7eb1c992cb9c5dc33653e47ddf4454cddd1f28b75dc4d",
+  "guest": {
+    "os_commit": "4823dfa57f34622b99f161e6bfdd88cf4be26b46",
+    "harness": "tools/qemu_test.py",
+    "accel": "tcg",
+    "vcpus": 2,
+    "ram_mib": 1024,
+    "iso_sha256": "90de7bfa7d91fb883db484127867a110d22d320b105d9076f3c1f6ab3db51a86",
+    "kernel_sha256": "ab8412f13c4a4686e013bfba4cc221e7b8cbf4d0f2940e83915a220bdadbce4c",
+    "initrd_sha256": "e73696bf27038bf17eec1c9fe1e86d688bbe35417d71fcd81c06474945becdf5",
+    "full_serial_sha256": "08f77deb9d91622f9fe2a68a13f77a86e160d4d043726324194d760ee739dc3f",
+    "markers_sha256": "b7083410303534114e13372575ee931dc79bc0a885fce7b0808a3c20812107ee",
+    "required": [
+      "[VIRTIO-RNG] ready queue_size=",
+      "seeded=64B",
+      "trusted=ready source=virtio",
+      "[TERM-007] Starting main loop",
+      "[GST-NATIVE] begin",
+      "[GST-NATIVE] core=1.28.10.0",
+      "[GST-NATIVE] dynamic-plugins=denied scanner=absent",
+      "[GST-NATIVE] linked dataurisrc -> identity -> fakesink",
+      "[GST-NATIVE] EOS exact=01020304 buffers=1 PASS",
+      "[EXEC] /app/gstpipe returned code=0",
+      "[PROCESS-RUN] VFS handles clean"
+    ],
+    "forbidden": [
+      "[PANIC]",
+      "[USER-FAULT]",
+      "[GST-NATIVE] FAIL",
+      "timed out waiting for EOS",
+      "pipeline: ",
+      "AT_RANDOM compatibility-only",
+      "[VIRTIO-RNG] unavailable",
+      "[VIRTIO-RNG] device offline"
+    ],
+    "result": "PASS",
+    "exit_code": 0,
+    "vfs_handles_clean": true,
+    "trusted_entropy": "virtio",
+    "remaining_unsupported_syscall_sentinels": {
+      "1145307140": 2,
+      "1145307186": 1,
+      "1145307272": 4
+    }
+  },
+  "artifacts": {
+    "system/include/gstreamer-1.0/gst/base/base-prelude.h": {
+      "sha256": "5a4cec8226f6f61881f06556f1d497492756935105ebc311c9225e72bb56cf9b",
+      "bytes": 1606
+    },
+    "system/include/gstreamer-1.0/gst/base/base.h": {
+      "sha256": "87feb01841b454da277bc7a2b67c1c0c454abc11c1cbb1742d48fb7fa85e643f",
+      "bytes": 1545
+    },
+    "system/include/gstreamer-1.0/gst/base/gstadapter.h": {
+      "sha256": "1f3b6f1a075470a8302ed3514c714b9a15ae072ae0e48cb0ee0459f1338d9031",
+      "bytes": 5629
+    },
+    "system/include/gstreamer-1.0/gst/base/gstaggregator.h": {
+      "sha256": "543ebe06d4b9836985d009ff9ffee06830dec1f0e6242f6061b3aba209c7af8d",
+      "bytes": 23104
+    },
+    "system/include/gstreamer-1.0/gst/base/gstbaseparse.h": {
+      "sha256": "cbc7420da836692a5e48c07a77c26e144470a7d52cb90c68651da1a03ec2c462",
+      "bytes": 16764
+    },
+    "system/include/gstreamer-1.0/gst/base/gstbasesink.h": {
+      "sha256": "bdeffaa0577b72fd0d59b11e1049a3a5b80450e0d3b21f1a9bde1353d2e13771",
+      "bytes": 13286
+    },
+    "system/include/gstreamer-1.0/gst/base/gstbasesrc.h": {
+      "sha256": "8dc43e0dded60bb28f74ef7c9aef62628321d6e5bff2754ca610750a5cc7a599",
+      "bytes": 13531
+    },
+    "system/include/gstreamer-1.0/gst/base/gstbasetransform.h": {
+      "sha256": "0c085d1c67dd3c033faa8883fc2520af784fb5d4282068b502d0780a0f878b7b",
+      "bytes": 17077
+    },
+    "system/include/gstreamer-1.0/gst/base/gstbitreader.h": {
+      "sha256": "31be5c1bba0fdde497489c7c795b1d837ac2b61c74cd684faf152794248c6c2e",
+      "bytes": 9743
+    },
+    "system/include/gstreamer-1.0/gst/base/gstbitwriter.h": {
+      "sha256": "ce31924dce052e80bb8f65009384612286f95a1db3ccc3b37ee8861cf9ed5360",
+      "bytes": 12086
+    },
+    "system/include/gstreamer-1.0/gst/base/gstbytereader.h": {
+      "sha256": "ac0b273e6806bfb26ca166f453d5e135c5bff2a25ff6328082c93b4cd57d4392",
+      "bytes": 25350
+    },
+    "system/include/gstreamer-1.0/gst/base/gstbytewriter.h": {
+      "sha256": "68b066e5b0a827d36e225c13c54d7e0704473d8e6e4adac05df5a6940b81d594",
+      "bytes": 16535
+    },
+    "system/include/gstreamer-1.0/gst/base/gstcollectpads.h": {
+      "sha256": "d6d85d3bb1920ac83d45c839f125ea33b065ffeefb83486377bc13f262a17dd5",
+      "bytes": 17413
+    },
+    "system/include/gstreamer-1.0/gst/base/gstdataqueue.h": {
+      "sha256": "069071c11f8993566dadd5c6551b6b941db30543f9147cb9acf96264409ba38b",
+      "bytes": 5607
+    },
+    "system/include/gstreamer-1.0/gst/base/gstflowcombiner.h": {
+      "sha256": "626c8c1e7e2d042e394ea47c947163e873cd252555cd12643636f515128a127c",
+      "bytes": 2546
+    },
+    "system/include/gstreamer-1.0/gst/base/gstpushsrc.h": {
+      "sha256": "c8372ec1cb393967ebf17e1280ef0b9132488189d9a266c6669ec388e8bb8958",
+      "bytes": 3553
+    },
+    "system/include/gstreamer-1.0/gst/base/gstqueuearray.h": {
+      "sha256": "3ebea316c2d55101ea9b4fac9f6db4319ecdfe4b16c301569a7cc7b7e49ce8ed",
+      "bytes": 5404
+    },
+    "system/include/gstreamer-1.0/gst/base/gsttypefindhelper.h": {
+      "sha256": "136499761cc0b997e9502162c47ccf907f13fc0ba27e329485285c9ed36de9be",
+      "bytes": 6444
+    },
+    "system/include/gstreamer-1.0/gst/glib-compat.h": {
+      "sha256": "7bfbb486eb1eacb076f2c3194cec22bd918b105a286c98afbdd0c1d3e70c48b0",
+      "bytes": 1312
+    },
+    "system/include/gstreamer-1.0/gst/gst.h": {
+      "sha256": "ce5ace6f3aea6d1bfbd8414981e8c6aa0950bef0d98c09d2f32bd5021935f2b1",
+      "bytes": 4150
+    },
+    "system/include/gstreamer-1.0/gst/gstallocator.h": {
+      "sha256": "bb18477f3a25b31e19f94e9be060cb5338316a7da94141a35511a028664f9212",
+      "bytes": 7236
+    },
+    "system/include/gstreamer-1.0/gst/gstatomicqueue.h": {
+      "sha256": "22c1833ceb71a87106f8ef6a5dde5888298db3b7e7c62fedc9a086619a288697",
+      "bytes": 2124
+    },
+    "system/include/gstreamer-1.0/gst/gstbin.h": {
+      "sha256": "b8f71fc65df5ea30407831608d7bb9dbb3088f12ececf5820029b55f2a5e4ffb",
+      "bytes": 9690
+    },
+    "system/include/gstreamer-1.0/gst/gstbuffer.h": {
+      "sha256": "3437463ca2658b472c3bb6e5dba7d6d292e573d6ceee0ef92d44e29a5a06d267",
+      "bytes": 29742
+    },
+    "system/include/gstreamer-1.0/gst/gstbufferlist.h": {
+      "sha256": "e86e65e55583024eb76044380de33a80903d0e5fb853c60c5c0016c5921ce688",
+      "bytes": 6469
+    },
+    "system/include/gstreamer-1.0/gst/gstbufferpool.h": {
+      "sha256": "25dbfea535134910ee03f35db74bf69c932a0e58ab6153b5f642472e8085bdea",
+      "bytes": 12112
+    },
+    "system/include/gstreamer-1.0/gst/gstbus.h": {
+      "sha256": "fc3d1da60daee2ee79d054028c741a0794cca031bd5240a76004eae41a801fd1",
+      "bytes": 8291
+    },
+    "system/include/gstreamer-1.0/gst/gstbytearrayinterface.h": {
+      "sha256": "b791c25ad0e8c05f4b3a4ce6cded2fc402830b68ae08b3a8b18cb3e35adc3f35",
+      "bytes": 3647
+    },
+    "system/include/gstreamer-1.0/gst/gstcaps.h": {
+      "sha256": "bc4c25d48db360e8595c057bedd466b06743cca486b3f8440810f1730d74bb28",
+      "bytes": 20016
+    },
+    "system/include/gstreamer-1.0/gst/gstcapsfeatures.h": {
+      "sha256": "79b71bbbf1cbbce049f25add51c4789dc8054586c29521b668e0f05c9c4e48a1",
+      "bytes": 5919
+    },
+    "system/include/gstreamer-1.0/gst/gstchildproxy.h": {
+      "sha256": "ab4cc636fbcb4cbca34cec455b7c6f72506a4bf5a033cee7cb67ae8f620eb703",
+      "bytes": 5757
+    },
+    "system/include/gstreamer-1.0/gst/gstclock.h": {
+      "sha256": "c5e849baf19833dbdebfc72398eda4273138e1aca030c9e5f2f00fae3f249f0c",
+      "bytes": 24509
+    },
+    "system/include/gstreamer-1.0/gst/gstcompat.h": {
+      "sha256": "bc86d1bd8c904339e4f269b1706dd602e71013cae65f318d9f4fe0dbd8ce43bd",
+      "bytes": 3529
+    },
+    "system/include/gstreamer-1.0/gst/gstconfig.h": {
+      "sha256": "a2710265f857091f261039d9f75e240d2eeff3df9511d48aa3084e0e2b50c06c",
+      "bytes": 6856
+    },
+    "system/include/gstreamer-1.0/gst/gstcontext.h": {
+      "sha256": "fe0df998baa7284a8bc0a526932d47852cd512bc78dcbd9e507c78086ceb08a3",
+      "bytes": 4394
+    },
+    "system/include/gstreamer-1.0/gst/gstcontrolbinding.h": {
+      "sha256": "9cdfdeb131fd7eea8be05e22f5d5a30188d010ec71d7503e793fbe5666854aeb",
+      "bytes": 6542
+    },
+    "system/include/gstreamer-1.0/gst/gstcontrolsource.h": {
+      "sha256": "3cfd25def63b1ef59d4a12933f6fc3859ba383f95da290071a14669bf3330478",
+      "bytes": 4745
+    },
+    "system/include/gstreamer-1.0/gst/gstcpuid.h": {
+      "sha256": "7ad6a79bce8fae89aa5afa8ef9a71584f5aea0725ddf9f6bc8a2de22e85012cb",
+      "bytes": 876
+    },
+    "system/include/gstreamer-1.0/gst/gstdatetime.h": {
+      "sha256": "ceb78248774dd1ea0ce797320787d346848164b0c955fee7499cec6472aeb4d0",
+      "bytes": 5850
+    },
+    "system/include/gstreamer-1.0/gst/gstdebugutils.h": {
+      "sha256": "4428686dda4aac5a8f4c010b7ec21671a556711a93b241bbd4ff064c10ebc74f",
+      "bytes": 4699
+    },
+    "system/include/gstreamer-1.0/gst/gstdevice.h": {
+      "sha256": "e246683ab173c7a4eb710bd8956d22825c8f277fbea344b4bd292ec9df9e9b9c",
+      "bytes": 3884
+    },
+    "system/include/gstreamer-1.0/gst/gstdevicemonitor.h": {
+      "sha256": "7e5da211adf9c8a468624fc0c26085791cb9e75b921915247b5fe0c90f790ac9",
+      "bytes": 3888
+    },
+    "system/include/gstreamer-1.0/gst/gstdeviceprovider.h": {
+      "sha256": "92447141e0cdee39f3466e35802437d7a42cfffa74e69051cbd5abdda663987a",
+      "bytes": 10231
+    },
+    "system/include/gstreamer-1.0/gst/gstdeviceproviderfactory.h": {
+      "sha256": "0a5bf4c5f46ba74bca85924141f15b4ad36f005c9046b833a4d3cb487feec02c",
+      "bytes": 4254
+    },
+    "system/include/gstreamer-1.0/gst/gstdynamictypefactory.h": {
+      "sha256": "4a755d1084cd99f6f3f4dd26c3443ad2ece78cc6290b69f84b6b644653c7b2b2",
+      "bytes": 4120
+    },
+    "system/include/gstreamer-1.0/gst/gstelement.h": {
+      "sha256": "80f4879676e44767289af4784189a122b77dfb0cbf3432394b0815f0f889ab98",
+      "bytes": 63767
+    },
+    "system/include/gstreamer-1.0/gst/gstelementfactory.h": {
+      "sha256": "71f2fd9eaee8d769124ad10ba20135dbcfbe5cb9e15107f0151a618c91cb5678",
+      "bytes": 13739
+    },
+    "system/include/gstreamer-1.0/gst/gstelementmetadata.h": {
+      "sha256": "acad9d53c2214c6a613e51f9cff425251e23f3a949e5147db62bfa7877d2cd4e",
+      "bytes": 2467
+    },
+    "system/include/gstreamer-1.0/gst/gstenumtypes.h": {
+      "sha256": "900ccf7f847ae121f56489f1d102bb49c1c3b81e13e3ee3c67e4be235b9adf6d",
+      "bytes": 11622
+    },
+    "system/include/gstreamer-1.0/gst/gsterror.h": {
+      "sha256": "aa140cf2b29fd9fbb472b4bc2da77f0e8a96c3eb740a295809990a3a8118e9d6",
+      "bytes": 9937
+    },
+    "system/include/gstreamer-1.0/gst/gstevent.h": {
+      "sha256": "97ea2349bc06b50b87c581b854ed9e35b9a616bac469bd167660cac619147153",
+      "bytes": 28663
+    },
+    "system/include/gstreamer-1.0/gst/gstformat.h": {
+      "sha256": "66b33748bbf185c030185b4bd881b07da674d332f61425845648a9a9114c36c9",
+      "bytes": 3670
+    },
+    "system/include/gstreamer-1.0/gst/gstghostpad.h": {
+      "sha256": "a0bedb5fba0cba88f671c512264a06828280425afa9ddc8d24c5f6d2d21ddbe4",
+      "bytes": 5343
+    },
+    "system/include/gstreamer-1.0/gst/gstidstr.h": {
+      "sha256": "e0b7c76dee7b12cfe4a391312dd045c81c236014dc087bef084f64f0ef9099c5",
+      "bytes": 2859
+    },
+    "system/include/gstreamer-1.0/gst/gstinfo.h": {
+      "sha256": "ad4ca157fcdb6be2b05e6f787bd5bc171007b313159897aebdbea2b1dfe2548b",
+      "bytes": 106707
+    },
+    "system/include/gstreamer-1.0/gst/gstiterator.h": {
+      "sha256": "c1cd784af6cee22c262b0c82f4be34d4e2434d8b1285d5dd95aaf3e2a4ae082f",
+      "bytes": 10648
+    },
+    "system/include/gstreamer-1.0/gst/gstmacros.h": {
+      "sha256": "bc1c6a71d5cbbdac9cad293d666c2fb29ed7598c84bd5673887d818deab0818d",
+      "bytes": 1658
+    },
+    "system/include/gstreamer-1.0/gst/gstmemory.h": {
+      "sha256": "06075ead255330d5f6952a02327316bc77c412001969469dbba411febb161df7",
+      "bytes": 14950
+    },
+    "system/include/gstreamer-1.0/gst/gstmessage.h": {
+      "sha256": "9194f1e8e49df159987ebe429755b151364c18364b56fe711177d63e7ca936ab",
+      "bytes": 34803
+    },
+    "system/include/gstreamer-1.0/gst/gstmeta.h": {
+      "sha256": "40330c2e767385a8c8d47e8b86b045f1f9f2aede1fcb956602833502fbb63cfb",
+      "bytes": 14649
+    },
+    "system/include/gstreamer-1.0/gst/gstmetafactory.h": {
+      "sha256": "bd83498860ee356ee2895213eba16511f5d422e2d33c8a3a27f494a7cf421e6a",
+      "bytes": 1605
+    },
+    "system/include/gstreamer-1.0/gst/gstminiobject.h": {
+      "sha256": "cd1b5afcf6112ad032ebc9f7cac3c124638b2deba855a21d8d6f14fc82c264c4",
+      "bytes": 10177
+    },
+    "system/include/gstreamer-1.0/gst/gstobject.h": {
+      "sha256": "3252f257d34033888dc200164bc022a502293ad0817c55e8a0971523c9020568",
+      "bytes": 12595
+    },
+    "system/include/gstreamer-1.0/gst/gstpad.h": {
+      "sha256": "378ad93143ea1114e465c8b5f9cf98f359ed47d3e8cdee27d11024accd94b884",
+      "bytes": 60809
+    },
+    "system/include/gstreamer-1.0/gst/gstpadtemplate.h": {
+      "sha256": "505e9c5eaf414641b4c02d88b854765b909b338bfaffcfcdb0b1fcbfb95bf9d8",
+      "bytes": 7107
+    },
+    "system/include/gstreamer-1.0/gst/gstparamspecs.h": {
+      "sha256": "1e9dd498ecdb8d598e4b1cdc1f899738cb783ad419bb10f3259cf2a33e12ac7b",
+      "bytes": 5945
+    },
+    "system/include/gstreamer-1.0/gst/gstparse.h": {
+      "sha256": "1d0bacb5939ffd12e8bf562a6094b68334825c6eb35f47837c5583cbea39d72c",
+      "bytes": 4786
+    },
+    "system/include/gstreamer-1.0/gst/gstpipeline.h": {
+      "sha256": "b85f99bab391625435ec6335bd571e0d4679a3614e7881b683db3e45b22c4c05",
+      "bytes": 4741
+    },
+    "system/include/gstreamer-1.0/gst/gstplugin.h": {
+      "sha256": "6a1e9e2a36b143bf016d359d39d28d26172af9ec0cddaa358728a6af1a526a49",
+      "bytes": 15578
+    },
+    "system/include/gstreamer-1.0/gst/gstpluginfeature.h": {
+      "sha256": "5e5cb87f2648d07297cfb5a69a32f354e3efdce32f7cba3a0fe00d74fe141bd0",
+      "bytes": 5890
+    },
+    "system/include/gstreamer-1.0/gst/gstpoll.h": {
+      "sha256": "6c518f8f0666481eb40923ad73149f9d0872b853b123e706567ceccfb8434375",
+      "bytes": 3539
+    },
+    "system/include/gstreamer-1.0/gst/gstpreset.h": {
+      "sha256": "cd2f2551e8a1c6ea3db4cde10f87a07821853fe65f8ff906860951cf269918a4",
+      "bytes": 4399
+    },
+    "system/include/gstreamer-1.0/gst/gstpromise.h": {
+      "sha256": "171ad070f529beab64c32e4f8b2579bc3da38bcf94f9181e154dfde58e27463c",
+      "bytes": 3950
+    },
+    "system/include/gstreamer-1.0/gst/gstprotection.h": {
+      "sha256": "3da89beb900b87295e30841197676edb3ac22d4ed51c769ab100ecf380ddd640",
+      "bytes": 3145
+    },
+    "system/include/gstreamer-1.0/gst/gstquery.h": {
+      "sha256": "ff474e8809cb8684d46e7ebfe51a411106bb652b9e7885466d61920b203f6e09",
+      "bytes": 23597
+    },
+    "system/include/gstreamer-1.0/gst/gstregistry.h": {
+      "sha256": "9073411f702f6be46c27e7c17cd2de948888e075c77743b4ca99aa31657ca90e",
+      "bytes": 5307
+    },
+    "system/include/gstreamer-1.0/gst/gstsample.h": {
+      "sha256": "c41b9ec7536b25627d23667689186bdba263bbf6946e3dc867b94e98e2da03e1",
+      "bytes": 5496
+    },
+    "system/include/gstreamer-1.0/gst/gstsegment.h": {
+      "sha256": "ed845cc3890c51b5202e6bada33dc61136385c85d3c2b8667bdf6fa82bc9f280",
+      "bytes": 17783
+    },
+    "system/include/gstreamer-1.0/gst/gststreamcollection.h": {
+      "sha256": "265a225c08ef947d2fa9998d2c2d9bd0423b75bc62bbcc44ec4c6277f743f744",
+      "bytes": 4325
+    },
+    "system/include/gstreamer-1.0/gst/gststreams.h": {
+      "sha256": "0ef0696165de13e2e90bb843d55036a6525169d2b3d6e143483e4c3b000a6a1e",
+      "bytes": 5161
+    },
+    "system/include/gstreamer-1.0/gst/gststructure.h": {
+      "sha256": "0e074c74170b484cf5867b2ac4623f0eaa9598ef8287fda7fd6a530ef027eed2",
+      "bytes": 32718
+    },
+    "system/include/gstreamer-1.0/gst/gstsystemclock.h": {
+      "sha256": "6f74953bcd7e40a2aff151094d6e0305176b99d118a96cc951f7fa8e938f3690",
+      "bytes": 3411
+    },
+    "system/include/gstreamer-1.0/gst/gsttaglist.h": {
+      "sha256": "69e8622e850736e0ef14da8fdaa7ac80cb8ea193cd353fbca0634a64fe1d91a3",
+      "bytes": 37039
+    },
+    "system/include/gstreamer-1.0/gst/gsttagsetter.h": {
+      "sha256": "13e3542ca03befb9ea320bd129125da0f2c1b6ec499df555836f593aa808b876",
+      "bytes": 4345
+    },
+    "system/include/gstreamer-1.0/gst/gsttask.h": {
+      "sha256": "060ac366731dc32a1bcee9b597093b19c4c156ec8cc1997ac1445d13f18dea28",
+      "bytes": 6295
+    },
+    "system/include/gstreamer-1.0/gst/gsttaskpool.h": {
+      "sha256": "43c6bb371148527d8ff4b445772b35f0669ca6902eec2d2d05f71014492dce43",
+      "bytes": 6467
+    },
+    "system/include/gstreamer-1.0/gst/gsttoc.h": {
+      "sha256": "b460f9bf5b53a2f21291c6858d93f7cbbbb7df4a9ac9ab8e6fab846c032de451",
+      "bytes": 8219
+    },
+    "system/include/gstreamer-1.0/gst/gsttocsetter.h": {
+      "sha256": "c623941b35c436ee13e6ad854da89a491ab600778840a0e7d4899b5b9a63a5c6",
+      "bytes": 2111
+    },
+    "system/include/gstreamer-1.0/gst/gsttracer.h": {
+      "sha256": "a89ad0a71a70f924b042087218fcf2a873de29748f3a46eee950615c2d3b2bd4",
+      "bytes": 2751
+    },
+    "system/include/gstreamer-1.0/gst/gsttracerfactory.h": {
+      "sha256": "064b53b15200d1deed3a6d309580e700ee03403d94556249632947bf3a1c732d",
+      "bytes": 2407
+    },
+    "system/include/gstreamer-1.0/gst/gsttracerrecord.h": {
+      "sha256": "1861120ca7068f106760831168516d1be9ec1e5d34c5b6027de6888f21f731ac",
+      "bytes": 3966
+    },
+    "system/include/gstreamer-1.0/gst/gsttypefind.h": {
+      "sha256": "992505fe56a591daf9f5cdfb092a8afa1de8031c8f203cc5ed77392f80b95453",
+      "bytes": 7982
+    },
+    "system/include/gstreamer-1.0/gst/gsttypefindfactory.h": {
+      "sha256": "bf770f99b83b98b621385ef01071b32e6527a9227a068bb4af872f2e8ba161c7",
+      "bytes": 2802
+    },
+    "system/include/gstreamer-1.0/gst/gsturi.h": {
+      "sha256": "605b1f495d7dae6f58edb5a0a384b0e8f0b44e2c594fe606b525c1d050f623bc",
+      "bytes": 12921
+    },
+    "system/include/gstreamer-1.0/gst/gstutils.h": {
+      "sha256": "2c28617e038f65c5ab4354ac68038fe9a02c98d376da38a4c98a3b393a31d72d",
+      "bytes": 42497
+    },
+    "system/include/gstreamer-1.0/gst/gstvalue.h": {
+      "sha256": "89d2dfa7e544bedac3ad1f8e20fac2dc5b30e8c28b72b8302fb74e39b16be4d9",
+      "bytes": 26529
+    },
+    "system/include/gstreamer-1.0/gst/gstvecdeque.h": {
+      "sha256": "3f172422af3f56647eb62f8198ccefa8eee5d3f9ffb4c70d871dcb482f93e352",
+      "bytes": 4130
+    },
+    "system/include/gstreamer-1.0/gst/gstversion.h": {
+      "sha256": "3f5ea52d0d05aeac647b6e39ec544e591375725eb671a0654aac59684872b417",
+      "bytes": 2976
+    },
+    "system/include/gstreamer-1.0/gst/math-compat.h": {
+      "sha256": "8a98107fa4b0e66be95dc6fca90412f084689c293efaa5f51d750a4f18e93e15",
+      "bytes": 2823
+    },
+    "system/lib/gstreamer-1.0/libgstcoreelements.a": {
+      "sha256": "50be88f515dddf2ff9815f5987dd0c9c99f4e283b098eec9e6b564cc77776743",
+      "bytes": 738738
+    },
+    "system/lib/gstreamer-1.0/pkgconfig/gstcoreelements.pc": {
+      "sha256": "19da20b8a09a6f5098a90186f784b98fc37c5c91b4e9fcff37ac8e41e98b9456",
+      "bytes": 349
+    },
+    "system/lib/libgstbase-1.0.a": {
+      "sha256": "a01887fb40c33a21711dce2f91cfa7c620a13441386f1ee345156d2dd383c2c9",
+      "bytes": 698706
+    },
+    "system/lib/libgstreamer-1.0.a": {
+      "sha256": "2c867880788144b6c56ad6d047a5a540aaca75aca70a5957b1615b0f88ee0d75",
+      "bytes": 3017494
+    },
+    "system/lib/pkgconfig/gstreamer-1.0.pc": {
+      "sha256": "9e215ed026129b1785e30aa7ddd06fc1cbbb7506a1daae2608dfd8d93f6fece9",
+      "bytes": 367
+    },
+    "system/lib/pkgconfig/gstreamer-base-1.0.pc": {
+      "sha256": "dc58411a8e7cc62c5886c1cb9f9c8ce6d1b6beb294d7f75fc5a71b39a0711b36",
+      "bytes": 581
+    },
+    "system/share/licenses/gstreamer-core/COPYING": {
+      "sha256": "ad2eec519ebd4b5df86ea84dff24ae3bfa2edea846a703b58902dd221ae375db",
+      "bytes": 26431
+    }
+  }
+}
