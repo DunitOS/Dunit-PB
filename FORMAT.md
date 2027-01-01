@@ -96,3 +96,36 @@ python3 -B tools/verify_stage.py --root catalog --plan plan.json \
 ```
 
 The host review is a prerequisite for an eventual manager-owned generation. Recheck actual bytes after copy into that private generation. No active-system mutation, overwrite/rename assumption, package activation, transaction or rollback proof follows from this command. Actual host positive/negative controls exercise graph locks, local real files, exact metadata, wrong digest/mode, path collision, extra/missing files, symlinks/hardlinks and CLI input. `python3 -B -m unittest discover -s tests -p test_verify_stage.py -v`.
+
+### Offline system-release plan
+
+A complete local release manifest has exactly `format=1`,
+`kind="offline-system-release"`, `system="dunit-os"`, `target`, `abi_sha256`,
+`sdk_sha256`, positive integer `sequence`, exact 40-hex `source_commit`,
+`kernel_sha256`, `system_sha256` (non-kernel system payload identity), and
+`packages`. Package rows have exactly `{id,version,revision,artifact_sha256}`;
+ID is `source/name`, revision is a positive publisher-monotonic integer
+independent of the display version. No duplicate/ambiguous origins, implicit
+removals or origin switching. Both manifests are byte-pinned by independent
+trusted pins; target/system/ABI are explicit. A separately trusted highest
+accepted release sequence is required and never lowered by rollback; candidate
+sequence at or below high-water is refused, except byte-identical current-at-
+high-water is a no-update result. Package revision comparison is against the
+selected installed manifest, not protected history of all prior releases.
+
+```
+python3 -B tools/pbc.py -u --plan \
+  --installed-manifest installed.json --installed-sha256 <trusted> \
+  --available-manifest available.json --available-sha256 <trusted> \
+  --system dunit-os --target x86_64 --abi-sha256 <trusted> \
+  --highest-sequence <trusted-integer>
+```
+
+This produces a deterministic plan, candidate/rollback identities, changed
+kernel/system/SDK, sorted package changes, and `reboot_required` iff the
+kernel digest changes. False means no kernel digest change, not qualified hot
+activation. A plan neither reads the active filesystem nor verifies artifact
+bytes/dependency closure/publisher signatures, writes generations, refreshes
+indexes, grants privileges, installs or modifies `/app` or `/system`.
+Protected durable sequencing and activation/boot rollback remain separate
+prerequisites. ABI transitions require separate compatible release policy.

@@ -62,16 +62,43 @@ def search(rows, query):
 
 def main(argv=None):
     cli = argparse.ArgumentParser(description=__doc__)
-    cli.add_argument("-s", "--search", metavar="QUERY", required=True)
+    mode = cli.add_mutually_exclusive_group(required=True)
+    mode.add_argument("-s", "--search", metavar="QUERY")
+    mode.add_argument("-u", "--update", action="store_true")
     cli.add_argument("--source", type=source_arg, action="append", metavar="ID=DIR",
                      help="local tree to scan (repeatable); default: this Dunit-PB checkout")
+    cli.add_argument("--plan", action="store_true", help="read-only local release update plan")
+    cli.add_argument("--installed-manifest", type=Path)
+    cli.add_argument("--installed-sha256")
+    cli.add_argument("--available-manifest", type=Path)
+    cli.add_argument("--available-sha256")
+    cli.add_argument("--system")
+    cli.add_argument("--target")
+    cli.add_argument("--abi-sha256")
+    cli.add_argument("--highest-sequence", type=int,
+                     help="trusted highest accepted release sequence, not candidate metadata")
     args = cli.parse_args(argv)
-    sources = args.source or [("dunit", Path(__file__).resolve().parents[1])]
-    try:
-        results = search(index(sources), args.search)
-    except (ValueError, OSError) as exc:
-        print(f"pbc: {exc}", file=sys.stderr)
-        return 1
+    params = (args.installed_manifest, args.installed_sha256,
+              args.available_manifest, args.available_sha256,
+              args.system, args.target, args.abi_sha256, args.highest_sequence)
+    if args.update:
+        if not args.plan or args.source or any(value is None for value in params):
+            cli.error("-u currently requires --plan and all explicit local manifest/context pins; activation unsupported")
+        from release_plan import plan_update
+        try:
+            results = plan_update(*params)
+        except (ValueError, OSError, RecursionError) as exc:
+            print(f"pbc: {exc}", file=sys.stderr)
+            return 1
+    else:
+        if args.plan or any(value is not None for value in params):
+            cli.error("release update arguments require -u --plan")
+        sources = args.source or [("dunit", Path(__file__).resolve().parents[1])]
+        try:
+            results = search(index(sources), args.search)
+        except (ValueError, OSError) as exc:
+            print(f"pbc: {exc}", file=sys.stderr)
+            return 1
     print(json.dumps(results, indent=2, sort_keys=True))
     return 0
 

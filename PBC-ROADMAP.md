@@ -180,3 +180,11 @@ explicit plan-only mode before any system modification.
 Implement and qualify each milestone before promoting it; do not make a
 placeholder command print success. Extend contracts only when an actual
 operation requires them.
+
+Host preview now also implements `pbc -u --plan` with two explicitly pinned
+local release manifests, independent trusted sequence high-water, and a
+rollback identity. Bare `-u`, native install/activation, publisher trust,
+durable high-water, and boot-generation selection are not implemented by
+this preview. Recipes remain the source of truth; an optional verified
+release artifact cache may avoid repeated local builds without requiring
+binary artifacts inside Git history.
