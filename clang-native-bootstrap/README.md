@@ -162,3 +162,38 @@ C/C++ full driver linking, distinct header identity, standard C++ headers,
 native package compilation, and Rust/Cargo are still open. The driver
 mode is a later C++20/C++23 gate, not a passed result. Do not equate this
 no-header C/explicit LLD proof with a complete compiler SDK or release.
+
+## Stage 4: native normal C driver and C++20/C++23
+
+2027-01-01: actual native two-header baseline exhausted the existing
+64 KiB main stack; after using the existing bounded Dunit executable stack
+note (1 MiB, retained in both tool ELFs), header recursion exposed the
+missing real stat file identity. Clang now uses a normalized-path surrogate
+within its own FileManager lifetime only when Dunit reports (0,0). The
+current namespace has no hardlinks/symlinks; this does not invent a kernel
+inode or general mutable-filesystem identity. Actual two different local
+headers and repeat normalized . / alias combined and linked to exit 41.
+
+Normal driver compile+link exceeded the 16-slot SpawnArgs interface because
+upstream separates cc1 when multiple jobs exist. Both external cc1 and LLD
+now use their existing full UTF-8 response formats, keeping multi-job
+isolation. LLVM uses the implemented waitpid path rather than wait4;
+resource usage is not synthesized. Positive-timeout/poll/cancellation
+semantics are not yet guest qualified. Dunit lacks POSIX W_OK; only
+driver-created exclusive temporary intermediates use direct output, and
+only exact registered regular temporaries use real removal without W_OK.
+No broad permission emulation or arbitrary final file replacement.
+
+Actual fresh guest tests on the same feature-off kernel passed all three
+modes: distinct headers through real Clang+LLD (exit 41), plain C compilation
+and link through the normal native driver (exit 41), and C++20 std::span plus
+C++23 std::expected via normal native Clang/LLD and exact localized libc++
+(innermost program exits 42 and 73). All three witness processes returned
+0, and their fresh private scratch directories were removed; no fault or
+VFS leak markers. Full exact SDK and resource headers were staged in the
+guest. See proofs/native-driver-cxx-current.json.
+
+This is working native compiler/linker evidence for those tested static
+profiles, not qualification of arbitrary packages, existing final output
+replacement, all language/runtime API coverage, native Rust/Cargo or a
+complete rolling release.

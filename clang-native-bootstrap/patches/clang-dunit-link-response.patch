@@ -1,0 +1,43 @@
+--- a/clang/lib/Driver/Driver.cpp
++++ b/clang/lib/Driver/Driver.cpp
+@@ -2326,13 +2326,29 @@
+   // capacity if the tool does not support response files, there is a chance/
+   // that things will just work without a response file, so we silently just
+   // skip it.
++#if defined(__DUNIT__)
++  // SpawnArgs has 16 argv slots (including argv[0]), each at most 128
++  // bytes. The generic POSIX byte budget cannot detect this. Clang
++  // disables integrated cc1 when compilation has multiple jobs; both
++  // that external cc1 and Dunit's LLD accept a full UTF-8 response file.
++  if (Cmd.InProcess)
++    return;
++  const bool NativeDunitJob =
++      Cmd.getResponseFileSupport().ResponseKind == ResponseFileSupport::RF_Full &&
++      Cmd.getCreator().getToolChain().getTriple().getOSName() == "dunit";
++#else
++  constexpr bool NativeDunitJob = false;
++#endif
+   if (Cmd.getResponseFileSupport().ResponseKind ==
+           ResponseFileSupport::RF_None ||
+-      llvm::sys::commandLineFitsWithinSystemLimits(Cmd.getExecutable(),
+-                                                   Cmd.getArguments()))
++      (!NativeDunitJob &&
++       llvm::sys::commandLineFitsWithinSystemLimits(Cmd.getExecutable(),
++                                                    Cmd.getArguments())))
+     return;
+ 
+   std::string TmpName = GetTemporaryPath("response", "txt");
++  if (TmpName.empty())
++    return; // GetTemporaryPath recorded a diagnostic.
+   Cmd.setResponseFile(C.addTempFile(C.getArgs().MakeArgString(TmpName)));
+ }
+ 
+@@ -2365,6 +2381,8 @@
+   // Set up response file names for each command, if necessary.
+   for (auto &Job : C.getJobs())
+     setUpResponseFiles(C, Job);
++  if (Diags.hasErrorOccurred())
++    return 1;
+ 
+   C.ExecuteJobs(C.getJobs(), FailingCommands);
+ 

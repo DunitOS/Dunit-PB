@@ -1,0 +1,103 @@
+--- a/llvm/lib/Support/Unix/Program.inc
++++ b/llvm/lib/Support/Unix/Program.inc
+@@ -31,6 +31,9 @@
+ #include <signal.h>
+ #include <sys/resource.h>
+ #include <sys/stat.h>
++#if defined(__DUNIT__)
++#include <time.h>
++#endif
+ #if HAVE_UNISTD_H
+ #include <unistd.h>
+ #endif
+@@ -134,7 +137,9 @@
+ }
+ #endif
+ 
++#if !defined(__DUNIT__)
+ static void TimeOutHandler(int Sig) {}
++#endif
+ 
+ static void SetMemoryLimits(unsigned size) {
+   struct rlimit r;
+@@ -382,6 +387,71 @@
+                             std::string *ErrMsg,
+                             std::optional<ProcessStatistics> *ProcStat,
+                             bool Polling) {
++#if defined(__DUNIT__)
++  // Dunit provides waitpid for a specific child, but no wait4, resource
++  // accounting or interrupting alarm contract. Keep statistics unavailable.
++  assert(PI.Pid && "invalid pid to wait on, process not started?");
++  if (ProcStat) ProcStat->reset();
++  int status = 0;
++  ProcessInfo WaitResult;
++  const pid_t ChildPid = PI.Pid;
++  auto WaitChild = [&](int Options) -> pid_t {
++    pid_t Pid;
++    do { Pid = ::waitpid(ChildPid, &status, Options); }
++    while (Pid < 0 && errno == EINTR);
++    return Pid;
++  };
++  auto Fail = [&](const char *Message, int Error) {
++    MakeErrMsg(ErrMsg, Message, Error);
++    WaitResult.Pid = -1;
++    WaitResult.ReturnCode = -1;
++    return WaitResult;
++  };
++  if (!SecondsToWait) {
++    WaitResult.Pid = WaitChild(0);
++  } else if (*SecondsToWait == 0) {
++    WaitResult.Pid = WaitChild(WNOHANG);
++  } else {
++    struct timespec Start{};
++    if (::clock_gettime(CLOCK_MONOTONIC, &Start) != 0)
++      return Fail("Error sampling child wait clock", errno);
++    for (;;) {
++      WaitResult.Pid = ::waitpid(ChildPid, &status, WNOHANG);
++      if (WaitResult.Pid == ChildPid || (WaitResult.Pid < 0 && errno != EINTR)) break;
++      struct timespec Now{};
++      if (::clock_gettime(CLOCK_MONOTONIC, &Now) != 0)
++        return Fail("Error sampling child wait clock", errno);
++      if (Start.tv_sec < 0 || Now.tv_sec < Start.tv_sec ||
++          (Now.tv_sec == Start.tv_sec && Now.tv_nsec < Start.tv_nsec))
++        return Fail("Child wait clock moved backwards", EIO);
++      uint64_t ElapsedSeconds = static_cast<uint64_t>(Now.tv_sec) - static_cast<uint64_t>(Start.tv_sec);
++      if (ElapsedSeconds > *SecondsToWait ||
++          (ElapsedSeconds == *SecondsToWait && Now.tv_nsec >= Start.tv_nsec)) {
++        if (Polling) { WaitResult.Pid = 0; return WaitResult; }
++        // Cancel only this owned child and reap the same PID. A racing
++        // ordinary exit is still a valid actual exit status.
++        if (::kill(ChildPid, SIGKILL) < 0) {
++          int KillError = errno;
++          WaitResult.Pid = WaitChild(WNOHANG);
++          if (WaitResult.Pid == ChildPid) break;
++          return Fail("Child timed out but could not be cancelled", KillError);
++        }
++        WaitResult.Pid = WaitChild(0);
++        if (WaitResult.Pid != ChildPid)
++          return Fail("Child timed out but could not be reaped", errno);
++        if (ErrMsg) *ErrMsg = "Child timed out";
++        WaitResult.ReturnCode = -2;
++        return WaitResult;
++      }
++      const struct timespec Delay{0, 10 * 1000 * 1000};
++      if (::nanosleep(&Delay, nullptr) < 0 && errno != EINTR)
++        return Fail("Error sleeping while waiting for child", errno);
++    }
++  }
++  if (WaitResult.Pid == 0) return WaitResult;
++  if (WaitResult.Pid != ChildPid)
++    return Fail("Error waiting for child process", errno);
++#else
+   struct sigaction Act, Old;
+   assert(PI.Pid && "invalid pid to wait on, process not started?");
+ 
+@@ -467,6 +537,8 @@
+   }
+ #endif
+ 
++#endif // !__DUNIT__
++
+   // Return the proper exit status. Detect error conditions
+   // so we can return -1 for them and set ErrMsg informatively.
+   int result = 0;

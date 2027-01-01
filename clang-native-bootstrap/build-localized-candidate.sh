@@ -48,6 +48,11 @@ patch -d "$SRC" -p1 < "$HERE/dunit-static-driver/patches/clang-dunit-static-driv
 patch -d "$SRC" -p1 < "$HERE/patches/lld-dunit-shuffle-entropy.patch"
 patch -d "$SRC" -p1 < "$HERE/patches/llvm-dunit-stdio-descriptors.patch"
 patch -d "$SRC" -p1 < "$HERE/patches/llvm-dunit-vfs-owned-buffer.patch"
+patch -d "$SRC" -p1 < "$HERE/patches/llvm-dunit-tool-main-stack.patch"
+patch -d "$SRC" -p1 < "$HERE/patches/clang-dunit-link-response.patch"
+patch -d "$SRC" -p1 < "$HERE/patches/clang-dunit-filemanager-path-identity.patch"
+patch -d "$SRC" -p1 < "$HERE/patches/llvm-dunit-waitpid.patch"
+patch -d "$SRC" -p1 < "$HERE/patches/clang-dunit-owned-intermediates.patch"
 cmake -G Ninja -S "$SRC/llvm" -B "$BUILD_ROOT/native" \
  -DCMAKE_TOOLCHAIN_FILE="$HERE/toolchain.cmake" -DCMAKE_BUILD_TYPE=MinSizeRel \
  -DLLVM_HOST_TRIPLE=x86_64-unknown-dunit -DLLVM_DEFAULT_TARGET_TRIPLE=x86_64-unknown-dunit \

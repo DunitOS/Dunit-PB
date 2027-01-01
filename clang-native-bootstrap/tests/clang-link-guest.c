@@ -70,14 +70,29 @@ static int object_trials(const char*dir,char*src,char*obj){
     if(write_source(src,CInvalid)||clang_compile(dir,src,obj,&code)||code!=1||stat(obj,&st)==0||errno!=ENOENT)return 0;
     return 1;
 }
+static int c_driver(const char*dir,char*src,char*exe){
+    int code;
+    char*av[]={"/app/clang","--no-default-config","--target=x86_64-unknown-dunit","--sysroot=/clang-sdk","-nostdinc","-ffreestanding","-fno-stack-protector","-O0",src,"-o",exe,NULL};
+    if(write_source(src,CSource)||job(dir,av,&code))return 0;
+    if(code){fprintf(stderr,"native C driver exit=%d\n",code);return 0;}
+    return run_expected(dir,exe,41);
+}
+static int header_trial(const char*dir,char*src,char*obj,char*exe,char*rsp,char*at){
+    char a[96],b[96];snprintf(a,sizeof a,"%s/a.h",dir);snprintf(b,sizeof b,"%s/b.h",dir);
+    int ok=!write_source(a,"#pragma once\nenum { a=19 };\n")&&!write_source(b,"#pragma once\nenum { b=22 };\n")&&!write_source(src,"#include \"a.h\"\n#include \"./a.h\"\n#include \"b.h\"\nint main(void){return a+b;}\n");
+    if(ok){int code;char*av[]={"/app/ld.lld",at,NULL};ok=clang_obj(dir,src,obj)&&!write_lld_args(rsp,obj,exe)&&!job(dir,av,&code)&&!code&&run_expected(dir,exe,41);}
+    int cleaned=remove_file(a);cleaned=remove_file(b)&&cleaned;return ok&&cleaned;
+}
 int main(int argc,char**argv){
-    if(argc!=2||(strcmp(argv[1],"object")&&strcmp(argv[1],"lld")&&strcmp(argv[1],"driver"))){fputs("usage: clang-link-guest object|lld|driver\n",stderr);return 2;}
-    int lld=strcmp(argv[1],"lld")==0;int object=strcmp(argv[1],"object")==0;char dir[48];int n=snprintf(dir,sizeof dir,"/tmp/clang-link-%ld",(long)getpid());if(n<=0||(size_t)n>=sizeof dir||mkdir(dir,0700))return 1;
-    char src[96],obj[96],exe[96],rsp[96],at[100];snprintf(src,sizeof src,"%s/input.%s",dir,(lld||object)?"c":"cpp");snprintf(obj,sizeof obj,"%s/input object.o",dir);snprintf(exe,sizeof exe,"%s/output binary",dir);snprintf(rsp,sizeof rsp,"%s/link.rsp",dir);snprintf(at,sizeof at,"@%s",rsp);
+    if(argc!=2||(strcmp(argv[1],"object")&&strcmp(argv[1],"lld")&&strcmp(argv[1],"driver")&&strcmp(argv[1],"c-driver")&&strcmp(argv[1],"headers"))){fputs("usage: clang-link-guest object|lld|c-driver|headers|driver\n",stderr);return 2;}
+    int lld=strcmp(argv[1],"lld")==0;int object=strcmp(argv[1],"object")==0;int cdriver=strcmp(argv[1],"c-driver")==0;int headers=strcmp(argv[1],"headers")==0;char dir[48];int n=snprintf(dir,sizeof dir,"/tmp/clang-link-%ld",(long)getpid());if(n<=0||(size_t)n>=sizeof dir||mkdir(dir,0700))return 1;
+    char src[96],obj[96],exe[96],rsp[96],at[100];snprintf(src,sizeof src,"%s/input.%s",dir,(lld||object||cdriver||headers)?"c":"cpp");snprintf(obj,sizeof obj,"%s/input object.o",dir);snprintf(exe,sizeof exe,"%s/output binary",dir);snprintf(rsp,sizeof rsp,"%s/link.rsp",dir);snprintf(at,sizeof at,"@%s",rsp);
     int ok=0;
     if(object){ok=object_trials(dir,src,obj);}
+    else if(cdriver){ok=c_driver(dir,src,exe);}
+    else if(headers){ok=header_trial(dir,src,obj,exe,rsp,at);}
     else if(lld){char*av[]={"/app/ld.lld",at,NULL};int code;ok=!write_source(src,CSource)&&clang_obj(dir,src,obj)&&!write_lld_args(rsp,obj,exe)&&!job(dir,av,&code)&&!code&&run_expected(dir,exe,41);}
     else{ok=!write_source(src,Cpp20)&&invoke_driver(dir,src,exe,"-std=c++20")&&run_expected(dir,exe,42);if(!remove_file(src)||!remove_file(exe))ok=0;if(ok)ok=!write_source(src,Cpp23)&&invoke_driver(dir,src,exe,"-std=c++23")&&run_expected(dir,exe,73);}
     int cleanup=remove_file(rsp);cleanup=remove_file(exe)&&cleanup;cleanup=remove_file(obj)&&cleanup;cleanup=remove_file(src)&&cleanup;if(!cleanup||rmdir(dir)||!ok)return 1;
-    puts(object?"DUNIT_NATIVE_CLANG_OBJECT_PASS valid=2 invalid=refused":lld?"DUNIT_NATIVE_LLD_PASS exit=41 response=explicit":"DUNIT_NATIVE_CLANG_CPP_PASS cxx20=42 cxx23=73");return 0;
+    puts(cdriver?"DUNIT_NATIVE_CLANG_C_DRIVER_PASS exit=41":headers?"DUNIT_NATIVE_CLANG_DISTINCT_HEADERS_PASS exit=41":object?"DUNIT_NATIVE_CLANG_OBJECT_PASS valid=2 invalid=refused":lld?"DUNIT_NATIVE_LLD_PASS exit=41 response=explicit":"DUNIT_NATIVE_CLANG_CPP_PASS cxx20=42 cxx23=73");return 0;
 }

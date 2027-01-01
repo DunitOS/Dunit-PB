@@ -1,0 +1,32 @@
+--- a/clang/tools/driver/driver.cpp
++++ b/clang/tools/driver/driver.cpp
+@@ -59,6 +59,13 @@
+ #include <signal.h>
+ #endif
+ 
++#if defined(__DUNIT__)
++#include <dunit/main-stack.h>
++// Native compiler/linker recursion and header parsing exceed the default
++// 64 KiB stack. Use the existing bounded executable stack-note contract.
++DUNIT_REQUEST_MAIN_STACK_BYTES(DUNIT_MAIN_STACK_MAX);
++#endif
++
+ using namespace clang;
+ using namespace clang::driver;
+ using namespace llvm::opt;
+--- a/lld/tools/lld/lld.cpp
++++ b/lld/tools/lld/lld.cpp
+@@ -41,6 +41,13 @@
+ #include "llvm/TargetParser/Triple.h"
+ #include <cstdlib>
+ #include <optional>
++
++#if defined(__DUNIT__)
++#include <dunit/main-stack.h>
++// Native compiler/linker recursion and header parsing exceed the default
++// 64 KiB stack. Use the existing bounded executable stack-note contract.
++DUNIT_REQUEST_MAIN_STACK_BYTES(DUNIT_MAIN_STACK_MAX);
++#endif
+ 
+ using namespace lld;
+ using namespace llvm;

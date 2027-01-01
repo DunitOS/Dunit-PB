@@ -1,0 +1,40 @@
+--- a/clang/include/clang/Basic/FileManager.h
++++ b/clang/include/clang/Basic/FileManager.h
+@@ -60,6 +60,9 @@
+ 
+   /// Cache for existing real files.
+   llvm::DenseMap<llvm::sys::fs::UniqueID, FileEntry *> UniqueRealFiles;
++#if defined(__DUNIT__)
++  llvm::StringMap<llvm::sys::fs::UniqueID> DunitPathIDs;
++#endif
+ 
+   /// The virtual directories that we have allocated.
+   ///
+--- a/clang/lib/Basic/FileManager.cpp
++++ b/clang/lib/Basic/FileManager.cpp
+@@ -628,6 +628,25 @@
+   if (RetCode)
+     return RetCode;
+ 
++#if defined(__DUNIT__)
++  // Dunit stat lacks true file ID. Current native namespace has no hardlinks
++  // or symlinks. Scope this surrogate to FileManager lifetime/cache identity.
++  if (Status.getUniqueID() == llvm::sys::fs::UniqueID(0, 0)) {
++    SmallString<256> CanonicalPath(Status.getName());
++    if (std::error_code EC = FS->makeAbsolute(CanonicalPath))
++      return EC;
++    llvm::sys::path::remove_dots(CanonicalPath, /*remove_dot_dot=*/true);
++    auto Insertion = DunitPathIDs.try_emplace(CanonicalPath.str());
++    if (Insertion.second)
++      Insertion.first->second = llvm::vfs::getNextVirtualUniqueID();
++    bool External = Status.ExposesExternalVFSPath;
++    Status = llvm::vfs::Status(Status.getName(), Insertion.first->second,
++      Status.getLastModificationTime(), Status.getUser(), Status.getGroup(),
++      Status.getSize(), Status.getType(), Status.getPermissions());
++    Status.ExposesExternalVFSPath = External;
++  }
++#endif
++
+   // If the path exists, make sure that its "directoryness" matches the clients
+   // demands.
+   if (Status.isDirectory() != isForDir) {

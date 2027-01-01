@@ -1,0 +1,72 @@
+{
+  "date_utc": "2027-01-01",
+  "target": "x86_64-unknown-dunit",
+  "llvm_version": "23.1.5",
+  "source_archive_sha256": "fb50b1eac93ddeb3aa8dab4cfe324dff74f4a9c2bdee6160c9e36188f8d06a6e",
+  "kernel_source": "758b3f22476e92fc06648a310ecf3886bad8ee87",
+  "kernel_sha256": "164f7362fae7689b69b79df475b954b5897e34dc5454f2ece879f8f4c9772fd0",
+  "libc_sha256": "4c018503f82c25b84898206260c2347ff4b5e54f61a284d550953e2e30b3a138",
+  "localized_libcxx_sha256": "ca76e4cb5d4fff73a29cc6b7776859c4034edeb70fdb8642a6d1d20118e03c39",
+  "build": "full target CMake/Ninja then incremental target rebuilds",
+  "artifacts": {
+    "clang_unstripped": {
+      "sha256": "a8d7c3a3efd54be8ea3e7317f05df0b59fcc70816489b070ad68b01e00ab0558",
+      "bytes": 93843736
+    },
+    "lld_unstripped": {
+      "sha256": "f271b13059f4f8699c6e90095709291fdbca3d2ec24473f5f0d5d7b37540b8bb",
+      "bytes": 57721792
+    },
+    "clang_guest": {
+      "sha256": "92833b69842380f9c8dd0368ed230e67238c76e51b118949d246bd8bb7bdec20",
+      "bytes": 68510600
+    },
+    "lld_guest": {
+      "sha256": "089254bc755cdceffda157952251a126abef01ea27b59bac41eaf69171ad8273",
+      "bytes": 41485960
+    },
+    "witness": {
+      "sha256": "a76f7298c1c7476c93d04d587e15466b8003b77a87eea398ca7f1c85d5afbc11",
+      "bytes": 61016
+    },
+    "fixture_iso": {
+      "sha256": "39a02ca8e9dbd5e630829987321337218a1107f99adfc0a4bd6a131f379c6f5d",
+      "bytes": 221243392
+    }
+  },
+  "qemu": {
+    "firmware": "BIOS",
+    "accel": "tcg",
+    "cpus": 2,
+    "memory_mib": 2048,
+    "report_sha256": "27f022f591e88c5fa8d5bf6b04e84319d88c11e7dcebebbd904b66528fc5268c",
+    "serial_sha256": "33304c20f31f815e2f603f5a779ffaf1f4ff61239dbad3eae7ca5a2687c6ff45",
+    "ok": true,
+    "missing_markers": [],
+    "forbidden_hits": [],
+    "commands": [
+      {
+        "cmd": "exec /app/clang-link-guest headers",
+        "guest_exit": 0,
+        "vfs_handles_clean": true
+      },
+      {
+        "cmd": "exec /app/clang-link-guest c-driver",
+        "guest_exit": 0,
+        "vfs_handles_clean": true
+      },
+      {
+        "cmd": "exec /app/clang-link-guest driver",
+        "guest_exit": 0,
+        "vfs_handles_clean": true
+      }
+    ]
+  },
+  "actual_markers": [
+    "DUNIT_NATIVE_CLANG_DISTINCT_HEADERS_PASS exit=41",
+    "DUNIT_NATIVE_CLANG_C_DRIVER_PASS exit=41",
+    "DUNIT_NATIVE_CLANG_CPP_PASS cxx20=42 cxx23=73"
+  ],
+  "limits": "Fresh static compile/link fixtures, not arbitrary package/native Rust or Cargo, final output replacement or Wait timeout/cancel qualification.",
+  "pristine_patch_replay": "all 24 patched files match actual compiled source exactly"
+}
