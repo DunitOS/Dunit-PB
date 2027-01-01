@@ -45,6 +45,9 @@ cmake -G Ninja -S "$SRC/llvm" -B "$HOST" -DCMAKE_BUILD_TYPE=Release \
 cmake --build "$HOST" --target llvm-tblgen clang-tblgen --parallel "$JOBS"
 patch -d "$SRC" -p1 < "$HERE/patches/llvm-dunit-localized.patch"
 patch -d "$SRC" -p1 < "$HERE/dunit-static-driver/patches/clang-dunit-static-driver.patch"
+patch -d "$SRC" -p1 < "$HERE/patches/lld-dunit-shuffle-entropy.patch"
+patch -d "$SRC" -p1 < "$HERE/patches/llvm-dunit-stdio-descriptors.patch"
+patch -d "$SRC" -p1 < "$HERE/patches/llvm-dunit-vfs-owned-buffer.patch"
 cmake -G Ninja -S "$SRC/llvm" -B "$BUILD_ROOT/native" \
  -DCMAKE_TOOLCHAIN_FILE="$HERE/toolchain.cmake" -DCMAKE_BUILD_TYPE=MinSizeRel \
  -DLLVM_HOST_TRIPLE=x86_64-unknown-dunit -DLLVM_DEFAULT_TARGET_TRIPLE=x86_64-unknown-dunit \

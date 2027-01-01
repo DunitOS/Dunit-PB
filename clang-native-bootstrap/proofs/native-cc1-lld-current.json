@@ -1,0 +1,65 @@
+{
+  "date_utc": "2027-01-01",
+  "target": "x86_64-unknown-dunit",
+  "llvm_version": "23.1.5",
+  "source_archive_sha256": "fb50b1eac93ddeb3aa8dab4cfe324dff74f4a9c2bdee6160c9e36188f8d06a6e",
+  "kernel_source": "758b3f22476e92fc06648a310ecf3886bad8ee87",
+  "kernel_sha256": "164f7362fae7689b69b79df475b954b5897e34dc5454f2ece879f8f4c9772fd0",
+  "libc_sha256": "4c018503f82c25b84898206260c2347ff4b5e54f61a284d550953e2e30b3a138",
+  "localized_libcxx_sha256": "ca76e4cb5d4fff73a29cc6b7776859c4034edeb70fdb8642a6d1d20118e03c39",
+  "build": "full target CMake/Ninja then exact incremental repair rebuilds",
+  "artifacts": {
+    "clang_unstripped": {
+      "sha256": "812cc368a36d69c63818c12c81be81ccce96044bce295f11df73a7147bd20c3b",
+      "bytes": 93839088
+    },
+    "lld_unstripped": {
+      "sha256": "8718bd15854483a33b0e5584acb2b240e9a26a725a076f5bc3b129c8dc23406c",
+      "bytes": 57717368
+    },
+    "clang_guest": {
+      "sha256": "01219b1f0777921acc61a550aaa84875bc2096586616e326cc9be46351a93a83",
+      "bytes": 68506416
+    },
+    "lld_guest": {
+      "sha256": "00036f4f99ee46eb6330f5e1b8942ae403dd27c8b29beb1204ebfc19f76e4561",
+      "bytes": 41481776
+    },
+    "witness": {
+      "sha256": "9c8e9bcb1c379e99a588c7d3a41ad0304d9ee47b5accf6bc22bb8bc056a5013a",
+      "bytes": 61016
+    },
+    "fixture_iso": {
+      "sha256": "674ad810dae7616e49241be1c0c0e014d415a52c1df13e6ebdc38db45cb7e292",
+      "bytes": 189065216
+    }
+  },
+  "qemu": {
+    "firmware": "BIOS",
+    "accel": "tcg",
+    "cpus": 2,
+    "memory_mib": 2048,
+    "report_sha256": "79019c822748bdd599f1050d6ecb8d5d89de086f9255f23a6dc083807413391d",
+    "serial_sha256": "afffda500f34a6298d58ba19e73cc7e237a79a678da07d1df49c36e4b15fe5c9",
+    "ok": true,
+    "missing_markers": [],
+    "forbidden_hits": [],
+    "commands": [
+      {
+        "cmd": "exec /app/clang-link-guest object",
+        "guest_exit": 0,
+        "vfs_handles_clean": true
+      },
+      {
+        "cmd": "exec /app/clang-link-guest lld",
+        "guest_exit": 0,
+        "vfs_handles_clean": true
+      }
+    ]
+  },
+  "actual_markers": [
+    "DUNIT_NATIVE_CLANG_OBJECT_PASS valid=2 invalid=refused",
+    "DUNIT_NATIVE_LLD_PASS exit=41 response=explicit"
+  ],
+  "limits": "No-header C frontend/codegen; actual native LLD explicit response file only; not complete C++ SDK, driver linking, Rust/Cargo or source package build."
+}

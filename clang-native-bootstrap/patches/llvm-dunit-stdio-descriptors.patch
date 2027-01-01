@@ -1,0 +1,24 @@
+--- a/llvm/lib/Support/Unix/Process.inc
++++ b/llvm/lib/Support/Unix/Process.inc
+@@ -222,11 +222,19 @@
+   FDCloser FDC(NullFD);
+   const int StandardFDs[] = {STDIN_FILENO, STDOUT_FILENO, STDERR_FILENO};
+   for (int StandardFD : StandardFDs) {
++#if defined(__DUNIT__)
++    // Dunit native Fstat describes VFS files only, not process standard
++    // streams. F_GETFD checks the descriptor slot itself without inventing
++    // filesystem metadata or accepting a closed descriptor.
++    errno = 0;
++    if (RetryAfterSignal(-1, ::fcntl, StandardFD, F_GETFD) < 0) {
++#else
+     struct stat st;
+     errno = 0;
+     if (RetryAfterSignal(-1, ::fstat, StandardFD, &st) < 0) {
+-      assert(errno && "expected errno to be set if fstat failed!");
+-      // fstat should return EBADF if the file descriptor is closed.
++#endif
++      assert(errno && "expected errno to be set if descriptor probe failed!");
++      // The descriptor probe returns EBADF if the file descriptor is closed.
+       if (errno != EBADF)
+         return errnoAsErrorCode();
+     }

@@ -120,3 +120,45 @@ native cross-configuration and is compiling actual target components;
 the full build script and guest compilation/linking are not yet qualified.
 Integrated cc1 is explicitly enabled; native LLD process/argv/response-file
 semantics still require real execution validation.
+
+## Stage 3: actual native C object generation and direct LLD
+
+2027-01-01: the pinned localized libc++ archive was freshly rebuilt and
+matched its exact SHA-256. A native C/C++ locale, stringstream and iostream
+witness on the current Dunit kernel returned 0. The localized compiler build
+then completed all 3104 native actions with a narrow LLD entropy adapter:
+unseeded section shuffling uses real getentropy or reports the error, while
+explicit nonzero seeds remain deterministic.
+
+The initial native driver returned 1 even for --version. Dunit Fstat applies
+only to VFS files, not process standard streams; the driver now checks
+descriptor existence with the existing F_GETFD instead. The native version
+command then returned 0 and identified x86_64-unknown-dunit. Actual cc1
+reported the unsupported pread64 in RealFile's own input descriptor; the
+Dunit-specific VFS path now rewinds only its owned file descriptor and reads
+bounded chunks, preserving explicit size and short-read semantics. No
+global pread emulation, invented inode, ABI change or fake-success stub.
+
+After rebuilding the exact affected support library and both executables,
+an actual BIOS QEMU TCG guest running the feature-off kernel compiled two
+fresh distinct no-header C sources to valid x86-64 ET_REL files and refused
+invalid syntax without an output. A separate native test compiled a third
+fresh C object, invoked real native LLD through an explicit response file
+with spaced paths, verified a static non-WX x86-64 ET_EXEC, and ran it with
+exit 41. Both test processes exited 0 with clean VFS handles and all
+required markers. See proofs/native-cc1-lld-current.json. These tests are
+independent of host compilation of the witness itself.
+
+The fixture tests/clang-link-guest.c has independent object, lld and driver
+modes. Build the fixture using the pinned strict SDK and static CRT. Stage
+the actual native clang and ld.lld as /app/clang and /app/ld.lld, the fixture
+as /app/clang-link-guest, and exact crt1.o, crti.o, crtn.o, libc.a and builtins
+under /clang-sdk/lib. Use an isolated developer image (not an installer),
+a fresh writable /tmp and sufficient VM memory (2 GiB was used). In the
+official harness run `exec /app/clang-link-guest object`, then
+`exec /app/clang-link-guest lld`, and wait for each actual process exit.
+
+C/C++ full driver linking, distinct header identity, standard C++ headers,
+native package compilation, and Rust/Cargo are still open. The driver
+mode is a later C++20/C++23 gate, not a passed result. Do not equate this
+no-header C/explicit LLD proof with a complete compiler SDK or release.

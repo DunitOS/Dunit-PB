@@ -1,0 +1,59 @@
+--- a/llvm/lib/Support/VirtualFileSystem.cpp
++++ b/llvm/lib/Support/VirtualFileSystem.cpp
+@@ -38,6 +38,10 @@
+ #include "llvm/Support/SourceMgr.h"
+ #include "llvm/Support/YAMLParser.h"
+ #include "llvm/Support/raw_ostream.h"
++#if defined(__DUNIT__)
++#include <algorithm>
++#include <unistd.h>
++#endif
+ #include <atomic>
+ #include <cassert>
+ #include <cstdint>
+@@ -242,6 +246,45 @@
+   auto BypassSandbox = sys::sandbox::scopedDisable();
+ 
+   assert(FD != kInvalidFile && "cannot get buffer for closed file");
++#if defined(__DUNIT__)
++  // This VFS object owns FD; no caller or other file description can observe
++  // its cursor. Unlike public getOpenFile/getOpenFileSlice, we may rewind it.
++  // Preserve the supplied size limit and upstream short-read zero fill.
++  if (FileSize == -1) {
++    file_status NativeStatus;
++    if (std::error_code EC = sys::fs::status(FD, NativeStatus))
++      return EC;
++    if (NativeStatus.type() == file_type::regular_file ||
++        NativeStatus.type() == file_type::block_file) {
++      if (NativeStatus.getSize() >
++          static_cast<uint64_t>(std::numeric_limits<int64_t>::max()))
++        return make_error_code(errc::file_too_large);
++      FileSize = static_cast<int64_t>(NativeStatus.getSize());
++    }
++  }
++  if (FileSize >= 0) {
++    if (::lseek(FD, 0, SEEK_SET) == -1)
++      return errnoAsErrorCode();
++    auto Buffer = WritableMemoryBuffer::getNewUninitMemBuffer(
++        static_cast<size_t>(FileSize), Name);
++    if (!Buffer)
++      return make_error_code(errc::not_enough_memory);
++    auto Left = Buffer->getBuffer();
++    while (!Left.empty()) {
++      // The usual 16 KiB stream chunk is within Dunit's 64 KiB read bound.
++      auto Chunk = Left.take_front(sys::fs::DefaultReadChunkSize);
++      Expected<size_t> Read = sys::fs::readNativeFile(FD, Chunk);
++      if (!Read)
++        return errorToErrorCode(Read.takeError());
++      if (*Read == 0) {
++        std::fill(Left.begin(), Left.end(), 0);
++        break;
++      }
++      Left = Left.drop_front(*Read);
++    }
++    return std::unique_ptr<MemoryBuffer>(std::move(Buffer));
++  }
++#endif
+   return MemoryBuffer::getOpenFile(FD, Name, FileSize, RequiresNullTerminator,
+                                    IsVolatile);
+ }
