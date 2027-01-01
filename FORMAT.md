@@ -82,3 +82,17 @@ actual path ownership and digest. An install manifest may not be inferred
 from declared directory prefixes. A qualified atomic generation/rollback is
 necessary before advertising persistent installation; the present resolver
 changes no system or filesystem semantics.
+
+## Offline staged artifact review (host only)
+
+`tools/verify_stage.py` reviews an already staged, private, quiescent local tree against the complete current format-2 **single-source** metadata plan. It does not install, execute recipes, grant privileges, authenticate a publisher, verify machine-code ABI compatibility, or promise an immutable filesystem snapshot.
+
+The review manifest is JSON `format=1`, `kind="offline-stage-review"`, with `plan_sha256`, `target`, `sdk_sha256`, `abi_sha256` and a `packages` array. Every package is `{ "name": "<package>", "files": [...] }`. Each file is `{ "path": "<relative declared artifact>", "size": <bytes>, "sha256": "<sha256>", "executable": <bool> }`. All dependency-plan packages must appear exactly once. Every stage child is one package directory; file paths are relative to that directory. The complete file list must cover every declared artifact, refuse extra/missing entries or ownership collisions, reject symlinks/hardlinks/nonregular files, and match SHA-256, size and normalized exact 0644/0755 mode. The expected manifest SHA-256 and SDK/ABI identities must be supplied from a separate trusted source, not a downloaded manifest's self-assertion. Review-only size/depth limits are not a native ABI contract.
+
+```
+python3 -B tools/verify_stage.py --root catalog --plan plan.json \
+  --manifest review.json --manifest-sha256 <trusted> \
+  --sdk-sha256 <trusted> --abi-sha256 <trusted> --stage stage/
+```
+
+The host review is a prerequisite for an eventual manager-owned generation. Recheck actual bytes after copy into that private generation. No active-system mutation, overwrite/rename assumption, package activation, transaction or rollback proof follows from this command. Actual host positive/negative controls exercise graph locks, local real files, exact metadata, wrong digest/mode, path collision, extra/missing files, symlinks/hardlinks and CLI input. `python3 -B -m unittest discover -s tests -p test_verify_stage.py -v`.

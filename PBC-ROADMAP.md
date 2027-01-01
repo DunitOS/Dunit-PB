@@ -8,7 +8,11 @@ Dunit SDK, contracts, and native application model.
 
 Current host preview: `python3 tools/pbc.py -s QUERY` searches format-1
 recipes in explicitly named local trees. It does not authenticate sources,
-inspect installed state, install, or run natively in DunitOS.
+inspect installed state, install, or run natively in DunitOS. The separate
+host `tools/verify_stage.py` verifies a complete externally pinned artifact
+manifest against the current single-source plan, SDK/ABI identities and an
+actual local staged tree. Its successful result does not activate packages or
+qualify native installation. See FORMAT.md for the review contract.
 
 ## Command-line contract
 
