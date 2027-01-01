@@ -129,3 +129,27 @@ bytes/dependency closure/publisher signatures, writes generations, refreshes
 indexes, grants privileges, installs or modifies `/app` or `/system`.
 Protected durable sequencing and activation/boot rollback remain separate
 prerequisites. ABI transitions require separate compatible release policy.
+
+### Offline binary-or-source selection (host only)
+
+Recipes remain canonical; a reviewed prebuilt dependency-graph bundle is
+optional. Large binary files should be stored as release assets, not in Git
+history. Given an independently trusted catalog origin, exact plan digest,
+SDK and ABI identities, and optional independently pinned review manifest:
+
+```
+python3 -B tools/select_artifact.py --root catalog --origin dunit \\
+  --plan plan.json --plan-sha256 <trusted-canonical-plan-digest> \\
+  --sdk-sha256 <trusted> --abi-sha256 <trusted> \\
+  --binary-origin dunit --binary-manifest review.json \\
+  --binary-manifest-sha256 <trusted> --binary-stage stage/
+```
+
+Omit **all** binary arguments only if the trusted candidate mapping has no
+prebuilt bundle. This produces a source-build-required plan, not an actual
+build. If a candidate is advertised, missing or tampered inputs, wrong
+origin/graph/target/ABI/SDK, and missing/extra staged files fail hard; failure
+never triggers source execution. The prebuilt stage must cover the complete
+current dependency graph. A verified stage is not authenticated publisher
+provenance, native ABI qualification or activation. Transport, safe archive
+extraction, source isolation, persistent storage and activation are separate.

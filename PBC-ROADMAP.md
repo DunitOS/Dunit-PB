@@ -188,3 +188,9 @@ durable high-water, and boot-generation selection are not implemented by
 this preview. Recipes remain the source of truth; an optional verified
 release artifact cache may avoid repeated local builds without requiring
 binary artifacts inside Git history.
+
+The host artifact selector now prefers a complete locally verified prebuilt
+bundle when independently advertised and pinned; otherwise it returns a
+source-build-required plan. A corrupt or incomplete advertised bundle is an
+error rather than an implicit source fallback. This is not a native installer,
+network release client, or source executor.
