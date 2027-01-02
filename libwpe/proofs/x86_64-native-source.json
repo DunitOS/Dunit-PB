@@ -1,0 +1,527 @@
+{
+  "format": 1,
+  "date": "2027-01-02",
+  "package": "libwpe",
+  "version": "1.16.3",
+  "target": "x86_64",
+  "scope": "Private source-only native static build qualification on x86_64 QEMU TCG, BIOS and OVMF, 2 vCPUs and 2 GiB. Not a public PBC installation, source download inside guest, full Wing/browser, installed storage, or physical hardware claim.",
+  "package_base_commit": "cc12ced75d2b86721da64d1b95fef417ef8d2bd8",
+  "os_source_revision": "c9135e8da919292166d2c789c70f5208a8e83733",
+  "kernel": {
+    "size": 5176400,
+    "sha256": "572d21a4c1126d29ec357c2683074b6d83169de4db18ec4cca3cc245cd141289"
+  },
+  "base_archive": {
+    "size": 177828,
+    "sha256": "c4f9a54cb8695d48ca7f751ebe70780e1f79c407510e58b6a318a515ea59d300"
+  },
+  "base_archive_release": "build-827-a545f619f938cc270f6f4a08979b66c3f423483d",
+  "source": {
+    "url": "https://wpewebkit.org/releases/libwpe-1.16.3.tar.xz",
+    "size": 64276,
+    "sha256": "c880fa8d607b2aa6eadde7d6d6302b1396ebc38368fe2332fa20e193c7ee1420"
+  },
+  "khronos_headers": {
+    "commit": "aa39a34729e6d20b0b982e279c351976a5c91075",
+    "EGL/eglplatform.h": {
+      "size": 5239,
+      "sha256": "25b5391655effcf363a38fa00c3154f356a3eab3d35dc067847875513cf1e441"
+    },
+    "KHR/khrplatform.h": {
+      "size": 11131,
+      "sha256": "7b1e01aaa7ad8f6fc34b5c7bdf79ebf5189bb09e2c4d2e79fc5d350623d11e83"
+    }
+  },
+  "sdk_inventory": {
+    "entries": 2252,
+    "canonical_sha256": "12955f582754713ff9558d39892664b841eb07593ae1a469f5e8f4fc2e31d650"
+  },
+  "tools": {
+    "/app/clang": {
+      "size": 68510600,
+      "sha256": "92833b69842380f9c8dd0368ed230e67238c76e51b118949d246bd8bb7bdec20"
+    },
+    "/app/ld.lld": {
+      "size": 41485960,
+      "sha256": "089254bc755cdceffda157952251a126abef01ea27b59bac41eaf69171ad8273"
+    },
+    "/app/llvm-ar": {
+      "size": 8273928,
+      "sha256": "a7100803612c2ea99b91477fbaf84059b525cbbab5a724a3d945738bcbabf06e"
+    },
+    "/app/wpe-native-audit": {
+      "size": 28984,
+      "sha256": "c06c5c85bb4897ae733f02d96fc56f302a4686dbe3b36d4cd4ff678f752226bf"
+    },
+    "/app/wpe-native-build": {
+      "size": 40104,
+      "sha256": "bb87d2e3de2a1f2a36946fb4380d51c070c345f1d94f70c9e08ab98725e729da"
+    }
+  },
+  "fixture_inputs": {
+    "size": 397646,
+    "sha256": "92aff71b348e3cb15476b9523576fd782dcaaca3738b252d92bb43cc263814c5"
+  },
+  "marker_manifest": {
+    "size": 2807,
+    "sha256": "cda085492d41989534dcb7536517aae3d01c903c73cb3f421f7614aa84745367"
+  },
+  "test_iso": {
+    "size": 163086336,
+    "sha256": "7bd8b2ffa36dec47a2bfc8ce8370febdfd14cac2a1f7de9ab8070d577953ba51"
+  },
+  "host_replay": {
+    "witness_builds_byte_identical": true,
+    "complete_input_inventory_byte_identical": true,
+    "markers_byte_identical": true,
+    "one_byte_corrupt_upstream_archive": "refused before ISO creation"
+  },
+  "boots": {
+    "bios": {
+      "harness_ok": true,
+      "missing_markers": [],
+      "forbidden_hits": [],
+      "timeout": false,
+      "command_duration_seconds": [
+        16.27,
+        101.88
+      ],
+      "serial_sha256": "acdb15e8dfc02247351a90ea2becb74e896b9ab9cdf72040fc3ba6d710ab2ab1",
+      "waited_steps": [
+        {
+          "step": "link-smoke",
+          "pid": 3,
+          "exit": 0,
+          "reaped": true
+        },
+        {
+          "step": "smoke-execute",
+          "pid": 6,
+          "exit": 0,
+          "reaped": true
+        },
+        {
+          "step": "alloc",
+          "pid": 8,
+          "exit": 0,
+          "reaped": true
+        },
+        {
+          "step": "input-xkb",
+          "pid": 9,
+          "exit": 0,
+          "reaped": true
+        },
+        {
+          "step": "key-unicode",
+          "pid": 10,
+          "exit": 0,
+          "reaped": true
+        },
+        {
+          "step": "pasteboard",
+          "pid": 11,
+          "exit": 0,
+          "reaped": true
+        },
+        {
+          "step": "process",
+          "pid": 12,
+          "exit": 0,
+          "reaped": true
+        },
+        {
+          "step": "renderer-backend-egl",
+          "pid": 13,
+          "exit": 0,
+          "reaped": true
+        },
+        {
+          "step": "renderer-host",
+          "pid": 14,
+          "exit": 0,
+          "reaped": true
+        },
+        {
+          "step": "version",
+          "pid": 15,
+          "exit": 0,
+          "reaped": true
+        },
+        {
+          "step": "view-backend",
+          "pid": 16,
+          "exit": 0,
+          "reaped": true
+        },
+        {
+          "step": "gamepad",
+          "pid": 17,
+          "exit": 0,
+          "reaped": true
+        },
+        {
+          "step": "loader-static",
+          "pid": 18,
+          "exit": 0,
+          "reaped": true
+        },
+        {
+          "step": "pasteboard-generic",
+          "pid": 19,
+          "exit": 0,
+          "reaped": true
+        },
+        {
+          "step": "pasteboard-noop",
+          "pid": 20,
+          "exit": 0,
+          "reaped": true
+        },
+        {
+          "step": "archive",
+          "pid": 21,
+          "exit": 0,
+          "reaped": true
+        },
+        {
+          "step": "archive-list",
+          "pid": 22,
+          "exit": 0,
+          "reaped": true
+        },
+        {
+          "step": "wpe_probe",
+          "pid": 23,
+          "exit": 0,
+          "reaped": true
+        },
+        {
+          "step": "wpe_probe-link",
+          "pid": 24,
+          "exit": 0,
+          "reaped": true
+        },
+        {
+          "step": "wpe_probe-execute",
+          "pid": 26,
+          "exit": 0,
+          "reaped": true
+        },
+        {
+          "step": "pasteboard_probe",
+          "pid": 27,
+          "exit": 0,
+          "reaped": true
+        },
+        {
+          "step": "pasteboard_probe-link",
+          "pid": 28,
+          "exit": 0,
+          "reaped": true
+        },
+        {
+          "step": "pasteboard_probe-execute",
+          "pid": 30,
+          "exit": 0,
+          "reaped": true
+        },
+        {
+          "step": "audit",
+          "pid": 31,
+          "exit": 0,
+          "reaped": true
+        }
+      ]
+    },
+    "uefi": {
+      "harness_ok": true,
+      "missing_markers": [],
+      "forbidden_hits": [],
+      "timeout": false,
+      "command_duration_seconds": [
+        13.52,
+        79.23
+      ],
+      "serial_sha256": "1599d382d7a60af159244c5efe394c97d6229f7a0df35e34bf13a64722765879",
+      "waited_steps": [
+        {
+          "step": "link-smoke",
+          "pid": 3,
+          "exit": 0,
+          "reaped": true
+        },
+        {
+          "step": "smoke-execute",
+          "pid": 6,
+          "exit": 0,
+          "reaped": true
+        },
+        {
+          "step": "alloc",
+          "pid": 8,
+          "exit": 0,
+          "reaped": true
+        },
+        {
+          "step": "input-xkb",
+          "pid": 9,
+          "exit": 0,
+          "reaped": true
+        },
+        {
+          "step": "key-unicode",
+          "pid": 10,
+          "exit": 0,
+          "reaped": true
+        },
+        {
+          "step": "pasteboard",
+          "pid": 11,
+          "exit": 0,
+          "reaped": true
+        },
+        {
+          "step": "process",
+          "pid": 12,
+          "exit": 0,
+          "reaped": true
+        },
+        {
+          "step": "renderer-backend-egl",
+          "pid": 13,
+          "exit": 0,
+          "reaped": true
+        },
+        {
+          "step": "renderer-host",
+          "pid": 14,
+          "exit": 0,
+          "reaped": true
+        },
+        {
+          "step": "version",
+          "pid": 15,
+          "exit": 0,
+          "reaped": true
+        },
+        {
+          "step": "view-backend",
+          "pid": 16,
+          "exit": 0,
+          "reaped": true
+        },
+        {
+          "step": "gamepad",
+          "pid": 17,
+          "exit": 0,
+          "reaped": true
+        },
+        {
+          "step": "loader-static",
+          "pid": 18,
+          "exit": 0,
+          "reaped": true
+        },
+        {
+          "step": "pasteboard-generic",
+          "pid": 19,
+          "exit": 0,
+          "reaped": true
+        },
+        {
+          "step": "pasteboard-noop",
+          "pid": 20,
+          "exit": 0,
+          "reaped": true
+        },
+        {
+          "step": "archive",
+          "pid": 21,
+          "exit": 0,
+          "reaped": true
+        },
+        {
+          "step": "archive-list",
+          "pid": 22,
+          "exit": 0,
+          "reaped": true
+        },
+        {
+          "step": "wpe_probe",
+          "pid": 23,
+          "exit": 0,
+          "reaped": true
+        },
+        {
+          "step": "wpe_probe-link",
+          "pid": 24,
+          "exit": 0,
+          "reaped": true
+        },
+        {
+          "step": "wpe_probe-execute",
+          "pid": 26,
+          "exit": 0,
+          "reaped": true
+        },
+        {
+          "step": "pasteboard_probe",
+          "pid": 27,
+          "exit": 0,
+          "reaped": true
+        },
+        {
+          "step": "pasteboard_probe-link",
+          "pid": 28,
+          "exit": 0,
+          "reaped": true
+        },
+        {
+          "step": "pasteboard_probe-execute",
+          "pid": 30,
+          "exit": 0,
+          "reaped": true
+        },
+        {
+          "step": "audit",
+          "pid": 31,
+          "exit": 0,
+          "reaped": true
+        }
+      ]
+    }
+  },
+  "archive_members": [
+    "alloc.o",
+    "gamepad.o",
+    "input-xkb.o",
+    "key-unicode.o",
+    "loader-static.o",
+    "pasteboard.o",
+    "pasteboard-generic.o",
+    "pasteboard-noop.o",
+    "process.o",
+    "renderer-backend-egl.o",
+    "renderer-host.o",
+    "version.o",
+    "view-backend.o"
+  ],
+  "artifacts": [
+    {
+      "path": "/tmp/alloc.o",
+      "size": 1544,
+      "sha256": "a312d85f9c0cd4487f7231450cc032749c624138f00e6ff2b6980a39f414ffff",
+      "kind": "ET_REL"
+    },
+    {
+      "path": "/tmp/gamepad.o",
+      "size": 4944,
+      "sha256": "9efd6e95ca0eb38936e5029354cd700c63f2496abe41fa543d0fc8b214dbf94c",
+      "kind": "ET_REL"
+    },
+    {
+      "path": "/tmp/input-xkb.o",
+      "size": 664,
+      "sha256": "344a6317adbb4085e476a9fcb2bd7849746f9fb3f760077e8d69a38b6aa9df9a",
+      "kind": "ET_REL"
+    },
+    {
+      "path": "/tmp/key-unicode.o",
+      "size": 7824,
+      "sha256": "515a36efbad13c950a2c05d50679e9e2fe78dabf402cd8399704d61dc9850cd8",
+      "kind": "ET_REL"
+    },
+    {
+      "path": "/tmp/loader-static.o",
+      "size": 1856,
+      "sha256": "94ad631ac2d58781014bb3d9357fb9e55ed8b16583561129f56e3b497418b900",
+      "kind": "ET_REL"
+    },
+    {
+      "path": "/tmp/pasteboard.o",
+      "size": 3096,
+      "sha256": "a9ff7a465f8c346366a40bcb614b869b85fd86df124f54382fd9f9a612e1ae29",
+      "kind": "ET_REL"
+    },
+    {
+      "path": "/tmp/pasteboard-generic.o",
+      "size": 12368,
+      "sha256": "7afc51fc98a5147624c8c4661fb3ac3b974f1f3036855d0d286b871cdf7189bc",
+      "kind": "ET_REL"
+    },
+    {
+      "path": "/tmp/pasteboard-noop.o",
+      "size": 1744,
+      "sha256": "16909a926b08f479fb38f81cf07048c77398b342031243443093855680a0e38b",
+      "kind": "ET_REL"
+    },
+    {
+      "path": "/tmp/process.o",
+      "size": 2208,
+      "sha256": "4561d9753f3ec976b48bc02a0e4e67719be4344409fa7b293e968520e95b1fa2",
+      "kind": "ET_REL"
+    },
+    {
+      "path": "/tmp/renderer-backend-egl.o",
+      "size": 4888,
+      "sha256": "10f1ecaa1a3d2b88739638eef76762f8b4eb39d68c7cc5763ecb5c0b4800c6b2",
+      "kind": "ET_REL"
+    },
+    {
+      "path": "/tmp/renderer-host.o",
+      "size": 1752,
+      "sha256": "5d9a9d8f8749d6f1b1f66d7096a8ab82e18cc35815d95ac789e3eca98a399cd9",
+      "kind": "ET_REL"
+    },
+    {
+      "path": "/tmp/version.o",
+      "size": 1584,
+      "sha256": "95b4ef01eea082339a06237c5f7aa37e6834640f54b4003291add7a7917435aa",
+      "kind": "ET_REL"
+    },
+    {
+      "path": "/tmp/view-backend.o",
+      "size": 7248,
+      "sha256": "d078f07c955e9bf47dee590be1cafa46246301ea7fe922848c8473b7aecb84ad",
+      "kind": "ET_REL"
+    },
+    {
+      "path": "/tmp/wpe_probe.o",
+      "size": 10184,
+      "sha256": "6b9023d2b6c2ff6f2f5a3dd99713baf1177b1ce0a33b7032170b25c112224525",
+      "kind": "ET_REL"
+    },
+    {
+      "path": "/tmp/pasteboard_probe.o",
+      "size": 4360,
+      "sha256": "8de069ed6b52f8984d32e5d5a23f160ca70e219cf49e43abc40616a980a0d767",
+      "kind": "ET_REL"
+    },
+    {
+      "path": "/tmp/libwpe-1.0.a",
+      "size": 57590,
+      "sha256": "11f3e1e97c68a03c302390b583c0cdea09e5a3dcea362626e9b4ce9784803dc1",
+      "kind": "archive"
+    },
+    {
+      "path": "/tmp/wpe_probe",
+      "size": 66744,
+      "sha256": "ed75626da11f67ee0b3864091ffc9b2b79b32bce919f908f0b42708d21600a4c",
+      "kind": "ET_EXEC static, no WX, no executable stack"
+    },
+    {
+      "path": "/tmp/pasteboard_probe",
+      "size": 338760,
+      "sha256": "91634532bc62f6081b39fa061d7acfcb3baa496c3618f6b99a871e080e987176",
+      "kind": "ET_EXEC static, no WX, no executable stack"
+    }
+  ],
+  "identical_artifact_bytes_by_size_and_sha256_on_both_firmware_boots": true,
+  "limitations": [
+    "Source archive was verified on host and source files embedded in isolated Live fixture, not fetched or unpacked by PBC. No compiled package or test-probe binary was embedded.",
+    "Only the runner/auditor were host-cross-bootstrapped. All 13 program-source objects, archive and both witnesses were compiled and linked by the native tools in the guest. The entire normal upstream static library compiled; no EGL or renderer provider.",
+    "C++ generic pasteboard probe exercises in-process std::map/std::string copying, ordering, lookup and clear, not a system clipboard.",
+    "Initial direct legacy terminal launch compiled objects and archive but link failed because child PATH did not contain ld.lld; explicit --ld-path is unsupported for Dunit target. Final ordinary build runner uses existing unprivileged SpawnArgs with PATH=/app:/system/bin and actual wait/reap. No new ABI or grants."
+  ]
+}
