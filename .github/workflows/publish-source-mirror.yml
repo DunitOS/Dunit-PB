@@ -1,0 +1,66 @@
+name: Publish reviewed source mirror
+
+# A source mirror is not an OS update or a prebuilt package. The workflow
+# never receives an OS release signing key and never runs downloaded code.
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/publish-source-mirror.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: dunit-pb-bzip2-source-mirror
+  cancel-in-progress: false
+
+jobs:
+  publish-bzip2-source:
+    if: github.repository == 'DunitOS/Dunit-PB' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    env:
+      ASSET: bzip2-1.0.8.tar.gz
+      SOURCE_URL: https://sourceware.org/pub/bzip2/bzip2-1.0.8.tar.gz
+      SOURCE_BYTES: '810029'
+      SOURCE_SHA256: ab5a03176ee106d3f0fa90e381da478ddae405918153cca248e682cd0c4a2269
+      RELEASE_TAG: source-bzip2-1.0.8-ab5a0317
+    steps:
+      - name: Fetch and verify exact original upstream source
+        shell: bash
+        run: |
+          set -euo pipefail
+          archive="$RUNNER_TEMP/$ASSET"
+          curl --fail --silent --show-error --proto '=https' --tlsv1.2 \
+            --max-time 120 --max-filesize "$SOURCE_BYTES" \
+            --output "$archive" "$SOURCE_URL"
+          test "$(wc -c < "$archive")" -eq "$SOURCE_BYTES"
+          printf '%s  %s\n' "$SOURCE_SHA256" "$archive" | sha256sum --check --strict
+          tar -tzf "$archive" | grep -Fx 'bzip2-1.0.8/LICENSE'
+
+      - name: Publish immutable source-only prerelease
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          archive="$RUNNER_TEMP/$ASSET"
+          test "$(wc -c < "$archive")" -eq "$SOURCE_BYTES"
+          printf '%s  %s\n' "$SOURCE_SHA256" "$archive" | sha256sum --check --strict
+          if gh release view "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            # Reruns only verify an existing asset, never replace it.
+            existing="$(mktemp -d)"
+            gh release download "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" \
+              --pattern "$ASSET" --dir "$existing"
+            test "$(wc -c < "$existing/$ASSET")" -eq "$SOURCE_BYTES"
+            printf '%s  %s\n' "$SOURCE_SHA256" "$existing/$ASSET" | sha256sum --check --strict
+            exit 0
+          fi
+          gh release create "$RELEASE_TAG" "$archive" \
+            --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --prerelease \
+            --title 'bzip2 1.0.8 — original upstream source mirror' \
+            --notes 'Unmodified upstream bzip2/libbzip2 source by Julian Seward, including its original LICENSE. Exact archive length 810029 bytes, SHA-256 ab5a03176ee106d3f0fa90e381da478ddae405918153cca248e682cd0c4a2269, as pinned in bzip2/package.toml. Source mirror only: no compiled package, system update, release signature, or native public-network qualification.'
