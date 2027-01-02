@@ -1,0 +1,36 @@
+name: Capture public PBC source TLS evidence
+
+# Public network read-only evidence. No release publication, token use,
+# production CA installation, secret, or native guest qualification.
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/capture-public-tls.yml'
+      - 'tools/capture_public_source_tls.py'
+      - 'tools/test_capture_public_source_tls.py'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  capture:
+    if: github.repository == 'DunitOS/Dunit-PB' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Test exact source redirect policy
+        run: python3 tools/test_capture_public_source_tls.py
+      - name: Capture verified public TLS 1.3 evidence
+        run: python3 tools/capture_public_source_tls.py --out "$RUNNER_TEMP/pbc-public-tls"
+      - name: Preserve public certificates and exact source receipt
+        uses: actions/upload-artifact@v4
+        with:
+          name: pbc-public-tls-evidence
+          path: ${{ runner.temp }}/pbc-public-tls
+          if-no-files-found: error
+          retention-days: 7
