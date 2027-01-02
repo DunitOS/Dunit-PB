@@ -1,0 +1,100 @@
+{
+  "format": 1,
+  "historical_native_profile": {
+    "controlled_media_pass": true,
+    "controlled_visual_pass": true,
+    "dwm_commit": "a1891a155810a71b8cb94b620b862724be0184ec",
+    "graceful_wpe_source_sha256": "3b54d8e43dca1328c58b17c96ddd730b5d9a3979551339b502548484a5d766a2",
+    "historical_browser_roles_bytes": 502013632,
+    "media_prefix_files": 1412,
+    "media_wpe_source_sha256": "37d1a15fd12abffbe00413ddfda92a2b633c5c2e248413a8efcd771bd4b93a07",
+    "os_commit": "4823dfa57f34622b99f161e6bfdd88cf4be26b46",
+    "public_google_strict_pass": false,
+    "public_youtube_pass": false,
+    "stock_install_pass": false,
+    "wpe_upstream_tar_sha256": "f9b8bad19d2873a5a433b2d69877319ad1d910cb10fce7d35e2ae8ac42f6f77c",
+    "wpe_version": "2.54.5"
+  },
+  "installable": false,
+  "kind": "planned-source-review",
+  "license_status": "unconfirmed",
+  "native_qualification_current_source": false,
+  "source_archive": {
+    "observed_bytes": 1988410,
+    "observed_sha256": "000845c202fbc70ae4f34cbfd20593dd4e7f7dfaee35d4c403bc21d8190be9a0",
+    "url": "https://codeload.github.com/DunitOS/Wing-Browser/tar.gz/9cd9e71242f8e938cfe2121e379b48c07b1cdd77"
+  },
+  "source_commit": "9cd9e71242f8e938cfe2121e379b48c07b1cdd77",
+  "source_files": [
+    {
+      "bytes": 611,
+      "path": "wing/Cargo.toml",
+      "sha256": "89e57a4ec05d0df6ac44d968b140332bb8864137e57507522c9fcb441d2744a8"
+    },
+    {
+      "bytes": 10476,
+      "path": "wing/Cargo.lock",
+      "sha256": "f7dddbd63d411efdbfa590520362c3e14cd8ab2a34863b51d666eef5a9a497e2"
+    },
+    {
+      "bytes": 8970,
+      "path": "wing/README.md",
+      "sha256": "ef51912acff964d183b0c6f98d97adda74fac191c55a5a35da6dd9c91b06a0c8"
+    },
+    {
+      "bytes": 730,
+      "path": "wing/tools/build.sh",
+      "sha256": "c9174036c107f7244734228d9bffeb9c23132f1a6a1c13e56f5c2ad426afa184"
+    },
+    {
+      "bytes": 19607,
+      "path": "wing/engine/native-platform/wpe-selected-graceful-close/README.md",
+      "sha256": "685d16ace15c2411bfce81535a056c69b764eae10303508133214852128096cf"
+    },
+    {
+      "bytes": 2240,
+      "path": "wing/engine/native-platform/wpe-selected-graceful-close/apply-upstream.py",
+      "sha256": "fbe0acb79a05089d71311d889a195b121965abe6dacfd13fa11bb292ee0eb88d"
+    },
+    {
+      "bytes": 6016,
+      "path": "wing/engine/native-platform/wpe-selected-graceful-close/build-selected-frontend.py",
+      "sha256": "9f3102492d6e6911b1602a3218a7168657da898ced6caf2c3f845768c550220f"
+    },
+    {
+      "bytes": 7941,
+      "path": "wing/engine/native-platform/wpe-native-cpu-media-handoff/README.md",
+      "sha256": "ce01e255ae821efd46da5dd511cd75afd08d2a60b85b9e876822921179138b94"
+    },
+    {
+      "bytes": 1276,
+      "path": "wing/engine/native-platform/wpe-native-cpu-media-handoff/replay-media.py",
+      "sha256": "c3ef43b52cc0bae5cc0a2eecb5efc99192f5dedc97bae5002b7891c7070dcf7a"
+    },
+    {
+      "bytes": 6386,
+      "path": "wing/engine/native-platform/wpe-native-cpu-media-handoff/configure-media.sh",
+      "sha256": "672470bd04ee42784a1923d129a06869b865282c0eb76dff3dbfe305d9994dde"
+    },
+    {
+      "bytes": 8495,
+      "path": "wing/engine/native-platform/wpe-native-cpu-media-handoff/check-role-graph.py",
+      "sha256": "ae50ef6f2ffba9b707518ccc7d9fffa859403a3bbb6ff9c8d87e0f8cc0c925d4"
+    },
+    {
+      "bytes": 216799,
+      "path": "wing/engine/native-platform/wpe-native-cpu-media-handoff/media-prefix-inventory.json",
+      "sha256": "03702d38a579e28c0e2a6bc1fcebf5a8d7c7723db747f9054f7e35164d2fc0db"
+    },
+    {
+      "bytes": 105707,
+      "path": "wing/engine/native-platform/wpe-native-cpu-media-handoff/media-dependency-receipt.json",
+      "sha256": "60f0e77d95c273b07a952b60fb30a1506dc55215231458539f0bc694ca24b8e2"
+    },
+    {
+      "bytes": 19441,
+      "path": "wing/engine/native-platform/wpe-native-cpu-media-handoff/fixtures/staging/stage-media.py",
+      "sha256": "8afd65ccdb1db7e6a8f957d5019571d4bbd5f13bc6febd2785ee94d3b71527c3"
+    }
+  ]
+}

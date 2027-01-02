@@ -1,0 +1,14 @@
+format = 1
+kind = "planned"
+name = "wing"
+version = "0.1.0"
+description = "Wing native DunitOS browser; experimental development profile, not installable"
+keywords = ["browser", "web", "webkit", "wpe"]
+targets = ["x86_64"]
+reason = "Native WPE roles require a qualified stock OS/SDK launch profile, complete dependency build and redistribution review. The legacy shell is not the native browser."
+license_status = "unconfirmed"
+
+[source]
+kind = "git"
+url = "https://github.com/DunitOS/Wing-Browser.git"
+commit = "9cd9e71242f8e938cfe2121e379b48c07b1cdd77"

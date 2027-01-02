@@ -24,8 +24,13 @@ families. A successful build alone is not a verified DunitOS port.
 - `proofs/<architecture>.json`: optional generated qualification receipts.
   Receipts reference exact artifact/guest evidence; they never contain binaries.
 
-Directories with only a README are planned, not installable recipes.
-Run `python3 tools/check_recipes.py .` to validate current recipes and
+Directories with only a README are planned, not installable recipes. An
+optional `planned.toml` explicitly adds a searchable development entry without
+claiming a build or install route. [Wing](wing/README.md) is listed this way:
+`python3 tools/pbc.py -s wing` shows `planned-not-installable`; the native PBC
+client is not changed by this host-only search. A planned entry may not also
+have `package.toml` and never participates in dependency resolution.
+Run `python3 tools/check_recipes.py .` to validate current recipes and planned entries and
 `python3 -m unittest discover -s tests` for the format tests.
 
 Preview a target dependency plan without downloading or installing anything:

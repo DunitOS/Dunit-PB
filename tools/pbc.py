@@ -4,7 +4,7 @@ import argparse
 import json
 from pathlib import Path
 import sys
-from check_recipes import NAME, verify
+from check_recipes import NAME, manifest_present, verify, verify_planned
 
 
 def source_arg(value):
@@ -22,11 +22,13 @@ def index(sources):
         for folder in sorted(root.iterdir()):
             if folder.is_symlink() or not folder.is_dir():
                 continue
-            manifest = folder / "package.toml"
-            if not (manifest.exists() or manifest.is_symlink()):
-                continue
             try:
-                meta = verify(folder)
+                if manifest_present(folder / "package.toml"):
+                    meta = verify(folder)
+                elif manifest_present(folder / "planned.toml"):
+                    meta = verify_planned(folder)
+                else:
+                    continue
             except ValueError as exc:
                 raise ValueError(f"{origin}/{folder.name}: {exc}") from exc
             rows.append((origin, meta))
@@ -40,7 +42,9 @@ def search(rows, query):
     words = needle.split()
     hits = []
     for origin, recipe in rows:
-        names = [recipe["name"], *recipe["commands"]]
+        # Only a strictly verified planned manifest lacks the recipe build table.
+        planned = "build" not in recipe
+        names = [recipe["name"], *recipe.get("commands", [])]
         keywords = recipe.get("keywords", [])
         description = " ".join(recipe["description"].casefold().split())
         if needle in names:
@@ -52,11 +56,17 @@ def search(rows, query):
             rank = 2
         else:
             continue
-        hits.append((rank, origin, recipe["name"], {
+        row = {
             "source": origin, "name": recipe["name"], "version": recipe["version"],
-            "description": recipe["description"], "targets": sorted(recipe["build"]["targets"]),
-            "availability": "recipe-only",
-        }))
+            "description": recipe["description"],
+            "targets": sorted(recipe["targets"] if planned else recipe["build"]["targets"]),
+            "availability": "planned-not-installable" if planned else "recipe-only",
+        }
+        if planned:
+            row["reason"] = recipe["reason"]
+            row["license_status"] = recipe["license_status"]
+            row["upstream"] = recipe["source"]
+        hits.append((rank, origin, recipe["name"], row))
     return [row for _, _, _, row in sorted(hits, key=lambda hit: hit[:3])]
 
 

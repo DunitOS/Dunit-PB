@@ -54,6 +54,43 @@ characters per tag. Omission is equivalent to an empty list. Host-side
 show metadata only: not authenticated snapshots, installed packages, verified
 downloads, or proof of native compatibility. No query executes recipes.
 
+## Planned discovery (not a package recipe)
+
+A development entry may have a separate `planned.toml` with exactly these
+fields; it cannot coexist with `package.toml`. This is a stricter, read-only
+catalog schema, not a new build mode or install manifest:
+
+```toml
+format = 1
+kind = "planned"
+name = "example"
+version = "0.1.0"
+description = "Experimental native application, not installable"
+keywords = ["desktop"]
+targets = ["x86_64"]
+reason = "Native build and runtime qualification pending"
+license_status = "unconfirmed"
+
+[source]
+kind = "git"
+url = "https://example.org/project.git"
+commit = "1111111111111111111111111111111111111111"
+```
+
+This illustrative pin is not a real package. The planned schema requires
+an exact nonzero lowercase 40-hex commit, HTTPS URL without embedded
+credentials/query/fragment, valid matching name, intended architecture(s),
+keywords under the same rules as recipes, and nonempty bounded description,
+reason and version. `license_status = "unconfirmed"` makes the unresolved
+redistribution review explicit; a real recipe must establish actual licensing.
+No commands, artifacts, build script, dependency lists or extra fields are
+permitted in this manifest. `tools/pbc.py -s QUERY` reports matching entries as
+`planned-not-installable`, distinct from `recipe-only`, with reason, license
+status and upstream source pin. This is host-only metadata and does not change
+the native PBC client. Resolver/stage/activation operations require actual
+`package.toml`; a planned entry cannot satisfy a dependency or stage a file.
+To promote, remove `planned.toml` and supply a genuine validated recipe.
+
 A recipe is not a test result. Each architecture/mode must be qualified
 separately. A native acceptance receipt identifies source, toolchain,
 artifact hashes/sizes, ELF target and actual guest exit/output/test evidence.
