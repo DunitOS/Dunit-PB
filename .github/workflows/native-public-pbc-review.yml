@@ -1,0 +1,57 @@
+name: Native public PBC HTTPS review (diskless)
+# Run once on publication or a deliberate edit of this review-only fixture.
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/native-public-pbc-review.yml'
+      - 'tools/native_public_https_review.py'
+      - 'tools/test_native_public_https_review_host.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  native-guest:
+    if: github.repository == 'DunitOS/Dunit-PB' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      RUSTUP_TOOLCHAIN: nightly-2026-12-26
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - name: Checkout review harness
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Checkout exact Dunit source
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: DunitOS/dunit-os
+          ref: 8027a9e8d536a49f61abde99f984c3ae4ca0bb67
+          path: native-os
+          persist-credentials: false
+      - name: Checkout exact Limine release binaries
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: limine-bootloader/limine
+          ref: aad3edd370955449717a334f0289dee10e2c5f01
+          path: native-os/limine
+          persist-credentials: false
+      - name: Provision stock host tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends qemu-system-x86 ovmf xorriso lld binutils openssl
+          rustup toolchain install "$RUSTUP_TOOLCHAIN" --profile minimal --component rust-src --component llvm-tools-preview --target x86_64-unknown-none
+      - name: Review harness host tests (not guest evidence)
+        run: python3 tools/test_native_public_https_review_host.py
+      - name: Run exact native client over ordinary hosted-runner network
+        run: |
+          python3 tools/native_public_https_review.py --os native-os --work "$RUNNER_TEMP/native-pbc-work" --evidence "$RUNNER_TEMP/native-pbc-evidence"
+      - name: Upload diagnostics only, no ISO, source archive or trust activation
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: native-public-pbc-review
+          path: ${{ runner.temp }}/native-pbc-evidence/
+          if-no-files-found: warn
+          retention-days: 7
